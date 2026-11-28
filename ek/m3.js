@@ -116,8 +116,9 @@ window.M3={start(cfg){
   await wait(270)}
  /* ---------- αλυσίδα ---------- */
  async function cascade(prefer){while(true){const m=findMatches(prefer);if(!m.clear.length)break;combo++;mood=1;if(combo>2)A.tip(['Τέλεια! ✨','Υπέροχα! 🌟','Φανταστικά! 🎉','Απίστευτο! 🔥'][Math.min(3,combo-3)],1200);
-   await clearCells(m.clear);for(const s of m.sps){grid[s.pos.y][s.pos.x]={k:s.k,sp:s.sp,ox:0,oy:0,s:1.5};gcount('special');A.coin()}
-   await fall();prefer=null}
+   await clearCells(m.clear);for(const s of m.sps){grid[s.pos.y][s.pos.x]={k:royal?-1:s.k,sp:s.sp,ox:0,oy:0,s:1.5,auto:royal};gcount('special');A.coin()}
+   await fall();prefer=null;
+   if(royal){const au=[];for(let y=0;y<NY;y++)for(let x=0;x<NX;x++)if(grid[y][x]&&grid[y][x].auto)au.push({x,y});if(au.length){await wait(420);au.forEach(c=>{if(grid[c.y][c.x])grid[c.y][c.x].auto=false});await clearCells(au);await fall()}}}
   if(state=='play'&&!findMoves().length){A.tip('Καμία κίνηση… ανακάτεμα! 🔀');await wait(450);shuffle()}}
  function shuffle(){const cells=[];for(let y=0;y<NY;y++)for(let x=0;x<NX;x++)if(grid[y][x]&&!grid[y][x].crate)cells.push({x,y,g:grid[y][x]});
   for(let t=0;t<60;t++){const gs=cells.map(c=>c.g).sort(()=>Math.random()-.5);cells.forEach((c,i)=>{grid[c.y][c.x]=gs[i];gs[i].ox=A.rnd(-T,T);gs[i].oy=A.rnd(-T,T)});if(!findMatches().clear.length&&findMoves().length)return}
@@ -235,6 +236,7 @@ window.M3={start(cfg){
    const X=OX+(x+.5)*T+c.ox,Y=OY+(y+.5)*T+c.oy;let sc=c.s;if(sel&&sel.x==x&&sel.y==y)sc*=1+Math.sin(t*10)*.08;if(hint&&hint.some(h=>h.x==x&&h.y==y))sc*=1+Math.sin(t*8)*.12;
    if(c.crate){drawCrate(cx,c,X,Y,sc);continue}
    if(c.sp=='bomb'){drawBomb(cx,X,Y,t,sc);continue}
+   if(royal&&c.sp){cx.save();cx.translate(X,Y);cx.scale(sc,sc);const gr=cx.createRadialGradient(0,0,T*.05,0,0,T*.46);gr.addColorStop(0,'rgba(255,245,200,.95)');gr.addColorStop(.6,'rgba(255,210,63,.55)');gr.addColorStop(1,'rgba(255,210,63,0)');cx.fillStyle=gr;cx.beginPath();cx.arc(0,0,T*.46+Math.sin(t*8)*2,0,7);cx.fill();cx.restore();drawSpecial(cx,c,X,Y,t,sc);continue}
    const z=T*sc;cx.drawImage(spr[c.k],X-z/2,Y-z/2,z,z);if(c.sp)drawSpecial(cx,c,X,Y,t,sc);
    if(cp[y][x]){cx.save();A.rr(cx,OX+x*T+1.5,OY+y*T+1.5,T-3,T-3,T*.14);cx.fillStyle=royal?'rgba(200,20,50,.22)':'rgba(255,120,200,.25)';cx.fill();cx.lineWidth=3;cx.strokeStyle=royal?'#ffd23f':'#ffd0ee';cx.globalAlpha=.9;cx.stroke();cx.restore()}
    if(sel&&sel.x==x&&sel.y==y){cx.strokeStyle='#fff';cx.lineWidth=3;A.rr(cx,OX+x*T+3,OY+y*T+3,T-6,T-6,T*.2);cx.stroke()}}
