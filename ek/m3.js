@@ -116,9 +116,9 @@ window.M3={start(cfg){
   await wait(270)}
  /* ---------- αλυσίδα ---------- */
  async function cascade(prefer){while(true){const m=findMatches(prefer);if(!m.clear.length)break;combo++;mood=1;if(combo>2)A.tip(['Τέλεια! ✨','Υπέροχα! 🌟','Φανταστικά! 🎉','Απίστευτο! 🔥'][Math.min(3,combo-3)],1200);
-   await clearCells(m.clear);for(const s of m.sps){grid[s.pos.y][s.pos.x]={k:royal?-1:s.k,sp:s.sp,ox:0,oy:0,s:1.5,auto:royal};gcount('special');A.coin()}
+   await clearCells(m.clear);for(const s of m.sps){grid[s.pos.y][s.pos.x]={k:royal?-1:s.k,sp:s.sp,ox:0,oy:0,s:1.5};gcount('special');A.coin()}
    await fall();prefer=null;
-   if(royal){const au=[];for(let y=0;y<NY;y++)for(let x=0;x<NX;x++)if(grid[y][x]&&grid[y][x].auto)au.push({x,y});if(au.length){await wait(420);au.forEach(c=>{if(grid[c.y][c.x])grid[c.y][c.x].auto=false});await clearCells(au);await fall()}}}
+}
   if(state=='play'&&!findMoves().length){A.tip('Καμία κίνηση… ανακάτεμα! 🔀');await wait(450);shuffle()}}
  function shuffle(){const cells=[];for(let y=0;y<NY;y++)for(let x=0;x<NX;x++)if(grid[y][x]&&!grid[y][x].crate)cells.push({x,y,g:grid[y][x]});
   for(let t=0;t<60;t++){const gs=cells.map(c=>c.g).sort(()=>Math.random()-.5);cells.forEach((c,i)=>{grid[c.y][c.x]=gs[i];gs[i].ox=A.rnd(-T,T);gs[i].oy=A.rnd(-T,T)});if(!findMatches().clear.length&&findMoves().length)return}
@@ -128,7 +128,8 @@ window.M3={start(cfg){
   const rowcol=(x,y,rw,cw)=>{for(let dy=-rw;dy<=rw;dy++)if(inb(0,y+dy))for(let X=0;X<NX;X++)L.push({x:X,y:y+dy});for(let dx=-cw;dx<=cw;dx++)if(inb(x+dx,0))for(let Y=0;Y<NY;Y++)L.push({x:x+dx,y:Y})};
   if(sa=='bomb'||sb=='bomb'){const bp=sa=='bomb'?a:b,o=sa=='bomb'?gb:ga;fxl.push({t:0,type:'ring',x:OX+(bp.x+.5)*T,y:OY+(bp.y+.5)*T,r:3});A.win();
    if(o.sp=='bomb'){for(let y=0;y<NY;y++)for(let x=0;x<NX;x++)L.push({x,y});return L}
-   L.push(bp);for(let y=0;y<NY;y++)for(let x=0;x<NX;x++)if(isC(x,y)&&grid[y][x].k==o.k){if(o.sp)grid[y][x].sp=o.sp=='h'||o.sp=='v'?(Math.random()<.5?'h':'v'):o.sp;L.push({x,y})}
+   let ck=o.k;if(ck<0){const cn={};for(let y=0;y<NY;y++)for(let x=0;x<NX;x++)if(isC(x,y))cn[grid[y][x].k]=(cn[grid[y][x].k]||0)+1;let bn=0;for(const k in cn)if(cn[k]>bn){bn=cn[k];ck=+k}}
+   L.push(bp);for(let y=0;y<NY;y++)for(let x=0;x<NX;x++)if(isC(x,y)&&grid[y][x].k==ck){if(o.sp)grid[y][x].sp=o.sp=='h'||o.sp=='v'?(Math.random()<.5?'h':'v'):o.sp;L.push({x,y})}
    return L}
   const nrm=s=>s=='h'||s=='v'?'rk':s;const ta=nrm(sa),tb=nrm(sb);
   ga.sp=null;gb.sp=null;A.boom(.5);shakeT=.4;
@@ -168,11 +169,11 @@ window.M3={start(cfg){
   if(tool=='hammer'){useHammer(p);return}
   if(sel&&Math.abs(sel.x-p.x)+Math.abs(sel.y-p.y)==1){const s=sel;sel=null;down=null;trySwap(s,p);return}
   if(g.crate){A.tone(180,.08,'square',.05);return}
-  down={...p,cx:e.clientX,cy:e.clientY,moved:false};
+  down={...p,cx:e.clientX,cy:e.clientY,moved:false,tap:!!(royal&&g.sp&&!sel)};if(down.tap)return;
   if(sel&&sel.x==p.x&&sel.y==p.y&&g.sp){sel=null;down=null;tapSpecial(p);return}
   sel=p;A.blip(700)});
  A.cv.addEventListener('pointermove',e=>{if(!down||busy)return;const dx=e.clientX-down.cx,dy=e.clientY-down.cy;if(Math.hypot(dx,dy)>T*.4){const q=Math.abs(dx)>Math.abs(dy)?{x:down.x+Math.sign(dx),y:down.y}:{x:down.x,y:down.y+Math.sign(dy)};const d=down;down=null;sel=null;if(inb(q.x,q.y))trySwap(d,q)}});
- addEventListener('pointerup',()=>{if(down&&!busy&&state=='play'){const g=grid[down.y][down.x];if(g&&g.sp&&sel&&sel.x==down.x&&sel.y==down.y){/* μονό άγγιγμα σε ειδικό: ενεργοποίηση στο επόμενο άγγιγμα */}}down=null});
+ addEventListener('pointerup',()=>{if(down&&down.tap&&!busy&&state=='play'&&A.running){const d=down;down=null;tapSpecial({x:d.x,y:d.y});return}if(down&&!busy&&state=='play'){const g=grid[down.y][down.x];if(g&&g.sp&&sel&&sel.x==down.x&&sel.y==down.y){/* μονό άγγιγμα σε ειδικό: ενεργοποίηση στο επόμενο άγγιγμα */}}down=null});
  /* ---------- μενού ---------- */
  A.setup({id:cfg.id,title:cfg.title,emoji:cfg.emoji,title2:cfg.title2,cardBg:cfg.cardBg,desc:cfg.desc,
   modes:[{label:'▶ Παίξε',small:'επίπεδο 1',fn:()=>startLv(1)},{label:'🚀 Συνέχεια',small:' ',c:'c4',fn:()=>startLv(A.get('lv',1))},{label:'🗺️ Επιλογή επιπέδου',small:' ',c:'c2',fn:()=>{A.toMenu();pickLevel()}}],help:cfg.help,

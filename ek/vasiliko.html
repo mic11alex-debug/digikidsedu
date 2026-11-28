@@ -2,7 +2,7 @@
 <html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Το Βασίλειο των Κύβων</title><link href="https://fonts.googleapis.com/css2?family=Anek+Greek:wght@600;800&display=swap" rel="stylesheet"></head><body>
 <script src="arc.js"></script>
-<script src="m3.js?v=2"></script>
+<script src="m3.js?v=3"></script>
 <script>
 /* Ο βασιλιάς Μίλης (το δικό μας μασκώτ, με στέμμα) */
 const KING=new Image();KING.src='../logo/milis_body.webp?v=4';
@@ -25,7 +25,7 @@ function drawBg(c,W,H,t){const g=c.createLinearGradient(0,0,0,H);g.addColorStop(
 M3.start({id:'royal',theme:'royal',seed:77,NX:7,NY:9,boosters:true,cost:{hammer:30,shuffle:20,moves:40},startCoins:80,
  title:'Το Βασίλειο των Κύβων',emoji:'👑🧱🏰',title2:'linear-gradient(180deg,#ffe27a,#ff8a3d)',cardBg:'#ffe9c7',
  desc:'Βοήθησε τον Βασιλιά Μίλη να ξαναχτίσει το κάστρο! Ταίριαξε 3 ίδιους κύβους, σπάσε κιβώτια, ξέλυσε το βασιλικό χαλί και μάζεψε νομίσματα. Φτιάξε ρουκέτες, βόμβες TNT, έλικες και μαγικές μπάλες!',
- help:'🖱️ σύρε ή πάτα δύο διπλανούς κύβους · 4 ίδιοι = ρουκέτα · Γ/Τ = TNT · 2×2 = έλικας · 5 ίδιοι = μαγική μπάλα · πάτα δύο φορές ένα ειδικό για να εκραγεί',
+ help:'🖱️ σύρε ή πάτα δύο διπλανούς κύβους · 4 ίδιοι = ρουκέτα · Γ/Τ = TNT · 2×2 = έλικας · 5 ίδιοι = μαγική μπάλα · πάτα ένα ειδικό για να το χρησιμοποιήσεις · βάλε δύο ειδικά δίπλα-δίπλα για συνδυασμό',
  colorNames:['κόκκινους κύβους','πράσινους κύβους','μπλε κύβους','κίτρινους κύβους','μωβ κύβους','πορτοκαλί κύβους'],
  crateName:'κιβώτια',carpetVerb:'Καθάρισε',carpetName:'πλακάκια με χαλί',
  drawBg,drawMascot:drawKing});
