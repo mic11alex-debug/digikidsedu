@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Το Βασίλειο των Κύβων</title><link href="https://fonts.googleapis.com/css2?family=Anek+Greek:wght@600;800&display=swap" rel="stylesheet"></head><body>
+<script src="arc.js"></script>
+<script src="m3.js?v=1"></script>
+<script>
+/* Ο βασιλιάς Μίλης (το δικό μας μασκώτ, με στέμμα) */
+const KING=new Image();KING.src='../logo/milis_body.webp?v=4';
+function crown(c,x,y,w){c.save();c.translate(x,y);c.fillStyle='#ffd23f';c.strokeStyle='#7a4b00';c.lineWidth=Math.max(1.5,w*.05);c.beginPath();c.moveTo(-w/2,0);c.lineTo(-w/2,-w*.55);c.lineTo(-w*.25,-w*.25);c.lineTo(0,-w*.62);c.lineTo(w*.25,-w*.25);c.lineTo(w/2,-w*.55);c.lineTo(w/2,0);c.closePath();c.fill();c.stroke();
+ c.fillStyle='#e0245e';for(const px of [-.5,0,.5]){c.beginPath();c.arc(px*w,(px==0?-.62:-.55)*w,w*.07,0,7);c.fill()}c.fillStyle='#4cc9f0';c.beginPath();c.arc(0,-w*.13,w*.07,0,7);c.fill();c.restore()}
+function drawKing(c,x,y,s,t,mood){const bob=Math.sin(t*3)*1.5-(mood?5+Math.abs(Math.sin(t*14))*4:0);
+ c.save();c.beginPath();A_rr(c,x,y,s,s,12);c.clip();c.fillStyle='rgba(255,255,255,.12)';c.fillRect(x,y,s,s);
+ if(KING.complete&&KING.naturalWidth){const ar=KING.naturalWidth/KING.naturalHeight,hh=s*1.9,ww=hh*ar;c.drawImage(KING,0,0,KING.naturalWidth,KING.naturalHeight*.5,x+s/2-ww/2,y+bob+s*.12,ww,hh*.5)}
+ c.restore();crown(c,x+s*.5,y+bob+s*.2,s*.42)}
+const A_rr=ARC.rr;
+function drawBg(c,W,H,t){const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#3a1a5e');g.addColorStop(.55,'#5b1f4f');g.addColorStop(1,'#2a0f2e');c.fillStyle=g;c.fillRect(0,0,W,H);
+ /* πέτρινοι τοίχοι */
+ c.strokeStyle='rgba(255,255,255,.05)';c.lineWidth=2;const bh=46;for(let y=0,r=0;y<H;y+=bh,r++){c.beginPath();c.moveTo(0,y);c.lineTo(W,y);c.stroke();for(let x=(r%2)*40;x<W;x+=80){c.beginPath();c.moveTo(x,y);c.lineTo(x,y+bh);c.stroke()}}
+ /* τόξα με παράθυρα */
+ for(let i=0;i<3;i++){const x=W*(.18+i*.32),y=H*.3,w=Math.min(70,W*.14);c.fillStyle='rgba(255,210,100,.10)';c.beginPath();c.moveTo(x-w/2,y+w*1.6);c.lineTo(x-w/2,y);c.arc(x,y,w/2,Math.PI,0);c.lineTo(x+w/2,y+w*1.6);c.closePath();c.fill();c.strokeStyle='rgba(255,210,100,.25)';c.lineWidth=3;c.stroke()}
+ /* σημαίες */
+ for(const fx of [.08,.92]){const x=W*fx;c.fillStyle='rgba(224,36,94,.55)';c.beginPath();c.moveTo(x-12,0);c.lineTo(x+12,0);c.lineTo(x+12,H*.2);c.lineTo(x,H*.2-14+Math.sin(t*2+fx*9)*3);c.lineTo(x-12,H*.2);c.closePath();c.fill()}
+ /* σπίθες */
+ for(let i=0;i<16;i++){c.fillStyle=`rgba(255,220,120,${.12+.12*Math.sin(t*1.5+i)})`;c.beginPath();c.arc((i*131)%W,(H-(i*83+t*14*(1+i%3))%H),1.5+i%3,0,7);c.fill()}}
+M3.start({id:'royal',theme:'royal',seed:77,NX:7,NY:9,boosters:true,cost:{hammer:30,shuffle:20,moves:40},startCoins:80,
+ title:'Το Βασίλειο των Κύβων',emoji:'👑🧱🏰',title2:'linear-gradient(180deg,#ffe27a,#ff8a3d)',cardBg:'#ffe9c7',
+ desc:'Βοήθησε τον Βασιλιά Μίλη να ξαναχτίσει το κάστρο! Ταίριαξε 3 ίδιους κύβους, σπάσε κιβώτια, ξέλυσε το βασιλικό χαλί και μάζεψε νομίσματα. Φτιάξε ρουκέτες, βόμβες TNT, έλικες και μαγικές μπάλες!',
+ help:'🖱️ σύρε ή πάτα δύο διπλανούς κύβους · 4 ίδιοι = ρουκέτα · Γ/Τ = TNT · 2×2 = έλικας · 5 ίδιοι = μαγική μπάλα · πάτα δύο φορές ένα ειδικό για να εκραγεί',
+ colorNames:['κόκκινους κύβους','πράσινους κύβους','μπλε κύβους','κίτρινους κύβους','μωβ κύβους','πορτοκαλί κύβους'],
+ crateName:'κιβώτια',carpetVerb:'Καθάρισε',carpetName:'πλακάκια με χαλί',
+ drawBg,drawMascot:drawKing});
+</script></body></html>
