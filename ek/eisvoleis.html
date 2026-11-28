@@ -37,7 +37,7 @@ function drawShip(x,y,t,blink){if(blink&&Math.floor(t*10)%2)return;const s=U*.55
 A.loop((dt,t)=>{const W=A.W,H=A.H;
  if(A.running&&aliens){stT+=dt;fireT-=dt;inv-=dt;
   if(state=='ready'&&stT>1.2)state='play';
-  if(state=='play'||state=='ready'){const kL=A.keys.ArrowLeft||A.keys.a||A.held.L,kR=A.keys.ArrowRight||A.keys.d||A.held.R;if(kL||kR){ptrX=null;ship.x+=(kR-kL)*FW*.55*dt}else if(ptrX!=null)ship.x+=A.clamp(ptrX-ship.x,-FW*.6*dt,FW*.6*dt);ship.x=A.clamp(ship.x,FX+U*.7,FX+FW-U*.7);
+  if(state=='play'||state=='ready'){const kL=(A.keys.ArrowLeft||A.keys.a||A.held.L)?1:0,kR=(A.keys.ArrowRight||A.keys.d||A.held.R)?1:0;if(kL||kR){ptrX=null;ship.x+=(kR-kL)*FW*.55*dt}else if(ptrX!=null)ship.x+=A.clamp(ptrX-ship.x,-FW*.6*dt,FW*.6*dt);if(!isFinite(ship.x))ship.x=FX+FW/2;ship.x=A.clamp(ship.x,FX+U*.7,FX+FW-U*.7);
    if(A.keys[' ']||A.held.F||(A.touch&&ptrDown))fire()}
   if(state=='play'){const alive=aliens.filter(a=>a.alive);stepDur=Math.max(.06,.55*alive.length/45)/(1+(wave-1)*.15);stepT+=dt;
    if(stepT>stepDur){stepT=0;anim++;const minX=Math.min(...alive.map(a=>a.x)),maxX=Math.max(...alive.map(a=>a.x));let drop=false;if((dirX>0&&maxX+U*.6>FX+FW-U*.2)||(dirX<0&&minX-U*.6<FX+U*.2)){dirX*=-1;drop=true}
