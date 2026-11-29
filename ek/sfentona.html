@@ -85,7 +85,7 @@ function step(dt,it){const B=world.bodies,inv=1/dt;const seen=new Set();
 function wake(b){if(b.asleep){b.asleep=false;b.sleepT=0}}
 function wakeNear(x,y,R){for(const b of world.bodies)if(!b.static&&Math.hypot(b.x-x,b.y-y)<R+b.br)wake(b)}
 function imp(b1,b2,r1,r2,P){b1.vx-=b1.em*P.x;b1.vy-=b1.em*P.y;b1.w-=b1.eI*V.cr(r1,P);b2.vx+=b2.em*P.x;b2.vy+=b2.em*P.y;b2.w+=b2.eI*V.cr(r2,P)}
-function removeBody(b){b.dead=true;if(!b.static)wakeNear(b.x,b.y,b.br+.8);world.bodies=world.bodies.filter(x=>x!==b);for(const [k,A] of world.arb)if(A.b1===b||A.b2===b)world.arb.delete(k)}
+function removeBody(b){b.dead=true;if(!b.static)for(const o of world.bodies)if(!o.static)wake(o);world.bodies=world.bodies.filter(x=>x!==b);for(const [k,A] of world.arb)if(A.b1===b||A.b2===b)world.arb.delete(k)}
 // ================= GAME =================
 const cv=document.getElementById('c'),$=id=>document.getElementById(id);let cx=cv.getContext('2d'),W,H,DPR;
 const MAT={wood:{d:1,hp:9,fr:.7,c1:'#e0a35a',c2:'#a8662a',ln:'#6b3a12',pts:100,snd:300},glass:{d:1.2,hp:3.5,fr:.3,c1:'#c8f4ff',c2:'#6fc9ec',ln:'#2f7fa8',pts:60,snd:1400},stone:{d:2.6,hp:40,fr:.8,c1:'#b9bccb',c2:'#6d7186',ln:'#3d4052',pts:150,snd:120},ground:{}};
@@ -94,7 +94,7 @@ let LV=0,birds=[],cur=null,flying=[],state='menu',drag=null,parts=[],texts=[],sc
 try{prog=JSON.parse(localStorage.getItem('sf.prog')||'[]')}catch(e){}
 function rs(){DPR=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0);fitCam();clouds=null}
 addEventListener('resize',rs);
-function fitCam(){baseY=H*.86;const nb=(LEVELS[LV]&&LEVELS[LV].b.length)||3,L=Math.min(-3.2,-(1.1+Math.max(0,nb-2)*.7+.6)),Rr=levelW+1.2;camS=Math.min(W/(Rr-L),(baseY-46)/8);camX=L-(W/camS-(Rr-L))/2}
+function fitCam(){baseY=H*.86;const nb=(LEVELS[LV]&&LEVELS[LV].b.length)||3,L=Math.min(-3.2,-(1.1+Math.max(0,nb-2)*.7+.6)),Rr=levelW+1.2;camS=Math.min(W/(Rr-L),(baseY-46)/8);camX=L-(W/camS-(Rr-L))/2;const wl=world.bodies.filter(b=>b.inv);if(wl[0])wl[0].x=camX+W/camS+.5;if(wl[1])wl[1].x=camX-.5}
 const sx=x=>(x-camX)*camS,sy=y=>baseY-y*camS,wx=X=>X/camS+camX,wy=Y=>(baseY-Y)/camS;
 // ---------- levels ----------
 function blk(x,y,w,h,mat,a=0){world.bodies.push(new Body({x,y,hx:w/2,hy:h/2,a,density:MAT[mat].d,fric:MAT[mat].fr,hp:MAT[mat].hp,mat}))}
@@ -129,7 +129,7 @@ const LEVELS=[
 ];
 function loadLevel(i){LV=i;world.bodies=[];world.arb.clear();BID=0;targets=0;score=0;parts=[];texts=[];flying=[];trail=[];oldTrail=[];settleT=0;armT=1.2;abilityUsed=false;winT=0;
  world.bodies.push(new Body({x:12,y:-1,hx:60,hy:1,static:true,mat:'ground',fric:.9}));LEVELS[i].f();for(const b of world.bodies)if(!(b.static&&b.hx>30))b.x-=3.2;
- levelW=Math.max(...world.bodies.filter(b=>!b.static||b.hx<30).map(b=>b.x+b.br))+.8;fitCam();
+ levelW=Math.max(...world.bodies.filter(b=>!b.static||b.hx<30).map(b=>b.x+b.br))+.8;{const w=new Body({x:99,y:10,hx:.5,hy:12,static:true,mat:'ground',fric:.2});w.inv=true;world.bodies.push(w);const w2=new Body({x:-99,y:10,hx:.5,hy:12,static:true,mat:'ground',fric:.2});w2.inv=true;world.bodies.push(w2)}fitCam();
  birds=LEVELS[i].b.map((k,j)=>({k,x:-1.1-j*.7,y:BIRDS[k].r,hop:Math.random()*6}));cur=null;nextBird();
  for(let k=0;k<40;k++)step(1/120,10);for(const b of world.bodies){b.vx=b.vy=b.w=0;if(!b.static)b.asleep=true}
  state='play';$('menu').classList.add('h');$('over').classList.add('h');$('tb').style.display='flex';hint(H>W*1.1?'📱 Γύρισε τη συσκευή οριζόντια για μεγαλύτερη εικόνα!':'Τράβα το πουλάκι προς τα πίσω και άφησέ το!');ac()}
@@ -255,7 +255,7 @@ function loop(now){requestAnimationFrame(loop);const dt=Math.min(.033,(now-last)
  for(const b of world.bodies){if(b.kind=='block')drawBlock(b)}
  for(const b of world.bodies){if(b.kind=='tgt')drawTarget(b,t)}
  for(const b of world.bodies){if(b.kind=='bird'){if(b.boost){cx.strokeStyle='rgba(255,240,150,.6)';cx.lineWidth=camS*b.r*1.6;cx.lineCap='round';cx.beginPath();cx.moveTo(sx(b.x),sy(b.y));cx.lineTo(sx(b.x-b.vx*.05),sy(b.y-b.vy*.05));cx.stroke()}drawBird(b.bk,sx(b.x),sy(b.y),b.r*camS,flying.includes(b)?-Math.atan2(b.vy,b.vx)*0+(-b.a):-b.a,t,{fly:flying.includes(b),brave:1})}}
- for(const b of world.bodies)if(b.static&&b.mat=='ground'&&b.hx<30)drawBlock(b);
+ for(const b of world.bodies)if(b.static&&b.mat=='ground'&&b.hx<30&&!b.inv)drawBlock(b);
  for(const q of birds){const B=BIRDS[q.k];const hy=Math.max(0,Math.sin(q.hop*3+q.x))*.18;drawBird(q.k,sx(q.x),sy(B.r+hy),B.r*camS,0,t)}
  if(cur){const B=BIRDS[cur.k];drawBird(cur.k,sx(cur.x),sy(cur.y),B.r*camS,0,t,{brave:!!drag})}
  if(bp&&drag)band(fk[1],bp);else if(cur){band(fk[0],{x:cur.x-.15,y:cur.y-.1});band(fk[1],{x:cur.x+.1,y:cur.y-.1})}
