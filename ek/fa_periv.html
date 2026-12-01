@@ -142,5 +142,4 @@ const pi=(k,t,h)=>'<img src="'+IMG[k]+'" style="height:'+(h||64)+'px;vertical-al
  const t=el('div');t.innerHTML='<textarea id="sl" rows="4" style="width:100%;border:3px solid var(--bd);border-radius:14px;padding:10px;font:inherit;font-size:20px" placeholder="Γράψε εδώ το σύνθημά σου…"></textarea>';v.appendChild(t);
  try{$('sl').value=localStorage.getItem('gaenvsl')||''}catch(e){}$('sl').oninput=()=>{try{localStorage.setItem('gaenvsl',$('sl').value)}catch(e){}if($('sl').value.trim().length>8)mark(ix)}}]);
 
-tabs();go(0);
-</script></body></html>
+</script><script src="dtd.js?v=1"></script><script src="dtx.js?v=1"></script><script>tabs();go(0);</script></body></html>
