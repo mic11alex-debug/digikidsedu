@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Γρίφοι αλγορίθμου</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;700;900&display=swap">
+<style>
+:root{--ink:#0d1240;--y:#ffd84d;--g:#3ddc84;--r:#ff6b6b;--b:#5aa9ff;color-scheme:dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font:700 17px/1.35 Commissioner,system-ui,sans-serif;color:#fff;-webkit-user-select:none;user-select:none}
+body{background:radial-gradient(1.5px 1.5px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 78% 12%,#fff,transparent),radial-gradient(1.5px 1.5px at 40% 70%,#fff9,transparent),radial-gradient(1px 1px at 90% 60%,#fff,transparent),radial-gradient(ellipse at 85% 0%,#5b2a86 0,transparent 55%),radial-gradient(ellipse at 0% 100%,#0f4c9c 0,transparent 55%),#0b0f3a;background-attachment:fixed}
+.wrap{max-width:980px;margin:0 auto;padding:12px 14px 30px}
+h1{font-weight:900;font-size:clamp(28px,6vw,48px);line-height:1.05;margin:6px 0;background:linear-gradient(90deg,#ffd84d,#ff8fc7,#7fd6ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:clamp(19px,3vw,25px);margin:0}
+.sub{margin:0 0 12px;opacity:.9;font-weight:400}
+.card{background:#ffffff14;border:2px solid #ffffff33;border-radius:20px;padding:14px;margin:10px 0}
+.btn{font:900 16px Commissioner,sans-serif;color:var(--ink);background:var(--y);border:0;border-radius:13px;padding:9px 15px;box-shadow:0 4px 0 #b8941c;cursor:pointer}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #b8941c}
+.btn.g{background:var(--g);box-shadow:0 4px 0 #1d9a55}.btn.r{background:var(--r);box-shadow:0 4px 0 #b83a3a;color:#fff}.btn.b{background:var(--b);box-shadow:0 4px 0 #2b6cb8}
+.btn.sm{font-size:14px;padding:5px 11px;box-shadow:0 3px 0 #b8941c}.btn:disabled{opacity:.45;pointer-events:none}
+.hub{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.pc{display:flex;gap:12px;align-items:center;text-align:left;font:inherit;color:#fff;cursor:pointer;border:2px solid #ffffff33;border-radius:20px;padding:14px;background:linear-gradient(135deg,#ff8fc744,#7fd6ff44)}
+.pc:hover{transform:translateY(-3px)}
+.pc .em{font-size:48px}.pc b{display:block;font-size:19px}.pc small{display:block;font-weight:400;opacity:.9}.pc .st{color:var(--y);letter-spacing:2px}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.top h2{flex:1;min-width:150px}
+.lvs{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.lv{border:2px solid #ffffff44;background:#ffffff12;color:#fff;border-radius:999px;padding:4px 14px;font:900 15px Commissioner,sans-serif;cursor:pointer}
+.lv.on{background:var(--y);color:var(--ink);border-color:var(--y)}
+.story{font-weight:400;margin:6px 0}
+.board{min-height:150px;display:flex;justify-content:center;align-items:center;overflow-x:auto}
+.pal{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.pal .btn{font-size:15px}.pal .btn.hl{outline:4px solid #fff;animation:bl .5s 4}
+@keyframes bl{50%{transform:scale(1.12)}}
+.tabs{display:flex;gap:8px;margin:2px 0 8px}
+.tab{flex:1;border:2px solid #ffffff44;background:#ffffff10;color:#fff;border-radius:12px;padding:7px;font:900 15px Commissioner,sans-serif;cursor:pointer}
+.tab.on{background:#ffffff33;border-color:#fff}
+.prog{display:flex;flex-wrap:wrap;gap:6px;min-height:46px;padding:8px;border-radius:14px;background:#00000033;border:2px dashed #ffffff44;align-items:center}
+.chip{background:#ffffff22;border-radius:10px;padding:3px 9px;font-size:15px;white-space:nowrap;cursor:default}
+.chip.cur{background:var(--y);color:var(--ink)}.chip.bad{background:var(--r)}.chip.done{background:#3ddc8455}
+.prog.edit .chip{cursor:pointer}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.msg{min-height:26px;margin:8px 0 0;font-weight:900}.msg.bad{color:#ff9b9b}.msg.ok{color:#8dffb8}
+.stat{display:flex;gap:14px;flex-wrap:wrap;align-items:center}.stat span{background:#ffffff22;border-radius:999px;padding:2px 14px}
+.shake{animation:sh .35s}@keyframes sh{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+/* scenes */
+.river{display:flex;align-items:stretch;gap:0;width:100%;max-width:640px;border-radius:18px;overflow:hidden;border:2px solid #ffffff44}
+.bank{flex:1;min-height:150px;background:linear-gradient(#5a9b3c,#3f7a2a);padding:8px;display:flex;flex-wrap:wrap;align-content:center;gap:4px;justify-content:center;font-size:34px}
+.water{flex:0 0 34%;background:linear-gradient(#38bdf8,#0ea5e9);position:relative;display:flex;align-items:center}
+.boat{position:absolute;font-size:40px;transition:left .5s;top:50%;transform:translateY(-50%)}
+.cnt{font-size:20px;display:flex;align-items:center;gap:4px;background:#0003;border-radius:10px;padding:2px 8px}
+.br{width:100%;max-width:700px;display:flex;border-radius:18px;overflow:hidden;border:2px solid #ffffff44}
+.pp{display:flex;flex-direction:column;align-items:center;font-size:30px;margin:2px 6px}.pp small{font-size:13px;background:#0005;border-radius:8px;padding:0 7px}
+.jugs{display:flex;gap:30px;justify-content:center;align-items:flex-end}
+.jug{text-align:center}.jug .tube{position:relative;width:80px;border:4px solid #fff;border-top:0;border-radius:0 0 18px 18px;background:#ffffff15;overflow:hidden}
+.jug .w{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(#38bdf8,#0369a1);transition:height .5s}
+.jug .tk{position:absolute;left:0;right:0;border-top:1px dashed #fff8;font-size:10px;text-align:right;padding-right:3px;opacity:.7}
+.jug b{font-size:22px;display:block;margin-top:4px}
+.hn{display:flex;gap:14px;justify-content:center;width:100%}
+.peg{flex:1;max-width:210px;height:190px;position:relative;display:flex;flex-direction:column-reverse;align-items:center;padding-bottom:6px;border-radius:14px;cursor:pointer;border:2px solid transparent}
+.peg.sel{border-color:var(--y);background:#ffffff14}
+.peg::before{content:"";position:absolute;bottom:0;width:10px;height:94%;background:#c68b4a;border-radius:6px 6px 0 0}
+.peg::after{content:attr(data-n);position:absolute;bottom:-1px;font-size:12px;opacity:.8;background:#0006;border-radius:6px;padding:0 6px}
+.disc{position:relative;z-index:1;height:20px;border-radius:10px;margin-top:2px;box-shadow:inset 0 -4px 0 #0003}
+.pond{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;width:100%}
+.pad{width:min(74px,11.5vw);height:min(74px,11.5vw);border-radius:50%;background:radial-gradient(#4ade80,#16a34a);display:grid;place-items:center;font-size:min(40px,6.6vw);cursor:pointer;border:3px solid #166534;position:relative}
+.pad i{position:absolute;bottom:-17px;font:700 11px Commissioner;opacity:.8;font-style:normal}
+.pad .f1{filter:hue-rotate(150deg) saturate(2.2)}.pad .f2{filter:hue-rotate(-30deg) saturate(1.5)}
+.pondw{background:linear-gradient(#38bdf8,#0ea5e9);padding:14px 10px 26px;border-radius:18px;width:100%;max-width:720px}
+.map{width:100%;max-width:640px;border-radius:18px;background:linear-gradient(#7dd3fc,#0ea5e9);border:2px solid #ffffff44}
+.map .c{cursor:pointer}.map text{font:900 4.6px Commissioner,sans-serif;fill:#0d1240;paint-order:stroke;stroke:#fff;stroke-width:.9px;pointer-events:none}
+.over{position:fixed;inset:0;background:#000a;display:grid;place-items:center;z-index:9;padding:14px}
+.over .box{background:#1b1f5e;border:3px solid var(--y);border-radius:24px;padding:20px;max-width:520px;width:100%;text-align:center;max-height:92vh;overflow:auto}
+.over .big{font-size:44px;letter-spacing:6px;color:var(--y)}
+.cf{position:fixed;top:-30px;font-size:26px;z-index:10;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+const $=s=>document.querySelector(s);
+const E=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const store=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
+const app=$('#app');
+
+/* ================= ΓΡΙΦΟΙ ================= */
+const NM={a:'η αλεπού',k:'η κότα',s:'το σιτάρι'};
+const FOX={id:'fox',t:'Αλεπού, κότα, σιτάρι',em:'🦊',unit:'διαβάσεις',
+ story:'Ο αγρότης πρέπει να περάσει απέναντι μια αλεπού 🦊, μια κότα 🐔 και ένα σακί σιτάρι 🌾. Η βάρκα χωράει τον αγρότη και ΕΝΑ πράγμα. Αν μείνουν μόνες τους, η αλεπού τρώει την κότα και η κότα τρώει το σιτάρι!',
+ tip:'Η κότα είναι το πρόβλημα: δεν πρέπει να μένει μόνη ούτε με την αλεπού ούτε με το σιτάρι. Μπορείς να φέρεις και κάτι πίσω!',
+ fact:'Ο αλγόριθμός σου είναι μια ακολουθία εντολών. Αυτός ο γρίφος έχει ακριβώς 2 διαφορετικές λύσεις με 7 διαβάσεις!',
+ levels:[{n:'Η διάβαση'}],
+ init:()=>({a:0,k:0,s:0,b:0}),
+ cmds:()=>[{k:'m',l:'🛶 Μόνος'},{k:'a',l:'🛶 + 🦊'},{k:'k',l:'🛶 + 🐔'},{k:'s',l:'🛶 + 🌾'}],
+ label:k=>({m:'🛶',a:'🛶🦊',k:'🛶🐔',s:'🛶🌾'})[k],
+ step(s,k){const n={...s};if(k!='m'){if(s[k]!=s.b)return{err:'Εκεί που είναι η βάρκα δεν υπάρχει '+NM[k]+'!'};n[k]=1-s[k]}n.b=1-s.b;
+  if(n.a==n.k&&n.a!=n.b)return{err:'Η αλεπού θα φάει την κότα!'};
+  if(n.k==n.s&&n.k!=n.b)return{err:'Η κότα θα φάει το σιτάρι!'};return{s:n,c:1}},
+ win:s=>s.a&&s.k&&s.s&&s.b,key:s=>''+s.a+s.k+s.s+s.b,
+ render(s,el){const side=x=>(x?'<span>':'')+'';const L=[],R=[];[['a','🦊'],['k','🐔'],['s','🌾']].forEach(([k,e])=>(s[k]?R:L).push(e));(s.b?R:L).push('👨‍🌾');
+  el.innerHTML=`<div class="river"><div class="bank">${L.join('')}</div><div class="water"><span class="boat" style="left:${s.b?'62%':'4%'}">🛶</span></div><div class="bank">${R.join('')}</div></div>`}};
+
+const MISS={id:'miss',t:'Φύλακες και κλέφτες',em:'👮',unit:'διαβάσεις',
+ story:'Φύλακες 👮 και κλέφτες 🦹 πρέπει να περάσουν ένα ποτάμι με μια βάρκα που χωράει το πολύ 2 άτομα. Αν σε μία όχθη οι κλέφτες είναι περισσότεροι από τους φύλακες, νικούν τους φύλακες!',
+ tip:'Μερικές φορές πρέπει να γυρίσεις πίσω με ένα ζευγάρι (ένας φύλακας και ένας κλέφτης).',
+ fact:'Με 3 φύλακες και 3 κλέφτες χρειάζονται 11 διαβάσεις. Δοκίμασε το μικρότερο επίπεδο πρώτα!',
+ levels:[{n:'2 + 2',N:2},{n:'3 + 3',N:3}],
+ init:(lv)=>({m:lv.N,c:lv.N,b:0}),
+ cmds:()=>[{k:'m',l:'🛶 👮'},{k:'mm',l:'🛶 👮👮'},{k:'c',l:'🛶 🦹'},{k:'cc',l:'🛶 🦹🦹'},{k:'mc',l:'🛶 👮🦹'}],
+ label:k=>'🛶'+k.replace(/m/g,'👮').replace(/c/g,'🦹'),
+ step(s,k,lv){const dm=(k.match(/m/g)||[]).length,dc=(k.match(/c/g)||[]).length,N=lv.N;const am=s.b?N-s.m:s.m,ac=s.b?N-s.c:s.c;
+  if(dm>am||dc>ac)return{err:'Δεν υπάρχουν αρκετοί σε αυτή την όχθη!'};
+  const sg=s.b?1:-1,n={m:s.m+sg*dm,c:s.c+sg*dc,b:1-s.b};
+  if(n.m>0&&n.c>n.m)return{err:'Στην αριστερή όχθη οι κλέφτες θα νικήσουν τους φύλακες!'};
+  if(N-n.m>0&&N-n.c>N-n.m)return{err:'Στη δεξιά όχθη οι κλέφτες θα νικήσουν τους φύλακες!'};return{s:n,c:1}},
+ win:s=>!s.m&&!s.c,key:s=>s.m+','+s.c+','+s.b,
+ render(s,el,_,lv){const N=lv.N,r=(m,c,x)=>'👮'.repeat(m)+'<br>'+'🦹'.repeat(c)+(x?'<br>👨‍✈️':'');
+  el.innerHTML=`<div class="river"><div class="bank">${r(s.m,s.c)}</div><div class="water"><span class="boat" style="left:${s.b?'62%':'4%'}">🛶</span></div><div class="bank">${r(N-s.m,N-s.c)}</div></div>`}};
+
+const PPL=['👦','👧','👨','👴','👵'];
+const BRIDGE={id:'bridge',t:'Η γέφυρα και ο φακός',em:'🔦',unit:'λεπτά',
+ story:'Είναι νύχτα και όλοι πρέπει να περάσουν μια γέφυρα. Έχουν ΕΝΑΝ φακό 🔦 και η γέφυρα αντέχει το πολύ 2 άτομα. Όποιος περνά με φακό. Δύο μαζί περπατούν με τον πιο αργό. Πόσο γρήγορα θα περάσουν όλοι;',
+ tip:'Οι δύο πιο αργοί να περάσουν ΜΑΖΙ, ώστε να μη χάνεται δύο φορές ο χρόνος τους. Ποιος φέρνει πίσω το φακό;',
+ fact:'Δεν είναι πάντα καλύτερο να στέλνεις πρώτα τον πιο γρήγορο! Οι υπολογιστές δοκιμάζουν όλους τους συνδυασμούς για να βρουν τη βέλτιστη λύση.',
+ levels:[{n:'4 άτομα',T:[1,2,5,10]},{n:'5 άτομα',T:[1,3,6,8,12]}],
+ init:lv=>({p:lv.T.map(()=>0),b:0}),
+ cmds(lv){const o=[],n=lv.T.length;for(let i=0;i<n;i++)o.push({k:''+i,l:PPL[i]+' '+lv.T[i]});for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)o.push({k:i+','+j,l:PPL[i]+PPL[j]+' '+Math.max(lv.T[i],lv.T[j]),});return o},
+ label:(k,lv)=>'🔦'+k.split(',').map(i=>PPL[i]).join(''),
+ step(s,k,lv){const ix=k.split(',').map(Number);for(const i of ix)if(s.p[i]!=s.b)return{err:PPL[i]+' είναι στην άλλη όχθη. Ο φακός πρέπει να είναι μαζί του!'};
+  const p=s.p.slice();ix.forEach(i=>p[i]=1-p[i]);return{s:{p,b:1-s.b},c:Math.max(...ix.map(i=>lv.T[i]))}},
+ win:s=>s.p.every(x=>x),key:s=>s.p.join('')+s.b,
+ render(s,el,_,lv){const side=v=>lv.T.map((t,i)=>s.p[i]==v?`<div class="pp">${PPL[i]}<small>${t}'</small></div>`:'').join('');
+  el.innerHTML=`<div class="br"><div class="bank" style="font-size:20px">${side(0)}${s.b?'':'<div class="pp">🔦</div>'}</div><div class="water" style="flex:0 0 22%;background:repeating-linear-gradient(90deg,#8b5a2b 0 12px,#a8743a 12px 24px)"></div><div class="bank" style="font-size:20px">${side(1)}${s.b?'<div class="pp">🔦</div>':''}</div></div>`}};
+
+const JUGS={id:'jugs',t:'Οι κανάτες του νερού',em:'🫗',unit:'κινήσεις',
+ story:'Έχεις δύο κανάτες χωρίς σημάδια, μία χωρητικότητας Α και μία Β λίτρων, και μια βρύση. Μπορείς να τις γεμίσεις, να τις αδειάσεις ή να χύσεις από τη μία στην άλλη. Βρες πώς θα μετρήσεις ΑΚΡΙΒΩΣ το νερό που ζητείται!',
+ tip:'Γέμισε τη μεγάλη, χύσε στη μικρή. Άδειασε τη μικρή και ξαναχύσε. Επανάλαβε και παρατήρησε τι μένει!',
+ fact:'Ο ίδιος αλγόριθμος με επανάληψη λύνει πολλούς τέτοιους γρίφους. Αυτός ο γρίφος εμφανίζεται και στην ταινία «Die Hard 3»!',
+ levels:[{n:'3 και 5 → 4',c:[3,5],t:4},{n:'5 και 7 → 6',c:[5,7],t:6},{n:'4 και 9 → 6',c:[4,9],t:6},{n:'7 και 11 → 8',c:[7,11],t:8}],
+ init:()=>({a:0,b:0}),
+ cmds:()=>[{k:'fa',l:'🚰 Γέμισε Α'},{k:'fb',l:'🚰 Γέμισε Β'},{k:'ea',l:'🕳️ Άδειασε Α'},{k:'eb',l:'🕳️ Άδειασε Β'},{k:'ab',l:'Α ➜ Β'},{k:'ba',l:'Β ➜ Α'}],
+ label:k=>({fa:'🚰Α',fb:'🚰Β',ea:'🕳️Α',eb:'🕳️Β',ab:'Α➜Β',ba:'Β➜Α'})[k],
+ step(s,k,lv){const [A,B]=lv.c;let a=s.a,b=s.b;
+  if(k=='fa')a=A;else if(k=='fb')b=B;else if(k=='ea')a=0;else if(k=='eb')b=0;
+  else if(k=='ab'){const m=Math.min(a,B-b);a-=m;b+=m}else{const m=Math.min(b,A-a);b-=m;a+=m}
+  if(a==s.a&&b==s.b)return{err:'Αυτό δεν αλλάζει τίποτα!'};return{s:{a,b},c:1}},
+ win:(s,lv)=>s.a==lv.t||s.b==lv.t,key:s=>s.a+','+s.b,
+ render(s,el,_,lv){const mx=Math.max(...lv.c),u=130/mx;const j=(n,cap,v)=>{let tk='';for(let i=1;i<=cap;i++)tk+=`<div class="tk" style="bottom:${i*u}px">${i}</div>`;return `<div class="jug"><div class="tube" style="height:${cap*u}px"><div class="w" style="height:${v*u}px"></div>${tk}</div><b>${n}: ${v} / ${cap}</b></div>`};
+  el.innerHTML=`<div style="text-align:center"><div style="margin-bottom:8px">🎯 Στόχος: <span style="color:var(--y)">${lv.t} λίτρα</span> σε μία κανάτα</div><div class="jugs">${j('Α',lv.c[0],s.a)}${j('Β',lv.c[1],s.b)}</div></div>`}};
+
+const DISC=['#ff6b6b','#ffa94d','#ffd84d','#69db7c','#4dabf7','#b197fc'];
+const PEGN=['Α','Β','Γ'];
+const HANOI={id:'hanoi',t:'Οι πύργοι του Ανόι',em:'🗼',unit:'κινήσεις',sel:null,
+ story:'Μετάφερε όλους τους δίσκους από τον πάσσαλο Α στον πάσσαλο Γ. Κάθε φορά κινείς ΕΝΑΝ δίσκο (τον πάνω-πάνω) και ΠΟΤΕ δεν βάζεις μεγάλο δίσκο πάνω σε μικρότερο. Πάτησε έναν πάσσαλο και μετά τον πάσσαλο προορισμού.',
+ tip:'Για να κουνήσεις τον μεγαλύτερο δίσκο, πρέπει πρώτα να έχεις μεταφέρει όλους τους μικρότερους στον τρίτο πάσσαλο. Το ίδιο μοτίβο επαναλαμβάνεται κάθε φορά!',
+ fact:'Με n δίσκους χρειάζονται τουλάχιστον 2ⁿ−1 κινήσεις: 3 δίσκοι → 7, 4 → 15, 5 → 31, 10 → 1023! Είναι το πιο γνωστό παράδειγμα επανάληψης (αναδρομής).',
+ levels:[{n:'2 δίσκοι',N:2},{n:'3 δίσκοι',N:3},{n:'4 δίσκοι',N:4},{n:'5 δίσκοι',N:5}],
+ init:lv=>({p:[Array.from({length:lv.N},(_,i)=>lv.N-i),[],[]]}),
+ cmds:()=>{const o=[];for(let i=0;i<3;i++)for(let j=0;j<3;j++)if(i!=j)o.push({k:''+i+j,l:PEGN[i]+' ➜ '+PEGN[j]});return o},
+ label:k=>PEGN[k[0]]+'➜'+PEGN[k[1]],
+ step(s,k){const i=+k[0],j=+k[1],p=s.p.map(x=>x.slice());const d=p[i].pop();
+  if(!d)return{err:'Ο πάσσαλος '+PEGN[i]+' είναι άδειος!'};
+  if(p[j].length&&p[j][p[j].length-1]<d)return{err:'Δεν βάζουμε μεγάλο δίσκο πάνω σε μικρότερο!'};p[j].push(d);return{s:{p},c:1}},
+ win:(s,lv)=>s.p[2].length==lv.N,key:s=>JSON.stringify(s.p),
+ render(s,el,ctx,lv){const me=HANOI,w=n=>26+n*(120/lv.N);
+  el.innerHTML='<div class="hn">'+s.p.map((pg,i)=>`<div class="peg${me.sel===i?' sel':''}" data-p="${i}" data-n="${PEGN[i]}">${pg.map(d=>`<div class="disc" style="width:${w(d)}px;background:${DISC[(d-1)%6]}"></div>`).join('')}</div>`).join('')+'</div>';
+  el.querySelectorAll('.peg').forEach(g=>g.onclick=()=>{const i=+g.dataset.p;if(me.sel==null){if(s.p[i].length){me.sel=i;ctx.rerender()}}else if(me.sel==i){me.sel=null;ctx.rerender()}else{const k=''+me.sel+i;me.sel=null;ctx.cmd(k)}})}};
+
+const FROGS={id:'frogs',t:'Οι βάτραχοι',em:'🐸',unit:'κινήσεις',
+ story:'Οι γαλάζιοι βάτραχοι θέλουν να πάνε δεξιά και οι πορτοκαλί αριστερά, ώστε να αλλάξουν θέσεις. Ένας βάτραχος μπορεί να κάνει ένα βήμα σε άδεια θέση ή να πηδήξει πάνω από ΕΝΑΝ βάτραχο άλλου χρώματος σε άδεια θέση. Δεν γυρίζουν πίσω! Πάτησε το βάτραχο που θες να κινηθεί.',
+ tip:'Εναλλάσσεις βήμα και άλματα. Δες το μοτίβο: 1 βήμα, 2 άλματα, 2 βήματα, 3 άλματα, … και ξανά πίσω!',
+ fact:'Με n βατράχους από κάθε χρώμα χρειάζονται ακριβώς n² + 2n κινήσεις. Άρα 3 βάτραχοι → 15 κινήσεις και 4 → 24!',
+ levels:[{n:'2 + 2',N:2},{n:'3 + 3',N:3},{n:'4 + 4',N:4}],
+ init:lv=>{const a=[];for(let i=0;i<lv.N;i++)a.push(1);a.push(0);for(let i=0;i<lv.N;i++)a.push(2);return a},
+ cmds:lv=>Array.from({length:2*lv.N+1},(_,i)=>({k:''+i,l:'Θέση '+(i+1)})),
+ label:k=>'🐸'+(+k+1),
+ step(s,k){const i=+k,f=s[i];if(!f)return{err:'Στη θέση '+(i+1)+' δεν υπάρχει βάτραχος!'};const d=f==1?1:-1,n=s.slice(),j=i+d,j2=i+2*d;
+  if(s[j]===0){n[j]=f;n[i]=0;return{s:n,c:1}}
+  if(s[j]&&s[j]!=f&&s[j2]===0){n[j2]=f;n[i]=0;return{s:n,c:1}}
+  return{err:'Αυτός ο βάτραχος δεν μπορεί να κινηθεί!'}},
+ win:(s,lv)=>{const N=lv.N;return s.every((v,i)=>v==(i<N?2:i==N?0:1))},key:s=>s.join(''),
+ render(s,el,ctx){el.innerHTML='<div class="pondw"><div class="pond">'+s.map((v,i)=>`<div class="pad" data-i="${i}">${v?`<span class="f${v}">🐸</span>`:''}<i>${i+1}</i></div>`).join('')+'</div></div>';
+  el.querySelectorAll('.pad').forEach(p=>p.onclick=()=>ctx.cmd(p.dataset.i))}};
+
+/* Κύπρος – πρόβλημα περιοδεύοντος πωλητή */
+const CY='M24 28L30 24L36 25L44 20L56 18L70 20L84 17L98 15L110 14L124 10L140 6L154 3L156 6L144 11L130 16L118 21L116 29L112 34L106 38L96 41L86 43L76 46L68 51L60 55L55 49L46 46L38 43L30 38L26 33Z';
+const CITIES=[['Λευκωσία',92,28],['Λεμεσός',74,42],['Πάφος',38,36],['Λάρνακα',104,34],['Αμμόχωστος',113,26],['Κερύνεια',84,20],['Τρόοδος',60,31]];
+const KM=1.8;
+const dist=(a,b)=>Math.round(Math.hypot(CITIES[a][1]-CITIES[b][1],CITIES[a][2]-CITIES[b][2])*KM);
+const TSP={id:'tsp',t:'Βόλτα στις πόλεις',em:'🗺️',unit:'χλμ',
+ story:'Ξεκινάς από τη Λευκωσία και πρέπει να επισκεφτείς ΟΛΕΣ τις πόλεις μία φορά και να γυρίσεις πίσω. Βρες τη συντομότερη διαδρομή! Πάτησε τις πόλεις με τη σειρά που θες να πας.',
+ tip:'Μην πηγαίνεις πάντα στην πιο κοντινή πόλη. Δες ολόκληρη τη διαδρομή και ζωγράφισε στο μυαλό σου έναν κύκλο χωρίς διασταυρώσεις.',
+ fact:'Με 7 πόλεις υπάρχουν 720 διαφορετικές διαδρομές, με 15 πόλεις πάνω από 87 δισεκατομμύρια! Γι\' αυτό οι υπολογιστές χρησιμοποιούν έξυπνους αλγορίθμους (π.χ. «πήγαινε στην πιο κοντινή»), που δεν είναι πάντα οι καλύτεροι.',
+ levels:[{n:'5 πόλεις',N:5},{n:'7 πόλεις',N:7}],
+ init:()=>({r:[0]}),
+ cmds:lv=>{const o=[];for(let i=1;i<lv.N;i++)o.push({k:''+i,l:CITIES[i][0]});o.push({k:'h',l:'🏠 Πίσω στη Λευκωσία'});return o},
+ label:k=>k=='h'?'🏠':CITIES[+k][0],
+ step(s,k,lv){const r=s.r,last=r[r.length-1];if(r.length>lv.N)return{err:'Η βόλτα τελείωσε!'};
+  if(k=='h'){if(r.length<lv.N)return{err:'Πρώτα επισκέψου όλες τις πόλεις!'};return{s:{r:[...r,0]},c:dist(last,0)}}
+  const i=+k;if(r.includes(i))return{err:'Έχεις ήδη πάει στην '+CITIES[i][0]+'!'};return{s:{r:[...r,i]},c:dist(last,i)}},
+ win:(s,lv)=>s.r.length==lv.N+1,key:(s,lv)=>{const m=s.r.slice(0,lv.N).reduce((a,b)=>a|1<<b,0);return m+'_'+s.r[s.r.length-1]+'_'+s.r.length},
+ render(s,el,ctx,lv){const N=lv.N,r=s.r;let ln='';for(let i=1;i<r.length;i++){const a=CITIES[r[i-1]],b=CITIES[r[i]];ln+=`<line x1="${a[1]}" y1="${a[2]}" x2="${b[1]}" y2="${b[2]}" stroke="#ef4444" stroke-width="1.4" stroke-linecap="round"/>`}
+  let c='';for(let i=0;i<N;i++){const p=CITIES[i],vis=r.includes(i);c+=`<g class="c" data-i="${i}"><circle cx="${p[1]}" cy="${p[2]}" r="${i==0?3.4:2.8}" fill="${i==0?'#ffd84d':vis?'#3ddc84':'#fff'}" stroke="#1a1446" stroke-width=".9"/><text x="${i==0?p[1]-4.5:p[1]+4}" y="${p[2]+1.5}" text-anchor="${i==0?'end':'start'}">${p[0]}</text></g>`}
+  el.innerHTML=`<svg class="map" viewBox="0 0 160 62"><path d="${CY}" fill="#e8a45a" stroke="#1a1446" stroke-width="1.1" stroke-linejoin="round"/>${ln}${c}</svg>`;
+  el.querySelectorAll('.c').forEach(g=>g.onclick=()=>{const i=+g.dataset.i;ctx.cmd(i==0?'h':''+i)})}};
+
+const PUZ=[FOX,MISS,BRIDGE,JUGS,HANOI,FROGS,TSP];
+
+/* ---- βέλτιστη λύση (Dijkstra στο χώρο καταστάσεων) ---- */
+function solve(P,lv,from){const ks=P.cmds(lv).map(c=>c.k),kf=s=>P.key(s,lv);
+ const start=from||P.init(lv),best=new Map([[kf(start),0]]),par=new Map(),done=new Set(),Q=[{s:start,d:0,k:kf(start)}];
+ while(Q.length){let bi=0;for(let i=1;i<Q.length;i++)if(Q[i].d<Q[bi].d)bi=i;const cur=Q.splice(bi,1)[0];if(done.has(cur.k))continue;done.add(cur.k);
+  if(P.win(cur.s,lv)){const path=[];let k=cur.k;while(par.has(k)){path.unshift(par.get(k).c);k=par.get(k).p}return{best:cur.d,path}}
+  for(const c of ks){const r=P.step(cur.s,c,lv);if(r.err)continue;const nk=kf(r.s),nd=cur.d+r.c;if(!best.has(nk)||nd<best.get(nk)){best.set(nk,nd);par.set(nk,{p:cur.k,c});Q.push({s:r.s,d:nd,k:nk})}}}
+ return null}
+
+/* ================= ΕΠΙΦΑΝΕΙΑ ================= */
+let G=null;
+const prog=()=>store('gryfoi.v1')||{};
+function stars(id){const p=prog()[id]||{};return Object.values(p).reduce((a,b)=>a+b,0)}
+function starStr(n,max){return '★'.repeat(n)+'☆'.repeat(Math.max(0,max-n))}
+
+function hub(){G=null;app.innerHTML='';
+ app.append(E('h1','',' 🧩 Γρίφοι αλγορίθμου'),E('p','sub','Σκέψου, γράψε τον αλγόριθμό σου (μια ακολουθία εντολών) και δες αν λύνει το γρίφο. Δοκίμασε να τον λύσεις με τις λιγότερες κινήσεις!'));
+ const g=E('div','hub');PUZ.forEach(P=>{const mx=P.levels.length*3,b=E('button','pc',`<span class="em">${P.em}</span><span><b>${P.t}</b><small>${P.levels.length>1?P.levels.length+' επίπεδα':'1 επίπεδο'}</small><span class="st">${starStr(stars(P.id),mx)}</span></span>`);b.onclick=()=>open(P,0);g.append(b)});
+ app.append(g);
+ app.append(E('div','card','<b>Πώς παίζω;</b><br><span style="font-weight:400">1. Διάλεξε γρίφο. 2. Πάτα εντολές: κάθε εντολή αλλάζει την κατάσταση. 3. Στη «Δοκιμή» οι εντολές εκτελούνται αμέσως· στο «Πρόγραμμα» γράφεις όλες τις εντολές και πατάς ▶ Τρέξε. 4. Αν κολλήσεις, πάτα 💡 Βοήθεια.</span>'))}
+
+function open(P,li){const lv=P.levels[li];
+ G={P,li,lv,mode:'try',prog:[],st:P.init(lv),cost:0,ex:0,hints:0,solved:false,run:null,bad:-1};
+ P.sel=null;if(!lv._b){const r=solve(P,lv);lv._b=r?r.best:null}
+ draw()}
+
+function draw(){const {P,lv}=G;app.innerHTML='';
+ const top=E('div','top');const back=E('button','btn sm b','⬅ Μενού');back.onclick=()=>{stop();hub()};
+ top.append(back,E('h2','',`${P.em} ${P.t}`));app.append(top);
+ if(P.levels.length>1){const l=E('div','lvs');P.levels.forEach((x,i)=>{const b=E('button','lv'+(i==G.li?' on':''),x.n+((prog()[P.id]||{})[i]?' '+'★'.repeat((prog()[P.id])[i]):''));b.onclick=()=>{stop();open(P,i)};l.append(b)});app.append(l)}
+ app.append(E('p','story',P.story));
+ const bd=E('div','card board');bd.id='bd';app.append(bd);
+ const st=E('div','stat','');st.id='stat';app.append(st);
+ const tabs=E('div','tabs');[['try','✋ Δοκιμή (αμέσως)'],['prog','📝 Πρόγραμμα (γράφω και τρέχω)']].forEach(([m,t])=>{const b=E('button','tab'+(G.mode==m?' on':''),t);b.onclick=()=>{if(G.mode!=m){stop();G.mode=m;resetRun();draw()}};tabs.append(b)});app.append(tabs);
+ const pal=E('div','pal');pal.id='pal';P.cmds(lv).forEach(c=>{const b=E('button','btn',c.l);b.dataset.k=c.k;b.onclick=()=>cmd(c.k);pal.append(b)});
+ if(P.id=='hanoi'||P.id=='frogs'||P.id=='tsp')pal.classList.add('hide');
+ if(P.id=='hanoi'||P.id=='frogs'||P.id=='tsp'){const t=E('button','btn sm','⌨ Δείξε τα κουμπιά εντολών');t.onclick=()=>{pal.classList.toggle('hide')};app.append(t)}
+ app.append(pal);
+ app.append(E('div','','<div style="margin:10px 0 4px">'+(G.mode=='try'?'Οι εντολές που έδωσες:':'Το πρόγραμμά μου (πάτα μια εντολή για να τη σβήσεις):')+'</div>'));
+ const pr=E('div','prog'+(G.mode=='prog'?' edit':''));pr.id='prog';app.append(pr);
+ const ct=E('div','ctl');
+ const mk=(t,c,f,id)=>{const b=E('button','btn '+c,t);b.onclick=f;if(id)b.id=id;ct.append(b)};
+ if(G.mode=='prog'){mk('▶ Τρέξε','g',runAll,'bRun');mk('⏭ Βήμα','b',stepOne,'bStep')}
+ mk('↩ Αναίρεση','',undo);mk('🗑 Από την αρχή','r',clear);mk('💡 Βοήθεια','b',help);app.append(ct);
+ const m=E('div','msg');m.id='msg';app.append(m);
+ const tip=E('div','card hide');tip.id='tip';tip.innerHTML='💡 '+P.tip;app.append(tip);
+ refresh()}
+
+const ctx={cmd:k=>cmd(k),rerender:()=>refresh()};
+function msg(t,c){const m=$('#msg');if(m){m.textContent=t||'';m.className='msg '+(c||'')}}
+function refresh(){const {P,lv}=G;P.render(G.st,$('#bd'),ctx,lv);
+ const unit=P.unit,b=lv._b;
+ $('#stat').innerHTML=`<span>${P.unit=='λεπτά'?'⏱':'🔢'} ${unit}: <b>${G.cost}</b></span><span>📋 εντολές: <b>${G.prog.length}</b></span>`+(G.solved&&b!=null?`<span>🏆 καλύτερο: <b>${b}</b></span>`:'');
+ const pr=$('#prog');pr.innerHTML='';
+ if(!G.prog.length)pr.append(E('span','','<span style="opacity:.6;font-weight:400">'+(G.mode=='try'?'Πάτησε μια εντολή για να ξεκινήσεις…':'Πρόσθεσε εντολές από τα κουμπιά πιο πάνω…')+'</span>'));
+ G.prog.forEach((k,i)=>{const c=E('span','chip'+(G.mode=='prog'?(i==G.bad?' bad':i<G.ex?' done':i==G.run?' cur':''):''),(i+1)+'. '+P.label(k,lv));
+  if(G.mode=='prog')c.onclick=()=>{if(G.run!=null)return;G.prog.splice(i,1);resetRun();refresh()};pr.append(c)})}
+
+function resetRun(){G.st=G.P.init(G.lv);G.cost=0;G.ex=0;G.bad=-1;G.solved=false;if(G.P.sel!==undefined)G.P.sel=null;msg('')}
+function stop(){if(G&&G.timer){clearInterval(G.timer);G.timer=null;G.run=null}}
+
+function cmd(k){if(!G||G.run!=null||G.solved)return;const {P,lv}=G;
+ if(G.mode=='prog'){G.prog.push(k);resetRun();refresh();return}
+ const r=P.step(G.st,k,lv);
+ if(r.err){msg('❌ '+r.err,'bad');const b=$('#bd');b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');return}
+ G.st=r.s;G.cost+=r.c;G.prog.push(k);msg('');refresh();
+ if(P.win(G.st,lv))setTimeout(win,350)}
+
+function execNext(){const {P,lv}=G;if(G.ex>=G.prog.length)return false;const i=G.ex,r=P.step(G.st,G.prog[i],lv);
+ if(r.err){G.bad=i;G.run=null;msg(`❌ Βήμα ${i+1}: ${r.err}`,'bad');refresh();return false}
+ G.st=r.s;G.cost+=r.c;G.ex++;msg('');refresh();
+ if(P.win(G.st,lv)&&G.ex==G.prog.length){setTimeout(win,300);return false}
+ if(G.ex>=G.prog.length){msg('Το πρόγραμμα τελείωσε, αλλά ο γρίφος δεν λύθηκε ακόμα. Πρόσθεσε ή άλλαξε εντολές!','bad');return false}
+ return true}
+function stepOne(){if(G.run!=null)return;if(!G.prog.length){msg('Πρόσθεσε πρώτα εντολές!','bad');return}if(G.ex>=G.prog.length||G.bad>=0||G.solved)resetRun();execNext()}
+function runAll(){if(G.run!=null)return;if(!G.prog.length){msg('Πρόσθεσε πρώτα εντολές!','bad');return}resetRun();refresh();G.run=0;
+ G.timer=setInterval(()=>{G.run=G.ex;if(!execNext()){clearInterval(G.timer);G.timer=null;G.run=null;refresh()}else G.run=G.ex;refresh()},650)}
+function undo(){if(G.run!=null||!G.prog.length)return;G.prog.pop();
+ if(G.mode=='try'){const {P,lv}=G;G.st=P.init(lv);G.cost=0;G.solved=false;for(const k of G.prog){const r=P.step(G.st,k,lv);G.st=r.s;G.cost+=r.c}msg('');refresh()}else{resetRun();refresh()}}
+function clear(){stop();G.prog=[];resetRun();refresh()}
+function help(){const {P,lv}=G;$('#tip').classList.remove('hide');
+ if(G.mode=='prog'){msg('💡 Διάβασε τη συμβουλή πιο κάτω. Στο «Πρόγραμμα» δεν δείχνω την επόμενη κίνηση· δοκίμασε στη «Δοκιμή».');return}
+ const r=solve(P,lv,G.st);if(!r||!r.path.length){msg('Δεν βρήκα επόμενο βήμα. Δοκίμασε «Από την αρχή».','bad');return}
+ G.hints++;const k=r.path[0];if(P.id=='hanoi'||P.id=='frogs'||P.id=='tsp'){const pal=$('#pal');pal.classList.remove('hide')}
+ document.querySelectorAll('#pal .btn').forEach(b=>b.classList.toggle('hl',b.dataset.k==k));msg('💡 Δοκίμασε αυτή την εντολή: '+P.label(k,lv),'ok')}
+
+function win(){const {P,lv,li}=G;G.solved=true;const b=lv._b;let s=1;
+ const ratio=b?G.cost/b:1;if(ratio<=1.0001)s=3;else if(ratio<=(P.id=='tsp'?1.15:1.5))s=2;if(G.hints>0)s=Math.max(1,s-1);
+ const p=prog();p[P.id]=p[P.id]||{};p[P.id][li]=Math.max(p[P.id][li]||0,s);store('gryfoi.v1',p);
+ confetti();refresh();
+ const o=E('div','over'),bx=E('div','box');
+ bx.innerHTML=`<div class="big">${'★'.repeat(s)}${'☆'.repeat(3-s)}</div><h2 style="margin:8px 0">Μπράβο! Έλυσες το γρίφο! 🎉</h2>
+ <p>${P.unit}: <b>${G.cost}</b>${b!=null?` · καλύτερο δυνατό: <b>${b}</b>`:''}${G.hints?`<br><small style="font-weight:400">(χρησιμοποίησες ${G.hints} βοήθεια/ες)</small>`:''}</p>
+ <p style="font-weight:400">${s==3?'Βρήκες τον βέλτιστο αλγόριθμο!':'Μπορείς να τον κάνεις πιο σύντομο; Δοκίμασε ξανά!'}</p>
+ <p style="font-weight:400;background:#ffffff14;border-radius:12px;padding:8px">🧠 ${P.fact}</p>
+ <div class="chips" style="display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin:8px 0;max-height:110px;overflow:auto">${G.prog.map((k,i)=>`<span class="chip">${i+1}. ${P.label(k,lv)}</span>`).join('')}</div>`;
+ const ct=E('div','ctl');ct.style.justifyContent='center';
+ const mk=(t,c,f)=>{const x=E('button','btn '+c,t);x.onclick=()=>{o.remove();f()};ct.append(x)};
+ if(li+1<P.levels.length)mk('Επόμενο επίπεδο ▶','g',()=>open(P,li+1));
+ mk('↻ Ξανά','b',()=>open(P,li));mk('Μενού','',hub);bx.append(ct);o.append(bx);document.body.append(o)}
+
+function confetti(){const em=['🎉','⭐','🎊','✨','🟡','🟢','🔵'];for(let i=0;i<32;i++){const c=E('span','cf',em[i%em.length]);c.style.left=Math.random()*100+'vw';c.style.animationDuration=(1.6+Math.random()*1.6)+'s';c.style.animationDelay=Math.random()*.5+'s';document.body.append(c);setTimeout(()=>c.remove(),4000)}}
+
+window.__G={PUZ,solve,get G(){return G},open,cmd};
+hub();
+</script>
+</body>
+</html>
