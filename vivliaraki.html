@@ -24,7 +24,7 @@ p{margin:8px 0;overflow-wrap:anywhere}mark{background:var(--sun);color:inherit;p
 .letter p{font-size:20px}
 .shields{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}@media(max-width:620px){.shields{grid-template-columns:repeat(2,1fr);gap:10px}}
 .shields img{width:100%;height:auto;display:block;background:#fff;border:3px solid var(--line);border-radius:16px;box-shadow:0 4px 0 var(--line)}
-.plan img{width:100%;height:auto;display:block;border-radius:12px;cursor:zoom-in}
+.phs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:12px 0}@media(max-width:620px){.phs{grid-template-columns:1fr;gap:10px}}.phs img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block;background:#fff;border:3px solid var(--line);border-radius:16px;box-shadow:0 4px 0 var(--line);cursor:zoom-in}.plan img{width:100%;height:auto;display:block;border-radius:12px;cursor:zoom-in}
 dl{margin:0}dt{font-weight:800;color:var(--g);margin-top:10px}dd{margin:0 0 4px}
 .cta{text-align:center;margin:30px 0 0}
 #lb{position:fixed;inset:0;background:rgba(10,30,10,.88);display:none;align-items:center;justify-content:center;z-index:9;padding:10px}#lb.on{display:flex}#lb img{max-width:100%;max-height:100%;border-radius:10px;background:#fff}
@@ -50,6 +50,10 @@ dl{margin:0}dt{font-weight:800;color:var(--g);margin-top:10px}dd{margin:0 0 4px}
 <button type="button" class="shb" data-t="Το ήξερες ότι ένα από τα τμήματα της ανατολικής κερκίδας έχει το όνομα του χωριού Άρσος που είναι κατεχόμενο;" aria-pressed="false"><img src="/xenagisi/bk-sh5.webp" width="480" height="560" alt="Το ήξερες ότι ένα από τα τμήματα της ανατολικής κερκίδας έχει το όνομα του χωριού Άρσος που είναι κατεχόμενο;" loading="lazy"></button>
 <button type="button" class="shb" data-t="Το ήξερες ότι κάθε εξέδρα χωρίζεται σε διάφορα τμήματα που φέρουν τις ονομασίες περιοχών και χωριών της επαρχίας Λάρνακας, αλλά και χορηγών;" aria-pressed="false"><img src="/xenagisi/bk-sh6.webp" width="480" height="560" alt="Το ήξερες ότι κάθε εξέδρα χωρίζεται σε διάφορα τμήματα που φέρουν τις ονομασίες περιοχών και χωριών της επαρχίας Λάρνακας, αλλά και χορηγών;" loading="lazy"></button></div><div class="shtx" id="shtx" role="status" aria-live="polite" hidden></div>
 
+<h2><small>ΦΩΤΟΓΡΑΦΙΕΣ</small>Το γήπεδο από ψηλά</h2>
+<div class="phs"><img src="/xenagisi/bk-ph1.webp" width="1000" height="750" alt="Το γήπεδο της ΑΕΚ Αρένα από ψηλά, με θέα προς την πόλη" loading="lazy"><img src="/xenagisi/bk-ph2.webp" width="1000" height="750" alt="Αεροφωτογραφία της ΑΕΚ Αρένα και των κερκίδων της" loading="lazy"><img src="/xenagisi/bk-ph3.webp" width="1000" height="750" alt="Η κεντρική κερκίδα της ΑΕΚ Αρένα από την πλευρά του αγωνιστικού χώρου" loading="lazy"></div>
+<p class="shhint">Πάτησε μια φωτογραφία για να τη μεγαλώσεις.</p>
+
 <h2><small>ΧΑΡΤΗΣ</small>Ο χάρτης του γηπέδου</h2>
 <div class="box plan"><img id="plan" src="/xenagisi/bk-plan.webp" width="1000" height="727" alt="Κάτοψη του γηπέδου ΑΕΚ Αρένα με τις εξέδρες, τα τμήματα και τα ονόματά τους" loading="lazy">
 <p style="font-size:16px;color:var(--mu);margin-bottom:0">Πάτησε την εικόνα για να τη μεγαλώσεις. Κάθε τμήμα των κερκίδων έχει όνομα χωριού ή περιοχής της επαρχίας Λάρνακας.</p></div>
@@ -69,5 +73,5 @@ dl{margin:0}dt{font-weight:800;color:var(--g);margin-top:10px}dd{margin:0 0 4px}
 
 <div class="cta"><a class="btn g" href="/drastiriotites.html">🎮 Παίξε τις δραστηριότητες του βιβλιαρίου →</a></div>
 </div><div id="lb"><img alt=""></div>
-<script>(function(){var lb=document.getElementById('lb'),im=lb.querySelector('img');document.getElementById('plan').onclick=function(){im.src=this.src;lb.classList.add('on')};lb.onclick=function(){lb.classList.remove('on')}})()</script>
+<script>(function(){var lb=document.getElementById('lb'),im=lb.querySelector('img');var zz=function(){im.src=this.src;lb.classList.add('on')};document.getElementById('plan').onclick=zz;[].forEach.call(document.querySelectorAll('.phs img'),function(x){x.onclick=zz});lb.onclick=function(){lb.classList.remove('on')}})()</script>
 <script>(function(){var bs=document.querySelectorAll('.shb'),b=document.getElementById('shtx');bs.forEach(function(x){x.onclick=function(){bs.forEach(function(y){y.classList.remove('on');y.setAttribute('aria-pressed','false')});x.classList.add('on');x.setAttribute('aria-pressed','true');b.innerHTML='<small>ΤΟ ΗΞΕΡΕΣ ΟΤΙ…</small>'+x.dataset.t.replace(/^Το ήξερες ότι\s*/,'').replace(/;\s*$/,'.').replace(/^./,function(c){return c.toUpperCase()});b.hidden=false;b.scrollIntoView({block:'nearest',behavior:'smooth'})}})})();</script></body></html>
