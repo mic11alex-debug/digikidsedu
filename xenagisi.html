@@ -38,16 +38,16 @@ h2 small{display:block;font-size:15px;font-weight:700;color:var(--g);letter-spac
 .num b{display:block;font-size:clamp(30px,5vw,46px);line-height:1}.num span{font-weight:700;font-size:15px}
 /* route */
 .route{background:var(--card);border:5px solid var(--line);border-radius:26px;box-shadow:9px 9px 0 var(--line);padding:18px}
-.steps{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:thin}
-.st{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:84px;font:inherit;font-weight:800;font-size:13px;color:var(--tx);background:#f4faea;border:3px solid var(--line);border-radius:16px;padding:8px 6px;cursor:pointer}
-.st .e{font-size:30px;line-height:1.1}.st .n{background:var(--line);color:#fff;border-radius:999px;font-size:12px;width:22px;height:22px;display:grid;place-items:center}
+.steps{display:grid;grid-template-columns:repeat(8,1fr);gap:10px;padding:4px 2px 12px}
+.st{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;font:inherit;font-weight:800;font-size:clamp(11px,1.5vw,14px);color:var(--tx);background:#f4faea;border:3px solid var(--line);border-radius:16px;padding:12px 4px;cursor:pointer}
+.st .e{font-size:clamp(30px,5vw,48px);line-height:1.1}.st .n{background:var(--line);color:#fff;border-radius:999px;font-size:12px;width:22px;height:22px;display:grid;place-items:center}
 .st.on{background:var(--g2);box-shadow:0 4px 0 var(--line);transform:translateY(-2px)}
 .pan>*{min-width:0}.wrap{overflow-x:clip}.pan{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start;border-top:4px dashed var(--line);padding-top:14px;min-height:150px}
 .pan .big{font-size:70px;line-height:1}
 .pan h3{margin:0;font-size:clamp(22px,3.4vw,30px)}
 .tag{display:inline-block;background:var(--g);color:#fff;font-weight:800;font-size:14px;border-radius:999px;padding:1px 12px;margin:6px 6px 6px 0}
 .pan p{margin:4px 0 0}
-.nav{display:flex;gap:10px;margin-top:12px}
+.nav{display:flex;gap:10px;margin-top:12px}.route:not(.open) .pan,.route:not(.open) .nav{display:none}.st:hover{background:#e8f6cf}
 .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:14px;align-items:start}
 .shots img{width:100%;height:auto;max-height:620px;object-fit:contain;background:#eaf7d9;border:4px solid var(--line);border-radius:16px;box-shadow:0 5px 0 var(--line);display:block;background:#dfe;cursor:zoom-in}
 .hl{margin:8px 0 0;padding-left:20px}.hl li{margin:2px 0}
@@ -90,7 +90,7 @@ details p{margin:0;padding:0 18px 14px}
 .cta2{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px}.cta2 .btn{text-decoration:none;display:inline-block;font-size:18px;padding:10px 20px}.book{background:#fff7d6;overflow:hidden}.kbook{float:right;width:min(260px,38%);height:auto;margin:0 0 8px 16px;border-radius:16px;border:4px solid var(--line)}@media(max-width:600px){.kbook{float:none;display:block;width:min(300px,90%);margin:0 auto 12px}}
 .lb{position:fixed;inset:0;background:#000e;display:none;place-items:start center;overflow:auto;z-index:50;padding:12px;cursor:zoom-out}.lb.on{display:grid}.lb img{width:min(100%,820px);height:auto;border:5px solid #fff;border-radius:14px;background:#fff}
 footer{text-align:center;color:var(--mu);font-size:14px;margin-top:40px}
-@media(max-width:800px){.accb{padding:12px 6px 2px}.acc{border-width:3px}.four{grid-template-columns:1fr}.shots img{max-height:none}.hero{grid-template-columns:1fr}.hero img{max-width:300px;margin:0 auto}.two,.qq,.three,.mapb{grid-template-columns:1fr}.nums{grid-template-columns:repeat(2,1fr)}.gal{grid-template-columns:repeat(4,1fr);gap:6px}.gal button{border-width:2px;border-radius:10px}.pan{grid-template-columns:1fr}.pan .big{font-size:54px}}
+@media(max-width:800px){.steps{grid-template-columns:repeat(4,1fr);gap:7px}.st{font-size:9.5px;letter-spacing:-.2px;padding:10px 1px}.route{padding:12px}.accb{padding:12px 6px 2px}.acc{border-width:3px}.four{grid-template-columns:1fr}.shots img{max-height:none}.hero{grid-template-columns:1fr}.hero img{max-width:300px;margin:0 auto}.two,.qq,.three,.mapb{grid-template-columns:1fr}.nums{grid-template-columns:repeat(2,1fr)}.gal{grid-template-columns:repeat(4,1fr);gap:6px}.gal button{border-width:2px;border-radius:10px}.pan{grid-template-columns:1fr}.pan .big{font-size:54px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body><div class="wrap">
 <a class="back" href="/">← DigiKidsEdu</a>
@@ -227,12 +227,13 @@ const S=[
 ['💬','Κυλικείο','Αναστοχασμός','Η διαδρομή κλείνει με συζήτηση: τα παιδιά λένε ποιοι σταθμοί τους άρεσαν περισσότερο και γιατί, και προτείνουν βελτιώσεις. Όποιος θέλει γράφει τις εντυπώσεις του στο βιβλίο επισκεπτών.',['Αναστοχασμός με την τεχνική 3-2-1','Ανατροφοδότηση από παιδιά και δασκάλες'],'',['kyl1']]];
 const SH=['Είσοδος','Αποδυτήρια','Γήπεδο','Συνέντευξη','Κερκίδες','Θεωρεία','Ήχος','Κυλικείο'];
 const lb=document.getElementById('lb'),li=lb.querySelector('img');
-let cur=0;const $=s=>document.getElementById(s);
-const sb=$('steps');S.forEach((s,i)=>{const b=document.createElement('button');b.className='st';b.setAttribute('role','tab');b.innerHTML=`<span class="n">${i+1}</span><span class="e">${s[0]}</span><span>${SH[i]}</span>`;b.onclick=()=>go(i);sb.append(b)});
-function go(i){cur=(i+S.length)%S.length;const s=S[cur];[...sb.children].forEach((b,j)=>{b.classList.toggle('on',j==cur);b.setAttribute('aria-selected',j==cur)});
+let cur=-1;const $=s=>document.getElementById(s);
+const sb=$('steps');S.forEach((s,i)=>{const b=document.createElement('button');b.className='st';b.setAttribute('role','tab');b.innerHTML=`<span class="n">${i+1}</span><span class="e">${s[0]}</span><span>${SH[i]}</span>`;b.onclick=()=>{cur===i&&$('pan').parentElement.classList.contains('open')?close():go(i)};sb.append(b)});
+function close(){$('pan').parentElement.classList.remove('open');[...sb.children].forEach(b=>{b.classList.remove('on');b.setAttribute('aria-selected','false')});cur=-1}
+function go(i){cur=(i+S.length)%S.length;$('pan').parentElement.classList.add('open');const s=S[cur];[...sb.children].forEach((b,j)=>{b.classList.toggle('on',j==cur);b.setAttribute('aria-selected',j==cur)});
  $('pan').innerHTML=`<div class="big" aria-hidden="true">${s[0]}</div><div><h3>Σταθμός ${cur+1}: ${s[1]}</h3><span class="tag">${s[2]}</span><p>${s[3]}</p><ul class="hl">${s[4].map(x=>'<li>'+x+'</li>').join('')}</ul>${s[5]?'<div class="ped"><b>Παιδαγωγικά:</b> '+s[5]+'</div>':''}<div class="shots">${s[6].map(f=>`<img loading="lazy" src="/xenagisi/s-${f}.webp" alt="Φωτογραφία από τον σταθμό: ${s[1]}">`).join('')}</div></div>`;document.querySelectorAll('#pan .shots img').forEach(im=>im.onclick=()=>{li.src=im.src;li.alt=im.alt;lb.classList.add('on')});
- sb.children[cur].scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'})}
-$('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);go(0);
+ $('pan').scrollIntoView({block:'nearest',behavior:'smooth'})}
+$('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);
 /* lightbox */
 document.querySelectorAll('#gal button').forEach(b=>b.onclick=()=>{const im=b.querySelector('img');li.src=im.src;li.alt=im.alt;lb.classList.add('on')});
 (function(){const q=document.querySelector('.qs'),c=document.getElementById('qc'),cards=[...q.children],n=cards.length;
