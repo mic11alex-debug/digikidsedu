@@ -42,7 +42,7 @@ h2 small{display:block;font-size:15px;font-weight:700;color:var(--g);letter-spac
 .st{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:84px;font:inherit;font-weight:800;font-size:13px;color:var(--tx);background:#f4faea;border:3px solid var(--line);border-radius:16px;padding:8px 6px;cursor:pointer}
 .st .e{font-size:30px;line-height:1.1}.st .n{background:var(--line);color:#fff;border-radius:999px;font-size:12px;width:22px;height:22px;display:grid;place-items:center}
 .st.on{background:var(--g2);box-shadow:0 4px 0 var(--line);transform:translateY(-2px)}
-.pan{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start;border-top:4px dashed var(--line);padding-top:14px;min-height:150px}
+.pan>*{min-width:0}.wrap{overflow-x:clip}.pan{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start;border-top:4px dashed var(--line);padding-top:14px;min-height:150px}
 .pan .big{font-size:70px;line-height:1}
 .pan h3{margin:0;font-size:clamp(22px,3.4vw,30px)}
 .tag{display:inline-block;background:var(--g);color:#fff;font-weight:800;font-size:14px;border-radius:999px;padding:1px 12px;margin:6px 6px 6px 0}
@@ -53,7 +53,7 @@ h2 small{display:block;font-size:15px;font-weight:700;color:var(--g);letter-spac
 .hl{margin:8px 0 0;padding-left:20px}.hl li{margin:2px 0}
 .ped{background:#fff7d6;border:3px solid var(--line);border-radius:14px;padding:8px 14px;margin-top:10px;font-size:16px}.ped b{color:var(--g)}
 .tl{list-style:none;margin:0;padding:0 0 0 18px;border-left:6px solid var(--g)}
-.tl li{position:relative;background:var(--card);border:4px solid var(--line);border-radius:18px;box-shadow:0 5px 0 var(--line);padding:10px 16px;margin:0 0 14px 14px}
+.tl li{position:relative;min-width:0;overflow-wrap:anywhere;background:var(--card);border:4px solid var(--line);border-radius:18px;box-shadow:0 5px 0 var(--line);padding:10px 16px;margin:0 0 14px 14px}
 .tl li::before{content:"";position:absolute;left:-39px;top:16px;width:20px;height:20px;border-radius:50%;background:var(--sun);border:4px solid var(--line)}
 .tl b{display:inline-block;background:var(--g);color:#fff;border-radius:999px;padding:0 12px;margin-right:8px}
 .four{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.four .box{margin:0}.four h3{margin:0 0 4px;font-size:20px}
@@ -155,6 +155,7 @@ footer{text-align:center;color:var(--mu);font-size:14px;margin-top:40px}
 <li><b>2020</b>Το πρόγραμμα διακόπτεται αναγκαστικά λόγω της πανδημίας.</li>
 <li><b>2023</b>Επανεκκίνηση, μαζί με δεύτερη αναθεώρηση.</li>
 <li><b>2025–26</b>Περισσότερες από 150 ξεναγήσεις, 3500+ παιδιά και 50+ σχολεία από όλες τις επαρχίες.</li>
+<li><b>2026–27</b>Το πρόγραμμα επαναρχίζει τη λειτουργία του στις 20 Νοεμβρίου 2026. Ήδη δεκάδες σχολεία έχουν κάνει κράτηση για να ζήσουν αυτή τη μοναδική εκπαιδευτική εμπειρία.</li>
 </ul>
 
 <h2><small>ΣΕ ΑΡΙΘΜΟΥΣ</small>Ένα πρόγραμμα που μεγαλώνει</h2>
@@ -171,7 +172,7 @@ footer{text-align:center;color:var(--mu);font-size:14px;margin-top:40px}
 <p>Το πρόγραμμα θεωρείται κάτι ζωντανό και συνεχές. Λαμβάνει ανατροφοδότηση από δασκάλες και παιδιά και εξελίσσεται. Εξετάζεται επέκταση και σε άλλες ηλικίες και σε νέα γνωστικά αντικείμενα.</p></div>
 
 <h2 id="kratiseis"><small>ΓΙΑ ΣΧΟΛΕΙΑ</small>Κρατήσεις και συμμετοχή</h2>
-<div class="box book"><p>Για να δηλώσει συμμετοχή το σχολείο σας, επικοινωνήστε με την κα <b>Χριστίνα Ευαγγέλου</b>, συντονίστρια του προγράμματος.</p>
+<div class="box book"><p><b>Το πρόγραμμα επαναρχίζει στις 20 Νοεμβρίου 2026.</b> Ήδη δεκάδες σχολεία έχουν κάνει κράτηση, γι’ αυτό φροντίστε να κλείσετε έγκαιρα.</p><p>Για να δηλώσει συμμετοχή το σχολείο σας, επικοινωνήστε με την κα <b>Χριστίνα Ευαγγέλου</b>, συντονίστρια του προγράμματος.</p>
 <div class="cta2"><a class="btn" href="tel:+35724655999">📞 24655999</a><a class="btn" href="mailto:info@aekarena.com.cy?subject=%CE%A3%CF%85%CE%BC%CE%BC%CE%B5%CF%84%CE%BF%CF%87%CE%AE%20%CF%83%CF%84%CE%BF%CE%BD%20%CE%A0%CF%81%CF%8C%CE%B3%CF%81%CE%B1%CE%BC%CE%BC%CE%B1%20%CE%9E%CE%B5%CE%BD%CE%AC%CE%B3%CE%B7%CF%83%CE%B7%20%CF%83%CF%84%CE%BF%20%CE%93%CE%AE%CF%80%CE%B5%CE%B4%CE%BF">✉️ info@aekarena.com.cy</a></div></div>
 <h2><small>ΣΥΝΤΟΜΕΣ ΑΠΑΝΤΗΣΕΙΣ</small>Συχνές ερωτήσεις</h2>
 <details><summary>Πού γίνεται το πρόγραμμα;</summary><p>Στη Λάρνακα, στο γήπεδο «ΑΕΚ ARENA – Γεώργιος Καραπατάκης».</p></details>
