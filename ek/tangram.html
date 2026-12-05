@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Τανγκράμ</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f0f9ff;--card:#fff;--tx:#1e293b;--mu:#64748b;--bd:#e2e8f0;--soft:#f1f5f9;--g1:#ec4899;--g2:#8b5cf6}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b1b2e;--card:#16253d;--tx:#f1f5f9;--mu:#94a3b8;--bd:#2c4466;--soft:#1e3350}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:Fredoka,system-ui,sans-serif;background:var(--bg);color:var(--tx);font-size:19px;min-height:100vh}
+header{background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;padding:14px 16px;text-align:center}
+header h1{margin:0;font-size:clamp(26px,5vw,36px)}header p{margin:2px 0 0;opacity:.95;font-size:15px}
+main{max-width:640px;margin:0 auto;padding:14px 14px 30px}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:8px 0;align-items:center}
+.row .lab{width:100%;text-align:center;color:var(--mu);font-size:15px;font-weight:600;margin-bottom:-2px}
+.ch{border:3px solid var(--bd);background:var(--card);color:var(--tx);font:700 16px Fredoka,system-ui;border-radius:99px;padding:8px 16px;cursor:pointer}
+.ch.on{background:#f59e0b;border-color:#d97706;color:#fff}
+.btn{border:0;background:#10b981;color:#fff;font:700 19px Fredoka,system-ui;border-radius:99px;padding:11px 24px;cursor:pointer;box-shadow:0 4px 0 #059669}
+.btn.g{background:#64748b;box-shadow:0 4px 0 #475569}.btn:active{transform:translateY(3px);box-shadow:none}.btn:disabled{opacity:.45;cursor:default}
+.pill{background:var(--card);border:3px solid var(--bd);border-radius:18px;text-align:center;padding:6px 14px;min-width:90px}
+.pill b{display:block;font-size:26px;line-height:1.1}.pill small{color:var(--mu);font-size:14px;font-weight:600}
+#msg{text-align:center;font-weight:700;font-size:21px;min-height:34px;margin:8px 0}
+.tip{text-align:center;color:var(--mu);font-size:15px;margin:10px 0 0}
+
+#cv{display:block;width:min(100%,540px);margin:8px auto;border-radius:18px;background:var(--card);border:3px solid var(--bd);touch-action:none;cursor:grab}
+.lvs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:6px 0}.lvs button{width:46px;height:46px;border-radius:14px;border:3px solid var(--bd);background:var(--card);color:var(--tx);font:700 17px Fredoka,system-ui;cursor:pointer;position:relative;padding:0}
+.lvs button.on{background:#f59e0b;border-color:#d97706;color:#fff}.lvs button.d:after{content:"★";position:absolute;right:2px;top:-10px;font-size:15px;color:#f59e0b;text-shadow:0 0 2px #fff}
+
+</style></head><body>
+<header><h1>🧩 Τανγκράμ</h1><p>Φτιάξε το σχήμα με τα 7 κομμάτια του κινέζικου παζλ. Σύρε, γύρισε και βάλ’ τα στη θέση τους!</p></header>
+<main>
+<div class="lvs" id="lvs"></div>
+<div class="row"><div class="pill"><small>Σχήμα</small><b id="ln">1/10</b></div><div class="pill"><small>Κάλυψη</small><b id="cov">0%</b></div><div class="pill"><small>Χρόνος</small><b id="tm">0:00</b></div></div>
+<div id="msg">Βάλε και τα 7 κομμάτια μέσα στο γκρι σχήμα!</div><canvas id="cv" aria-label="Τανγκράμ"></canvas>
+<div class="row"><button class="btn g" id="rot">↻ Στροφή</button><button class="btn g" id="flp">⇋ Καθρέφτης</button><button class="btn g" id="gd">📐 Οδηγός: ναι</button></div>
+<div class="row"><button class="btn g" id="sv">👀 Δείξε τη λύση</button><button class="btn g" id="rs">🔄 Ξανά</button><button class="btn" id="nx" hidden>Επόμενο σχήμα ➜</button></div>
+<p class="tip">Σύρε τα κομμάτια μέσα στο γκρι σχήμα. Πάτα ξανά πάνω σε επιλεγμένο κομμάτι (ή το κουμπί ↻, ή το πλήκτρο R) για να γυρίσει. Το παραλληλόγραμμο γυρίζει και ανάποδα με το ⇋ (πλήκτρο F).</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let AC;function beep(f,d=.12,t='sine',v=.08){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=t;o.frequency.value=f;g.gain.value=v;o.connect(g);g.connect(AC.destination);o.start();g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.stop(AC.currentTime+d)}catch(e){}}
+const fanfare=()=>[523,659,784,1047].forEach((f,k)=>setTimeout(()=>beep(f,.2),k*130));
+const sad=()=>[330,262,196].forEach((f,k)=>setTimeout(()=>beep(f,.22,'triangle'),k*160));
+const LS={get(k,d){try{const v=localStorage.getItem('dk_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('dk_'+k,JSON.stringify(v))}catch(e){}}};
+const fmt=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+function sel(attr,val){document.querySelectorAll('['+attr+']').forEach(b=>b.classList.toggle('on',b.getAttribute(attr)===String(val)))}
+const LEVELS=[{"p": [["L", [[-1.0, 0.5], [3.0, 0.5], [1.0, 2.5]]], ["L", [[3.0, 0.5], [-1.0, 0.5], [1.0, -1.5]]], ["M", [[-1.0, 2.5], [-1.0, 0.5], [1.0, 2.5]]], ["A", [[-2.0, -0.5], [-2.0, 1.5], [-1.0, 2.5], [-1.0, 0.5]]], ["Q", [[0.0, -0.5], [-1.0, 0.5], [-2.0, -0.5], [-1.0, -1.5]]], ["S", [[-1.0, -1.5], [0.0, -2.5], [0.0, -0.5]]], ["S", [[-3.0, 0.5], [-2.0, -0.5], [-2.0, 1.5]]]], "w": 6.0, "h": 5.0}, {"p": [["L", [[-2.5, 1.0], [1.5, 1.0], [-0.5, 3.0]]], ["L", [[-2.5, 1.0], [1.5, 1.0], [-0.5, -1.0]]], ["M", [[1.5, -1.0], [-0.5, -1.0], [1.5, 1.0]]], ["A", [[-0.5, -1.0], [1.5, -1.0], [2.5, -2.0], [0.5, -2.0]]], ["Q", [[0.5, -2.0], [-0.5, -3.0], [-1.5, -2.0], [-0.5, -1.0]]], ["S", [[1.5, -3.0], [0.5, -2.0], [2.5, -2.0]]], ["S", [[1.5, -1.0], [2.5, -0.0], [2.5, -2.0]]]], "w": 5.0, "h": 6.04}, {"p": [["Q", [[0.0, 0.707], [1.414, 0.707], [1.414, 2.121], [0.0, 2.121]]], ["S", [[0.0, 2.121], [0.0, 0.707], [-1.414, 2.121]]], ["S", [[1.414, 0.707], [0.0, 0.707], [1.414, -0.707]]], ["A", [[1.414, 2.121], [2.828, 0.707], [2.828, -0.707], [1.414, 0.707]]], ["M", [[-1.414, 2.121], [-2.828, 0.707], [0.0, 0.707]]], ["L", [[-0.0, -2.121], [-2.828, 0.707], [-0.0, 0.707]]], ["L", [[-0.0, 0.707], [2.828, -2.121], [-0.0, -2.121]]]], "w": 5.62, "h": 4.21}, {"p": [["M", [[-1.0, -0.0], [1.0, -0.0], [-1.0, 2.0]]], ["L", [[3.0, 2.0], [-1.0, 2.0], [1.0, 0.0]]], ["A", [[-2.0, -1.0], [-0.0, -1.0], [1.0, -0.0], [-1.0, -0.0]]], ["Q", [[-0.0, -1.0], [1.0, -2.0], [2.0, -1.0], [1.0, -0.0]]], ["S", [[-2.0, 1.0], [-1.0, -0.0], [-1.0, 2.0]]], ["S", [[-2.0, -1.0], [-3.0, -0.0], [-1.0, -0.0]]], ["L", [[3.0, -2.0], [3.0, 2.0], [1.0, -0.0]]]], "w": 6.0, "h": 4.0}, {"p": [["Q", [[-1.414, 0.0], [0.0, 0.0], [0.0, 1.414], [-1.414, 1.414]]], ["S", [[-1.414, 0.0], [-1.414, -1.414], [0.0, 0.0]]], ["A", [[-2.828, -2.828], [-1.414, -1.414], [-1.414, 0.0], [-2.828, -1.414]]], ["S", [[-2.828, 0.0], [-2.828, -1.414], [-1.414, 0.0]]], ["M", [[-1.414, -1.414], [0.0, 0.0], [0.0, -2.828]]], ["L", [[2.828, -0.0], [0.0, -2.828], [-0.0, -0.0]]], ["L", [[0.0, -0.0], [2.828, 2.828], [2.828, -0.0]]]], "w": 5.62, "h": 5.62}, {"p": [["S", [[0.707, 1.414], [2.121, 1.414], [0.707, 2.828]]], ["S", [[2.121, 2.828], [0.707, 2.828], [2.121, 1.414]]], ["Q", [[-0.707, 2.828], [-0.707, 1.414], [0.707, 1.414], [0.707, 2.828]]], ["A", [[3.536, 0.0], [2.121, 1.414], [0.707, 1.414], [2.121, 0.0]]], ["M", [[0.707, 1.414], [-0.707, -0.0], [2.121, 0.0]]], ["L", [[-0.707, -2.828], [2.121, 0.0], [-0.707, -0.0]]], ["L", [[-0.707, -0.0], [-3.536, -2.828], [-0.707, -2.828]]]], "w": 7.04, "h": 5.62}, {"p": [["S", [[-0.707, -2.121], [0.707, -2.121], [-0.707, -0.707]]], ["S", [[-0.707, -2.121], [0.707, -2.121], [-0.707, -3.536]]], ["A", [[-2.121, -0.707], [-0.707, -2.121], [-0.707, -3.536], [-2.121, -2.121]]], ["Q", [[-2.121, -0.707], [-2.121, -2.121], [-3.536, -2.121], [-3.536, -0.707]]], ["M", [[-0.707, -0.707], [0.707, -2.121], [0.707, 0.707]]], ["L", [[3.536, 0.707], [0.707, -2.121], [0.707, 0.707]]], ["L", [[3.536, 0.707], [0.707, 3.536], [0.707, 0.707]]]], "w": 7.04, "h": 7.04}, {"p": [["M", [[0.0, -2.5], [2.0, -2.5], [0.0, -0.5]]], ["L", [[2.0, 1.5], [2.0, -2.5], [0.0, -0.5]]], ["A", [[2.0, -2.5], [0.0, -2.5], [-1.0, -3.5], [1.0, -3.5]]], ["S", [[-1.0, -3.5], [-2.0, -2.5], [0.0, -2.5]]], ["S", [[-1.0, -1.5], [0.0, -0.5], [0.0, -2.5]]], ["Q", [[-1.0, 0.5], [-2.0, -0.5], [-1.0, -1.5], [-0.0, -0.5]]], ["L", [[0.0, -0.5], [0.0, 3.5], [2.0, 1.5]]]], "w": 4.04, "h": 7.0}, {"p": [["A", [[-0.5, 2.5], [1.5, 2.5], [2.5, 3.5], [0.5, 3.5]]], ["S", [[-0.5, 2.5], [0.5, 3.5], [-1.5, 3.5]]], ["M", [[1.5, 2.5], [1.5, 0.5], [-0.5, 2.5]]], ["S", [[1.5, 2.5], [2.5, 1.5], [2.5, 3.5]]], ["Q", [[-0.5, 2.5], [-1.5, 1.5], [-2.5, 2.5], [-1.5, 3.5]]], ["L", [[-0.5, 2.5], [-0.5, -1.5], [1.5, 0.5]]], ["L", [[1.5, -3.5], [1.5, 0.5], [-0.5, -1.5]]]], "w": 5.0, "h": 7.0}, {"p": [["L", [[-1.0, -0.5], [3.0, -0.5], [1.0, 1.5]]], ["L", [[3.0, -0.5], [3.0, 3.5], [1.0, 1.5]]], ["M", [[-1.0, 1.5], [1.0, 1.5], [-1.0, -0.5]]], ["A", [[-1.0, -0.5], [-1.0, 1.5], [-2.0, 2.5], [-2.0, 0.5]]], ["Q", [[-3.0, -0.5], [-2.0, 0.5], [-1.0, -0.5], [-2.0, -1.5]]], ["S", [[-2.0, -1.5], [-3.0, -0.5], [-3.0, -2.5]]], ["S", [[-3.0, -2.5], [-2.0, -1.5], [-2.0, -3.5]]]], "w": 6.0, "h": 7.0}]; 
+const S2=Math.SQRT2,BASE={L:[[0,0],[4,0],[2,2]],M:[[0,0],[2,0],[0,2]],S:[[0,0],[S2,0],[0,S2]],Q:[[0,0],[S2,0],[S2,S2],[0,S2]],A:[[0,0],[2,0],[3,1],[1,1]]};
+const COL={L:['#ef4444','#f87171'],M:['#3b82f6'],S:['#22c55e','#4ade80'],Q:['#f59e0b'],A:['#a855f7']};
+const WW=13,HH=17,TY=9.1;const cv=$('cv'),cx=cv.getContext('2d');let L=0,pcs,sol,tv,guide=true,showSol=false,selP=-1,drag=null,t0=0,tI,won=false,K=1;
+const cen=p=>{let a=0,x=0,y=0;for(let i=0;i<p.length;i++){const[x0,y0]=p[i],[x1,y1]=p[(i+1)%p.length],c=x0*y1-x1*y0;a+=c;x+=(x0+x1)*c;y+=(y0+y1)*c}a/=2;return[x/(6*a),y/(6*a)]};
+const CB={};for(const k in BASE){const c=cen(BASE[k]);CB[k]=BASE[k].map(([x,y])=>[x-c[0],y-c[1]])}
+function poly(p){const a=p.a*Math.PI/180,c=Math.cos(a),s=Math.sin(a);return CB[p.t].map(([x,y])=>{if(p.f)x=-x;return[p.x+x*c-y*s,p.y+x*s+y*c]})}
+function size(){const w=Math.min(cv.parentElement.clientWidth-28,540)||320,r=devicePixelRatio||1;cv.style.width=w+'px';cv.style.height=w*HH/WW+'px';cv.width=Math.round(w*r);cv.height=Math.round(w*HH/WW*r);K=cv.width/WW}
+function build(){clearInterval(tI);const d=LEVELS[L];won=false;showSol=false;selP=-1;t0=0;$('tm').textContent='0:00';$('ln').textContent=(L+1)+'/'+LEVELS.length;$('nx').hidden=true;$('sv').textContent='👀 Δείξε τη λύση';
+ const oy=4.4;sol=d.p.map(([t,pp])=>({t,p:pp.map(([x,y])=>[x+WW/2,y+oy])}));tv=sol.flatMap(s=>s.p);
+ const slots=[[2.6,11],[6.5,11.3],[10.4,11],[2.4,14.6],[5.4,14.6],[8.4,14.6],[11.2,14.6]];const order=['L','L','M','S','S','Q','A'];const used={};
+ pcs=order.map((t,i)=>{used[t]=(used[t]||0);const col=COL[t][used[t]%COL[t].length];used[t]++;return{t,col,x:slots[i][0],y:slots[i][1],a:45*(Math.random()*8|0),f:0}});
+ $('msg').textContent='Βάλε και τα 7 κομμάτια μέσα στο γκρι σχήμα!';size();lvBtns();draw();update(false)}
+function lvBtns(){const w=$('lvs');w.innerHTML='';const dn=LS.get('tgdone',[]);LEVELS.forEach((_,i)=>{const b=document.createElement('button');b.textContent=i+1;b.className=(i===L?'on ':'')+(dn.includes(i)?'d':'');b.onclick=()=>{L=i;LS.set('tgL',i);build()};w.appendChild(b)})}
+function path(p){cx.beginPath();p.forEach(([x,y],i)=>i?cx.lineTo(x*K,y*K):cx.moveTo(x*K,y*K));cx.closePath()}
+function draw(){cx.clearRect(0,0,cv.width,cv.height);const dk=matchMedia('(prefers-color-scheme:dark)').matches;
+ cx.fillStyle=dk?'#1e3350':'#f1f5f9';cx.beginPath();cx.roundRect(.3*K,(TY-.6)*K,(WW-.6)*K,(HH-TY+.3)*K,.6*K);cx.fill();
+ cx.fillStyle=dk?'#52667f':'#94a3b8';cx.strokeStyle=cx.fillStyle;cx.lineWidth=.08*K;cx.lineJoin='round';sol.forEach(s=>{path(s.p);cx.fill();cx.stroke()});
+ if(guide){cx.strokeStyle=dk?'#1e3350':'#e2e8f0';cx.lineWidth=.05*K;sol.forEach(s=>{path(s.p);cx.stroke()})}
+ if(showSol){sol.forEach(s=>{path(s.p);cx.globalAlpha=.55;cx.fillStyle=COL[s.t][0];cx.fill();cx.globalAlpha=1;cx.strokeStyle='#fff';cx.lineWidth=.05*K;cx.stroke()})}
+ pcs.forEach((p,i)=>{const q=poly(p);path(q);cx.fillStyle=p.col;cx.fill();cx.lineJoin='round';cx.lineWidth=(i===selP?.14:.06)*K;cx.strokeStyle=i===selP?'#4338ca':'rgba(0,0,0,.35)';cx.stroke()})}
+function inside(q,x,y){let c=false;for(let i=0,j=q.length-1;i<q.length;j=i++){const[xi,yi]=q[i],[xj,yj]=q[j];if(((yi>y)!==(yj>y))&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c}
+function pt(e){const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width*WW,(e.clientY-r.top)/r.height*HH]}
+cv.addEventListener('pointerdown',e=>{if(won)return;const[x,y]=pt(e);for(let i=pcs.length-1;i>=0;i--){if(inside(poly(pcs[i]),x,y)){const was=selP===i;selP=i;const p=pcs.splice(i,1)[0];pcs.push(p);selP=pcs.length-1;drag={dx:p.x-x,dy:p.y-y,moved:0,was,sx:x,sy:y};cv.setPointerCapture(e.pointerId);if(!t0){t0=Date.now();tI=setInterval(()=>$('tm').textContent=fmt((Date.now()-t0)/1000),500)}draw();return}}selP=-1;draw()});
+cv.addEventListener('pointermove',e=>{if(!drag)return;const[x,y]=pt(e),p=pcs[selP];if(Math.hypot(x-drag.sx,y-drag.sy)>.3)drag.moved=1;if(drag.moved){p.x=Math.max(.5,Math.min(WW-.5,x+drag.dx));p.y=Math.max(.5,Math.min(HH-.5,y+drag.dy));draw()}});
+cv.addEventListener('pointerup',()=>{if(!drag)return;const p=pcs[selP];if(!drag.moved&&drag.was){p.a=(p.a+45)%360;beep(500,.05)}else if(drag.moved)snap(p);drag=null;draw();update(true)});
+function snap(p){const q=poly(p);let b=null,bd=.5;q.forEach(([x,y])=>tv.forEach(([tx,ty])=>{const d=Math.hypot(tx-x,ty-y);if(d<bd){bd=d;b=[tx-x,ty-y]}}));if(b){p.x+=b[0];p.y+=b[1]}beep(380,.04)}
+const A=document.createElement('canvas'),B=document.createElement('canvas');const R=14;A.width=B.width=WW*R;A.height=B.height=HH*R;
+function update(final){const a=A.getContext('2d',{willReadFrequently:true}),b=B.getContext('2d',{willReadFrequently:true});a.clearRect(0,0,A.width,A.height);b.clearRect(0,0,B.width,B.height);
+ const pp=(c,q)=>{c.beginPath();q.forEach(([x,y],i)=>i?c.lineTo(x*R,y*R):c.moveTo(x*R,y*R));c.closePath()};a.fillStyle='#000';sol.forEach(s=>{pp(a,s.p);a.fill()});
+ b.globalCompositeOperation='lighter';b.fillStyle='rgb(60,0,0)';pcs.forEach(p=>{pp(b,poly(p));b.fill()});
+ const da=a.getImageData(0,0,A.width,A.height).data,db=b.getImageData(0,0,B.width,B.height).data;let S=0,cov=0,spill=0,ov=0;for(let i=0;i<da.length;i+=4){const s=da[i+3]>128,u=db[i]>=30;if(s)S++;if(s&&u)cov++;if(!s&&u&&db[i]>=45)spill++;if(db[i]>=100)ov++}
+ const pc=Math.round(100*cov/S);$('cov').textContent=pc+'%';if(final&&!won&&cov/S>.94&&spill/S<.06&&ov/S<.05)win()}
+function win(){won=true;clearInterval(tI);selP=-1;draw();const s=t0?Math.round((Date.now()-t0)/1000):0,dn=LS.get('tgdone',[]);if(!dn.includes(L)){dn.push(L);LS.set('tgdone',dn)}lvBtns();$('msg').textContent='🎉 Μπράβο! Συμπλήρωσες το σχήμα σε '+fmt(s)+'!';fanfare();if(L<LEVELS.length-1)$('nx').hidden=false}
+function rot(){if(selP<0||won)return;pcs[selP].a=(pcs[selP].a+45)%360;draw();update(true)}
+function flip(){if(selP<0||won)return;const p=pcs[selP];p.f^=1;p.a=(360-p.a)%360;draw();update(true)}
+$('rot').onclick=rot;$('flp').onclick=flip;$('gd').onclick=()=>{guide=!guide;$('gd').textContent='📐 Οδηγός: '+(guide?'ναι':'όχι');draw()};$('sv').onclick=()=>{showSol=!showSol;$('sv').textContent=showSol?'🙈 Κρύψε τη λύση':'👀 Δείξε τη λύση';draw()};$('rs').onclick=build;$('nx').onclick=()=>{L++;LS.set('tgL',L);build()};
+addEventListener('keydown',e=>{if(e.key==='r'||e.key==='R'||e.key==='ρ'||e.key==='Ρ')rot();else if(e.key==='f'||e.key==='F'||e.key==='φ'||e.key==='Φ')flip()});addEventListener('resize',()=>{size();draw()});
+L=Math.min(LS.get('tgL',0),LEVELS.length-1);build();
+
+</script></body></html>

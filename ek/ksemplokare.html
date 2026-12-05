@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ξεμπλόκαρε</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f0f9ff;--card:#fff;--tx:#1e293b;--mu:#64748b;--bd:#e2e8f0;--soft:#f1f5f9;--g1:#f59e0b;--g2:#ef4444}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b1b2e;--card:#16253d;--tx:#f1f5f9;--mu:#94a3b8;--bd:#2c4466;--soft:#1e3350}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:Fredoka,system-ui,sans-serif;background:var(--bg);color:var(--tx);font-size:19px;min-height:100vh}
+header{background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;padding:14px 16px;text-align:center}
+header h1{margin:0;font-size:clamp(26px,5vw,36px)}header p{margin:2px 0 0;opacity:.95;font-size:15px}
+main{max-width:640px;margin:0 auto;padding:14px 14px 30px}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:8px 0;align-items:center}
+.row .lab{width:100%;text-align:center;color:var(--mu);font-size:15px;font-weight:600;margin-bottom:-2px}
+.ch{border:3px solid var(--bd);background:var(--card);color:var(--tx);font:700 16px Fredoka,system-ui;border-radius:99px;padding:8px 16px;cursor:pointer}
+.ch.on{background:#f59e0b;border-color:#d97706;color:#fff}
+.btn{border:0;background:#10b981;color:#fff;font:700 19px Fredoka,system-ui;border-radius:99px;padding:11px 24px;cursor:pointer;box-shadow:0 4px 0 #059669}
+.btn.g{background:#64748b;box-shadow:0 4px 0 #475569}.btn:active{transform:translateY(3px);box-shadow:none}.btn:disabled{opacity:.45;cursor:default}
+.pill{background:var(--card);border:3px solid var(--bd);border-radius:18px;text-align:center;padding:6px 14px;min-width:90px}
+.pill b{display:block;font-size:26px;line-height:1.1}.pill small{color:var(--mu);font-size:14px;font-weight:600}
+#msg{text-align:center;font-weight:700;font-size:21px;min-height:34px;margin:8px 0}
+.tip{text-align:center;color:var(--mu);font-size:15px;margin:10px 0 0}
+
+#wrap{position:relative;width:min(100%,420px);margin:10px auto;padding-right:34px}
+#bd{position:relative;width:100%;aspect-ratio:1;background:#cbd5e1;border-radius:16px;border:4px solid #475569;touch-action:none;overflow:hidden;
+ background-image:linear-gradient(#94a3b8 1px,transparent 1px),linear-gradient(90deg,#94a3b8 1px,transparent 1px);background-size:16.6667% 16.6667%}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #bd{background-color:#2a3f58;background-image:linear-gradient(#3b536f 1px,transparent 1px),linear-gradient(90deg,#3b536f 1px,transparent 1px)}}
+#ex{position:absolute;right:0;top:calc(2*(100% - 8px)/6 + 4px + (100% - 8px)/12 - 14px);color:#16a34a;font-size:26px;font-weight:700;line-height:28px;animation:bl 1.2s infinite}
+@keyframes bl{50%{transform:translateX(5px)}}
+.car{position:absolute;border-radius:12px;display:grid;place-items:center;cursor:grab;box-shadow:inset 0 -5px 0 #0003,0 2px 4px #0003;color:#fff;font-size:clamp(18px,5vw,28px);touch-action:none;user-select:none;-webkit-user-select:none;margin:2px;box-sizing:border-box}
+.car:active{cursor:grabbing}.car.focus,.car:focus{outline:4px solid #6366f1;outline-offset:1px;z-index:3}.car.hl{animation:pu .7s 3}
+@keyframes pu{50%{transform:scale(1.08)}}
+.car.out{transition:transform .8s ease-in,opacity .8s}
+.lvs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:6px 0}.lvs button{width:46px;height:46px;border-radius:14px;border:3px solid var(--bd);background:var(--card);color:var(--tx);font:700 17px Fredoka,system-ui;cursor:pointer;position:relative;padding:0}
+.lvs button.on{background:#f59e0b;border-color:#d97706;color:#fff}.lvs button.d:after{content:"★";position:absolute;right:2px;top:-10px;font-size:15px;color:#f59e0b;text-shadow:0 0 2px #fff}
+
+</style></head><body>
+<header><h1>🚗 Ξεμπλόκαρε</h1><p>Μετακίνησε τα οχήματα και άνοιξε δρόμο για να βγει το κόκκινο αυτοκίνητο!</p></header>
+<main>
+<div class="lvs" id="lvs" aria-label="Επίπεδα"></div>
+<div class="row"><div class="pill"><small>Επίπεδο</small><b id="ln">1/10</b></div><div class="pill"><small>Κινήσεις</small><b id="mv">0</b></div><div class="pill"><small>Ελάχιστες</small><b id="mn">–</b></div><div class="pill"><small>Ρεκόρ</small><b id="bs">–</b></div></div>
+<div id="msg">Βγάλε το κόκκινο αυτοκίνητο από την έξοδο!</div>
+<div id="wrap"><div id="bd"></div><div id="ex" aria-hidden="true">➜</div></div>
+<div class="row"><button class="btn g" id="un" disabled>↶ Αναίρεση</button><button class="btn g" id="rs">🔄 Ξανά</button><button class="btn g" id="hn">💡 Βοήθεια</button><button class="btn" id="nx" hidden>Επόμενο ➜</button></div>
+<p class="tip">Σύρε τα οχήματα προς τα εμπρός ή πίσω (τα οριζόντια δεξιά-αριστερά, τα κάθετα πάνω-κάτω). Ή πάτα ένα όχημα και χρησιμοποίησε τα βελάκια. Άνοιξε δρόμο για το κόκκινο!</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let AC;function beep(f,d=.12,t='sine',v=.08){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=t;o.frequency.value=f;g.gain.value=v;o.connect(g);g.connect(AC.destination);o.start();g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.stop(AC.currentTime+d)}catch(e){}}
+const fanfare=()=>[523,659,784,1047].forEach((f,k)=>setTimeout(()=>beep(f,.2),k*130));
+const sad=()=>[330,262,196].forEach((f,k)=>setTimeout(()=>beep(f,.22,'triangle'),k*160));
+const LS={get(k,d){try{const v=localStorage.getItem('dk_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('dk_'+k,JSON.stringify(v))}catch(e){}}};
+const fmt=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+function sel(attr,val){document.querySelectorAll('['+attr+']').forEach(b=>b.classList.toggle('on',b.getAttribute(attr)===String(val)))}
+const LEVELS=[{"m": 2, "c": [[2, 1, 2, 0], [3, 3, 2, 0], [1, 3, 3, 0], [2, 5, 2, 1], [1, 0, 3, 0], [4, 1, 2, 1]]}, {"m": 6, "c": [[2, 0, 2, 0], [1, 4, 2, 1], [4, 5, 2, 1], [4, 1, 2, 0], [2, 3, 3, 1], [0, 4, 2, 0], [2, 5, 2, 1], [5, 2, 2, 0], [3, 0, 2, 0]]}, {"m": 6, "c": [[2, 0, 2, 0], [1, 4, 2, 1], [4, 5, 2, 1], [4, 1, 2, 0], [2, 3, 3, 1], [0, 4, 2, 0], [2, 5, 2, 1], [5, 2, 2, 0], [3, 0, 2, 0]]}, {"m": 9, "c": [[2, 2, 2, 0], [0, 4, 3, 1], [4, 4, 2, 0], [0, 2, 2, 0], [4, 0, 2, 1], [1, 1, 2, 0], [5, 2, 3, 0], [3, 4, 2, 0], [1, 0, 2, 1], [4, 1, 2, 1], [4, 2, 2, 0]]}, {"m": 11, "c": [[2, 0, 2, 0], [2, 4, 2, 1], [0, 0, 2, 1], [3, 5, 2, 1], [5, 1, 3, 0], [0, 5, 2, 1], [0, 1, 3, 0], [3, 2, 2, 1], [1, 3, 3, 1], [3, 0, 2, 1], [1, 2, 2, 1]]}, {"m": 12, "c": [[2, 0, 2, 0], [3, 0, 2, 1], [1, 4, 3, 1], [5, 1, 2, 0], [1, 3, 2, 1], [0, 2, 3, 1], [4, 2, 2, 0], [0, 5, 2, 1]]}, {"m": 15, "c": [[2, 1, 2, 0], [4, 4, 2, 0], [2, 0, 3, 1], [0, 5, 2, 1], [0, 4, 3, 1], [4, 2, 2, 1], [0, 1, 2, 0], [5, 3, 2, 0], [3, 1, 2, 1], [3, 2, 2, 0], [5, 0, 2, 0]]}, {"m": 18, "c": [[2, 0, 2, 0], [2, 3, 2, 1], [0, 0, 3, 0], [4, 4, 2, 1], [0, 3, 2, 1], [3, 0, 3, 1], [2, 5, 2, 1], [3, 1, 2, 0], [5, 1, 3, 0], [1, 2, 2, 1]]}, {"m": 18, "c": [[2, 0, 2, 0], [2, 3, 2, 1], [0, 0, 3, 0], [4, 4, 2, 1], [0, 3, 2, 1], [3, 0, 3, 1], [2, 5, 2, 1], [3, 1, 2, 0], [5, 1, 3, 0], [1, 2, 2, 1]]}, {"m": 20, "c": [[2, 2, 2, 0], [0, 1, 3, 1], [3, 0, 2, 0], [4, 4, 2, 0], [3, 3, 2, 1], [5, 0, 2, 0], [0, 5, 3, 1], [5, 2, 2, 0], [2, 4, 2, 1], [0, 2, 3, 0], [1, 2, 2, 0]]}].map(x=>x);
+const COL=['#ef4444','#3b82f6','#22c55e','#f59e0b','#a855f7','#06b6d4','#ec4899','#84cc16','#f97316','#64748b','#14b8a6','#8b5cf6'];
+let lastK=null,L=0,cars,pos0,hist,moves,over=false,selc=-1;const bd=$('bd');let cs=0;
+function occ(p){const g=Array.from({length:6},()=>Array(6).fill(-1));cars.forEach((c,i)=>{for(let k=0;k<c.l;k++){const r=c.o?p[i]+k:c.r,cc=c.o?c.c:p[i]+k;g[r][cc]=i}});return g}
+function build(){const d=LEVELS[L];cars=d.c.map(([r,c,l,o])=>({r,c,l,o}));pos0=cars.map(c=>c.o?c.r:c.c);hist=[];moves=0;over=false;selc=-1;
+ $('mv').textContent=0;$('mn').textContent=d.m;$('ln').textContent=(L+1)+'/'+LEVELS.length;const b=LS.get('rush'+L,0);$('bs').textContent=b||'–';$('un').disabled=true;$('nx').hidden=true;$('msg').textContent=L===0?'Βγάλε το κόκκινο αυτοκίνητο από την έξοδο!':'Άνοιξε δρόμο για το κόκκινο!';
+ bd.innerHTML='';cs=bd.clientWidth/6;cars.forEach((c,i)=>{const e=document.createElement('div');e.className='car';e.tabIndex=0;e.dataset.i=i;e.style.background=i===0?COL[0]:COL[1+(i-1)%11];e.setAttribute('aria-label',i===0?'Κόκκινο αυτοκίνητο':'Όχημα '+i);e.textContent=i===0?'🚗':'';
+  e.style.boxSizing='border-box';e.style.left='0';e.style.top='0';e.style.width='calc('+(c.o?1:c.l)*100/6+'% - 4px)';e.style.height='calc('+(c.o?c.l:1)*100/6+'% - 4px)';bd.appendChild(e);bind(e,i)});render();lvBtns()}
+function render(){cars.forEach((c,i)=>{const e=bd.children[i];e.style.transform='translate('+(c.o?c.c:pos0[i])*cs+'px,'+(c.o?pos0[i]:c.r)*cs+'px)'})}
+function lvBtns(){const w=$('lvs');w.innerHTML='';LEVELS.forEach((_,i)=>{const b=document.createElement('button');b.textContent=i+1;b.className=(i===L?'on ':'')+(LS.get('rush'+i,0)?'d':'');b.onclick=()=>{L=i;LS.set('rushL',i);build()};w.appendChild(b)})}
+function range(i){const g=occ(pos0),c=cars[i];let lo=pos0[i],hi=pos0[i];const at=k=>c.o?g[k][c.c]:g[c.r][k];while(lo>0&&at(lo-1)===-1)lo--;while(hi+c.l<6&&at(hi+c.l)===-1)hi++;return[lo,hi]}
+function bind(e,i){let st=null;
+ e.onpointerdown=ev=>{if(over)return;ev.preventDefault();e.setPointerCapture(ev.pointerId);const c=cars[i];st={x:ev.clientX,y:ev.clientY,p:pos0[i],r:range(i)};selc=i;e.style.zIndex=4;e.style.transition='none'};
+ e.onpointermove=ev=>{if(!st)return;const c=cars[i],d=((c.o?ev.clientY-st.y:ev.clientX-st.x)/cs);let p=Math.max(st.r[0],Math.min(st.r[1],st.p+d));pos0[i]=p;render()};
+ const end=ev=>{if(!st)return;const p=Math.round(pos0[i]),from=st.p;st=null;e.style.zIndex='';pos0[i]=p;e.style.transition='transform .12s';render();lastK=null;if(p!==from){hist.push([i,from]);moves++;$('mv').textContent=moves;$('un').disabled=false;beep(340+i*20,.05);check()}};
+ e.onpointerup=end;e.onpointercancel=end;
+ e.onkeydown=ev=>{if(over)return;const c=cars[i],m={ArrowLeft:[0,-1],ArrowRight:[0,1],ArrowUp:[1,-1],ArrowDown:[1,1]}[ev.key];if(!m||(c.o?1:0)!==m[0])return;ev.preventDefault();const r=range(i),np=pos0[i]+m[1];if(np<r[0]||np>r[1]){beep(160,.05,'square',.05);return}const same=hist.length&&hist[hist.length-1][0]===i&&lastK===i+':'+m[1];if(!same){hist.push([i,pos0[i]]);moves++;$('mv').textContent=moves;$('un').disabled=false}lastK=i+':'+m[1];pos0[i]=np;e.style.transition='transform .12s';render();beep(340+i*20,.05);check()}}
+function check(){if(pos0[0]+2>=6){win()}}
+function win(){over=true;const e=bd.children[0];e.classList.add('out');e.style.transform='translate('+(6*cs+20)+'px,'+2*cs+'px)';e.style.opacity=0;const mn=LEVELS[L].m,b=LS.get('rush'+L,0);let t='🎉 Μπράβο! Ξεμπλόκαρες το αυτοκίνητο σε '+moves+' κινήσεις'+(moves<=mn?' – τέλεια! ⭐':'.');if(!b||moves<b){LS.set('rush'+L,moves);$('bs').textContent=moves;t+=' 🏆'}$('msg').textContent=t;fanfare();lvBtns();if(L<LEVELS.length-1)$('nx').hidden=false}
+function undo(){if(over||!hist.length)return;const[i,p]=hist.pop();lastK=null;pos0[i]=p;moves--;$('mv').textContent=moves;$('un').disabled=!hist.length;bd.children[i].style.transition='transform .15s';render()}
+function hint(){if(over)return;const start=pos0.map(Math.round),key=a=>a.join(','),seen=new Map([[key(start),null]]),q=[start];let found=null;
+ while(q.length){const s=q.shift();if(s[0]+2>=6){found=s;break}const g=occ(s);for(let i=0;i<cars.length;i++){const c=cars[i],at=k=>c.o?g[k][c.c]:g[c.r][k];let lo=s[i],hi=s[i];while(lo>0&&at(lo-1)===-1)lo--;while(hi+c.l<6&&at(hi+c.l)===-1)hi++;for(let p=lo;p<=hi;p++){if(p===s[i])continue;const n=s.slice();n[i]=p;const k=key(n);if(!seen.has(k)){seen.set(k,[s,i]);q.push(n)}}}}
+ if(!found)return;let cur=found,mv=null;while(seen.get(key(cur))){const[pr,i]=seen.get(key(cur));mv=[i,pr];cur=pr}
+ if(mv){const e=bd.children[mv[0]];e.classList.remove('hl');void e.offsetWidth;e.classList.add('hl');$('msg').textContent='💡 Δοκίμασε να μετακινήσεις αυτό το όχημα!'}}
+$('un').onclick=undo;$('rs').onclick=build;$('hn').onclick=hint;$('nx').onclick=()=>{L++;LS.set('rushL',L);build()};
+addEventListener('resize',()=>{cs=bd.clientWidth/6;render()});
+L=Math.min(LS.get('rushL',0),LEVELS.length-1);build();
+
+</script></body></html>

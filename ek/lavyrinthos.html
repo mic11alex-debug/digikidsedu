@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Λαβύρινθος</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f0f9ff;--card:#fff;--tx:#1e293b;--mu:#64748b;--bd:#e2e8f0;--soft:#f1f5f9;--g1:#16a34a;--g2:#0ea5e9}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b1b2e;--card:#16253d;--tx:#f1f5f9;--mu:#94a3b8;--bd:#2c4466;--soft:#1e3350}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:Fredoka,system-ui,sans-serif;background:var(--bg);color:var(--tx);font-size:19px;min-height:100vh}
+header{background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;padding:14px 16px;text-align:center}
+header h1{margin:0;font-size:clamp(26px,5vw,36px)}header p{margin:2px 0 0;opacity:.95;font-size:15px}
+main{max-width:640px;margin:0 auto;padding:14px 14px 30px}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:8px 0;align-items:center}
+.row .lab{width:100%;text-align:center;color:var(--mu);font-size:15px;font-weight:600;margin-bottom:-2px}
+.ch{border:3px solid var(--bd);background:var(--card);color:var(--tx);font:700 16px Fredoka,system-ui;border-radius:99px;padding:8px 16px;cursor:pointer}
+.ch.on{background:#f59e0b;border-color:#d97706;color:#fff}
+.btn{border:0;background:#10b981;color:#fff;font:700 19px Fredoka,system-ui;border-radius:99px;padding:11px 24px;cursor:pointer;box-shadow:0 4px 0 #059669}
+.btn.g{background:#64748b;box-shadow:0 4px 0 #475569}.btn:active{transform:translateY(3px);box-shadow:none}.btn:disabled{opacity:.45;cursor:default}
+.pill{background:var(--card);border:3px solid var(--bd);border-radius:18px;text-align:center;padding:6px 14px;min-width:90px}
+.pill b{display:block;font-size:26px;line-height:1.1}.pill small{color:var(--mu);font-size:14px;font-weight:600}
+#msg{text-align:center;font-weight:700;font-size:21px;min-height:34px;margin:8px 0}
+.tip{text-align:center;color:var(--mu);font-size:15px;margin:10px 0 0}
+
+#cv{display:block;width:min(100%,460px);aspect-ratio:1;margin:8px auto;border-radius:16px;background:var(--card);border:3px solid var(--bd);touch-action:none}
+.dp{display:grid;grid-template-columns:repeat(3,64px);gap:6px;justify-content:center;margin:8px auto}.dp button{height:56px;border:3px solid var(--bd);border-radius:16px;background:var(--card);color:var(--tx);font-size:24px;cursor:pointer;padding:0}.dp button:active{background:var(--soft)}
+@media(min-width:700px){.dp{display:none}}
+
+</style></head><body>
+<header><h1>🧀 Λαβύρινθος</h1><p>Οδήγησε το ποντικάκι μέσα από τον λαβύρινθο μέχρι το τυρί!</p></header>
+<main>
+<div class="row"><div class="lab">Μέγεθος</div><button class="ch" data-s="8">😊 8×8</button><button class="ch on" data-s="12">🙂 12×12</button><button class="ch" data-s="16">😎 16×16</button><button class="ch" data-s="22">🤯 22×22</button></div>
+<div class="row"><div class="pill"><small>Χρόνος</small><b id="tm">0:00</b></div><div class="pill"><small>Βήματα</small><b id="st">0</b></div><div class="pill"><small>Βοήθειες</small><b id="hp">0</b></div><div class="pill"><small>Ρεκόρ</small><b id="bs">–</b></div></div>
+<div id="msg">Βοήθησε το ποντικάκι να φτάσει στο τυρί!</div><canvas id="cv" tabindex="0" aria-label="Λαβύρινθος"></canvas>
+<div class="dp"><span></span><button data-d="0" aria-label="Πάνω">▲</button><span></span><button data-d="3" aria-label="Αριστερά">◀</button><button data-d="2" aria-label="Κάτω">▼</button><button data-d="1" aria-label="Δεξιά">▶</button></div>
+<div class="row"><button class="btn g" id="hint">💡 Βοήθεια</button><button class="btn g" id="rs">↩ Ξανά</button><button class="btn" id="nw">🎲 Νέος</button></div>
+<p class="tip">Βελάκια ή WASD στο πληκτρολόγιο, σύρε το δάχτυλο πάνω στον λαβύρινθο ή πάτα τα βελάκια. Η βοήθεια δείχνει τον δρόμο για λίγο.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let AC;function beep(f,d=.12,t='sine',v=.08){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=t;o.frequency.value=f;g.gain.value=v;o.connect(g);g.connect(AC.destination);o.start();g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.stop(AC.currentTime+d)}catch(e){}}
+const fanfare=()=>[523,659,784,1047].forEach((f,k)=>setTimeout(()=>beep(f,.2),k*130));
+const sad=()=>[330,262,196].forEach((f,k)=>setTimeout(()=>beep(f,.22,'triangle'),k*160));
+const LS={get(k,d){try{const v=localStorage.getItem('dk_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('dk_'+k,JSON.stringify(v))}catch(e){}}};
+const fmt=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+function sel(attr,val){document.querySelectorAll('['+attr+']').forEach(b=>b.classList.toggle('on',b.getAttribute(attr)===String(val)))}
+
+const cv=$('cv'),cx=cv.getContext('2d');let N=12,W,Mz,px,py,steps,helps,t0,tI,over,seen,hintT=0,path=[];const DX=[0,1,0,-1],DY=[-1,0,1,0];// 0 πάνω,1 δεξιά,2 κάτω,3 αριστερά
+function gen(){W=Array.from({length:N*N},()=>0);const vis=new Uint8Array(N*N),st=[0];vis[0]=1;while(st.length){const c=st[st.length-1],x=c%N,y=c/N|0,o=[];for(let d=0;d<4;d++){const nx=x+DX[d],ny=y+DY[d];if(nx>=0&&ny>=0&&nx<N&&ny<N&&!vis[ny*N+nx])o.push(d)}
+  if(!o.length){st.pop();continue}const d=o[Math.random()*o.length|0],n=(y+DY[d])*N+x+DX[d];W[c]|=1<<d;W[n]|=1<<((d+2)%4);vis[n]=1;st.push(n)}}
+function newG(keep){clearInterval(tI);if(!keep)gen();px=0;py=0;steps=0;helps=0;t0=0;over=false;seen=new Set([0]);path=[];hintT=0;$('tm').textContent='0:00';$('st').textContent=0;$('hp').textContent=0;$('msg').textContent='Βοήθησε το ποντικάκι να φτάσει στο τυρί!';const b=LS.get('maze'+N,0);$('bs').textContent=b?fmt(b):'–';size();draw()}
+function size(){const w=Math.min(cv.parentElement.clientWidth-28,460)||320,r=devicePixelRatio||1;cv.width=cv.height=Math.round(w*r);cv.style.width=cv.style.height=w+'px'}
+function draw(){const S=cv.width,c=S/N;cx.clearRect(0,0,S,S);cx.fillStyle=getComputedStyle(document.body).getPropertyValue('--card');cx.fillRect(0,0,S,S);
+ cx.fillStyle='rgba(250,204,21,.28)';seen.forEach(i=>cx.fillRect((i%N)*c,(i/N|0)*c,c,c));
+ if(path.length&&Date.now()<hintT){cx.strokeStyle='#10b981';cx.lineWidth=c*.22;cx.lineCap=cx.lineJoin='round';cx.beginPath();path.forEach((i,k)=>{const x=(i%N+.5)*c,y=((i/N|0)+.5)*c;k?cx.lineTo(x,y):cx.moveTo(x,y)});cx.stroke()}
+ cx.strokeStyle=getComputedStyle(document.body).color;cx.lineWidth=Math.max(2,c*.1);cx.lineCap='round';cx.beginPath();
+ for(let i=0;i<N*N;i++){const x=(i%N)*c,y=(i/N|0)*c,w=W[i];if(!(w&1)){cx.moveTo(x,y);cx.lineTo(x+c,y)}if(!(w&2)){cx.moveTo(x+c,y);cx.lineTo(x+c,y+c)}if(!(w&4)){cx.moveTo(x,y+c);cx.lineTo(x+c,y+c)}if(!(w&8)){cx.moveTo(x,y);cx.lineTo(x,y+c)}}cx.stroke();
+ cx.fillStyle='#000';cx.font=(c*.72)+'px system-ui,"Apple Color Emoji","Segoe UI Emoji",sans-serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillText('🧀',(N-.5)*c,(N-.5)*c+c*.04);cx.fillText('🐭',(px+.5)*c,(py+.5)*c+c*.04)}
+function go(d){if(over)return;const i=py*N+px;if(!(W[i]&(1<<d))){beep(160,.05,'square',.05);return}if(!t0){t0=Date.now();tI=setInterval(()=>$('tm').textContent=fmt((Date.now()-t0)/1000),250)}
+ px+=DX[d];py+=DY[d];steps++;seen.add(py*N+px);$('st').textContent=steps;beep(420+((px+py)%6)*30,.04);draw();if(px===N-1&&py===N-1)win()}
+function win(){over=true;clearInterval(tI);const s=Math.round((Date.now()-t0)/1000)||1,b=LS.get('maze'+N,0);let t='🎉 Μπράβο! Βρήκες το τυρί σε '+fmt(s)+'!';if(helps===0&&(!b||s<b)){LS.set('maze'+N,s);$('bs').textContent=fmt(s);t+=' Νέο ρεκόρ! 🏆'}else if(helps)t+=' (Με βοήθεια δεν μετράει ρεκόρ.)';$('msg').textContent=t;fanfare()}
+function hint(){if(over)return;const p=py*N+px,prev=new Int16Array(N*N).fill(-1),q=[p];prev[p]=p;while(q.length){const c=q.shift();if(c===N*N-1)break;for(let d=0;d<4;d++){if(!(W[c]&(1<<d)))continue;const n=((c/N|0)+DY[d])*N+c%N+DX[d];if(prev[n]<0){prev[n]=c;q.push(n)}}}
+ path=[];let c=N*N-1;while(c!==p){path.push(c);c=prev[c]}path.push(p);path.reverse();helps++;$('hp').textContent=helps;hintT=Date.now()+2500;draw();setTimeout(draw,2600)}
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{N=+b.dataset.s;LS.set('mazeN',N);sel('data-s',N);newG()});$('nw').onclick=()=>newG();$('rs').onclick=()=>newG(true);$('hint').onclick=hint;
+document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>go(+b.dataset.d));
+addEventListener('keydown',e=>{const k={ArrowUp:0,ArrowRight:1,ArrowDown:2,ArrowLeft:3,w:0,d:1,s:2,a:3,W:0,D:1,S:2,A:3}[e.key];if(k!==undefined){e.preventDefault();go(k)}else if(e.key==='h'||e.key==='H')hint()});
+let sx,sy,sc=0;cv.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY;cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(sx==null)return;const dx=e.clientX-sx,dy=e.clientY-sy,th=cv.clientWidth/N*.7;if(Math.max(Math.abs(dx),Math.abs(dy))>th){go(Math.abs(dx)>Math.abs(dy)?(dx>0?1:3):(dy>0?2:0));sx=e.clientX;sy=e.clientY}});
+cv.addEventListener('pointerup',()=>{sx=null});addEventListener('resize',()=>{size();draw()});
+N=LS.get('mazeN',12);sel('data-s',N);newG();
+
+</script></body></html>
