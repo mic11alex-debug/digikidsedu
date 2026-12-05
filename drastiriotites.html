@@ -36,6 +36,11 @@ p{margin:8px 0;overflow-wrap:anywhere}mark{background:var(--sun);color:inherit;p
 .gz{position:absolute;width:33.33%;height:50%;cursor:pointer;z-index:2}.gz:hover{background:rgba(255,210,63,.35)}.gz:nth-child(1){left:0;top:0}.gz:nth-child(2){left:33.33%;top:0}.gz:nth-child(3){left:66.66%;top:0}.gz:nth-child(4){left:0;top:50%}.gz:nth-child(5){left:33.33%;top:50%}.gz:nth-child(6){left:66.66%;top:50%}
 .gk,.gb{position:absolute;transform:translate(-50%,-50%);font-size:clamp(34px,9vw,56px);line-height:1;pointer-events:none;z-index:3}.gb{font-size:clamp(28px,7vw,44px)}
 @media(max-width:700px){.mil{grid-template-columns:1fr}.ladder{font-size:12px;columns:2;column-gap:10px}.mans{grid-template-columns:1fr}}
+.gm .gtop,.gtop{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-weight:800;margin-bottom:8px}.clues2{display:flex;flex-direction:column;gap:6px;margin:8px 0}.cl2{background:var(--sun);border:3px solid var(--line);border-radius:12px;padding:8px 12px;font-weight:700}.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:520px;margin:8px auto}.mc{font:inherit;aspect-ratio:1;border:3px solid var(--line);border-radius:14px;background:var(--g);color:#fff;font-weight:800;cursor:pointer;padding:2px;display:grid;place-items:center;font-size:clamp(12px,3vw,16px);line-height:1.15;overflow-wrap:anywhere}.mc .b{display:none}.mc .big{font-size:clamp(26px,7vw,40px)}.mc.open,.mc.ok{background:#fff;color:var(--tx)}.mc.open .f,.mc.ok .f{display:none}.mc.open .b,.mc.ok .b{display:block}.mc.ok{background:#b8f0a0}
+.tbar{height:12px;background:#e3efd4;border:3px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:10px}.tbar i{display:block;height:100%;width:100%;background:var(--g);transition:width .1s linear}.tfb{display:flex;gap:10px;margin:12px 0}.tfb .btn{flex:1;font-size:19px;padding:10px}
+.phimg{display:block;width:100%;max-width:520px;max-height:340px;object-fit:cover;margin:6px auto;border:4px solid var(--line);border-radius:16px;background:#f4fbe8}
+@media(max-width:700px){.opts{grid-template-columns:1fr}}
 [hidden]{display:none!important}.act{background:#fff;border:4px solid var(--line);border-radius:20px;margin:14px 0;box-shadow:0 6px 0 var(--line);overflow:hidden}
 .act>summary{cursor:pointer;font-weight:800;font-size:clamp(18px,3.4vw,22px);padding:12px 16px;list-style:none;display:flex;gap:12px;align-items:center;background:var(--g2)}.act>summary::-webkit-details-marker{display:none}
 .act[open]>summary{background:var(--g);color:#fff}.n{flex:none;display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--sun);color:var(--tx);border:3px solid var(--line);font-size:17px}
@@ -94,18 +99,39 @@ table.cw{border-collapse:collapse;margin:8px auto}table.cw td{position:relative;
 <div class="goal" id="goal"><div class="gz" data-z="0"></div><div class="gz" data-z="1"></div><div class="gz" data-z="2"></div><div class="gz" data-z="3"></div><div class="gz" data-z="4"></div><div class="gz" data-z="5"></div><div id="keeper" class="gk">🧤</div><div id="pball" class="gb">⚽</div></div>
 <p id="pmsg" class="msg"></p><button class="btn g" id="prest" type="button" hidden>🔁 Παίξε ξανά</button></div></div></details>
 
-<details class="act" id="a6"><summary><span class="n">4</span>Ξένοι ποδοσφαιρικοί όροι</summary><div class="bd">
+<details class="act" id="aWho"><summary><span class="n">4</span>Ποιος είμαι;</summary><div class="bd">
+<p>Διάβασε τις ενδείξεις και μάντεψε ποιος είμαι. Όσο πιο λίγες ενδείξεις χρειαστείς, τόσο περισσότερους πόντους παίρνεις!</p>
+<div class="gm"><div class="gtop"><span id="whoN"></span><span id="whoS"></span></div><div id="whoC" class="clues2"></div><div id="whoO" class="opts"></div><button class="btn" id="whoMore" type="button">💡 Άλλη ένδειξη</button> <button class="btn g" id="whoNext" type="button" hidden>Επόμενο →</button><p id="whoM" class="msg"></p></div></div></details>
+
+<details class="act" id="aMem"><summary><span class="n">5</span>Παιχνίδι μνήμης</summary><div class="bd">
+<p>Βρες τα ζευγάρια: κάθε εικονίδιο ταιριάζει με τη λέξη του.</p>
+<div class="gtop"><span id="memS"></span><button class="btn" id="memR" type="button">🔄 Από την αρχή</button></div><div id="memG" class="mem"></div><p id="memM" class="msg"></p></div></details>
+
+<details class="act" id="aTF"><summary><span class="n">6</span>Σωστό ή Λάθος;</summary><div class="bd">
+<p>Έχεις 10 δευτερόλεπτα για κάθε πρόταση. Είναι σωστή ή λάθος;</p>
+<div class="gm"><div class="gtop"><span id="tfN"></span><span id="tfS"></span></div><div class="tbar"><i id="tfB"></i></div><div id="tfQ" class="mq"></div>
+<div class="tfb"><button class="btn g" id="tfT" type="button">✅ Σωστό</button><button class="btn" id="tfF" type="button" style="background:#ff6b6b;color:#fff">❌ Λάθος</button></div><p id="tfM" class="msg"></p><button class="btn g" id="tfR" type="button" hidden>🔁 Παίξε ξανά</button></div></div></details>
+
+<details class="act" id="aHang"><summary><span class="n">7</span>Κρεμάλα του γηπέδου</summary><div class="bd">
+<p>Βρες τη λέξη πριν χαθούν όλες οι μπάλες!</p>
+<div class="gtop"><span id="hClue"></span><span id="hLives"></span></div><div id="hWord" class="puz"></div><div id="hKeys" class="keys"></div><p id="hM" class="msg"></p><button class="btn" id="hNew" type="button">🔄 Νέα λέξη</button></div></details>
+
+<details class="act" id="aPhoto"><summary><span class="n">8</span>Πού βρίσκομαι στο γήπεδο;</summary><div class="bd">
+<p>Δες τη φωτογραφία και βρες σε ποιον χώρο του γηπέδου είμαστε.</p>
+<div class="gm"><div class="gtop"><span id="phN"></span><span id="phS"></span></div><img id="phI" class="phimg" alt="Φωτογραφία από το γήπεδο"><div id="phO" class="opts"></div><p id="phM" class="msg"></p><button class="btn g" id="phNext" type="button" hidden>Επόμενη →</button></div></div></details>
+
+<details class="act" id="a6"><summary><span class="n">9</span>Ξένοι ποδοσφαιρικοί όροι</summary><div class="bd">
 <p>Πάτησε έναν ξένο όρο και μετά τη σημασία του για να τα αντιστοιχίσεις.</p>
 <div class="match"><div id="mL"></div><div id="mR"></div></div><p id="mm" class="msg"></p></div></details>
 
-<details class="act" id="a7"><summary><span class="n">5</span>Αρκτικόλεξο: το όνομα του γηπέδου</summary><div class="bd">
+<details class="act" id="a7"><summary><span class="n">10</span>Αρκτικόλεξο: το όνομα του γηπέδου</summary><div class="bd">
 <p>Συμπλήρωσε τις λέξεις. Τα πρώτα γράμματα, από πάνω προς τα κάτω, σχηματίζουν το όνομα του γηπέδου!</p>
 <div id="acro"></div><button class="btn g" id="acChk">Έλεγξε</button> <button class="btn" id="acSol">Δείξε τη λύση</button><p id="acm" class="msg"></p></div></details>
 
-<details class="act" id="a8"><summary><span class="n">6</span>Βάλε τα γράμματα στη σωστή σειρά</summary><div class="bd">
+<details class="act" id="a8"><summary><span class="n">11</span>Βάλε τα γράμματα στη σωστή σειρά</summary><div class="bd">
 <p>Τα γράμματα έχουν μπερδευτεί. Ποια λέξη κρύβεται;</p><div id="ana"></div><p id="anm" class="msg"></p></div></details>
 
-<details class="act" id="a9"><summary><span class="n">7</span>Σχεδίασε τη φανέλα της ομάδας σου</summary><div class="bd">
+<details class="act" id="a9"><summary><span class="n">12</span>Σχεδίασε τη φανέλα της ομάδας σου</summary><div class="bd">
 <p>Διάλεξε για κάθε κομμάτι σχέδιο και μέχρι 4 χρώματα.</p>
 <div class="shirt"><svg id="svg" viewBox="0 0 300 420" role="img" aria-label="Φανέλα, σορτσάκι και κάλτσες"><defs><clipPath id="c0"><path d="M95 20 L60 40 L20 100 L55 125 L75 100 L75 230 L225 230 L225 100 L245 125 L280 100 L240 40 L205 20 Q150 55 95 20 Z"/></clipPath><clipPath id="c1"><path d="M75 240 L225 240 L235 320 L160 320 L150 280 L140 320 L65 320 Z"/></clipPath><clipPath id="c2"><rect x="80" y="328" width="56" height="78" rx="12"/><rect x="164" y="328" width="56" height="78" rx="12"/></clipPath></defs>
 <path id="b0" d="M95 20 L60 40 L20 100 L55 125 L75 100 L75 230 L225 230 L225 100 L245 125 L280 100 L240 40 L205 20 Q150 55 95 20 Z" fill="#3f9b3a"/><g clip-path="url(#c0)" id="p0"></g><path d="M95 20 L60 40 L20 100 L55 125 L75 100 L75 230 L225 230 L225 100 L245 125 L280 100 L240 40 L205 20 Q150 55 95 20 Z" fill="none" stroke="#1b3a17" stroke-width="5" stroke-linejoin="round"/>
@@ -116,7 +142,7 @@ table.cw{border-collapse:collapse;margin:8px auto}table.cw td{position:relative;
 <div class="ctl2"><div class="gar" data-g="0"><b>👕 Φανέλα</b><select class="pt" aria-label="Σχέδιο"><option value="plain">Μονόχρωμο</option><option value="vs">Κάθετες ρίγες</option><option value="hs">Οριζόντιες ρίγες</option><option value="blk" selected>Κομμάτια</option></select><select class="cnt" aria-label="Πόσα χρώματα"><option value="1">1 χρ.</option><option value="2" selected>2 χρ.</option><option value="3">3 χρ.</option><option value="4">4 χρ.</option></select><span class="cc"><input type="color" value="#3f9b3a" aria-label="Χρώμα 1"><input type="color" value="#ffd23f" aria-label="Χρώμα 2"><input type="color" value="#ffffff" aria-label="Χρώμα 3"><input type="color" value="#111111" aria-label="Χρώμα 4"></span></div><div class="gar" data-g="1"><b>🩳 Σορτσάκι</b><select class="pt" aria-label="Σχέδιο"><option value="plain" selected>Μονόχρωμο</option><option value="vs">Κάθετες ρίγες</option><option value="hs">Οριζόντιες ρίγες</option><option value="blk">Κομμάτια</option></select><select class="cnt" aria-label="Πόσα χρώματα"><option value="1" selected>1 χρ.</option><option value="2">2 χρ.</option><option value="3">3 χρ.</option><option value="4">4 χρ.</option></select><span class="cc"><input type="color" value="#111111" aria-label="Χρώμα 1"><input type="color" value="#ffffff" aria-label="Χρώμα 2"><input type="color" value="#3f9b3a" aria-label="Χρώμα 3"><input type="color" value="#ffd23f" aria-label="Χρώμα 4"></span></div><div class="gar" data-g="2"><b>🧦 Κάλτσες</b><select class="pt" aria-label="Σχέδιο"><option value="plain" selected>Μονόχρωμο</option><option value="vs">Κάθετες ρίγες</option><option value="hs">Οριζόντιες ρίγες</option><option value="blk">Κομμάτια</option></select><select class="cnt" aria-label="Πόσα χρώματα"><option value="1" selected>1 χρ.</option><option value="2">2 χρ.</option><option value="3">3 χρ.</option><option value="4">4 χρ.</option></select><span class="cc"><input type="color" value="#ffd23f" aria-label="Χρώμα 1"><input type="color" value="#3f9b3a" aria-label="Χρώμα 2"><input type="color" value="#ffffff" aria-label="Χρώμα 3"><input type="color" value="#111111" aria-label="Χρώμα 4"></span></div>
 <div class="gar2"><label>Αριθμός <input id="num" maxlength="2" value="10" style="width:70px"></label><label>Όνομα <input id="pn" maxlength="12" placeholder="π.χ. ΚΙΜΩΝ"></label></div></div></div></div></details>
 
-<details class="act" id="a10"><summary><span class="n">8</span>Φτιάξε το πρωτοσέλιδο της εφημερίδας</summary><div class="bd">
+<details class="act" id="a10"><summary><span class="n">13</span>Φτιάξε το πρωτοσέλιδο της εφημερίδας</summary><div class="bd">
 <p>Γράψε τον τίτλο και το άρθρο για τον αγώνα που είδες. Πρόσθεσε φωτογραφία ή εικονίδια!</p>
 <input id="nh" maxlength="70" placeholder="Τίτλος…" style="width:100%"><textarea id="nb" rows="4" placeholder="Το άρθρο σου…" style="width:100%;margin-top:8px"></textarea>
 <div class="nctl"><label class="btn g" for="nfile">📷 Βάλε φωτογραφία</label><input type="file" id="nfile" accept="image/*" hidden>
@@ -126,15 +152,15 @@ table.cw{border-collapse:collapse;margin:8px auto}table.cw td{position:relative;
 <div class="paper"><div class="mast">ΑΘΛΗΤΙΚΑ ΝΕΑ</div><div class="sub2">ΕΒΔΟΜΑΔΙΑΙΑ ΑΘΛΗΤΙΚΗ ΕΦΗΜΕΡΙΔΑ</div><div class="hl" id="hl">Ο τίτλος σου εδώ</div><div class="icons" id="icons"></div>
 <figure class="nfig" id="nfig" hidden><img id="nimg" alt=""><figcaption id="ncp"></figcaption></figure><div class="art" id="art">Το άρθρο σου εμφανίζεται εδώ…</div></div></div></details>
 
-<details class="act" id="a11"><summary><span class="n">9</span>Ποιος δουλεύει στην ομάδα; (κρυπτόλεξο)</summary><div class="bd">
+<details class="act" id="a11"><summary><span class="n">14</span>Ποιος δουλεύει στην ομάδα; (κρυπτόλεξο)</summary><div class="bd">
 <p>Βρες 7 επαγγέλματα σχετικά με το ποδόσφαιρο. Πάτησε το πρώτο και μετά το τελευταίο γράμμα της λέξης.</p>
 <div id="wsg"></div><div class="words" id="wsw"></div><p id="wsm" class="msg"></p></div></details>
 
-<details class="act" id="a12"><summary><span class="n">10</span>Σταυρόλεξο του γηπέδου</summary><div class="bd">
+<details class="act" id="a12"><summary><span class="n">15</span>Σταυρόλεξο του γηπέδου</summary><div class="bd">
 <div id="cwg"></div><div class="clues"><div><b>Οριζόντια</b><ol id="ca"></ol></div><div><b>Κάθετα</b><ol id="cd"></ol></div></div>
 <button class="btn g" id="cwChk">Έλεγξε</button> <button class="btn" id="cwSol">Δείξε τη λύση</button><p id="cwm" class="msg"></p></div></details>
 
-<details class="act" id="a13"><summary><span class="n">11</span>Ζωγράφισε το γήπεδο των ονείρων σου</summary><div class="bd">
+<details class="act" id="a13"><summary><span class="n">16</span>Ζωγράφισε το γήπεδο των ονείρων σου</summary><div class="bd">
 <div class="pal" id="pal"></div>
 <canvas id="cv" width="800" height="520" aria-label="Χώρος ζωγραφικής"></canvas>
 <div style="margin-top:8px"><button class="btn" id="cvClr">🧽 Καθάρισε</button> <button class="btn g" id="cvSave">💾 Κατέβασε τη ζωγραφιά</button></div>
@@ -147,7 +173,7 @@ var $=function(i){return document.getElementById(i)};
 function norm(s){return (s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase().replace(/\s/g,'')}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 /* banners + list below */
-(function(){var ic=['💰','🎡','🥅','🔤','🔠','🔀','👕','📰','🔍','✏️','🎨'];var t=document.querySelectorAll('details.act');var h='';t.forEach(function(d,i){h+='<button class="bn" data-id="'+d.id+'"><b>'+ic[i]+'</b><span>'+d.querySelector('summary').textContent.replace(/^\d+/,'')+'</span></button>'});$('idx').innerHTML=h;
+(function(){var ic=['💰','🎡','🥅','🕵️','🧩','✅','🔡','📸','🔤','🔠','🔀','👕','📰','🔍','✏️','🎨'];var t=document.querySelectorAll('details.act');var h='';t.forEach(function(d,i){h+='<button class="bn" data-id="'+d.id+'"><b>'+ic[i]+'</b><span>'+d.querySelector('summary').textContent.replace(/^\d+/,'')+'</span></button>'});$('idx').innerHTML=h;
 function go(id){var d=$(id);if(!d)return;d.open=true;setTimeout(function(){d.scrollIntoView({behavior:'smooth',block:'start'})},30)}
 $('idx').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;history.replaceState(null,'','#'+b.dataset.id);go(b.dataset.id)});
 if(location.hash)go(location.hash.slice(1))})();
@@ -228,6 +254,50 @@ setTimeout(function(){if(n<5){busy=false;reset();$('pmsg').textContent=(mode==='
 if(mode==='shoot'){$('pmsg').textContent='Έβαλες '+goals+' γκολ στα 5! Τώρα γίνεσαι τερματοφύλακας!';setTimeout(function(){var g=goals;begin('keep');window._pg=g},1800)}
 else{var g2=window._pg||0;$('pmsg').textContent='Τέλος! Έβαλες '+g2+'/5 γκολ και έσωσες '+saves+'/5 πέναλτι. '+(g2+saves>=8?'🏆 Θαύμα!':g2+saves>=5?'👏 Πολύ καλά!':'💪 Ξαναδοκίμασε!');$('prest').hidden=false;busy=true}},1100)},650)};
 $('prest').onclick=function(){begin('shoot')};begin('shoot')})();
+function shuf(a){return a.slice().sort(function(){return Math.random()-.5})}
+/* who am I */
+(function(){var R=[['Ο τερματοφύλακας',['Φοράω γάντια','Μένω μέσα στο τέρμα','Μπορώ να πιάνω την μπάλα με τα χέρια μέσα στην περιοχή μου']],['Ο διαιτητής',['Έχω σφυρίχτρα','Δείχνω κίτρινες και κόκκινες κάρτες','Αποφασίζω αν κάτι είναι φάουλ ή πέναλτι']],['Ο προπονητής',['Δεν παίζω μέσα στο γήπεδο','Δίνω οδηγίες από την άκρη','Διαλέγω ποιοι παίκτες θα παίξουν']],['Ο δημοσιογράφος',['Κάθομαι στα δημοσιογραφικά θεωρεία','Κρατάω μικρόφωνο ή σημειωματάριο','Κάνω ερωτήσεις στη συνέντευξη τύπου']],['Ο επόπτης γραμμών',['Τρέχω κατά μήκος της πλαγιογραμμής','Κρατώ μια σημαία','Σηκώνω τη σημαία όταν υπάρχει οφσάιντ']],['Ο Κιμωνούλης',['Έζησα πριν από περίπου 2.500 χρόνια','Ο πατέρας μου ήταν ο Μιλτιάδης','Λένε για μένα «Και Νεκρός Ενίκα»']],['Ο φυσικοθεραπευτής',['Δεν σουτάρω, αλλά βοηθώ τους παίκτες','Μπαίνω στο γήπεδο όταν τραυματίζεται κάποιος','Φροντίζω τους μυς των ποδοσφαιριστών']],['Ο αρχηγός',['Φοράω περιβραχιόνιο','Μιλάω με τον διαιτητή εκ μέρους της ομάδας','Είμαι ο ηγέτης της ομάδας μέσα στο γήπεδο']]];
+var Q,i,c,sc,done;function start(){Q=shuf(R);i=0;sc=0;show()}
+function show(){c=1;done=false;var r=Q[i];var opt=shuf([r[0]].concat(shuf(R.map(function(x){return x[0]}).filter(function(x){return x!==r[0]})).slice(0,3)));r.o=opt;
+$('whoN').textContent='Ερώτηση '+(i+1)+' από '+R.length;$('whoS').textContent='Πόντοι: '+sc;$('whoM').textContent='';$('whoNext').hidden=true;$('whoMore').hidden=false;$('whoMore').disabled=false;draw()}
+function draw(){var r=Q[i];$('whoC').innerHTML=r[1].slice(0,c).map(function(t,k){return '<div class="cl2">'+(k+1)+'. '+esc(t)+'</div>'}).join('');$('whoO').innerHTML=r.o.map(function(t){return '<button class="ma" type="button">'+esc(t)+'</button>'}).join('');if(c>=3)$('whoMore').disabled=true}
+$('whoMore').onclick=function(){if(done||c>=3)return;c++;draw()};
+$('whoO').onclick=function(e){var b=e.target.closest('.ma');if(!b||done)return;done=true;var r=Q[i],ok=b.textContent===r[0];
+$('whoO').querySelectorAll('.ma').forEach(function(x){if(x.textContent===r[0])x.classList.add('right');x.disabled=true});if(!ok)b.classList.add('wrong');
+if(ok){var p=4-c;sc+=p;$('whoM').textContent='✅ Μπράβο! +'+p+' πόντοι'}else $('whoM').textContent='❌ Ήταν «'+r[0]+'».';$('whoS').textContent='Πόντοι: '+sc;$('whoMore').hidden=true;
+if(i<R.length-1)$('whoNext').hidden=false;else{$('whoM').textContent+=' · Τέλος! Σύνολο: '+sc+' από '+(R.length*3)+' πόντους.';$('whoNext').hidden=false;$('whoNext').textContent='🔁 Παίξε ξανά'}};
+$('whoNext').onclick=function(){if(i>=R.length-1){$('whoNext').textContent='Επόμενο →';start();return}i++;show()};start()})();
+/* memory */
+(function(){var P=[['⚽','Μπάλα'],['🧤','Γάντια'],['🥅','Τέρμα'],['🟨','Κίτρινη κάρτα'],['🏆','Κύπελλο'],['👟','Παπούτσια'],['🚩','Κόρνερ'],['📣','Φίλαθλοι']];
+var first,lock,moves,found;function start(){var cards=[];P.forEach(function(p,k){cards.push({k:k,t:p[0],big:1});cards.push({k:k,t:p[1]})});cards=shuf(cards);first=null;lock=false;moves=0;found=0;
+$('memG').innerHTML=cards.map(function(c,j){return '<button class="mc" type="button" data-k="'+c.k+'" data-j="'+j+'"><span class="f">❓</span><span class="b'+(c.big?' big':'')+'">'+esc(c.t)+'</span></button>'}).join('');$('memS').textContent='Κινήσεις: 0 · Ζευγάρια: 0/8';$('memM').textContent=''}
+$('memG').onclick=function(e){var b=e.target.closest('.mc');if(!b||lock||b.classList.contains('open')||b.classList.contains('ok'))return;b.classList.add('open');
+if(!first){first=b;return}moves++;var a=first;first=null;
+if(a.dataset.k===b.dataset.k){a.classList.add('ok');b.classList.add('ok');found++;if(found===8)$('memM').textContent='🏆 Μπράβο! Τα βρήκες όλα σε '+moves+' κινήσεις!'}else{lock=true;setTimeout(function(){a.classList.remove('open');b.classList.remove('open');lock=false},900)}
+$('memS').textContent='Κινήσεις: '+moves+' · Ζευγάρια: '+found+'/8'};
+$('memR').onclick=start;start()})();
+/* true/false */
+(function(){var Q0=[['Σε κάθε ομάδα παίζουν 11 παίκτες μέσα στο γήπεδο.',1],['Ο ποδοσφαιρικός αγώνας διαρκεί 60 λεπτά.',0],['Ο τερματοφύλακας μπορεί να πιάνει την μπάλα με τα χέρια μέσα στην περιοχή του.',1],['Η αρχαία Λάρνακα λεγόταν Κίτιον.',1],['Η ΑΕΚ Αρένα χωράει πάνω από 20.000 θεατές.',0],['Άουτ είναι όταν η μπάλα βγαίνει έξω από τα όρια του αγωνιστικού χώρου.',1],['Η κόκκινη κάρτα σημαίνει αποβολή.',1],['Ο Κιμωνούλης έζησε τον 19ο αιώνα μ.Χ.',0],['Το γκολ μετράει όταν ολόκληρη η μπάλα περάσει τη γραμμή του τέρματος.',1],['Στο ποδόσφαιρο όλοι οι παίκτες επιτρέπεται να πιάνουν την μπάλα με τα χέρια.',0],['Ο πρώτος αγώνας στην ΑΕΚ Αρένα έγινε το 2016.',1],['Ο επόπτης γραμμών λέγεται και «λάινσμαν».',1]];
+var Q,i,sc,tm,t0,open;function start(){Q=shuf(Q0).slice(0,10);i=0;sc=0;$('tfR').hidden=true;show()}
+function show(){open=true;$('tfN').textContent='Πρόταση '+(i+1)+' από 10';$('tfS').textContent='Πόντοι: '+sc;$('tfQ').textContent=Q[i][0];$('tfM').textContent='';t0=Date.now();clearInterval(tm);tm=setInterval(function(){var el=(Date.now()-t0)/1000;$('tfB').style.width=Math.max(0,100-el*10)+'%';if(el>=10){clearInterval(tm);ans(-1)}},100)}
+function ans(v){if(!open)return;open=false;clearInterval(tm);var ok=v===Q[i][1];if(ok)sc++;$('tfS').textContent='Πόντοι: '+sc;$('tfM').textContent=(v<0?'⏰ Τέλος χρόνου! ':ok?'✅ Σωστά! ':'❌ Λάθος! ')+'Η πρόταση ήταν '+(Q[i][1]?'σωστή.':'λάθος.');
+setTimeout(function(){i++;if(i<10)show();else{$('tfQ').textContent='Τέλος! Σωστές απαντήσεις: '+sc+' από 10 '+(sc>=9?'🏆':sc>=6?'👏':'💪');$('tfM').textContent='';$('tfB').style.width='0';$('tfR').hidden=false}},1300)}
+$('tfT').onclick=function(){ans(1)};$('tfF').onclick=function(){ans(0)};$('tfR').onclick=start;start()})();
+/* hangman */
+(function(){var W=[['Ο χώρος που παίζουν','ΓΗΠΕΔΟ'],['Μένει στο τέρμα','ΤΕΡΜΑΤΟΦΥΛΑΚΑΣ'],['Ελέγχει τον αγώνα','ΔΙΑΙΤΗΤΗΣ'],['Εκεί κάθονται οι φίλαθλοι','ΚΕΡΚΙΔΑ'],['Ποινή μέσα στην περιοχή','ΠΕΝΑΛΤΙ'],['Το όνομα του γηπέδου','ΑΡΕΝΑ'],['Ο μικρός ξεναγός','ΚΙΜΩΝΑΣ'],['Αντικανονική θέση','ΟΦΣΑΙΝΤ'],['Δίνει οδηγίες στην ομάδα','ΠΡΟΠΟΝΗΤΗΣ'],['Τη φοράει ο παίκτης','ΦΑΝΕΛΑ'],['Φωνάζουν όταν μπει γκολ','ΠΑΝΗΓΥΡΙΣΜΟΣ'],['Η ομάδα της Λάρνακας','ΑΕΚ']];
+var AL='ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩ'.split(''),w,sh,lv,over;$('hKeys').innerHTML=AL.map(function(l){return '<button type="button" class="wk" data-l="'+l+'">'+l+'</button>'}).join('');
+function rd(){$('hWord').innerHTML='<span class="pw">'+w[1].split('').map(function(c){return '<span class="pt'+(sh[c]?' on':'')+'">'+(sh[c]?c:'')+'</span>'}).join('')+'</span>';$('hLives').textContent='⚽'.repeat(lv)||'💔'}
+function nw(){w=W[Math.floor(Math.random()*W.length)];sh={};lv=6;over=false;$('hClue').textContent='Βοήθεια: '+w[0];$('hM').textContent='';$('hKeys').querySelectorAll('button').forEach(function(b){b.disabled=false});rd()}
+$('hKeys').onclick=function(e){var b=e.target.closest('.wk');if(!b||over||b.disabled)return;b.disabled=true;var l=b.dataset.l;if(w[1].indexOf(l)>=0){sh[l]=1;rd();if(w[1].split('').every(function(c){return sh[c]})){over=true;$('hM').textContent='🏆 Μπράβο! Η λέξη είναι «'+w[1]+'»!'}}else{lv--;rd();if(lv<=0){over=true;w[1].split('').forEach(function(c){sh[c]=1});rd();$('hM').textContent='Έχασες! Η λέξη ήταν «'+w[1]+'».'}}};
+$('hNew').onclick=nw;nw()})();
+/* photo quiz */
+(function(){var P=[['s-eisodos','Κεντρική είσοδος'],['s-apodyt1','Αποδυτήρια'],['s-gipedo1','Αγωνιστικός χώρος'],['s-synent1','Αίθουσα διασκέψεων τύπου'],['s-kerk1','Κερκίδες'],['s-theor1','Δημοσιογραφικά θεωρεία'],['s-ixos1','Boxes και αίθουσα ήχου']];
+var Q,i,sc,done;function start(){Q=shuf(P);i=0;sc=0;show()}
+function show(){done=false;var q=Q[i];$('phN').textContent='Φωτογραφία '+(i+1)+' από '+P.length;$('phS').textContent='Πόντοι: '+sc;$('phI').src='/xenagisi/'+q[0]+'.webp';$('phM').textContent='';$('phNext').hidden=true;$('phNext').textContent='Επόμενη →';
+var o=shuf([q[1]].concat(shuf(P.map(function(p){return p[1]}).filter(function(x){return x!==q[1]})).slice(0,3)));$('phO').innerHTML=o.map(function(t){return '<button class="ma" type="button">'+esc(t)+'</button>'}).join('')}
+$('phO').onclick=function(e){var b=e.target.closest('.ma');if(!b||done)return;done=true;var q=Q[i],ok=b.textContent===q[1];$('phO').querySelectorAll('.ma').forEach(function(x){if(x.textContent===q[1])x.classList.add('right');x.disabled=true});if(!ok)b.classList.add('wrong');if(ok)sc++;$('phS').textContent='Πόντοι: '+sc;
+$('phM').textContent=ok?'✅ Σωστά!':'❌ Ήταν: '+q[1];if(i>=P.length-1){$('phM').textContent+=' · Τέλος! '+sc+' από '+P.length;$('phNext').textContent='🔁 Παίξε ξανά'}$('phNext').hidden=false};
+$('phNext').onclick=function(){if(i>=P.length-1){start();return}i++;show()};start()})();
 /* 6 matching */
 (function(){var P=[['Πέναλτι','Ποινή που επιβάλλεται για παράβαση εντός περιοχής'],['Σουτ','Το κλότσημα της μπάλας προς την αντίπαλη εστία'],['Άουτ','Όταν η μπάλα βγαίνει έξω από τα όρια του αγωνιστικού χώρου'],['Οφσάιντ','Αντικανονική θέση ποδοσφαιριστή που γίνεται από θέση που δεν επιτρέπουν οι κανονισμοί'],['Κόρνερ','Σφάλμα παίκτη που στέλνει την μπάλα πίσω από τη γραμμή του τέρματος της ομάδας του'],['Φάουλ','Ενέργεια που δεν είναι σύμφωνη με τους κανόνες'],['Γκολ','Όταν η μπάλα περάσει τη γραμμή του τέρματος'],['Τάκλιν','Δυνατό μαρκάρισμα αντιπάλου με τα πόδια'],['Λάινσμαν','Ο επόπτης γραμμών'],['Σέντρα','Η κατεύθυνση της μπάλας προς το κέντρο της αντίπαλης άμυνας']];
 var order=P.map(function(_,i){return i}).sort(function(a,b){return ((a*7+3)%10)-((b*7+3)%10)});var cur=null,done=0,hue=[160,30,200,280,60,330,100,10,240,180];
