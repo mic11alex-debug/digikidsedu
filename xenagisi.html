@@ -56,6 +56,20 @@ h2 small{display:block;font-size:15px;font-weight:700;color:var(--g);letter-spac
 .tl li{position:relative;min-width:0;overflow-wrap:anywhere;background:var(--card);border:4px solid var(--line);border-radius:18px;box-shadow:0 5px 0 var(--line);padding:10px 16px;margin:0 0 14px 14px}
 .tl li::before{content:"";position:absolute;left:-39px;top:16px;width:20px;height:20px;border-radius:50%;background:var(--sun);border:4px solid var(--line)}
 .tl b{display:inline-block;background:var(--g);color:#fff;border-radius:999px;padding:0 12px;margin-right:8px}
+.acc{background:var(--card);border:4px solid var(--line);border-radius:20px;box-shadow:0 6px 0 var(--line);margin:0 0 16px;overflow:hidden}
+.acc>summary{list-style:none;cursor:pointer;padding:14px 56px 14px 18px;font-size:clamp(20px,3.4vw,28px);font-weight:900;position:relative;line-height:1.2}
+.acc>summary::-webkit-details-marker{display:none}
+.acc>summary small{display:block;font-size:12px;letter-spacing:.08em;color:var(--g);font-weight:800;margin-bottom:2px}
+.acc>summary::after{content:"+";position:absolute;right:14px;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;background:var(--sun);border:3px solid var(--line);display:grid;place-items:center;font-size:24px;line-height:1}
+.acc[open]>summary::after{content:"–"}
+.acc[open]>summary{border-bottom:4px dashed var(--line)}
+.accb{padding:14px 16px 6px}.accb>p:first-child{margin-top:0}
+.qwrap{position:relative}
+.qs{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 14px;columns:auto;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.qs .tq{flex:0 0 min(86%,440px);scroll-snap-align:start;margin:0}
+.qnav{display:flex;align-items:center;justify-content:center;gap:12px;margin:2px 0 18px}
+.qnav button{font:inherit;font-weight:900;font-size:22px;width:46px;height:46px;border-radius:50%;background:var(--sun);border:4px solid var(--line);box-shadow:0 4px 0 var(--line);cursor:pointer}
+.qnav span{font-weight:800;font-size:14px;color:var(--mu)}
 .tq{cursor:zoom-in}.tq .orig{display:block;margin-top:6px;font-size:13px;font-weight:800;color:#555}.tq:hover,.tq:focus-visible{background:#fffbe6;outline:3px solid var(--sun)}.qs{columns:2 280px;column-gap:14px}.tq{break-inside:avoid;margin:0 0 14px;background:var(--card);border:4px solid var(--line);border-radius:18px;box-shadow:0 5px 0 var(--line);padding:12px 16px;font-size:16px;line-height:1.5}.tq::before{content:"❝";display:block;color:var(--g);font-size:30px;line-height:1}.tq cite{display:block;margin-top:6px;font-size:13px;font-style:normal;font-weight:800;color:var(--g)}.four{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.four .box{margin:0}.four h3{margin:0 0 4px;font-size:20px}
 .btn{font:inherit;font-weight:800;background:var(--sun);color:var(--tx);border:3px solid var(--line);border-radius:14px;padding:7px 16px;cursor:pointer;box-shadow:0 4px 0 var(--line)}
 .btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
@@ -76,7 +90,7 @@ details p{margin:0;padding:0 18px 14px}
 .cta2{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px}.cta2 .btn{text-decoration:none;display:inline-block;font-size:18px;padding:10px 20px}.book{background:#fff7d6}
 .lb{position:fixed;inset:0;background:#000e;display:none;place-items:start center;overflow:auto;z-index:50;padding:12px;cursor:zoom-out}.lb.on{display:grid}.lb img{width:min(100%,820px);height:auto;border:5px solid #fff;border-radius:14px;background:#fff}
 footer{text-align:center;color:var(--mu);font-size:14px;margin-top:40px}
-@media(max-width:800px){.four{grid-template-columns:1fr}.shots img{height:200px}.hero{grid-template-columns:1fr}.hero img{max-width:300px;margin:0 auto}.two,.qq,.three,.mapb{grid-template-columns:1fr}.nums{grid-template-columns:repeat(2,1fr)}.gal{grid-template-columns:repeat(4,1fr);gap:6px}.gal button{border-width:2px;border-radius:10px}.pan{grid-template-columns:1fr}.pan .big{font-size:54px}}
+@media(max-width:800px){.accb{padding:12px 6px 2px}.acc{border-width:3px}.four{grid-template-columns:1fr}.shots img{height:200px}.hero{grid-template-columns:1fr}.hero img{max-width:300px;margin:0 auto}.two,.qq,.three,.mapb{grid-template-columns:1fr}.nums{grid-template-columns:repeat(2,1fr)}.gal{grid-template-columns:repeat(4,1fr);gap:6px}.gal button{border-width:2px;border-radius:10px}.pan{grid-template-columns:1fr}.pan .big{font-size:54px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body><div class="wrap">
 <a class="back" href="/">← DigiKidsEdu</a>
@@ -120,7 +134,7 @@ footer{text-align:center;color:var(--mu);font-size:14px;margin-top:40px}
 <div class="box"><h3>🌍 Εκτός τάξης</h3><p>Η μάθηση δεν ανήκει μόνο στο σχολικό κτίριο. Ευκαιρίες υπάρχουν παντού, ακόμα και σε ένα ποδοσφαιρικό γήπεδο.</p></div>
 </div>
 
-<h2><small>ΠΑΙΔΑΓΩΓΙΚΕΣ ΠΡΟΕΚΤΑΣΕΙΣ</small>Μαθήματα από το γήπεδο</h2>
+<details class="acc"><summary><small>ΠΑΙΔΑΓΩΓΙΚΕΣ ΠΡΟΕΚΤΑΣΕΙΣ</small>Μαθήματα από το γήπεδο</summary><div class="accb">
 <p>Το γήπεδο δεν διδάσκει μόνο ύλη. Μας δείχνει και πώς μπορεί να γίνει η μάθηση, και μάλιστα σε οποιαδήποτε τάξη.</p>
 <div class="four">
 <div class="box"><h3>🎭 Ρόλοι = παιχνίδι</h3><p>Τα παιδιά παίζουν ρόλους από πολύ μικρά: τη δασκάλα, τον ποδοσφαιριστή, τον αστυνομικό. Η υπόδυση ρόλων συνεχίζει αυτή τη φυσική συνθήκη παιχνιδιού και μάθησης και στη σχολική εκπαίδευση.</p></div>
@@ -131,13 +145,15 @@ footer{text-align:center;color:var(--mu);font-size:14px;margin-top:40px}
 <div class="box"><h3>😊 Η απόλαυση είναι λιπαντικό της μάθησης</h3><p>Η απόλαυση συχνά θεωρείται αντίθετη της μάθησης, ενώ είναι το λιπαντικό της. Ένα μάθημα στο γήπεδο έχει όλα τα στοιχεία ενός ιδανικού μαθήματος: ενδιαφέρον, εξερεύνηση, κίνηση, πειραματισμό και απόλαυση.</p></div>
 </div>
 
-<h2><small>ΚΑΝΟΝΕΣ ΠΟΥ ΤΟ ΔΙΕΠΟΥΝ</small>Βασικές αρχές</h2>
+</div></details>
+<details class="acc"><summary><small>ΚΑΝΟΝΕΣ ΠΟΥ ΤΟ ΔΙΕΠΟΥΝ</small>Βασικές αρχές</summary><div class="accb">
 <div class="two">
 <div class="box" style="margin:0"><h3 style="margin:0 0 4px">🚫 Μάθημα, όχι οπαδισμός</h3><p>Δεν επιτρέπεται καμία αναφορά σε ονόματα παικτών ή ομάδων, ούτε οπαδικά συνθήματα. Τα παιδιά φωνάζουν μόνο συνθήματα αθλητοπρέπειας.</p></div>
 <div class="box" style="margin:0"><h3 style="margin:0 0 4px">👧👦 Ισότιμη συμμετοχή</h3><p>Σε όλες τις δραστηριότητες συμμετέχει υποχρεωτικά ένα αγόρι κι ένα κορίτσι, ώστε να ανατραπεί το στερεότυπο ότι το γήπεδο είναι «για αγόρια».</p></div>
 </div>
 
-<h2><small>ΤΟ ΒΙΒΛΙΑΡΑΚΙ ΤΩΝ ΠΑΙΔΙΩΝ</small>Φύλλα εργασίας</h2>
+</div></details>
+<details class="acc"><summary><small>ΤΟ ΒΙΒΛΙΑΡΑΚΙ ΤΩΝ ΠΑΙΔΙΩΝ</small>Φύλλα εργασίας</summary><div class="accb">
 <p>Κάθε παιδί παίρνει ένα βιβλιαράκι με φύλλα εργασίας και γραφική ύλη. Μερικές σελίδες (πάτησε για μεγέθυνση):</p>
 <div class="gal" id="gal">
 <button data-i="0" aria-label="Μεγέθυνση: μέτρηση του γηπέδου"><img loading="lazy" src="/xenagisi/w-metrisi.webp" width="760" height="951" alt="Φύλλο εργασίας: μέτρηση, περίμετρος και εμβαδόν του γηπέδου"></button>
@@ -146,7 +162,8 @@ footer{text-align:center;color:var(--mu);font-size:14px;margin-top:40px}
 <button data-i="3" aria-label="Μεγέθυνση: λέξεις"><img loading="lazy" src="/xenagisi/w-lexes.webp" width="760" height="933" alt="Φύλλο εργασίας: βρες τα επαγγέλματα στο κρυπτόλεξο"></button>
 </div>
 
-<h2><small>ΑΠΟ ΠΟΥ ΞΕΚΙΝΗΣΕ</small>Η ιστορία του προγράμματος</h2>
+</div></details>
+<details class="acc"><summary><small>ΑΠΟ ΠΟΥ ΞΕΚΙΝΗΣΕ</small>Η ιστορία του προγράμματος</summary><div class="accb">
 <p>Ζούμε σε έναν τόπο γεμάτο γήπεδα, αλλά για να ξεναγηθούν σε ένα γήπεδο, τα παιδιά έπρεπε να πάνε στο εξωτερικό και να πληρώσουν εισιτήριο. Αυτό το παράπονο ήταν το πρώτο ερέθισμα. Θέλαμε να το αλλάξουμε: να ζήσουν τα παιδιά της Κύπρου την εμπειρία στον τόπο τους, δωρεάν και οργανωμένα με το σχολείο τους.</p>
 <ul class="tl">
 <li><b>2016</b>Η ιδέα γεννιέται το καλοκαίρι και σχηματοποιείται στις 16 Οκτωβρίου, ημέρα που ανοίγει επίσημα το γήπεδο της Λάρνακας.</li>
@@ -158,6 +175,7 @@ footer{text-align:center;color:var(--mu);font-size:14px;margin-top:40px}
 <li><b>2026–27</b>Το πρόγραμμα επαναρχίζει τη λειτουργία του στις 20 Νοεμβρίου 2026. Ήδη δεκάδες σχολεία έχουν κάνει κράτηση για να ζήσουν αυτή τη μοναδική εκπαιδευτική εμπειρία.</li>
 </ul>
 
+</div></details>
 <h2><small>ΣΕ ΑΡΙΘΜΟΥΣ</small>Ένα πρόγραμμα που μεγαλώνει</h2>
 <div class="nums">
 <div class="num"><b data-n="2017">0</b><span>χρονιά έναρξης</span></div>
@@ -168,8 +186,9 @@ footer{text-align:center;color:var(--mu);font-size:14px;margin-top:40px}
 <div class="mapb" style="margin-top:18px"><img loading="lazy" src="/xenagisi/xartis.webp" width="900" height="758" alt="Χάρτης της Κύπρου με τον αριθμό ξεναγήσεων ανά επαρχία"><div class="box" style="margin:0"><p><b>Σχολεία από όλες τις επαρχίες.</b> Το πρόγραμμα δεν αντιμετωπίστηκε ως τοπικό: πολλά σχολεία επιστρέφουν με νέες τάξεις και ορισμένα συμμετέχουν κάθε χρόνο.</p><p>Σε σχέση με την προηγούμενη χρονιά (112 ξεναγήσεις το 2024–25), οι ξεναγήσεις αυξήθηκαν κατά 30%.</p><p class="cap">Χάρτης: ξεναγήσεις ανά επαρχία, στοιχεία Δεκεμβρίου 2025.</p></div></div>
 
 <h2><small>ΤΟ ΒΙΒΛΙΟ ΕΠΙΣΚΕΠΤΩΝ</small>Τι γράφουν τα σχολεία</h2>
-<p>Μετά την ξενάγηση, οι δάσκαλοι και τα παιδιά γράφουν τις εντυπώσεις τους στο βιβλίο επισκεπτών. Αποσπάσματα από μηνύματα σχολείων (χωρίς τα ονόματά τους). Πάτησε πάνω σε κάθε μήνυμα για να δεις την αυθεντική χειρόγραφη σελίδα:</p>
+<p>Μετά την ξενάγηση, οι δάσκαλοι και τα παιδιά γράφουν τις εντυπώσεις τους στο βιβλίο επισκεπτών. Αποσπάσματα από μηνύματα σχολείων (χωρίς τα ονόματά τους). Σύρε ή πάτησε τα βέλη για να τα δεις όλα, και πάτησε πάνω σε κάθε μήνυμα για την αυθεντική χειρόγραφη σελίδα:</p>
 <div class="qs"><blockquote class="tq" role="button" tabindex="0" data-img="/xenagisi/bk1.webp" aria-label="Πάτησε για την αυθεντική σελίδα">«Ευχαριστούμε από καρδιάς για τη μοναδική εμπειρία ζωής που χαρίσατε στα παιδιά μας! […] χαρίζει χαρά, ενθουσιασμό και χαμόγελα σε πολλά παιδιά της Κύπρου, ανεξάρτητα από την ομάδα που υποστηρίζουν!»<cite>— Από το βιβλίο επισκεπτών, σχολείο της Κύπρου</cite><span class="orig">🔍 Δες την αυθεντική σελίδα</span></blockquote><blockquote class="tq" role="button" tabindex="0" data-img="/xenagisi/bk20.webp" aria-label="Πάτησε για την αυθεντική σελίδα">«Ήταν πραγματικά μια πρωτόγνωρη και ξεχωριστή εμπειρία για τα παιδιά. Εξαιρετική η ξεναγός μας και εξαιρετικές οι δραστηριότητες βιωματικού χαρακτήρα. «Ήταν η πιο ωραία εκδρομή!» φώναζαν με ένα στόμα τα παιδιά.»<cite>— Από το βιβλίο επισκεπτών, σχολείο της Κύπρου</cite><span class="orig">🔍 Δες την αυθεντική σελίδα</span></blockquote><blockquote class="tq" role="button" tabindex="0" data-img="/xenagisi/bk19.webp" aria-label="Πάτησε για την αυθεντική σελίδα">«Σας ευχαριστούμε γι’ αυτή την καταπληκτική βιωματική εμπειρία. Η ξενάγηση ήταν εξαιρετική και τα παιδιά απολάμβαναν το κάθε λεπτό της παραμονής τους στο γήπεδο.»<cite>— Από το βιβλίο επισκεπτών, σχολείο της Κύπρου</cite><span class="orig">🔍 Δες την αυθεντική σελίδα</span></blockquote><blockquote class="tq" role="button" tabindex="0" data-img="/xenagisi/bk18.webp" aria-label="Πάτησε για την αυθεντική σελίδα">«Σας ευχαριστούμε θερμά για την απίστευτη εμπειρία. Είναι ένα πρόγραμμα εξαιρετικά αξιόλογο, που δίνει στα παιδιά εμπειρίες βιωματικές για τον αθλητισμό και το δίκαιο παιχνίδι.»<cite>— Από το βιβλίο επισκεπτών, σχολείο της Κύπρου</cite><span class="orig">🔍 Δες την αυθεντική σελίδα</span></blockquote><blockquote class="tq" role="button" tabindex="0" data-img="/xenagisi/bk17.webp" aria-label="Πάτησε για την αυθεντική σελίδα">«Σας ευχαριστούμε για τη ΜΟΝΑΔΙΚΗ εμπειρία που προσφέρατε στους μαθητές του σχολείου μας. Η ξεναγός μας ήταν εξαιρετική και το πρόγραμμα καταπληκτικό, με δραστηριότητες που κρατούσαν αμείωτο το ενδιαφέρον των παιδιών!!»<cite>— Από το βιβλίο επισκεπτών, σχολείο της Κύπρου</cite><span class="orig">🔍 Δες την αυθεντική σελίδα</span></blockquote><blockquote class="tq" role="button" tabindex="0" data-img="/xenagisi/bk15.webp" aria-label="Πάτησε για την αυθεντική σελίδα">«Ευχαριστούμε τους συντελεστές του προγράμματος. Συγχαρητήρια στους εμψυχωτές! Άριστη οργάνωση! Μοναδικές εμπειρίες για τα παιδιά! Καλή συνέχεια!»<cite>— Από το βιβλίο επισκεπτών, σχολείο της Κύπρου</cite><span class="orig">🔍 Δες την αυθεντική σελίδα</span></blockquote><blockquote class="tq" role="button" tabindex="0" data-img="/xenagisi/bk8.webp" aria-label="Πάτησε για την αυθεντική σελίδα">«Τα παιδιά γνώρισαν χώρους του γηπέδου που ίσως να μην είχαν ποτέ την ευκαιρία να δουν από κοντά. Οργανωμένο πρόγραμμα και εξαιρετικοί «ξεναγοί»!»<cite>— Από το βιβλίο επισκεπτών, σχολείο της Κύπρου</cite><span class="orig">🔍 Δες την αυθεντική σελίδα</span></blockquote><blockquote class="tq" role="button" tabindex="0" data-img="/xenagisi/bk9.webp" aria-label="Πάτησε για την αυθεντική σελίδα">«Ένα ειλικρινές ευχαριστώ για τη μοναδική ευκαιρία/εμπειρία που είχαν τα παιδιά! Άψογα οργανωμένο πρόγραμμα. Υπέροχοι οι εκπαιδευτές, με όρεξη και όμορφο χαμόγελο! ΜΠΡΑΒΟ!»<cite>— Από το βιβλίο επισκεπτών, σχολείο της Κύπρου</cite><span class="orig">🔍 Δες την αυθεντική σελίδα</span></blockquote><blockquote class="tq" role="button" tabindex="0" data-img="/xenagisi/bk3.webp" aria-label="Πάτησε για την αυθεντική σελίδα">«Τα αποδυτήρια ήταν πανέμορφα. Πολύ αξιόλογο πρόγραμμα! Τα παιδιά ενθουσιάστηκαν!!! Ευχαριστούμε που είχαμε την ευκαιρία να δούμε όλες τις αίθουσες του γηπέδου.»<cite>— Από το βιβλίο επισκεπτών, σχολείο της Κύπρου</cite><span class="orig">🔍 Δες την αυθεντική σελίδα</span></blockquote><blockquote class="tq" role="button" tabindex="0" data-img="/xenagisi/bk10.webp" aria-label="Πάτησε για την αυθεντική σελίδα">«Ευχαριστούμε για τη μοναδική εμπειρία που προσφέρατε σήμερα στα παιδιά μας. Θερμά συγχαρητήρια για την ενθουσιώδη ξενάγηση. Άριστη οργάνωση.»<cite>— Από το βιβλίο επισκεπτών, σχολείο της Κύπρου</cite><span class="orig">🔍 Δες την αυθεντική σελίδα</span></blockquote><blockquote class="tq" role="button" tabindex="0" data-img="/xenagisi/bk5.webp" aria-label="Πάτησε για την αυθεντική σελίδα">«Εξαιρετικό πρόγραμμα με πολύ ενδιαφέρουσες δραστηριότητες! Μας δόθηκε η ευκαιρία να μπούμε σε χώρους που δεν μπορούσαμε να μπούμε υπό άλλες συνθήκες.»<cite>— Από το βιβλίο επισκεπτών, σχολείο της Κύπρου</cite><span class="orig">🔍 Δες την αυθεντική σελίδα</span></blockquote><blockquote class="tq" role="button" tabindex="0" data-img="/xenagisi/bk4.webp" aria-label="Πάτησε για την αυθεντική σελίδα">«Εξαιρετικό πρόγραμμα, μια μοναδική εμπειρία! Σας ευχαριστούμε πολύ για την ευκαιρία που μας δόθηκε!»<cite>— Από το βιβλίο επισκεπτών, σχολείο της Κύπρου</cite><span class="orig">🔍 Δες την αυθεντική σελίδα</span></blockquote><blockquote class="tq" role="button" tabindex="0" data-img="/xenagisi/bk7.webp" aria-label="Πάτησε για την αυθεντική σελίδα">«Ευχαριστούμε πολύ για την πολύ όμορφη ξενάγηση που είχαμε σήμερα. Μια πολύ ωραία εμπειρία, η οποία θα μείνει αξέχαστη στα παιδιά μας.»<cite>— Από το βιβλίο επισκεπτών, σχολείο της Κύπρου</cite><span class="orig">🔍 Δες την αυθεντική σελίδα</span></blockquote><blockquote class="tq" role="button" tabindex="0" data-img="/xenagisi/bk2.webp" aria-label="Πάτησε για την αυθεντική σελίδα">«Πολύ αξιόλογο πρόγραμμα. Θερμά συγχαρητήρια!»<cite>— Από το βιβλίο επισκεπτών, σχολείο της Κύπρου</cite><span class="orig">🔍 Δες την αυθεντική σελίδα</span></blockquote></div>
+<div class="qnav"><button type="button" id="qp" aria-label="Προηγούμενο μήνυμα">‹</button><span id="qc">1 / 14</span><button type="button" id="qn" aria-label="Επόμενο μήνυμα">›</button></div>
 
 <h2><small>ΤΟ ΟΡΑΜΑ</small>Πέρα από τους τέσσερις τοίχους</h2>
 <div class="box"><p>Φανταζόμαστε ένα σχολείο όπου το καθετί είναι προσβάσιμο στα παιδιά για το μάθημά τους και όπου το μάθημα δεν εγκλωβίζεται σε τέσσερις τοίχους, αλλά απλώνεται στην κοινότητα: στο διπλανό πάρκο, στο παραδίπλα μανάβικο, στον ναό της ενορίας.</p>
@@ -214,6 +233,11 @@ function go(i){cur=(i+S.length)%S.length;const s=S[cur];[...sb.children].forEach
 $('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);go(0);
 /* lightbox */
 document.querySelectorAll('#gal button').forEach(b=>b.onclick=()=>{const im=b.querySelector('img');li.src=im.src;li.alt=im.alt;lb.classList.add('on')});
+(function(){const q=document.querySelector('.qs'),c=document.getElementById('qc'),cards=[...q.children],n=cards.length;
+const idx=()=>{let b=0,d=1e9;cards.forEach((x,i)=>{const t=Math.abs(x.offsetLeft-q.offsetLeft-q.scrollLeft);if(t<d){d=t;b=i}});return b};
+const go=i=>{i=Math.max(0,Math.min(n-1,i));q.scrollTo({left:cards[i].offsetLeft-q.offsetLeft,behavior:'smooth'})};
+q.addEventListener('scroll',()=>{c.textContent=(idx()+1)+' / '+n},{passive:true});c.textContent='1 / '+n;
+document.getElementById('qp').onclick=()=>go(idx()-1);document.getElementById('qn').onclick=()=>go(idx()+1)})();
 document.querySelectorAll('.tq').forEach(q=>{const o=()=>{li.src=q.dataset.img;li.alt='Αυθεντική σελίδα από το βιβλίο επισκεπτών';lb.classList.add('on')};q.onclick=o;q.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();o()}}});
 (function(){let on=false;new MutationObserver(()=>{const o=lb.classList.contains('on');if(o&&!on){on=true;history.pushState({lb:1},'')}else if(!o&&on){on=false;if(history.state&&history.state.lb)history.back()}}).observe(lb,{attributes:true,attributeFilter:['class']});addEventListener('popstate',()=>{if(lb.classList.contains('on')){on=false;lb.classList.remove('on')}})})();
 lb.onclick=()=>lb.classList.remove('on');addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
