@@ -44,6 +44,7 @@ input.good{background:#b8f0a0!important}input.wrong{background:#ffc9c9!important
 .an{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}.sc{font-weight:800;letter-spacing:3px;background:var(--sun);border:3px solid var(--line);border-radius:10px;padding:4px 12px;font-size:20px}.an input{width:200px;max-width:100%}
 .ctl2{display:flex;flex-direction:column;gap:10px}.gar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#f4fbe8;border:3px solid var(--line);border-radius:14px;padding:8px 10px}.gar b{flex:0 0 100%}.gar select{font-size:15px;padding:5px 8px}.cc{display:flex;gap:6px}.cc input{width:46px;height:36px;padding:2px;border-radius:8px}.gar2{display:flex;gap:12px;flex-wrap:wrap}.gar2 label{display:flex;flex-direction:column;font-weight:700;font-size:15px;gap:4px}
 .shirt{display:grid;grid-template-columns:minmax(0,260px) 1fr;gap:20px;align-items:center}.shirt svg{width:100%;height:auto;background:#f4fbe8;border-radius:16px;border:3px solid var(--line)}.ctl{display:flex;flex-wrap:wrap;gap:12px}.ctl label{display:flex;flex-direction:column;font-weight:700;font-size:15px;gap:4px}.ctl input[type=color]{width:70px;height:40px;padding:2px}
+.nctl{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}.nctl .btn{font-size:15px;padding:6px 12px}.stk{display:flex;flex-wrap:wrap;gap:6px}.sk{font-size:24px;background:#fff;border:3px solid var(--line);border-radius:12px;padding:2px 8px;cursor:pointer}.icons{font-size:30px;line-height:1.2;display:flex;flex-wrap:wrap;gap:2px}.icons span{cursor:pointer}.nfig{margin:8px 0;float:left;width:min(46%,280px);margin-right:16px;border:2px solid #222;padding:4px;background:#fff}.nfig[hidden]{display:none}.nfig img{display:block;width:100%;height:auto;max-height:260px;object-fit:cover;filter:grayscale(.15)}.nfig figcaption{font-size:12px;font-style:italic;line-height:1.3;padding-top:3px}.paper::after{content:"";display:block;clear:both}@media(max-width:620px){.nfig{float:none;width:100%;margin-right:0}}
 .paper{background:#f7f3e8;border:3px solid var(--line);border-radius:6px;padding:12px 16px;margin-top:12px;font-family:Georgia,"Times New Roman",serif;color:#222}.mast{font-weight:800;font-size:clamp(24px,7vw,44px);text-align:center;letter-spacing:1px;border-bottom:4px double #222;line-height:1.1;padding-bottom:4px}.sub2{text-align:center;font-size:11px;letter-spacing:2px;border-bottom:2px solid #222;padding:3px 0 6px}.hl{font-weight:800;font-size:clamp(22px,5vw,34px);line-height:1.15;margin:10px 0 6px;overflow-wrap:anywhere}.art{column-count:2;column-gap:20px;font-size:16px;line-height:1.45;overflow-wrap:anywhere;white-space:pre-wrap}
 #wsg{display:grid;gap:2px;max-width:560px;margin:8px auto}.wc{font:inherit;font-weight:800;font-size:clamp(11px,2.8vw,17px);aspect-ratio:1;padding:0;background:#f4fbe8;border:1px solid #9bc57a;border-radius:4px;cursor:pointer;color:var(--tx)}.wc.st{background:var(--sun)}.wc.fd{background:#7cc242;color:#fff}
 .words{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0}.words span{background:#fff;border:2px solid var(--line);border-radius:999px;padding:2px 12px;font-weight:800;font-size:14px}.words span.dn{text-decoration:line-through;background:#b8f0a0}
@@ -82,9 +83,14 @@ table.cw{border-collapse:collapse;margin:8px auto}table.cw td{position:relative;
 <div class="gar2"><label>Αριθμός <input id="num" maxlength="2" value="10" style="width:70px"></label><label>Όνομα <input id="pn" maxlength="12" placeholder="π.χ. ΚΙΜΩΝ"></label></div></div></div></div></details>
 
 <details class="act" id="a10"><summary><span class="n">5</span>Φτιάξε το πρωτοσέλιδο της εφημερίδας</summary><div class="bd">
-<p>Γράψε τον τίτλο και το άρθρο για τον αγώνα που είδες.</p>
+<p>Γράψε τον τίτλο και το άρθρο για τον αγώνα που είδες. Πρόσθεσε φωτογραφία ή εικονίδια!</p>
 <input id="nh" maxlength="70" placeholder="Τίτλος…" style="width:100%"><textarea id="nb" rows="4" placeholder="Το άρθρο σου…" style="width:100%;margin-top:8px"></textarea>
-<div class="paper"><div class="mast">ΑΘΛΗΤΙΚΑ ΝΕΑ</div><div class="sub2">ΕΒΔΟΜΑΔΙΑΙΑ ΑΘΛΗΤΙΚΗ ΕΦΗΜΕΡΙΔΑ</div><div class="hl" id="hl">Ο τίτλος σου εδώ</div><div class="art" id="art">Το άρθρο σου εμφανίζεται εδώ…</div></div></div></details>
+<div class="nctl"><label class="btn g" for="nfile">📷 Βάλε φωτογραφία</label><input type="file" id="nfile" accept="image/*" hidden>
+<button class="btn" id="nk1" type="button">Ο Κιμωνούλης</button><button class="btn" id="nk2" type="button">Κιμωνούλης με ασπίδα</button><button class="btn" id="nrm" type="button">✖ Χωρίς φωτογραφία</button></div>
+<input id="ncap" maxlength="80" placeholder="Λεζάντα φωτογραφίας (προαιρετικά)…" style="width:100%;margin-top:8px">
+<p style="margin:10px 0 4px"><b>Εικονίδια:</b> πάτησε για να προσθέσεις. Πάτησε πάνω στην εφημερίδα για να το βγάλεις.</p><div class="stk" id="stk"></div>
+<div class="paper"><div class="mast">ΑΘΛΗΤΙΚΑ ΝΕΑ</div><div class="sub2">ΕΒΔΟΜΑΔΙΑΙΑ ΑΘΛΗΤΙΚΗ ΕΦΗΜΕΡΙΔΑ</div><div class="hl" id="hl">Ο τίτλος σου εδώ</div><div class="icons" id="icons"></div>
+<figure class="nfig" id="nfig" hidden><img id="nimg" alt=""><figcaption id="ncp"></figcaption></figure><div class="art" id="art">Το άρθρο σου εμφανίζεται εδώ…</div></div></div></details>
 
 <details class="act" id="a11"><summary><span class="n">6</span>Ποιος δουλεύει στην ομάδα; (κρυπτόλεξο)</summary><div class="bd">
 <p>Βρες 7 επαγγέλματα σχετικά με το ποδόσφαιρο. Πάτησε το πρώτο και μετά το τελευταίο γράμμα της λέξης.</p>
@@ -149,7 +155,14 @@ if(a.n>1&&a.t!=='plain'){tc='#111';[tx,nm].forEach(function(e,i){e.setAttribute(
 tx.setAttribute('fill',tc);nm.setAttribute('fill',tc)}
 document.querySelectorAll('.ctl2 input,.ctl2 select').forEach(function(x){x.oninput=up;x.onchange=up});up()})();
 /* 10 newspaper */
-$('nh').oninput=function(){$('hl').textContent=this.value||'Ο τίτλος σου εδώ'};$('nb').oninput=function(){$('art').textContent=this.value||'Το άρθρο σου εμφανίζεται εδώ…'};
+(function(){$('nh').oninput=function(){$('hl').textContent=this.value||'Ο τίτλος σου εδώ'};$('nb').oninput=function(){$('art').textContent=this.value||'Το άρθρο σου εμφανίζεται εδώ…'};
+var S=['⚽','🏆','🥅','🧤','👟','🏟️','🥇','🎉','📣','🔥','⭐','👏','🟨','🟥','🚩','🥳'];$('stk').innerHTML=S.map(function(e){return '<button type="button" class="sk">'+e+'</button>'}).join('');
+$('stk').onclick=function(e){var b=e.target.closest('.sk');if(!b)return;var n=$('icons').children.length;if(n>=8)return;var sp=document.createElement('span');sp.textContent=b.textContent;$('icons').appendChild(sp)};
+$('icons').onclick=function(e){if(e.target!==this)this.removeChild(e.target)};
+function ph(src){if(!src){$('nfig').hidden=true;$('nimg').removeAttribute('src');return}$('nimg').src=src;$('nfig').hidden=false}
+var url=null;$('nfile').onchange=function(){var f=this.files&&this.files[0];if(!f)return;if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(f);ph(url)};
+$('nk1').onclick=function(){ph('/xenagisi/kimon.webp')};$('nk2').onclick=function(){ph('/xenagisi/bk-kimon.webp')};$('nrm').onclick=function(){$('nfile').value='';ph(null)};
+$('ncap').oninput=function(){$('ncp').textContent=this.value}})();
 /* 11 wordsearch */
 (function(){var D={"g": ["ΡΝΦΡΔΦΙΓΕΟΟΕΧΚΣΔ", "ΚΓΥΦΛΧΝΙΤΣΦΙΚΡΡΑ", "ΠΙΣΔΙΑΤΡΟΦΟΛΟΓΟΣ", "ΡΦΙΚΓΒΣΕΕΟΝΛΠΧΤΙ", "ΟΡΚΠΤΒΜΧΤΡΕΑΦΠΛΕ", "ΠΟΟΑΓΙΦΙΛΘΜΤΙΙΒΠ", "ΟΝΘΕΥΤΜΠΙΟΦΙΓΑΦΑ", "ΝΤΕΔΜΔΑΜΙΠΙΙΟΚΓΜ", "ΗΙΡΔΝΒΒΑΒΕΙΧΧΑΛΙ", "ΤΣΑΦΑΑΣΣΟΔΦΦΚΑΠΛ", "ΗΤΠΤΣΡΧΕΝΙΜΒΦΣΜΔ", "ΣΗΕΚΤΡΓΡΡΚΡΔΣΜΡΤ", "ΤΣΥΦΗΠΕΙΚΟΝΟΒΦΚΡ", "ΓΔΤΧΣΦΜΒΜΣΙΕΚΕΚΠ", "ΛΑΗΤΔΒΡΑΚΣΤΕΟΒΟΠ", "ΙΡΣΡΦΚΝΑΦΕΝΣΚΠΧΧ"], "w": ["ΦΥΣΙΚΟΘΕΡΑΠΕΥΤΗΣ", "ΔΙΑΤΡΟΦΟΛΟΓΟΣ", "ΟΡΘΟΠΕΔΙΚΟΣ", "ΠΡΟΠΟΝΗΤΗΣ", "ΦΡΟΝΤΙΣΤΗΣ", "ΓΥΜΝΑΣΤΗΣ", "ΜΑΣΕΡ"]};var N=D.g.length,sel=null,found={};var h='';D.g.forEach(function(row,r){row.split('').forEach(function(ch,c){h+='<button class="wc" data-r="'+r+'" data-c="'+c+'">'+ch+'</button>'})});$('wsg').style.gridTemplateColumns='repeat('+N+',1fr)';$('wsg').innerHTML=h;
 $('wsw').innerHTML=D.w.map(function(w){return '<span id="w_'+w+'">'+w+'</span>'}).join('');
