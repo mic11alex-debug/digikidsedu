@@ -62,8 +62,8 @@ h2 small{display:block;font-size:15px;font-weight:700;color:var(--g);letter-spac
 .subj{display:flex;gap:10px;flex-wrap:wrap}.subj span{background:#fff;border:3px solid var(--line);border-radius:14px;padding:6px 14px;font-weight:800;box-shadow:0 4px 0 var(--line)}
 .three{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .three .box{margin:0}.three h3{margin:0 0 4px;font-size:20px}
-.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.gal button{padding:0;border:4px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;cursor:zoom-in;box-shadow:0 5px 0 var(--line);aspect-ratio:3/4}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.gal button{padding:0;border:3px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;cursor:zoom-in;box-shadow:0 5px 0 var(--line);aspect-ratio:3/4}
 .gal img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
 .cap{font-size:14px;color:var(--mu);margin:6px 0 0}
 .mapb{display:grid;grid-template-columns:minmax(0,1.1fr) 1fr;gap:20px;align-items:center}
@@ -74,9 +74,9 @@ summary::after{content:"＋";font-size:22px;line-height:1}details[open] summary:
 details p{margin:0;padding:0 18px 14px}
 .team{display:flex;gap:12px;flex-wrap:wrap}.team span{background:var(--sun);border:3px solid var(--line);border-radius:14px;padding:6px 16px;font-weight:800}
 .cta2{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px}.cta2 .btn{text-decoration:none;display:inline-block;font-size:18px;padding:10px 20px}.book{background:#fff7d6}
-.lb{position:fixed;inset:0;background:#000d;display:none;place-items:center;z-index:50;padding:14px;cursor:zoom-out}.lb.on{display:grid}.lb img{max-width:100%;max-height:92vh;border:5px solid #fff;border-radius:14px;background:#fff}
+.lb{position:fixed;inset:0;background:#000e;display:none;place-items:start center;overflow:auto;z-index:50;padding:12px;cursor:zoom-out}.lb.on{display:grid}.lb img{width:min(100%,820px);height:auto;border:5px solid #fff;border-radius:14px;background:#fff}
 footer{text-align:center;color:var(--mu);font-size:14px;margin-top:40px}
-@media(max-width:800px){.four{grid-template-columns:1fr}.shots img{height:200px}.hero{grid-template-columns:1fr}.hero img{max-width:300px;margin:0 auto}.two,.qq,.three,.mapb{grid-template-columns:1fr}.nums{grid-template-columns:repeat(2,1fr)}.gal{grid-template-columns:repeat(2,1fr)}.pan{grid-template-columns:1fr}.pan .big{font-size:54px}}
+@media(max-width:800px){.four{grid-template-columns:1fr}.shots img{height:200px}.hero{grid-template-columns:1fr}.hero img{max-width:300px;margin:0 auto}.two,.qq,.three,.mapb{grid-template-columns:1fr}.nums{grid-template-columns:repeat(2,1fr)}.gal{grid-template-columns:repeat(4,1fr);gap:6px}.gal button{border-width:2px;border-radius:10px}.pan{grid-template-columns:1fr}.pan .big{font-size:54px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body><div class="wrap">
 <a class="back" href="/">← DigiKidsEdu</a>
