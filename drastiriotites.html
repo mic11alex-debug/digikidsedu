@@ -54,7 +54,6 @@ table.cw{border-collapse:collapse;margin:8px auto}table.cw td{position:relative;
 <nav class="tabs"><a href="/xenagisi.html">🏟️ Το πρόγραμμα</a><a href="/vivliaraki.html">📖 Το βιβλιαράκι του Κιμωνούλη</a><a href="/drastiriotites.html" class="on">🎮 Επιπρόσθετο υλικό</a></nav>
 <div class="hero"><small>ΕΠΙΠΡΟΣΘΕΤΟ ΥΛΙΚΟ</small><h1>Παίξε με τον Κιμωνούλη!</h1><p>Οι δραστηριότητες του βιβλιαρίου «Ξενάγηση στην ΑΡΕΝΑ», τώρα ψηφιακές. Παίξε στο σχολείο ή στο σπίτι σου!</p></div>
 
-<div class="idx" id="idx"></div>
 
 <details class="act" id="a1"><summary><span class="n">1</span>Ο πίνακας ανακοινώσεων</summary><div class="bd">
 <p>Γράψε ένα σύνθημα για να εμψυχώσεις την ομάδα.</p>
@@ -134,11 +133,6 @@ table.cw{border-collapse:collapse;margin:8px auto}table.cw td{position:relative;
 var $=function(i){return document.getElementById(i)};
 function norm(s){return (s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase().replace(/\s/g,'')}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-/* index */
-(function(){var ic=['📋','📏','🎤','🏅','🎙️','🔤','🔠','🔀','👕','📰','🔍','✏️','🎨'];var t=document.querySelectorAll('details.act');var h='';t.forEach(function(d,i){h+='<a href="#'+d.id+'"><b>'+ic[i]+'</b><span>'+d.querySelector('summary').textContent.replace(/^\d+/,'')+'</span></a>'});$('idx').innerHTML=h;
-function openH(){var d=location.hash&&document.querySelector(location.hash);if(d&&d.tagName==='DETAILS'){d.open=true;setTimeout(function(){d.scrollIntoView({behavior:'smooth',block:'start'})},50)}}
-window.addEventListener('hashchange',openH);openH();
-$('idx').addEventListener('click',function(e){var a=e.target.closest('a');if(a){e.preventDefault();history.replaceState(null,'',a.getAttribute('href'));openH()}})})();
 /* 1 board */
 (function(){var cs=['#ffffff','#ffd23f','#ff6b6b','#7cc242','#4dc3ff','#ff9ff3'];var h='';cs.forEach(function(c,i){h+='<button class="sw'+(i==0?' on':'')+'" data-c="'+c+'" style="background:'+c+'" aria-label="χρώμα"></button>'});$('bcol').innerHTML=h;
 $('bt').oninput=function(){$('bo').textContent=this.value||'Το σύνθημά σου εδώ'};
