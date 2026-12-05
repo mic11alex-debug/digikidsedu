@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>Επιπρόσθετο υλικό: διαδραστικές δραστηριότητες – Ξενάγηση στο γήπεδο | DigiKidsEdu</title>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Greek:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--line:#1b3a17;--g:#3f9b3a;--g2:#7cc242;--sun:#ffd23f;--paper:#eaf7d9;--card:#fff;--tx:#14301a;--mu:#4d6b45}
+*{box-sizing:border-box}html,body{overflow-x:hidden;max-width:100%}
+body{margin:0;font-family:"Anek Greek",system-ui,sans-serif;font-weight:500;color:var(--tx);background:var(--paper);background-image:radial-gradient(#cfe8b0 2px,transparent 2.5px);background-size:28px 28px;font-size:19px;line-height:1.6}
+.wrap{max-width:900px;margin:0 auto;padding:20px 16px 60px}
+.back{display:inline-block;margin-bottom:14px;font-weight:800;color:var(--tx);background:var(--sun);border:3px solid var(--line);border-radius:14px;padding:7px 15px;text-decoration:none;box-shadow:0 4px 0 var(--line);font-size:17px}
+.tabs{display:flex;gap:8px;margin:2px 0 18px;flex-wrap:wrap}
+.tabs a{flex:1 1 200px;text-align:center;text-decoration:none;color:var(--tx);font-weight:800;background:#fff;border:3px solid var(--line);border-radius:14px;padding:9px 10px;box-shadow:0 4px 0 var(--line);font-size:16px;line-height:1.3}
+.tabs a.on{background:var(--g);color:#fff}
+.hero{background:var(--g);color:#fff;border:4px solid var(--line);border-radius:24px;padding:20px 22px;box-shadow:0 8px 0 var(--line)}
+.hero small{display:block;font-weight:800;letter-spacing:2px;color:var(--sun);font-size:14px}
+h1{margin:4px 0 6px;font-weight:800;font-size:clamp(26px,5vw,40px);line-height:1.15}.hero p{margin:0;font-size:18px}
+h2{font-weight:800;font-size:clamp(22px,4vw,28px);margin:34px 0 10px;line-height:1.2}h2 small{display:block;color:var(--g);letter-spacing:2px;font-size:14px}
+.box{background:var(--card);border:4px solid var(--line);border-radius:22px;padding:16px 20px;box-shadow:0 6px 0 var(--line);margin:12px 0}
+p{margin:8px 0;overflow-wrap:anywhere}mark{background:var(--sun);color:inherit;padding:0 4px;border-radius:4px}
+.btn{font:inherit;font-weight:800;background:var(--sun);color:var(--tx);border:3px solid var(--line);border-radius:14px;padding:7px 16px;cursor:pointer;box-shadow:0 4px 0 var(--line);text-decoration:none;display:inline-block}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}.btn.g{background:var(--g);color:#fff}
+
+.idx{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:20px 0 6px}
+.idx a{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;text-decoration:none;color:var(--tx);background:#fff;border:3px solid var(--line);border-radius:16px;padding:10px 6px;box-shadow:0 4px 0 var(--line);font-weight:800;font-size:14px;line-height:1.25}.idx a b{font-size:28px}
+.act{background:#fff;border:4px solid var(--line);border-radius:20px;margin:14px 0;box-shadow:0 6px 0 var(--line);overflow:hidden}
+.act>summary{cursor:pointer;font-weight:800;font-size:clamp(18px,3.4vw,22px);padding:12px 16px;list-style:none;display:flex;gap:12px;align-items:center;background:var(--g2)}.act>summary::-webkit-details-marker{display:none}
+.act[open]>summary{background:var(--g);color:#fff}.n{flex:none;display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--sun);color:var(--tx);border:3px solid var(--line);font-size:17px}
+.bd{padding:6px 18px 18px}input,textarea,select{font:inherit;font-size:17px;padding:8px 12px;border:3px solid var(--line);border-radius:12px;background:#fff;color:var(--tx)}
+.msg{font-weight:800;min-height:1.4em}.hint{color:var(--mu);font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{font:inherit;font-weight:800;background:#fff;border:3px solid var(--line);border-radius:999px;padding:5px 14px;cursor:pointer}.chip.ok{background:#b8f0a0}.chip.bad{background:#ffc9c9}
+.row{display:flex;flex-wrap:wrap;gap:14px;margin:8px 0}.row label{display:flex;flex-direction:column;font-weight:700;font-size:16px;gap:4px}.row input{width:210px;max-width:100%}
+.cols{display:flex;gap:8px;margin:10px 0;flex-wrap:wrap}.sw{width:34px;height:34px;border-radius:50%;border:3px solid var(--line);cursor:pointer;padding:0}.sw.on{outline:4px solid var(--sun);outline-offset:1px}
+#board{background:#fff;border:10px solid #c8975a;border-radius:10px;min-height:150px;display:flex;align-items:center;justify-content:center;background:#2b4a2b;padding:14px;text-align:center}#bo{font-family:"Anek Greek",cursive;font-weight:800;font-size:clamp(26px,6vw,44px);color:#fff;line-height:1.2;overflow-wrap:anywhere}
+.q{display:block;font-weight:700;margin:10px 0}.q input{display:block;width:100%;margin-top:4px}
+.bubbles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:12px 0}.bub{background:#fff;border:3px solid var(--line);border-radius:30px;padding:14px 12px;position:relative;background:#f4fbe8}.bub input{width:100%;text-align:center;border-radius:20px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.three>div{display:flex;flex-direction:column;gap:6px}.ph{font:inherit;font-size:14px;text-align:left;background:#f4fbe8;border:2px solid var(--line);border-radius:10px;padding:6px 8px;cursor:pointer;line-height:1.3}.ph.on{background:var(--sun);font-weight:800}
+.out{background:#14301a;color:#fff;border-radius:14px;padding:12px 16px;margin:12px 0;font-weight:700;min-height:3em;font-size:19px}
+.match{display:grid;grid-template-columns:1fr 2fr;gap:12px}.match>div{display:flex;flex-direction:column;gap:7px}.mt{font:inherit;font-size:15px;text-align:left;background:#f4fbe8;border:3px solid var(--line);border-radius:12px;padding:7px 10px;cursor:pointer;line-height:1.3}.mt:not(.d){font-weight:800}.mt.sel{background:var(--sun)}.mt.ok{cursor:default}.mt.bad{background:#ffc9c9}
+table.ac{border-collapse:collapse;width:100%}table.ac td{padding:5px 4px;border-bottom:2px dotted #b6d58a;vertical-align:middle}.cl{font-size:15px;line-height:1.3;width:46%}.cells{white-space:nowrap}
+.cells input,.cw input{width:34px;height:36px;padding:0;text-align:center;font-weight:800;font-size:18px;border-width:2px;border-radius:6px;margin:1px;text-transform:uppercase}.cells input.k{background:var(--sun)}
+input.good{background:#b8f0a0!important}input.wrong{background:#ffc9c9!important}
+.an{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}.sc{font-weight:800;letter-spacing:3px;background:var(--sun);border:3px solid var(--line);border-radius:10px;padding:4px 12px;font-size:20px}.an input{width:200px;max-width:100%}
+.shirt{display:grid;grid-template-columns:minmax(0,260px) 1fr;gap:20px;align-items:center}.shirt svg{width:100%;height:auto;background:#f4fbe8;border-radius:16px;border:3px solid var(--line)}.ctl{display:flex;flex-wrap:wrap;gap:12px}.ctl label{display:flex;flex-direction:column;font-weight:700;font-size:15px;gap:4px}.ctl input[type=color]{width:70px;height:40px;padding:2px}
+.paper{background:#f7f3e8;border:3px solid var(--line);border-radius:6px;padding:12px 16px;margin-top:12px;font-family:Georgia,"Times New Roman",serif;color:#222}.mast{font-weight:800;font-size:clamp(24px,7vw,44px);text-align:center;letter-spacing:1px;border-bottom:4px double #222;line-height:1.1;padding-bottom:4px}.sub2{text-align:center;font-size:11px;letter-spacing:2px;border-bottom:2px solid #222;padding:3px 0 6px}.hl{font-weight:800;font-size:clamp(22px,5vw,34px);line-height:1.15;margin:10px 0 6px;overflow-wrap:anywhere}.art{column-count:2;column-gap:20px;font-size:16px;line-height:1.45;overflow-wrap:anywhere;white-space:pre-wrap}
+#wsg{display:grid;gap:2px;max-width:560px;margin:8px auto}.wc{font:inherit;font-weight:800;font-size:clamp(11px,2.8vw,17px);aspect-ratio:1;padding:0;background:#f4fbe8;border:1px solid #9bc57a;border-radius:4px;cursor:pointer;color:var(--tx)}.wc.st{background:var(--sun)}.wc.fd{background:#7cc242;color:#fff}
+.words{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0}.words span{background:#fff;border:2px solid var(--line);border-radius:999px;padding:2px 12px;font-weight:800;font-size:14px}.words span.dn{text-decoration:line-through;background:#b8f0a0}
+table.cw{border-collapse:collapse;margin:8px auto}table.cw td{position:relative;padding:0;width:38px;height:38px}table.cw td.x{background:transparent}.no{position:absolute;left:3px;top:0;font-size:10px;font-weight:800;color:#4d6b45;pointer-events:none;z-index:1}table.cw input{width:36px;height:36px;margin:0;border:2px solid var(--line);border-radius:0;padding:8px 0 0}
+.cw-wrap{overflow-x:auto}#cwg{overflow-x:auto;padding-bottom:4px}.clues{display:grid;grid-template-columns:1fr 1fr;gap:14px;font-size:15px;margin:10px 0}.clues ol{margin:6px 0;padding-left:26px}.clues li{margin:3px 0}
+#cv{width:100%;height:auto;aspect-ratio:800/520;border:4px solid var(--line);border-radius:12px;touch-action:none;background:#fff;cursor:crosshair}.pal{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}.sz{font-weight:700;font-size:15px;display:flex;align-items:center;gap:6px;margin-left:8px}
+.cta{text-align:center;margin:30px 0 0;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+@media(max-width:620px){.three{grid-template-columns:1fr}.match{grid-template-columns:1fr 1.6fr}.shirt{grid-template-columns:1fr}.shirt svg{max-width:240px;margin:0 auto}.clues{grid-template-columns:1fr}.art{column-count:1}.cl{width:auto;display:block}table.ac tr{display:block;margin-bottom:8px}table.ac td{display:block;border:0}.cells input{width:30px;height:34px}table.cw td{width:24px;height:26px}table.cw input{width:24px;height:26px;font-size:13px;padding:6px 0 0}.no{font-size:8px;left:2px}}
+</style></head><body><div class="wrap">
+<a class="back" href="/">← DigiKidsEdu</a>
+<nav class="tabs"><a href="/xenagisi.html">🏟️ Το πρόγραμμα</a><a href="/vivliaraki.html">📖 Το βιβλιαράκι του Κιμωνούλη</a><a href="/drastiriotites.html" class="on">🎮 Επιπρόσθετο υλικό</a></nav>
+<div class="hero"><small>ΕΠΙΠΡΟΣΘΕΤΟ ΥΛΙΚΟ</small><h1>Παίξε με τον Κιμωνούλη!</h1><p>Οι δραστηριότητες του βιβλιαρίου «Ξενάγηση στην ΑΡΕΝΑ», τώρα ψηφιακές. Παίξε στο σχολείο ή στο σπίτι σου!</p></div>
+
+<div class="idx" id="idx"></div>
+
+<details class="act" id="a1"><summary><span class="n">1</span>Ο πίνακας ανακοινώσεων</summary><div class="bd">
+<p>Γράψε ένα σύνθημα για να εμψυχώσεις την ομάδα.</p>
+<input id="bt" maxlength="60" placeholder="π.χ. Όλοι μαζί, πάμε ΑΕΚ!" style="width:100%">
+<div class="cols" id="bcol"></div>
+<div id="board"><span id="bo">Το σύνθημά σου εδώ</span></div></div></details>
+
+<details class="act" id="a2"><summary><span class="n">2</span>Μετράω το γήπεδο</summary><div class="bd">
+<p><b>Τι σχήμα έχει ο αγωνιστικός χώρος;</b></p><div class="chips" id="shape"></div><p id="shapeMsg" class="msg"></p>
+<p><b>Ο αγωνιστικός χώρος έχει:</b></p>
+<div class="row"><label>Μήκος (μ.) <input type="number" id="L" value="100" min="90" max="120"></label><label>Πλάτος (μ.) <input type="number" id="Wd" value="64" min="45" max="90"></label></div>
+<div class="row"><label>Πόσα μέτρα είναι η περίμετρος;<input type="number" id="pp" placeholder="…"></label><label>Πόσα τετραγωνικά μέτρα είναι το εμβαδόν;<input type="number" id="pe" placeholder="…"></label></div>
+<p class="hint">Βοήθεια: Περίμετρος = (μήκος + πλάτος) × 2 · Εμβαδόν = μήκος × πλάτος</p>
+<button class="btn g" id="chk2">Έλεγξε</button> <button class="btn" id="sol2">Δείξε τη λύση</button><p id="m2" class="msg"></p></div></details>
+
+<details class="act" id="a3"><summary><span class="n">3</span>Η συνέντευξη του Κιμωνούλη</summary><div class="bd">
+<p>Ο δημοσιογράφος Κιμωνούλης θα πάρει συνέντευξη από τον προπονητή και τον ποδοσφαιριστή. Συμπλήρωσε τις τρεις ερωτήσεις που θα τους κάνει.</p>
+<div id="qs"></div><button class="btn g" id="qcopy">Αντιγραφή των ερωτήσεων</button><p id="qm" class="msg"></p></div></details>
+
+<details class="act" id="a4"><summary><span class="n">4</span>Τα συνθήματα της UEFA</summary><div class="bd">
+<p>Γράψε 4 συνθήματα της Ένωσης Ευρωπαϊκών Ποδοσφαιρικών Ομοσπονδιών (UEFA) που είδες στο γήπεδο.</p>
+<div class="bubbles" id="ub"></div><p class="hint">Μια βοήθεια: Respect · Say No To Racism · Fair Play · EqualGame</p></div></details>
+
+<details class="act" id="a5"><summary><span class="n">5</span>Γίνε αθλητικός περιγραφέας</summary><div class="bd">
+<p>Διάλεξε μία φράση από κάθε στήλη για να φτιάξεις τη δική σου περιγραφή ενός αγώνα.</p>
+<div class="three" id="phr"></div>
+<div class="out" id="phrOut">Διάλεξε φράσεις…</div>
+<button class="btn" id="phrRnd">🎲 Στην τύχη</button>
+<p style="margin-top:14px"><b>Τώρα γράψε, αν θες, μια δική σου περιγραφή:</b></p><textarea id="own" rows="4" style="width:100%"></textarea></div></details>
+
+<details class="act" id="a6"><summary><span class="n">6</span>Ξένοι ποδοσφαιρικοί όροι</summary><div class="bd">
+<p>Πάτησε έναν ξένο όρο και μετά τη σημασία του για να τα αντιστοιχίσεις.</p>
+<div class="match"><div id="mL"></div><div id="mR"></div></div><p id="mm" class="msg"></p></div></details>
+
+<details class="act" id="a7"><summary><span class="n">7</span>Αρκτικόλεξο: το όνομα του γηπέδου</summary><div class="bd">
+<p>Συμπλήρωσε τις λέξεις. Τα πρώτα γράμματα, από πάνω προς τα κάτω, σχηματίζουν το όνομα του γηπέδου!</p>
+<div id="acro"></div><button class="btn g" id="acChk">Έλεγξε</button> <button class="btn" id="acSol">Δείξε τη λύση</button><p id="acm" class="msg"></p></div></details>
+
+<details class="act" id="a8"><summary><span class="n">8</span>Βάλε τα γράμματα στη σωστή σειρά</summary><div class="bd">
+<p>Τα γράμματα έχουν μπερδευτεί. Ποια λέξη κρύβεται;</p><div id="ana"></div><p id="anm" class="msg"></p></div></details>
+
+<details class="act" id="a9"><summary><span class="n">9</span>Σχεδίασε τη φανέλα της ομάδας σου</summary><div class="bd">
+<div class="shirt"><svg id="svg" viewBox="0 0 300 420" role="img" aria-label="Φανέλα, σορτσάκι και κάλτσες"><defs><clipPath id="sc"><path d="M95 20 L60 40 L20 100 L55 125 L75 100 L75 230 L225 230 L225 100 L245 125 L280 100 L240 40 L205 20 Q150 55 95 20 Z"/></clipPath></defs>
+<path d="M95 20 L60 40 L20 100 L55 125 L75 100 L75 230 L225 230 L225 100 L245 125 L280 100 L240 40 L205 20 Q150 55 95 20 Z" id="sh" fill="#3f9b3a"/><g clip-path="url(#sc)" id="pat"></g>
+<path d="M95 20 L60 40 L20 100 L55 125 L75 100 L75 230 L225 230 L225 100 L245 125 L280 100 L240 40 L205 20 Q150 55 95 20 Z" fill="none" stroke="#1b3a17" stroke-width="5" stroke-linejoin="round"/>
+<text id="nm" x="150" y="105" text-anchor="middle" font-size="22" font-weight="800" fill="#fff"></text><text id="nu" x="150" y="175" text-anchor="middle" font-size="64" font-weight="800" fill="#fff">10</text>
+<path id="sp" d="M75 240 L225 240 L235 320 L160 320 L150 280 L140 320 L65 320 Z" fill="#111" stroke="#1b3a17" stroke-width="5" stroke-linejoin="round"/>
+<rect id="s1" x="80" y="328" width="56" height="78" rx="12" fill="#ffd23f" stroke="#1b3a17" stroke-width="5"/><rect id="s2" x="164" y="328" width="56" height="78" rx="12" fill="#ffd23f" stroke="#1b3a17" stroke-width="5"/></svg>
+<div class="ctl"><label>Χρώμα φανέλας <input type="color" id="c1" value="#3f9b3a"></label>
+<label>Σχέδιο <select id="pt"><option value="plain">Απλή</option><option value="vs">Κάθετες ρίγες</option><option value="hs">Οριζόντιες ρίγες</option><option value="half">Μισή-μισή</option></select></label>
+<label>Δεύτερο χρώμα <input type="color" id="c2" value="#ffd23f"></label>
+<label>Σορτσάκι <input type="color" id="c3" value="#111111"></label><label>Κάλτσες <input type="color" id="c4" value="#ffd23f"></label>
+<label>Αριθμός <input id="num" maxlength="2" value="10" style="width:70px"></label><label>Όνομα <input id="pn" maxlength="12" placeholder="π.χ. ΚΙΜΩΝ"></label></div></div></div></details>
+
+<details class="act" id="a10"><summary><span class="n">10</span>Φτιάξε το πρωτοσέλιδο της εφημερίδας</summary><div class="bd">
+<p>Γράψε τον τίτλο και το άρθρο για τον αγώνα που είδες.</p>
+<input id="nh" maxlength="70" placeholder="Τίτλος…" style="width:100%"><textarea id="nb" rows="4" placeholder="Το άρθρο σου…" style="width:100%;margin-top:8px"></textarea>
+<div class="paper"><div class="mast">ΑΘΛΗΤΙΚΑ ΝΕΑ</div><div class="sub2">ΕΒΔΟΜΑΔΙΑΙΑ ΑΘΛΗΤΙΚΗ ΕΦΗΜΕΡΙΔΑ</div><div class="hl" id="hl">Ο τίτλος σου εδώ</div><div class="art" id="art">Το άρθρο σου εμφανίζεται εδώ…</div></div></div></details>
+
+<details class="act" id="a11"><summary><span class="n">11</span>Ποιος δουλεύει στην ομάδα; (κρυπτόλεξο)</summary><div class="bd">
+<p>Βρες 7 επαγγέλματα σχετικά με το ποδόσφαιρο. Πάτησε το πρώτο και μετά το τελευταίο γράμμα της λέξης.</p>
+<div id="wsg"></div><div class="words" id="wsw"></div><p id="wsm" class="msg"></p></div></details>
+
+<details class="act" id="a12"><summary><span class="n">12</span>Σταυρόλεξο του γηπέδου</summary><div class="bd">
+<div id="cwg"></div><div class="clues"><div><b>Οριζόντια</b><ol id="ca"></ol></div><div><b>Κάθετα</b><ol id="cd"></ol></div></div>
+<button class="btn g" id="cwChk">Έλεγξε</button> <button class="btn" id="cwSol">Δείξε τη λύση</button><p id="cwm" class="msg"></p></div></details>
+
+<details class="act" id="a13"><summary><span class="n">13</span>Ζωγράφισε το γήπεδο των ονείρων σου</summary><div class="bd">
+<div class="pal" id="pal"></div>
+<canvas id="cv" width="800" height="520" aria-label="Χώρος ζωγραφικής"></canvas>
+<div style="margin-top:8px"><button class="btn" id="cvClr">🧽 Καθάρισε</button> <button class="btn g" id="cvSave">💾 Κατέβασε τη ζωγραφιά</button></div>
+<p class="hint">Θα χαρούμε να δούμε το σχέδιό σου! Στείλε το στο info@aekarena.com.cy</p></div></details>
+
+<div class="cta"><a class="btn" href="/vivliaraki.html">📖 Δες τις πληροφορίες του βιβλιαρίου</a> <a class="btn" href="/xenagisi.html">🏟️ Το πρόγραμμα</a></div>
+</div>
+<script>
+var $=function(i){return document.getElementById(i)};
+function norm(s){return (s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase().replace(/\s/g,'')}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+/* index */
+(function(){var ic=['📋','📏','🎤','🏅','🎙️','🔤','🔠','🔀','👕','📰','🔍','✏️','🎨'];var t=document.querySelectorAll('details.act');var h='';t.forEach(function(d,i){h+='<a href="#'+d.id+'"><b>'+ic[i]+'</b><span>'+d.querySelector('summary').textContent.replace(/^\d+/,'')+'</span></a>'});$('idx').innerHTML=h;
+function openH(){var d=location.hash&&document.querySelector(location.hash);if(d&&d.tagName==='DETAILS'){d.open=true;setTimeout(function(){d.scrollIntoView({behavior:'smooth',block:'start'})},50)}}
+window.addEventListener('hashchange',openH);openH();
+$('idx').addEventListener('click',function(e){var a=e.target.closest('a');if(a){e.preventDefault();history.replaceState(null,'',a.getAttribute('href'));openH()}})})();
+/* 1 board */
+(function(){var cs=['#ffffff','#ffd23f','#ff6b6b','#7cc242','#4dc3ff','#ff9ff3'];var h='';cs.forEach(function(c,i){h+='<button class="sw'+(i==0?' on':'')+'" data-c="'+c+'" style="background:'+c+'" aria-label="χρώμα"></button>'});$('bcol').innerHTML=h;
+$('bt').oninput=function(){$('bo').textContent=this.value||'Το σύνθημά σου εδώ'};
+$('bcol').onclick=function(e){var b=e.target.closest('button');if(!b)return;$('bo').style.color=b.dataset.c;this.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)})}})();
+/* 2 pitch */
+(function(){var sh=['τετράγωνο','κύκλος','ρόμβος','ορθογώνιο','παραλληλόγραμμο','τρίγωνο'];$('shape').innerHTML=sh.map(function(s){return '<button class="chip">'+s+'</button>'}).join('');
+$('shape').onclick=function(e){var b=e.target.closest('button');if(!b)return;var ok=b.textContent==='ορθογώνιο';b.className='chip '+(ok?'ok':'bad');$('shapeMsg').textContent=ok?'✅ Σωστά! Ο αγωνιστικός χώρος είναι ορθογώνιο.':'❌ Ξαναδές τον αγωνιστικό χώρο και δοκίμασε πάλι.'};
+function v(){var L=+$('L').value,W=+$('Wd').value;return [(L+W)*2,L*W]}
+$('chk2').onclick=function(){var r=v(),a=+$('pp').value,b=+$('pe').value;var m=[];m.push(a===r[0]?'✅ Η περίμετρος είναι σωστή.':'❌ Η περίμετρος δεν είναι σωστή ακόμα.');m.push(b===r[1]?'✅ Το εμβαδόν είναι σωστό.':'❌ Το εμβαδόν δεν είναι σωστό ακόμα.');$('m2').innerHTML=m.join('<br>')};
+$('sol2').onclick=function(){var r=v();$('m2').innerHTML='Περίμετρος: ('+$('L').value+' + '+$('Wd').value+') × 2 = <b>'+r[0]+' μ.</b><br>Εμβαδόν: '+$('L').value+' × '+$('Wd').value+' = <b>'+r[1]+' τ.μ.</b>'}})();
+/* 3 questions */
+(function(){var L=['Μια ερώτηση του Κιμωνούλη προς τον προπονητή','Μια ερώτηση του Κιμωνούλη προς τον ποδοσφαιριστή','Μια τρίτη ερώτηση του Κιμωνούλη'];$('qs').innerHTML=L.map(function(t,i){return '<label class="q">'+(i+1)+'. '+t+'<input maxlength="140" data-i="'+i+'"></label>'}).join('');
+$('qcopy').onclick=function(){var t=[].map.call($('qs').querySelectorAll('input'),function(x,i){return (i+1)+'. '+x.value}).join('\n');var ok=function(){$('qm').textContent='✅ Αντιγράφηκε!'};if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,function(){$('qm').textContent='Επίλεξε το κείμενο και αντίγραψέ το.'});else $('qm').textContent='Επίλεξε το κείμενο και αντίγραψέ το.'}})();
+/* 4 bubbles */
+$('ub').innerHTML=[1,2,3,4].map(function(i){return '<div class="bub"><input maxlength="30" aria-label="Σύνθημα '+i+'" placeholder="Σύνθημα '+i+'"></div>'}).join('');
+/* 5 commentary */
+(function(){var C=[['Μπαίνει μέσα στην περιοχή…','Βγάζει μια δυνατή μπαλιά…','Ντριμπλάρει όλη την άμυνα…','Εκτελεί το κόρνερ…','Παίρνει λίγα μέτρα φόρα…','Εκτελεί με δύναμη το άουτ…','Τρέχει γρήγορα στην αντεπίθεση…','Κερδίζει με μια καταπληκτική άμυνα στον χώρο του κέντρου…','Αλλάζει παιχνίδι στην απέναντι πλευρά…','Στριφογυρίζει λίγο έξω από την αντίπαλη περιοχή…'],
+['σηκώνει την μπάλα ψηλά και…','πηδάει και παίρνει την κεφαλιά και…','κάνει ένα ευθύβολο σουτ και…','δοκιμάζει ένα ανάποδο ψαλιδάκι και…','κάνει το ένα δύο και…','δίνει μια μαγική πάσα και…','κοιτάζει για λίγο την τερματοφύλακα και…','φέρνει την μπάλα στο καλό του πόδι και…','δοκιμάζει να σουτάρει και…','περνάει την μπάλα κάτω από τα πόδια των αντιπάλων και…'],
+['η μπάλα τραντάζει το οριζόντιο δοκάρι!','η μπάλα καταλήγει στην αγκαλιά του τερματοφύλακα!','η μπάλα περνάει μόλις έξω!','η μπάλα κτυπάει στο χέρι του αμυντικού!','η μπάλα καταλήγει στο τέρμα!','η μπάλα φεύγει απελπιστικά έξω!','η μπάλα διώχνεται μακριά από τους αμυντικούς!','η μπάλα πάει άουτ μετά από εκπληκτική επέμβαση του τερματοφύλακα!','η μπάλα κόβεται κυριολεκτικά πάνω στη γραμμή!','η μπάλα σκίζει τα αντίπαλα δίχτυα!']];var sel=[-1,-1,-1];
+$('phr').innerHTML=C.map(function(col,ci){return '<div>'+col.map(function(t,i){return '<button class="ph" data-c="'+ci+'" data-i="'+i+'">'+t+'</button>'}).join('')+'</div>'}).join('');
+function show(){var o=$('phrOut');if(sel.every(function(x){return x<0}))o.textContent='Διάλεξε φράσεις…';else{var s=sel.map(function(x,c){return x<0?'…':C[c][x]}).join(' ').replace('… …','…');o.textContent=s}
+document.querySelectorAll('.ph').forEach(function(b){b.classList.toggle('on',sel[+b.dataset.c]===+b.dataset.i)})}
+$('phr').onclick=function(e){var b=e.target.closest('.ph');if(!b)return;sel[+b.dataset.c]=+b.dataset.i;show()};
+$('phrRnd').onclick=function(){sel=C.map(function(c){return Math.floor(Math.random()*c.length)});show()}})();
+/* 6 matching */
+(function(){var P=[['Πέναλτι','Ποινή που επιβάλλεται για παράβαση εντός περιοχής'],['Σουτ','Το κλότσημα της μπάλας προς την αντίπαλη εστία'],['Άουτ','Όταν η μπάλα βγαίνει έξω από τα όρια του αγωνιστικού χώρου'],['Οφσάιντ','Αντικανονική θέση ποδοσφαιριστή που γίνεται από θέση που δεν επιτρέπουν οι κανονισμοί'],['Κόρνερ','Σφάλμα παίκτη που στέλνει την μπάλα πίσω από τη γραμμή του τέρματος της ομάδας του'],['Φάουλ','Ενέργεια που δεν είναι σύμφωνη με τους κανόνες'],['Γκολ','Όταν η μπάλα περάσει τη γραμμή του τέρματος'],['Τάκλιν','Δυνατό μαρκάρισμα αντιπάλου με τα πόδια'],['Λάινσμαν','Ο επόπτης γραμμών'],['Σέντρα','Η κατεύθυνση της μπάλας προς το κέντρο της αντίπαλης άμυνας']];
+var order=P.map(function(_,i){return i}).sort(function(a,b){return ((a*7+3)%10)-((b*7+3)%10)});var cur=null,done=0,hue=[160,30,200,280,60,330,100,10,240,180];
+$('mL').innerHTML=P.map(function(p,i){return '<button class="mt" data-i="'+i+'">'+p[0]+'</button>'}).join('');
+$('mR').innerHTML=order.map(function(i){return '<button class="mt d" data-i="'+i+'">'+P[i][1]+'</button>'}).join('');
+function pick(e){var b=e.target.closest('.mt');if(!b||b.classList.contains('ok'))return;var isD=b.classList.contains('d');
+document.querySelectorAll('.mt.sel').forEach(function(x){if(x!==b&&x.classList.contains('d')===isD)x.classList.remove('sel')});b.classList.toggle('sel');
+var a=document.querySelector('.mt.sel:not(.d)'),d=document.querySelector('.mt.sel.d');if(a&&d){if(a.dataset.i===d.dataset.i){var c='hsl('+hue[+a.dataset.i]+',70%,82%)';[a,d].forEach(function(x){x.classList.remove('sel');x.classList.add('ok');x.style.background=c});done++;$('mm').textContent=done===10?'🏆 Μπράβο! Τα βρήκες όλα!':'✅ Σωστά! '+done+'/10'}else{$('mm').textContent='❌ Δεν ταιριάζουν. Δοκίμασε πάλι.';[a,d].forEach(function(x){x.classList.remove('sel');x.classList.add('bad');setTimeout(function(){x.classList.remove('bad')},500)})}}}
+$('mL').onclick=pick;$('mR').onclick=pick})();
+/* 7 acrostic */
+(function(){var A=[['ΑΡΕΝΑ','το όνομα του γηπέδου'],['ΕΠΑΡΧΙΑΣ','πολλά τμήματα των κερκίδων πήραν το όνομά τους από χωριά της ………… Λάρνακας'],['ΚΙΤΙΟΝ','έτσι λεγόταν στα αρχαία χρόνια η Λάρνακα'],['ΑΡΧΗΓΟΣ','σε κάθε ομάδα ένας ποδοσφαιριστής φοράει το περιβραχιόνιό του'],['ΡΕΚΟΡ','όταν η προσέλευση φιλάθλων σε ένα γήπεδο ξεπερνά κάθε προηγούμενο τότε λέμε ότι σημειώθηκε …………'],['ΕΝΕΝΗΝΤΑ','τόσα είναι τα λεπτά που διαρκεί ένας ποδοσφαιρικός αγώνας χωρίς τις καθυστερήσεις'],['ΝΟΤΙΑ','μία από τις κερκίδες του γηπέδου λέγεται και …………'],['ΑΚΑΝΡΑΛ','η πόλη που εδρεύει η ΑΕΚ (αντίστροφα)']];
+var h='<table class="ac">';A.forEach(function(a,r){h+='<tr><td class="cl">'+(r+1)+'. '+a[1]+'</td><td class="cells">';for(var i=0;i<a[0].length;i++)h+='<input maxlength="1" data-r="'+r+'" data-i="'+i+'"'+(i===0?' class="k"':'')+'>';h+='</td></tr>'});$('acro').innerHTML=h+'</table>';
+$('acro').addEventListener('input',function(e){var t=e.target;t.value=norm(t.value).slice(0,1);if(t.value){var n=t.nextElementSibling;if(n)n.focus()}});
+$('acro').addEventListener('keydown',function(e){if(e.key==='Backspace'&&!e.target.value&&e.target.previousElementSibling)e.target.previousElementSibling.focus()});
+$('acChk').onclick=function(){var ok=0,tot=0;$('acro').querySelectorAll('input').forEach(function(x){var c=A[+x.dataset.r][0][+x.dataset.i];tot++;x.classList.remove('good','wrong');if(x.value){if(x.value===c){x.classList.add('good');ok++}else x.classList.add('wrong')}});$('acm').textContent=ok===tot?'🏆 Μπράβο! Το γήπεδο λέγεται ΑΕΚ ΑΡΕΝΑ!':'Σωστά γράμματα: '+ok+' από '+tot};
+$('acSol').onclick=function(){$('acro').querySelectorAll('input').forEach(function(x){x.value=A[+x.dataset.r][0][+x.dataset.i];x.classList.remove('wrong');x.classList.add('good')});$('acm').textContent='ΑΕΚ ΑΡΕΝΑ!'}})();
+/* 8 anagrams */
+(function(){var W=[['ΔΟΗΓΠΕ','ΓΗΠΕΔΟ'],['ΡΑΕΑΝ','ΑΡΕΝΑ'],['ΜΟΑΑΔ','ΟΜΑΔΑ'],['ΛΑΝΕΦΑ','ΦΑΝΕΛΑ'],['ΩΚΙΜΣΝΑ','ΚΙΜΩΝΑΣ'],['ΣΡΟΠΠΟΗΤΝΗ','ΠΡΟΠΟΝΗΤΗΣ']];
+$('ana').innerHTML=W.map(function(w,i){return '<div class="an"><span class="sc">'+w[0].split('').join(' ')+'</span><input data-i="'+i+'" placeholder="η λέξη…" autocomplete="off"><span class="r"></span></div>'}).join('');
+var done=0;$('ana').addEventListener('input',function(e){var t=e.target,i=+t.dataset.i,r=t.parentNode.querySelector('.r');if(norm(t.value)===W[i][1]){if(!t.disabled){t.disabled=true;done++}r.textContent='✅';t.classList.add('good');$('anm').textContent=done===W.length?'🏆 Τα βρήκες όλα!':done+'/'+W.length}else r.textContent=''})})();
+/* 9 shirt */
+(function(){function up(){$('sh').setAttribute('fill',$('c1').value);var c2=$('c2').value,p=$('pt').value,s='';
+if(p==='vs')for(var i=0;i<6;i++)s+='<rect x="'+(20+i*50)+'" y="0" width="25" height="240" fill="'+c2+'"/>';
+if(p==='hs')for(var j=0;j<6;j++)s+='<rect x="0" y="'+(20+j*38)+'" width="300" height="19" fill="'+c2+'"/>';
+if(p==='half')s='<rect x="150" y="0" width="150" height="240" fill="'+c2+'"/>';
+$('pat').innerHTML=s;$('sp').setAttribute('fill',$('c3').value);$('s1').setAttribute('fill',$('c4').value);$('s2').setAttribute('fill',$('c4').value);
+$('nu').textContent=$('num').value;$('nm').textContent=$('pn').value.toUpperCase();
+var col=$('c1').value,l=parseInt(col.slice(1,3),16)*.3+parseInt(col.slice(3,5),16)*.59+parseInt(col.slice(5,7),16)*.11;var tc=l>150?'#111':'#fff';if(p!=='plain'){tc='#111';}
+var tx=$('nu'),nm=$('nm');tx.setAttribute('fill',tc);nm.setAttribute('fill',tc);
+if(p!=='plain'){tx.setAttribute('stroke','#fff');tx.setAttribute('stroke-width','4');tx.setAttribute('paint-order','stroke');nm.setAttribute('stroke','#fff');nm.setAttribute('stroke-width','3');nm.setAttribute('paint-order','stroke')}else{tx.removeAttribute('stroke');nm.removeAttribute('stroke')}}
+document.querySelectorAll('.ctl input,.ctl select').forEach(function(x){x.oninput=up;x.onchange=up});up()})();
+/* 10 newspaper */
+$('nh').oninput=function(){$('hl').textContent=this.value||'Ο τίτλος σου εδώ'};$('nb').oninput=function(){$('art').textContent=this.value||'Το άρθρο σου εμφανίζεται εδώ…'};
+/* 11 wordsearch */
+(function(){var D={"g": ["ΡΝΦΡΔΦΙΓΕΟΟΕΧΚΣΔ", "ΚΓΥΦΛΧΝΙΤΣΦΙΚΡΡΑ", "ΠΙΣΔΙΑΤΡΟΦΟΛΟΓΟΣ", "ΡΦΙΚΓΒΣΕΕΟΝΛΠΧΤΙ", "ΟΡΚΠΤΒΜΧΤΡΕΑΦΠΛΕ", "ΠΟΟΑΓΙΦΙΛΘΜΤΙΙΒΠ", "ΟΝΘΕΥΤΜΠΙΟΦΙΓΑΦΑ", "ΝΤΕΔΜΔΑΜΙΠΙΙΟΚΓΜ", "ΗΙΡΔΝΒΒΑΒΕΙΧΧΑΛΙ", "ΤΣΑΦΑΑΣΣΟΔΦΦΚΑΠΛ", "ΗΤΠΤΣΡΧΕΝΙΜΒΦΣΜΔ", "ΣΗΕΚΤΡΓΡΡΚΡΔΣΜΡΤ", "ΤΣΥΦΗΠΕΙΚΟΝΟΒΦΚΡ", "ΓΔΤΧΣΦΜΒΜΣΙΕΚΕΚΠ", "ΛΑΗΤΔΒΡΑΚΣΤΕΟΒΟΠ", "ΙΡΣΡΦΚΝΑΦΕΝΣΚΠΧΧ"], "w": ["ΦΥΣΙΚΟΘΕΡΑΠΕΥΤΗΣ", "ΔΙΑΤΡΟΦΟΛΟΓΟΣ", "ΟΡΘΟΠΕΔΙΚΟΣ", "ΠΡΟΠΟΝΗΤΗΣ", "ΦΡΟΝΤΙΣΤΗΣ", "ΓΥΜΝΑΣΤΗΣ", "ΜΑΣΕΡ"]};var N=D.g.length,sel=null,found={};var h='';D.g.forEach(function(row,r){row.split('').forEach(function(ch,c){h+='<button class="wc" data-r="'+r+'" data-c="'+c+'">'+ch+'</button>'})});$('wsg').style.gridTemplateColumns='repeat('+N+',1fr)';$('wsg').innerHTML=h;
+$('wsw').innerHTML=D.w.map(function(w){return '<span id="w_'+w+'">'+w+'</span>'}).join('');
+$('wsg').onclick=function(e){var b=e.target.closest('.wc');if(!b)return;var r=+b.dataset.r,c=+b.dataset.c;if(!sel){sel=[r,c];b.classList.add('st');return}
+var r0=sel[0],c0=sel[1];document.querySelectorAll('.wc.st').forEach(function(x){x.classList.remove('st')});sel=null;var dr=r-r0,dc=c-c0,n=Math.max(Math.abs(dr),Math.abs(dc));if(!(dr===0||dc===0||Math.abs(dr)===Math.abs(dc))||n===0)return;var sr=Math.sign(dr),sc=Math.sign(dc),cells=[],s='';for(var i=0;i<=n;i++){var x=document.querySelector('.wc[data-r="'+(r0+sr*i)+'"][data-c="'+(c0+sc*i)+'"]');cells.push(x);s+=x.textContent}
+var rev=s.split('').reverse().join('');var w=D.w.filter(function(w){return w===s||w===rev})[0];if(w&&!found[w]){found[w]=1;cells.forEach(function(x){x.classList.add('fd')});$('w_'+w).classList.add('dn');var k=Object.keys(found).length;$('wsm').textContent=k===D.w.length?'🏆 Βρήκες και τα 7!':'✅ '+w+' ('+k+'/'+D.w.length+')'}else $('wsm').textContent='Όχι αυτή. Δοκίμασε πάλι.'}})();
+/* 12 crossword */
+(function(){var D={"H": 11, "W": 14, "words": [{"w": "ΚΕΡΚΙΔΑ", "cl": "Εκεί κάθονται οι φίλαθλοι", "r": 8, "c": 0, "d": "A"}, {"w": "ΦΑΝΕΛΑ", "cl": "Τη φοράει ο ποδοσφαιριστής, με αριθμό στην πλάτη", "r": 3, "c": 6, "d": "D"}, {"w": "ΜΠΑΛΑ", "cl": "Την κλωτσούν οι ποδοσφαιριστές", "r": 4, "c": 2, "d": "A"}, {"w": "ΓΗΠΕΔΟ", "cl": "Εκεί παίζει η ομάδα· το ΑΕΚ Αρένα είναι ένα τέτοιο", "r": 5, "c": 1, "d": "D"}, {"w": "ΡΕΚΟΡ", "cl": "Επίδοση που ξεπερνά κάθε προηγούμενη", "r": 6, "c": 3, "d": "D"}, {"w": "ΠΕΝΑΛΤΙ", "cl": "Ποινή για παράβαση μέσα στην περιοχή", "r": 6, "c": 5, "d": "A"}, {"w": "ΑΡΕΝΑ", "cl": "Το όνομα του γηπέδου της ΑΕΚ Λάρνακας", "r": 6, "c": 8, "d": "D"}, {"w": "ΟΜΑΔΑ", "cl": "Έντεκα παίκτες μαζί", "r": 0, "c": 4, "d": "D"}, {"w": "ΣΕΝΤΡΑ", "cl": "Μπαλιά από την άκρη προς το κέντρο της αντίπαλης άμυνας", "r": 3, "c": 10, "d": "D"}, {"w": "ΚΙΤΙΟΝ", "cl": "Η αρχαία Λάρνακα", "r": 0, "c": 0, "d": "A"}, {"w": "ΤΕΡΜΑ", "cl": "Εκεί μπαίνει η μπάλα για να γίνει γκολ", "r": 2, "c": 0, "d": "A"}, {"w": "ΣΚΟΡ", "cl": "Το αποτέλεσμα του αγώνα, π.χ. 1-0", "r": 3, "c": 10, "d": "A"}]};var g=[];for(var r=0;r<D.H;r++){g.push([]);for(var c=0;c<D.W;c++)g[r].push(null)}
+D.words.forEach(function(w){for(var i=0;i<w.w.length;i++){var r=w.r+(w.d==='D'?i:0),c=w.c+(w.d==='A'?i:0);g[r][c]=w.w[i]}});
+var num={},n=0;D.words.slice().sort(function(a,b){return a.r-b.r||a.c-b.c}).forEach(function(w){var k=w.r+','+w.c;if(!num[k])num[k]=++n;w.n=num[k]});
+var h='<table class="cw">';for(var r=0;r<D.H;r++){h+='<tr>';for(var c=0;c<D.W;c++){if(g[r][c]){var k=r+','+c;h+='<td><span class="no">'+(num[k]||'')+'</span><input maxlength="1" data-r="'+r+'" data-c="'+c+'"></td>'}else h+='<td class="x"></td>'}h+='</tr>'}$('cwg').innerHTML=h+'</table>';
+var A=D.words.filter(function(w){return w.d==='A'}).sort(function(a,b){return a.n-b.n}),B=D.words.filter(function(w){return w.d==='D'}).sort(function(a,b){return a.n-b.n});
+$('ca').innerHTML=A.map(function(w){return '<li value="'+w.n+'">'+esc(w.cl)+' <i>('+w.w.length+')</i></li>'}).join('');$('cd').innerHTML=B.map(function(w){return '<li value="'+w.n+'">'+esc(w.cl)+' <i>('+w.w.length+')</i></li>'}).join('');
+function cell(r,c){return document.querySelector('#cwg input[data-r="'+r+'"][data-c="'+c+'"]')}
+$('cwg').addEventListener('input',function(e){var t=e.target;t.value=norm(t.value).slice(0,1);t.classList.remove('good','wrong');if(!t.value)return;var r=+t.dataset.r,c=+t.dataset.c;var nx=g[r][c+1]&&(g[r][c-1]||!(g[r+1]&&g[r+1][c]))?cell(r,c+1):(g[r+1]&&g[r+1][c]?cell(r+1,c):null);if(nx)nx.focus()});
+$('cwChk').onclick=function(){var ok=0,tot=0,fill=0;$('cwg').querySelectorAll('input').forEach(function(x){tot++;x.classList.remove('good','wrong');if(x.value){fill++;if(x.value===g[+x.dataset.r][+x.dataset.c]){ok++;x.classList.add('good')}else x.classList.add('wrong')}});$('cwm').textContent=ok===tot?'🏆 Μπράβο! Έλυσες το σταυρόλεξο!':'Σωστά γράμματα: '+ok+' από '+tot};
+$('cwSol').onclick=function(){$('cwg').querySelectorAll('input').forEach(function(x){x.value=g[+x.dataset.r][+x.dataset.c];x.classList.remove('wrong');x.classList.add('good')});$('cwm').textContent=''}})();
+/* 13 drawing */
+(function(){var cv=$('cv'),x=cv.getContext('2d'),col='#3f9b3a',sz=8,dr=false;function bg(){x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height)}bg();
+var P=['#3f9b3a','#7cc242','#ffd23f','#ff9f1c','#e53935','#4dc3ff','#1e5bd8','#8e44ad','#8d5524','#111111','#ffffff'];$('pal').innerHTML=P.map(function(c,i){return '<button class="sw'+(i===0?' on':'')+'" data-c="'+c+'" style="background:'+c+'" aria-label="χρώμα"></button>'}).join('')+'<label class="sz">Πινέλο <input type="range" id="bs" min="2" max="30" value="8"></label>';
+$('pal').onclick=function(e){var b=e.target.closest('button');if(!b)return;col=b.dataset.c;this.querySelectorAll('button').forEach(function(y){y.classList.toggle('on',y===b)})};$('bs').oninput=function(){sz=+this.value};
+function pos(e){var r=cv.getBoundingClientRect();return [(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]}
+cv.addEventListener('pointerdown',function(e){dr=true;cv.setPointerCapture(e.pointerId);var p=pos(e);x.fillStyle=col;x.beginPath();x.arc(p[0],p[1],sz/2,0,7);x.fill();x.beginPath();x.moveTo(p[0],p[1])});
+cv.addEventListener('pointermove',function(e){if(!dr)return;var p=pos(e);x.strokeStyle=col;x.lineWidth=sz;x.lineCap='round';x.lineJoin='round';x.lineTo(p[0],p[1]);x.stroke()});
+['pointerup','pointercancel'].forEach(function(t){cv.addEventListener(t,function(){dr=false})});
+$('cvClr').onclick=bg;$('cvSave').onclick=function(){var a=document.createElement('a');a.download='to-gipedo-ton-oneiron-mou.png';a.href=cv.toDataURL('image/png');a.click()}})();
+</script></body></html>
