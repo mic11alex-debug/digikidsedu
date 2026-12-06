@@ -95,4 +95,4 @@ function pick(e){var b=e.target.closest('.mt');if(!b||b.classList.contains('ok')
 document.querySelectorAll('.mt.sel').forEach(function(x){if(x!==b&&x.classList.contains('d')===isD)x.classList.remove('sel')});b.classList.toggle('sel');
 var a=document.querySelector('.mt.sel:not(.d)'),d=document.querySelector('.mt.sel.d');if(a&&d){if(a.dataset.i===d.dataset.i){var c='hsl('+hue[+a.dataset.i]+',70%,82%)';[a,d].forEach(function(x){x.classList.remove('sel');x.classList.add('ok');x.style.background=c});done++;$('mm').textContent=done===10?'🏆 Μπράβο! Τα βρήκες όλα!':'✅ Σωστά! '+done+'/10'}else{$('mm').textContent='❌ Δεν ταιριάζουν. Δοκίμασε πάλι.';[a,d].forEach(function(x){x.classList.remove('sel');x.classList.add('bad');setTimeout(function(){x.classList.remove('bad')},500)})}}}
 $('mL').onclick=pick;$('mR').onclick=pick})();
-</script></body></html>
+</script><script src="/drastiriotites/ui.js" defer></script></body></html>

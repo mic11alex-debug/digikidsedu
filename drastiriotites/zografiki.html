@@ -97,4 +97,4 @@ cv.addEventListener('pointerdown',function(e){dr=true;cv.setPointerCapture(e.poi
 cv.addEventListener('pointermove',function(e){if(!dr)return;var p=pos(e);x.strokeStyle=col;x.lineWidth=sz;x.lineCap='round';x.lineJoin='round';x.lineTo(p[0],p[1]);x.stroke()});
 ['pointerup','pointercancel'].forEach(function(t){cv.addEventListener(t,function(){dr=false})});
 $('cvClr').onclick=bg;$('cvSave').onclick=function(){var a=document.createElement('a');a.download='to-gipedo-ton-oneiron-mou.png';a.href=cv.toDataURL('image/png');a.click()}})();
-</script></body></html>
+</script><script src="/drastiriotites/ui.js" defer></script></body></html>

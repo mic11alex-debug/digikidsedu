@@ -175,4 +175,4 @@ $('lau').onclick=function(){if(over||lock||used.a)return;used.a=1;this.disabled=
 $('mhelp').innerHTML='<b>👥 Το κοινό ψήφισε:</b> '+[0,1,2,3].map(function(k){return rm.indexOf(k)>=0?'':'<span class="vb"><i style="height:'+Math.max(4,p[k])+'px"></i>'+'ΑΒΓΔ'[k]+' '+p[k]+'%</span>'}).join('')};
 $('lfr').onclick=function(){if(over||lock||used.p)return;used.p=1;this.disabled=true;var sure=Math.random()<(.95-i*.03);var k=sure?cur.c:[0,1,2,3].filter(function(x){return x!==cur.c&&rm.indexOf(x)<0})[0];$('mhelp').innerHTML='<b>📞 Ο φίλος σου λέει:</b> «'+(sure?'Είμαι σχεδόν σίγουρος ότι είναι το ':'Δεν είμαι σίγουρος, αλλά μάλλον το ')+'<b>'+'ΑΒΓΔ'[k]+'</b>.»'};
 start()})();
-</script></body></html>
+</script><script src="/drastiriotites/ui.js" defer></script></body></html>

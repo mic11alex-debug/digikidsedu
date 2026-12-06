@@ -94,4 +94,4 @@ var o=shuf([q[1]].concat(shuf(P.map(function(p){return p[1]}).filter(function(x)
 $('phO').onclick=function(e){var b=e.target.closest('.ma');if(!b||done)return;done=true;var q=Q[i],ok=b.textContent===q[1];$('phO').querySelectorAll('.ma').forEach(function(x){if(x.textContent===q[1])x.classList.add('right');x.disabled=true});if(!ok)b.classList.add('wrong');if(ok)sc++;$('phS').textContent='Πόντοι: '+sc;
 $('phM').textContent=ok?'✅ Σωστά!':'❌ Ήταν: '+q[1];if(i>=P.length-1){$('phM').textContent+=' · Τέλος! '+sc+' από '+P.length;$('phNext').textContent='🔁 Παίξε ξανά'}$('phNext').hidden=false};
 $('phNext').onclick=function(){if(i>=P.length-1){start();return}i++;show()};start()})();
-</script></body></html>
+</script><script src="/drastiriotites/ui.js" defer></script></body></html>

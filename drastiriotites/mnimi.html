@@ -95,4 +95,4 @@ if(!first){first=b;return}moves++;var a=first;first=null;
 if(a.dataset.k===b.dataset.k){a.classList.add('ok');b.classList.add('ok');found++;if(found===8)$('memM').textContent='🏆 Μπράβο! Τα βρήκες όλα σε '+moves+' κινήσεις!'}else{lock=true;setTimeout(function(){a.classList.remove('open');b.classList.remove('open');lock=false},900)}
 $('memS').textContent='Κινήσεις: '+moves+' · Ζευγάρια: '+found+'/8'};
 $('memR').onclick=start;start()})();
-</script></body></html>
+</script><script src="/drastiriotites/ui.js" defer></script></body></html>

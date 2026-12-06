@@ -101,4 +101,4 @@ function ph(src){if(!src){$('nfig').hidden=true;$('nimg').removeAttribute('src')
 var url=null;$('nfile').onchange=function(){var f=this.files&&this.files[0];if(!f)return;if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(f);ph(url)};
 $('nk1').onclick=function(){ph('/xenagisi/kimon.webp')};$('nk2').onclick=function(){ph('/xenagisi/bk-kimon.webp')};$('nk3').onclick=function(){ph('/xenagisi/kimon-static.webp')};$('nk4').onclick=function(){ph('/xenagisi/kimon-3d.webp')};$('nk5').onclick=function(){ph('/xenagisi/kimon-anim.gif')};$('nrm').onclick=function(){$('nfile').value='';ph(null)};
 $('ncap').oninput=function(){$('ncp').textContent=this.value}})();
-</script></body></html>
+</script><script src="/drastiriotites/ui.js" defer></script></body></html>

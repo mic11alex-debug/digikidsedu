@@ -89,4 +89,4 @@ function shuf(a){return a.slice().sort(function(){return Math.random()-.5})}
 (function(){var W=[['ΔΟΗΓΠΕ','ΓΗΠΕΔΟ'],['ΡΑΕΑΝ','ΑΡΕΝΑ'],['ΜΟΑΑΔ','ΟΜΑΔΑ'],['ΛΑΝΕΦΑ','ΦΑΝΕΛΑ'],['ΩΚΙΜΣΝΑ','ΚΙΜΩΝΑΣ'],['ΣΡΟΠΠΟΗΤΝΗ','ΠΡΟΠΟΝΗΤΗΣ']];
 $('ana').innerHTML=W.map(function(w,i){return '<div class="an"><span class="sc">'+w[0].split('').join(' ')+'</span><input data-i="'+i+'" placeholder="η λέξη…" autocomplete="off"><span class="r"></span></div>'}).join('');
 var done=0;$('ana').addEventListener('input',function(e){var t=e.target,i=+t.dataset.i,r=t.parentNode.querySelector('.r');if(norm(t.value)===W[i][1]){if(!t.disabled){t.disabled=true;done++}r.textContent='✅';t.classList.add('good');$('anm').textContent=done===W.length?'🏆 Τα βρήκες όλα!':done+'/'+W.length}else r.textContent=''})})();
-</script></body></html>
+</script><script src="/drastiriotites/ui.js" defer></script></body></html>

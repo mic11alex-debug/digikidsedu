@@ -115,4 +115,4 @@ if(n){shown[l]=1;score+=val*n;hearts();render();if(solved()){won(500);return}pha
 $('wsolve').onclick=function(){if(over)return;$('wsbox').hidden=false;$('wsin').focus()};
 $('wsok').onclick=function(){if(over)return;var g=norm($('wsin').value),p=phrase.replace(/ /g,'');if(g===p){$('wsbox').hidden=true;won(500+phrase.split('').filter(function(c){return c!==' '&&!shown[c]}).length*50)}else{$('wsin').value='';lose('❌ Δεν είναι αυτή η φράση.')}};
 $('wnew').onclick=nw;nw()})();
-</script></body></html>
+</script><script src="/drastiriotites/ui.js" defer></script></body></html>

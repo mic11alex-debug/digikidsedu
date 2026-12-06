@@ -98,4 +98,4 @@ $('whoO').querySelectorAll('.ma').forEach(function(x){if(x.textContent===r[0])x.
 if(ok){var p=4-c;sc+=p;$('whoM').textContent='✅ Μπράβο! +'+p+' πόντοι'}else $('whoM').textContent='❌ Ήταν «'+r[0]+'».';$('whoS').textContent='Πόντοι: '+sc;$('whoMore').hidden=true;
 if(i<R.length-1)$('whoNext').hidden=false;else{$('whoM').textContent+=' · Τέλος! Σύνολο: '+sc+' από '+(R.length*3)+' πόντους.';$('whoNext').hidden=false;$('whoNext').textContent='🔁 Παίξε ξανά'}};
 $('whoNext').onclick=function(){if(i>=R.length-1){$('whoNext').textContent='Επόμενο →';start();return}i++;show()};start()})();
-</script></body></html>
+</script><script src="/drastiriotites/ui.js" defer></script></body></html>

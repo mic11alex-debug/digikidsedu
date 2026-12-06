@@ -94,4 +94,4 @@ function pickU(n,k,key){var seen=[];try{seen=JSON.parse(localStorage.getItem(key
 function nw(){w=W[pickU(W.length,1,'kr_seen')[0]];sh={};lv=6;over=false;$('hClue').textContent='Βοήθεια: '+w[0];$('hM').textContent='';$('hKeys').querySelectorAll('button').forEach(function(b){b.disabled=false});rd()}
 $('hKeys').onclick=function(e){var b=e.target.closest('.wk');if(!b||over||b.disabled)return;b.disabled=true;var l=b.dataset.l;if(w[1].indexOf(l)>=0){sh[l]=1;rd();if(w[1].split('').every(function(c){return sh[c]})){over=true;$('hM').textContent='🏆 Μπράβο! Η λέξη είναι «'+w[1]+'»!'}}else{lv--;rd();if(lv<=0){over=true;w[1].split('').forEach(function(c){sh[c]=1});rd();$('hM').textContent='Έχασες! Η λέξη ήταν «'+w[1]+'».'}}};
 $('hNew').onclick=nw;nw()})();
-</script></body></html>
+</script><script src="/drastiriotites/ui.js" defer></script></body></html>

@@ -92,4 +92,4 @@ $('wsw').innerHTML=D.w.map(function(w){return '<span id="w_'+w+'">'+w+'</span>'}
 $('wsg').onclick=function(e){var b=e.target.closest('.wc');if(!b)return;var r=+b.dataset.r,c=+b.dataset.c;if(!sel){sel=[r,c];b.classList.add('st');return}
 var r0=sel[0],c0=sel[1];document.querySelectorAll('.wc.st').forEach(function(x){x.classList.remove('st')});sel=null;var dr=r-r0,dc=c-c0,n=Math.max(Math.abs(dr),Math.abs(dc));if(!(dr===0||dc===0||Math.abs(dr)===Math.abs(dc))||n===0)return;var sr=Math.sign(dr),sc=Math.sign(dc),cells=[],s='';for(var i=0;i<=n;i++){var x=document.querySelector('.wc[data-r="'+(r0+sr*i)+'"][data-c="'+(c0+sc*i)+'"]');cells.push(x);s+=x.textContent}
 var rev=s.split('').reverse().join('');var w=D.w.filter(function(w){return w===s||w===rev})[0];if(w&&!found[w]){found[w]=1;cells.forEach(function(x){x.classList.add('fd')});$('w_'+w).classList.add('dn');var k=Object.keys(found).length;$('wsm').textContent=k===D.w.length?'🏆 Βρήκες και τα 7!':'✅ '+w+' ('+k+'/'+D.w.length+')'}else $('wsm').textContent='Όχι αυτή. Δοκίμασε πάλι.'}})();
-</script></body></html>
+</script><script src="/drastiriotites/ui.js" defer></script></body></html>

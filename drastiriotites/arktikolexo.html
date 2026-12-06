@@ -93,4 +93,4 @@ $('acro').addEventListener('input',function(e){var t=e.target;t.value=norm(t.val
 $('acro').addEventListener('keydown',function(e){if(e.key==='Backspace'&&!e.target.value&&e.target.previousElementSibling)e.target.previousElementSibling.focus()});
 $('acChk').onclick=function(){var ok=0,tot=0;$('acro').querySelectorAll('input').forEach(function(x){var c=A[+x.dataset.r][0][+x.dataset.i];tot++;x.classList.remove('good','wrong');if(x.value){if(x.value===c){x.classList.add('good');ok++}else x.classList.add('wrong')}});$('acm').textContent=ok===tot?'🏆 Μπράβο! Το γήπεδο λέγεται ΑΕΚ ΑΡΕΝΑ!':'Σωστά γράμματα: '+ok+' από '+tot};
 $('acSol').onclick=function(){$('acro').querySelectorAll('input').forEach(function(x){x.value=A[+x.dataset.r][0][+x.dataset.i];x.classList.remove('wrong');x.classList.add('good')});$('acm').textContent='ΑΕΚ ΑΡΕΝΑ!'}})();
-</script></body></html>
+</script><script src="/drastiriotites/ui.js" defer></script></body></html>
