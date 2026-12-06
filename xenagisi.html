@@ -36,7 +36,17 @@ h2 small{display:block;font-size:15px;font-weight:700;color:var(--g);letter-spac
 .nums{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .num{background:var(--sun);border:4px solid var(--line);border-radius:20px;box-shadow:0 6px 0 var(--line);padding:14px 10px;text-align:center}
 details.nyd{margin-top:16px;background:var(--sun);border:3px solid var(--line);border-radius:16px;box-shadow:0 4px 0 var(--line);overflow:hidden}details.nyd>summary{display:flex;align-items:center;gap:12px;padding:13px 16px;font-size:17px;font-weight:800;cursor:pointer}details.nyd>summary::after{margin-left:auto;flex:none;width:28px;height:28px;border-radius:50%;background:#fff;border:3px solid var(--line);display:grid;place-items:center;font-size:20px;line-height:1;content:"+"}details.nyd[open]>summary::after{content:"–"}details.nyd[open]>summary{background:var(--sun);border-bottom:3px dashed var(--line)}details.nyd>.nums{margin:14px 14px 0}details.nyd .num{background:#fff}details.nyd>p.cap{margin:10px 16px 14px!important}
-.numw{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}.numl details.nyd:first-child{margin-top:0}.numw .nums,.numw .n3{grid-template-columns:repeat(2,1fr)}.numw .n3 .num:last-child{grid-column:1/-1}.trend{margin:0;background:#fff;border:4px solid var(--line);border-radius:20px;box-shadow:0 6px 0 var(--line);padding:10px 10px 8px;text-align:center}.trend svg{width:100%;height:auto;display:block}.trend .tt{font:800 15px system-ui,sans-serif;fill:#1b1340}.trend .bv{font:900 20px system-ui,sans-serif;fill:#fff;paint-order:stroke;stroke:#1b1340;stroke-width:4px;stroke-linejoin:round}.trend .bl{font:700 12.5px system-ui,sans-serif;fill:#1b1340}.trend figcaption{margin:2px 0 0}@media(max-width:800px){.numw{grid-template-columns:1fr}}
+.numw{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}.numl details.nyd:first-child{margin-top:0}.numw .nums,.numw .n3{grid-template-columns:repeat(2,1fr)}.numw .n3 .num:last-child{grid-column:1/-1}.numw{align-items:stretch}.trend{margin:0;position:relative;background:#fff;border:4px solid var(--line);border-radius:20px;box-shadow:0 6px 0 var(--line);cursor:pointer;min-height:130px}.trend svg{position:absolute;inset:0;width:100%;height:100%;padding:4px 6px}.trend .tt{font:800 15px system-ui,sans-serif;fill:#1b1340}.trend .bv{font:900 21px system-ui,sans-serif;fill:#fff;paint-order:stroke;stroke:#1b1340;stroke-width:4px;stroke-linejoin:round}.trend .bl{font:700 13px system-ui,sans-serif;fill:#1b1340}.trend .bl.s{font-size:11px;font-weight:600}
+.trend .tb{transform-box:fill-box;transform-origin:50% 100%}.trend .tclr{transform-box:fill-box;transform-origin:0 50%}.trend .td,.trend .tar,.trend .tv{opacity:0}
+.trend.go .tb{animation:tgrow .8s cubic-bezier(.2,.9,.3,1.2) both}.trend.go .b2{animation-delay:.25s}.trend.go .b3{animation-delay:.5s}
+.trend.go .tclr{animation:tsweep 1.3s .35s ease-out both}
+.trend.go .td{animation:tpop .4s ease-out both}.trend.go .d1{animation-delay:.6s}.trend.go .d2{animation-delay:1s}
+.trend.go .tv{animation:tfade .4s .9s ease-out both}
+.trend.go .tar{animation:tpop .5s 1.5s ease-out both,tbob 1.6s 2.1s ease-in-out infinite}
+@keyframes tgrow{from{transform:scaleY(0)}to{transform:scaleY(1)}}@keyframes tsweep{from{transform:scaleX(0)}to{transform:scaleX(1)}}@keyframes tpop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:scale(1)}}@keyframes tfade{to{opacity:1}}@keyframes tbob{0%,100%{transform:translate(0,0)}50%{transform:translate(4px,-5px)}}
+.trend .td,.trend .tar{transform-box:fill-box;transform-origin:center}
+@media(prefers-reduced-motion:reduce){.trend .td,.trend .tar,.trend .tv{opacity:1}.trend.go *{animation:none!important}}
+@media(max-width:800px){.numw{grid-template-columns:1fr}.trend{min-height:0;aspect-ratio:480/170}}
 .n3{grid-template-columns:repeat(3,1fr)}.nyr{font-size:15px;letter-spacing:.5px;margin:18px 0 8px;color:var(--mu)}.nyr:first-of-type{margin-top:0}
 .num b{display:block;font-size:clamp(30px,5vw,46px);line-height:1}.num span{font-weight:700;font-size:15px}
 /* route */
@@ -213,20 +223,21 @@ footer{text-align:center;color:var(--mu);font-size:14px;margin-top:40px}
 <p class="cap" style="margin-top:10px">Το 2024 έγιναν 5+ ξεναγήσεις ανά σχολική εβδομάδα και περισσότερα από 360 παιδιά ξεναγούνταν κάθε μήνα. Τα σχολεία ήταν 70% από τη Λάρνακα, 21% από την Αμμόχωστο, 6% από τη Λευκωσία και 3% από τη Λεμεσό. Από αυτά το 88% ήταν δημόσια, το 9% ιδιωτικά και το 3% ειδικά.</p>
 </details>
 </div>
-<figure class="trend"><svg viewBox="0 0 320 250" role="img" aria-label="Γράφημα: ξεναγήσεις ανά περίοδο, 110, 112 και 150+, σε άνοδο">
-<text x="160" y="22" text-anchor="middle" class="tt">Ξεναγήσεις ανά περίοδο</text>
-<line x1="24" y1="196" x2="300" y2="196" stroke="#1b1340" stroke-width="3" stroke-linecap="round"/>
-<rect x="42" y="119" width="64" height="77" rx="8" fill="#3d9e45" stroke="#1b1340" stroke-width="3"/>
-<rect x="128" y="117" width="64" height="79" rx="8" fill="#3d9e45" stroke="#1b1340" stroke-width="3"/>
-<rect x="214" y="91" width="64" height="105" rx="8" fill="#ffd43b" stroke="#1b1340" stroke-width="3"/>
-<polyline points="74,100 160,96 246,62" fill="none" stroke="#e8590c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 9"/>
-<path d="M236 50 L262 54 L252 78 Z" fill="#e8590c" stroke="#e8590c" stroke-width="3" stroke-linejoin="round"/>
-<circle cx="74" cy="100" r="6" fill="#fff" stroke="#e8590c" stroke-width="4"/><circle cx="160" cy="96" r="6" fill="#fff" stroke="#e8590c" stroke-width="4"/>
-<text x="74" y="170" text-anchor="middle" class="bv">110</text><text x="160" y="170" text-anchor="middle" class="bv">112</text><text x="246" y="170" text-anchor="middle" class="bv">150+</text>
-<text x="74" y="216" text-anchor="middle" class="bl">Ιαν–Ιουν</text><text x="74" y="232" text-anchor="middle" class="bl">2024</text>
-<text x="160" y="216" text-anchor="middle" class="bl">2024–25</text>
-<text x="246" y="216" text-anchor="middle" class="bl">2025–26</text>
-</svg><figcaption class="cap">Το 2024 αφορά μόνο 6 μήνες (Ιαν–Ιούν).</figcaption></figure></div>
+<figure class="trend" id="trend" title="Πάτα για να ξαναπαίξει"><svg viewBox="0 0 480 150" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Γράφημα: ξεναγήσεις ανά περίοδο, 110, 112 και 150+, σε άνοδο">
+<defs><clipPath id="tcl"><rect class="tclr" x="0" y="0" width="480" height="150"/></clipPath></defs>
+<text x="12" y="19" class="tt">Ξεναγήσεις ανά περίοδο</text>
+<line x1="20" y1="112" x2="460" y2="112" stroke="#1b1340" stroke-width="3" stroke-linecap="round"/>
+<rect class="tb b1" x="70" y="61" width="70" height="51" rx="8" fill="#3d9e45" stroke="#1b1340" stroke-width="3"/>
+<rect class="tb b2" x="205" y="60" width="70" height="52" rx="8" fill="#3d9e45" stroke="#1b1340" stroke-width="3"/>
+<rect class="tb b3" x="340" y="42" width="70" height="70" rx="8" fill="#ffd43b" stroke="#1b1340" stroke-width="3"/>
+<g clip-path="url(#tcl)"><polyline points="105,48 240,46 372,26" fill="none" stroke="#e8590c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 9"/></g>
+<circle class="td d1" cx="105" cy="48" r="6" fill="#fff" stroke="#e8590c" stroke-width="4"/><circle class="td d2" cx="240" cy="46" r="6" fill="#fff" stroke="#e8590c" stroke-width="4"/>
+<path class="tar" d="M366 14 L392 20 L378 42 Z" fill="#e8590c" stroke="#e8590c" stroke-width="3" stroke-linejoin="round"/>
+<text class="bv tv" data-c="110" x="105" y="94" text-anchor="middle">110</text><text class="bv tv" data-c="112" x="240" y="94" text-anchor="middle">112</text><text class="bv tv" data-c="150" data-p="+" x="375" y="94" text-anchor="middle">150+</text>
+<text x="105" y="132" text-anchor="middle" class="bl">Ιαν–Ιούν 2024</text><text x="105" y="146" text-anchor="middle" class="bl s">(6 μήνες)</text>
+<text x="240" y="132" text-anchor="middle" class="bl">2024–25</text>
+<text x="375" y="132" text-anchor="middle" class="bl">2025–26</text>
+</svg></figure></div>
 <div class="mapb" style="margin-top:18px"><img loading="lazy" src="/xenagisi/xartis.webp?v=2" width="900" height="758" alt="Χάρτης της Κύπρου με τον αριθμό ξεναγήσεων ανά επαρχία"><div class="box" style="margin:0"><p><b>Σχολεία από όλες τις επαρχίες.</b> Το πρόγραμμα δεν αντιμετωπίστηκε ως τοπικό: πολλά σχολεία επιστρέφουν με νέες τάξεις και ορισμένα συμμετέχουν κάθε χρόνο.</p><p>Σε σχέση με την προηγούμενη χρονιά (112 ξεναγήσεις το 2024–25), οι ξεναγήσεις αυξήθηκαν κατά 30%.</p><p class="cap">Χάρτης: ξεναγήσεις ανά επαρχία, στοιχεία Δεκεμβρίου 2025.</p></div></div>
 
 <h2><small>ΤΟ ΒΙΒΛΙΟ ΕΠΙΣΚΕΠΤΩΝ</small>Τι γράφουν τα σχολεία</h2>
@@ -329,5 +340,13 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();ip=e});
 b.onclick=function(){if(ip){ip.prompt();ip.userChoice.catch(function(){}).then(function(){ip=null});return}
 var ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 h.style.display='block';h.innerHTML=ios?'<b>iPhone / iPad (Safari):</b> πάτα «Κοινοποίηση» (τετράγωνο με βέλος) και μετά «Προσθήκη στην αρχική οθόνη».':'<b>Android (Chrome):</b> μενού ⋮ → «Εγκατάσταση εφαρμογής».<br><b>Υπολογιστής (Chrome / Edge):</b> εικονίδιο εγκατάστασης στη γραμμή διευθύνσεων.'}})();
+</script>
+<script>
+(function(){var f=document.getElementById('trend');if(!f)return;var tv=f.querySelectorAll('.tv');
+function cnt(){tv.forEach(function(t){var n=+t.dataset.c,p=t.dataset.p||'',t0=performance.now()+900;(function g(now){var k=Math.max(0,Math.min(1,(now-t0)/900));t.textContent=Math.round(n*(1-Math.pow(1-k,3)))+(k==1?p:'');if(k<1)requestAnimationFrame(g)})(performance.now())})}
+function play(){f.classList.remove('go');void f.getBoundingClientRect();f.classList.add('go');if(!matchMedia('(prefers-reduced-motion:reduce)').matches)cnt()}
+if('IntersectionObserver' in window){new IntersectionObserver(function(es,o){if(es[0].isIntersecting){play();o.disconnect()}},{threshold:.5}).observe(f)}else{f.classList.add('go')}
+f.onclick=play;
+document.querySelectorAll('details.nyd').forEach(function(d){d.addEventListener('toggle',function(){if(d.open)d.querySelectorAll('[data-n]').forEach(function(e){if(typeof run==='function')run(e)})})})})();
 </script>
 </body></html>
