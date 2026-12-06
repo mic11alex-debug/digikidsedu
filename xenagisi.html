@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#3d5afe">
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/xenagisi/app-180.png"><link rel="manifest" href="/manifest-xenagisi.webmanifest"><meta name="theme-color" content="#2e9e3e"><meta name="apple-mobile-web-app-title" content="Ξενάγηση"><meta name="apple-mobile-web-app-capable" content="yes">
 <title>Ξενάγηση στο γήπεδο – Εκπαιδευτικό πρόγραμμα ΑΕΚ Αρένα | DigiKidsEdu</title>
 <meta name="description" content="Ξενάγηση στο γήπεδο: εκπαιδευτικό πρόγραμμα για παιδιά Γ΄–Στ΄ Δημοτικού. Πώς είναι ένα γήπεδο από μέσα και πώς είναι να κάνεις μάθημα μέσα σε αυτό; Βιωματικές δραστηριότητες σε 8 σταθμούς στην ΑΕΚ Αρένα, Λάρνακα.">
 <link rel="canonical" href="https://digikidsedu.com/xenagisi.html">
@@ -242,6 +242,8 @@ footer{text-align:center;color:var(--mu);font-size:14px;margin-top:40px}
 <p style="margin:18px 0 0;text-align:left"><a class="btn" style="text-decoration:none;display:inline-block;line-height:1.4;background:var(--g);color:#fff" href="/synentefxi.html" target="_blank" rel="noopener">🎤 Οι δημιουργοί μιλούν για το πρόγραμμα →</a></p>
 
 
+<div class="box" id="appbox" style="text-align:center"><img src="/xenagisi/app-192.png" width="72" height="72" alt="" style="border-radius:18px;border:3px solid var(--line);vertical-align:middle;margin-right:10px"><b style="font-size:20px;display:inline-block;line-height:1.2;vertical-align:middle">Το πρόγραμμα ως εφαρμογή</b><p style="margin:8px 0 12px">Βάλε τη «Ξενάγηση στο γήπεδο» στην αρχική οθόνη του κινητού, του tablet ή του υπολογιστή σου.</p><button class="btn" type="button" id="appgo" style="font-size:18px;padding:10px 20px">📲 Εγκατάσταση εφαρμογής</button><p id="apphow" style="display:none;margin:12px 0 0;font-size:15px"></p></div>
+
 <footer>«Έλα κι εσύ για μάθημα στο γήπεδο!»</footer>
 </div>
 <div class="lb" id="lb" role="dialog" aria-label="Μεγέθυνση εικόνας"><img alt=""></div>
@@ -278,5 +280,13 @@ lb.onclick=()=>lb.classList.remove('on');addEventListener('keydown',e=>{if(e.key
 const cs=document.querySelectorAll('[data-n]');
 function run(el){const n=+el.dataset.n,p=el.dataset.p||'',t0=performance.now(),D=1100;(function f(t){const k=Math.min(1,(t-t0)/D);el.textContent=Math.round(n*(1-Math.pow(1-k,3)))+(k==1?p:'');if(k<1)requestAnimationFrame(f)})(t0)}
 if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){run(e.target);io.unobserve(e.target)}}));cs.forEach(c=>io.observe(c))}else cs.forEach(c=>c.textContent=c.dataset.n+(c.dataset.p||''));
+</script>
+<script>
+(function(){var ip=null,box=document.getElementById('appbox'),b=document.getElementById('appgo'),h=document.getElementById('apphow');
+var sa=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;if(sa){box.style.display='none';return}
+addEventListener('beforeinstallprompt',function(e){e.preventDefault();ip=e});
+b.onclick=function(){if(ip){ip.prompt();ip.userChoice.catch(function(){}).then(function(){ip=null});return}
+var ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+h.style.display='block';h.innerHTML=ios?'<b>iPhone / iPad (Safari):</b> πάτα «Κοινοποίηση» (τετράγωνο με βέλος) και μετά «Προσθήκη στην αρχική οθόνη».':'<b>Android (Chrome):</b> μενού ⋮ → «Εγκατάσταση εφαρμογής».<br><b>Υπολογιστής (Chrome / Edge):</b> εικονίδιο εγκατάστασης στη γραμμή διευθύνσεων.'}})();
 </script>
 </body></html>
