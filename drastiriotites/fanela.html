@@ -126,7 +126,7 @@ function draw(){var big=$('kbig'),mini=$('kmini');big.setAttribute('viewBox',VB[
  var full=step===3;document.querySelector('.kit').classList.toggle('kfull',full);
  $('knext').style.display=full?'none':'';$('kprev').style.display=step?'':'none';$('knext').textContent=step===2?'Δες ολόκληρη τη στολή →':'Επόμενο: '+(NM[step+1]||'').replace(/^\S+ /,'')+' →'}
 function ctl(){var h='';if(step<3){var p=P[step];
- h+='<label>Σχέδιο <select id="kpt"><option value="plain">Μονόχρωμο</option><option value="vs">Κάθετες ρίγες</option><option value="hs">Οριζόντιες ρίγες</option><option value="blk">Κομμάτια (κάθετα)</option><option value="hv">Κομμάτια (οριζόντια)</option><option value="band">Ζώνη στη μέση</option><option value="chk">Τετράγωνα (σκάκι, όπως η Κροατία)</option></select></label>';
+ h+='<label>Σχέδιο <select id="kpt"><option value="plain">Μονόχρωμο</option><option value="vs">Κάθετες ρίγες</option><option value="hs">Οριζόντιες ρίγες</option><option value="blk">Κομμάτια (κάθετα)</option><option value="hv">Κομμάτια (οριζόντια)</option><option value="band">Ζώνη στη μέση</option><option value="chk">Τετράγωνα (σκάκι)</option></select></label>';
  h+='<label>Χρώματα <select id="kn"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></label><span class="cc" id="kcc"></span>';
  if(step===0)h+='<label>Αριθμός <input type="text" id="knum" maxlength="2" value="'+num+'" style="width:70px"></label><label>Όνομα <input type="text" id="knm" maxlength="12" placeholder="π.χ. ΚΙΜΩΝ" value="'+nm+'"></label>'}
  $('kctl').style.display=step<3?'':'none';$('kctl').innerHTML=h;
