@@ -66,6 +66,7 @@ input.good{background:#b8f0a0!important}input.wrong{background:#ffc9c9!important
 #wsg{display:grid;gap:2px;max-width:560px;margin:8px auto}.wc{font:inherit;font-weight:800;font-size:clamp(11px,2.8vw,17px);aspect-ratio:1;padding:0;background:#f4fbe8;border:1px solid #9bc57a;border-radius:4px;cursor:pointer;color:var(--tx)}.wc.st{background:var(--sun)}.wc.fd{background:#7cc242;color:#fff}
 .words{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0}.words span{background:#fff;border:2px solid var(--line);border-radius:999px;padding:2px 12px;font-weight:800;font-size:14px}.words span.dn{text-decoration:line-through;background:#b8f0a0}
 table.cw{border-collapse:collapse;margin:8px auto}table.cw td{position:relative;padding:0;width:38px;height:38px}table.cw td.x{background:transparent}.no{position:absolute;left:3px;top:0;font-size:10px;font-weight:800;color:#4d6b45;pointer-events:none;z-index:1}table.cw input{width:36px;height:36px;margin:0;border:2px solid var(--line);border-radius:0;padding:8px 0 0}
+.kst{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.kst .btn{font-size:15px;padding:6px 12px}.kst .btn.on{background:var(--g);color:#fff}.kgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}.kbig,.kmini svg{background:#fff;background-image:linear-gradient(#e3e9ef 1px,transparent 1px),linear-gradient(90deg,#e3e9ef 1px,transparent 1px);background-size:16px 16px;border:3px solid var(--line);border-radius:16px}.kbig svg{width:100%;height:auto;display:block;max-height:560px}.kside{display:flex;flex-direction:column;gap:12px}.kctl{display:flex;flex-direction:column;gap:10px;background:#f4fbe8;border:3px solid var(--line);border-radius:14px;padding:10px 12px}.kctl label{font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.kctl select,.kctl input[type=text]{font:inherit;font-size:16px;padding:5px 8px;border:2px solid var(--line);border-radius:10px}.kctl .cc{display:flex;gap:8px}.kctl .cc input{width:46px;height:40px;padding:0;border:3px solid var(--line);border-radius:10px;background:#fff}.kmini{text-align:center}.kmini svg{width:100%;max-width:200px;height:auto;margin-top:6px}.knav{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.kfull .kgrid{grid-template-columns:1fr}.kfull .kbig svg{max-height:640px;margin:0 auto;max-width:360px}.kfull .kside{display:none}@media(max-width:700px){.kgrid{grid-template-columns:1fr}.kbig svg{max-height:420px;margin:0 auto}}
 .cw-wrap{overflow-x:auto}#cwg{overflow-x:auto;padding-bottom:4px}.clues{display:grid;grid-template-columns:1fr 1fr;gap:14px;font-size:15px;margin:10px 0}.clues ol{margin:6px 0;padding-left:26px}.clues li{margin:3px 0}
 #cv{width:100%;height:auto;aspect-ratio:800/520;border:4px solid var(--line);border-radius:12px;touch-action:none;background:#fff;cursor:crosshair}.pal{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}.sz{font-weight:700;font-size:15px;display:flex;align-items:center;gap:6px;margin-left:8px}
 .cta{text-align:center;margin:30px 0 0;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
@@ -73,17 +74,14 @@ table.cw{border-collapse:collapse;margin:8px auto}table.cw td{position:relative;
 </style><style id="tabsc">.tabs{float:right;display:flex;gap:8px;margin:0 0 12px 12px;flex-wrap:nowrap}.tabs a{flex:0 0 auto!important;padding:7px 14px!important;font-size:15px!important;white-space:nowrap}.tabs a.on{display:none}.tabs+*{clear:both}@media(max-width:700px){.tabs{float:none;margin:0 0 14px;flex-wrap:wrap}.tabs a{flex:1 1 auto!important;white-space:normal;text-align:center}}</style></head><body><div class="wrap">
 <a class="back" id="bk" href="/drastiriotites.html">← Επιπρόσθετο υλικό</a>
 <nav class="tabs"><a href="/xenagisi.html">🏟️ Το πρόγραμμα</a><a href="/vivliaraki.html">📖 Πληροφορίες με τον Κιμωνούλη</a><a href="/drastiriotites.html" class="on">🎮 Επιπρόσθετο υλικό</a></nav>
-<div class="hero"><small>ΕΠΙΠΡΟΣΘΕΤΟ ΥΛΙΚΟ · ΔΡΑΣΤΗΡΙΟΤΗΤΑ 12</small><h1>👕 Σχεδίασε τη φανέλα της ομάδας σου</h1></div>
+<div class="hero"><small>ΕΠΙΠΡΟΣΘΕΤΟ ΥΛΙΚΟ · ΔΡΑΣΤΗΡΙΟΤΗΤΑ 12</small><h1>👕 Σχεδίασε τη στολή της ομάδας σου</h1></div>
 <div class="act" id="a9" style="display:block;margin-top:18px"><div class="bd">
-<p>Διάλεξε για κάθε κομμάτι σχέδιο και μέχρι 4 χρώματα.</p>
-<div class="shirt"><svg id="svg" viewBox="0 0 300 420" role="img" aria-label="Φανέλα, σορτσάκι και κάλτσες"><defs><clipPath id="c0"><path d="M95 20 L60 40 L20 100 L55 125 L75 100 L75 230 L225 230 L225 100 L245 125 L280 100 L240 40 L205 20 Q150 55 95 20 Z"/></clipPath><clipPath id="c1"><path d="M75 240 L225 240 L235 320 L160 320 L150 280 L140 320 L65 320 Z"/></clipPath><clipPath id="c2"><rect x="80" y="328" width="56" height="78" rx="12"/><rect x="164" y="328" width="56" height="78" rx="12"/></clipPath></defs>
-<path id="b0" d="M95 20 L60 40 L20 100 L55 125 L75 100 L75 230 L225 230 L225 100 L245 125 L280 100 L240 40 L205 20 Q150 55 95 20 Z" fill="#3f9b3a"/><g clip-path="url(#c0)" id="p0"></g><path d="M95 20 L60 40 L20 100 L55 125 L75 100 L75 230 L225 230 L225 100 L245 125 L280 100 L240 40 L205 20 Q150 55 95 20 Z" fill="none" stroke="#1b3a17" stroke-width="5" stroke-linejoin="round"/>
-<text id="nm" x="150" y="105" text-anchor="middle" font-size="22" font-weight="800" fill="#fff"></text><text id="nu" x="150" y="175" text-anchor="middle" font-size="64" font-weight="800" fill="#fff">10</text>
-<path id="b1" d="M75 240 L225 240 L235 320 L160 320 L150 280 L140 320 L65 320 Z" fill="#111"/><g clip-path="url(#c1)" id="p1"></g><path d="M75 240 L225 240 L235 320 L160 320 L150 280 L140 320 L65 320 Z" fill="none" stroke="#1b3a17" stroke-width="5" stroke-linejoin="round"/>
-<rect id="b2a" x="80" y="328" width="56" height="78" rx="12" fill="#ffd23f"/><rect id="b2b" x="164" y="328" width="56" height="78" rx="12" fill="#ffd23f"/><g clip-path="url(#c2)" id="p2"></g>
-<rect x="80" y="328" width="56" height="78" rx="12" fill="none" stroke="#1b3a17" stroke-width="5"/><rect x="164" y="328" width="56" height="78" rx="12" fill="none" stroke="#1b3a17" stroke-width="5"/></svg>
-<div class="ctl2"><div class="gar" data-g="0"><b>👕 Φανέλα</b><select class="pt" aria-label="Σχέδιο"><option value="plain">Μονόχρωμο</option><option value="vs">Κάθετες ρίγες</option><option value="hs">Οριζόντιες ρίγες</option><option value="blk" selected>Κομμάτια</option></select><select class="cnt" aria-label="Πόσα χρώματα"><option value="1">1 χρ.</option><option value="2" selected>2 χρ.</option><option value="3">3 χρ.</option><option value="4">4 χρ.</option></select><span class="cc"><input type="color" value="#3f9b3a" aria-label="Χρώμα 1"><input type="color" value="#ffd23f" aria-label="Χρώμα 2"><input type="color" value="#ffffff" aria-label="Χρώμα 3"><input type="color" value="#111111" aria-label="Χρώμα 4"></span></div><div class="gar" data-g="1"><b>🩳 Σορτσάκι</b><select class="pt" aria-label="Σχέδιο"><option value="plain" selected>Μονόχρωμο</option><option value="vs">Κάθετες ρίγες</option><option value="hs">Οριζόντιες ρίγες</option><option value="blk">Κομμάτια</option></select><select class="cnt" aria-label="Πόσα χρώματα"><option value="1" selected>1 χρ.</option><option value="2">2 χρ.</option><option value="3">3 χρ.</option><option value="4">4 χρ.</option></select><span class="cc"><input type="color" value="#111111" aria-label="Χρώμα 1"><input type="color" value="#ffffff" aria-label="Χρώμα 2"><input type="color" value="#3f9b3a" aria-label="Χρώμα 3"><input type="color" value="#ffd23f" aria-label="Χρώμα 4"></span></div><div class="gar" data-g="2"><b>🧦 Κάλτσες</b><select class="pt" aria-label="Σχέδιο"><option value="plain" selected>Μονόχρωμο</option><option value="vs">Κάθετες ρίγες</option><option value="hs">Οριζόντιες ρίγες</option><option value="blk">Κομμάτια</option></select><select class="cnt" aria-label="Πόσα χρώματα"><option value="1" selected>1 χρ.</option><option value="2">2 χρ.</option><option value="3">3 χρ.</option><option value="4">4 χρ.</option></select><span class="cc"><input type="color" value="#ffd23f" aria-label="Χρώμα 1"><input type="color" value="#3f9b3a" aria-label="Χρώμα 2"><input type="color" value="#ffffff" aria-label="Χρώμα 3"><input type="color" value="#111111" aria-label="Χρώμα 4"></span></div>
-<div class="gar2"><label>Αριθμός <input id="num" maxlength="2" value="10" style="width:70px"></label><label>Όνομα <input id="pn" maxlength="12" placeholder="π.χ. ΚΙΜΩΝ"></label></div></div></div></div></div>
+<p>Σχεδίασε πρώτα χωριστά τη φανέλα, το σορτσάκι και τις κάλτσες. Στο τέλος δες ολόκληρη τη στολή σου!</p>
+<div class="kit"><div class="kst" id="kst"></div>
+<div class="kgrid"><div class="kbig"><svg id="kbig" role="img" aria-label="Το κομμάτι που σχεδιάζεις"></svg></div>
+<div class="kside"><div class="kctl" id="kctl"></div><div class="kmini" id="kminiw"><b>🧩 Η στολή μου μέχρι τώρα</b><svg id="kmini" role="img" aria-label="Ολόκληρη η στολή"></svg></div></div></div>
+<div class="knav"><button type="button" class="btn" id="kprev">← Πίσω</button><button type="button" class="btn g" id="knext">Επόμενο →</button><button type="button" class="btn" id="ksave">💾 Αποθήκευση εικόνας</button></div></div>
+</div></div>
 <div class="cta"><a class="btn" href="/drastiriotites.html">🎮 Όλες οι δραστηριότητες</a> <a class="btn g" href="/drastiriotites/efimerida.html">Επόμενο: Φτιάξε το πρωτοσέλιδο της εφημερίδας →</a></div>
 </div>
 <script>
@@ -94,20 +92,57 @@ function norm(s){return (s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperC
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function shuf(a){return a.slice().sort(function(){return Math.random()-.5})}
 
-(function(){var BB=[[20,20,260,210],[65,240,170,80],[80,328,56,78],[164,328,56,78]];
-function pat(g,bb,type,c,n){var o='';var x=bb[0],y=bb[1],w=bb[2],h=bb[3];if(type==='plain'||n<2)return o;
+(function(){
+var SH='M128 14 L72 33 Q52 70 38 125 Q62 138 90 138 L88 276 Q160 288 245 270 L238 138 Q262 135 280 125 Q268 70 250 33 L192 14 Q160 6 128 14 Z';
+var SR='M97 284 L238 284 Q245 352 264 414 L168 426 L163 422 L158 426 L64 416 Q86 352 97 284 Z';
+var SK='M92 453 L137 453 Q134 520 134 575 Q130 600 125 612 Q140 645 100 650 L45 650 Q36 640 48 630 L88 615 Q96 600 92 560 Q88 500 92 453 Z';
+var BB=[[36,6,246,284],[62,284,204,144],[36,450,104,204]];
+var DEF=[{t:'blk',n:2,c:['#3f9b3a','#ffd23f','#ffffff','#111111']},{t:'plain',n:1,c:['#111111','#ffffff','#3f9b3a','#ffd23f']},{t:'plain',n:1,c:['#ffd23f','#3f9b3a','#ffffff','#111111']}];
+var P,num='10',nm='',step=0,NM=['👕 Φανέλα','🩳 Σορτσάκι','🧦 Κάλτσες','⭐ Η στολή μου'],VB=['20 0 280 288','40 282 250 150','20 445 280 215','0 0 320 665'];
+try{var sv=JSON.parse(localStorage.getItem('dkKit')||'null');if(sv&&sv.P&&sv.P.length===3){P=sv.P;num=sv.num||'10';nm=sv.nm||''}}catch(e){}
+if(!P)P=JSON.parse(JSON.stringify(DEF));
+function save(){try{localStorage.setItem('dkKit',JSON.stringify({P:P,num:num,nm:nm}))}catch(e){}}
+function pat(bb,type,c,n){var o='',x=bb[0],y=bb[1],w=bb[2],h=bb[3];if(type==='plain'||n<2)return o;
 if(type==='vs'){var k=8,sw=w/k;for(var i=0;i<k;i++)o+='<rect x="'+(x+i*sw)+'" y="'+y+'" width="'+(sw+.5)+'" height="'+h+'" fill="'+c[i%n]+'"/>'}
 else if(type==='hs'){var k2=8,sh=h/k2;for(var j=0;j<k2;j++)o+='<rect x="'+x+'" y="'+(y+j*sh)+'" width="'+w+'" height="'+(sh+.5)+'" fill="'+c[j%n]+'"/>'}
+else if(type==='hv'){var bh=h/n;for(var q=0;q<n;q++)o+='<rect x="'+x+'" y="'+(y+q*bh)+'" width="'+w+'" height="'+(bh+.5)+'" fill="'+c[q]+'"/>'}
+else if(type==='band'){o+='<rect x="'+x+'" y="'+(y+h*.38)+'" width="'+w+'" height="'+(h*.24)+'" fill="'+c[1]+'"/>';if(n>2)o+='<rect x="'+x+'" y="'+(y+h*.44)+'" width="'+w+'" height="'+(h*.12)+'" fill="'+c[2]+'"/>'}
 else{var bw=w/n;for(var m=0;m<n;m++)o+='<rect x="'+(x+m*bw)+'" y="'+y+'" width="'+(bw+.5)+'" height="'+h+'" fill="'+c[m]+'"/>'}return o}
-function read(g){var el=document.querySelector('.gar[data-g="'+g+'"]');var t=el.querySelector('.pt').value,cs=el.querySelector('.cnt');if(t!=='plain'&&+cs.value<2)cs.value='2';[].forEach.call(cs.options,function(o){o.disabled=(t!=='plain'&&o.value==='1')});var n=t==='plain'?1:+cs.value;var ins=[].slice.call(el.querySelectorAll('input'));var c=ins.map(function(x){return x.value});
-el.querySelector('.cnt').style.visibility=t==='plain'?'hidden':'visible';ins.forEach(function(x,i){x.style.display=i<n?'':'none'});return {t:t,n:n,c:c}}
-function up(){var a=read(0),b=read(1),d=read(2);
-$('b0').setAttribute('fill',a.c[0]);$('p0').innerHTML=pat(0,BB[0],a.t,a.c,a.n);
-$('b1').setAttribute('fill',b.c[0]);$('p1').innerHTML=pat(1,BB[1],b.t,b.c,b.n);
-$('b2a').setAttribute('fill',d.c[0]);$('b2b').setAttribute('fill',d.c[0]);$('p2').innerHTML=pat(2,BB[2],d.t,d.c,d.n)+pat(2,BB[3],d.t,d.c,d.n);
-$('nu').textContent=$('num').value;$('nm').textContent=$('pn').value.toUpperCase();
-var col=a.c[0],l=parseInt(col.slice(1,3),16)*.3+parseInt(col.slice(3,5),16)*.59+parseInt(col.slice(5,7),16)*.11;var tc=l>150?'#111':'#fff';var tx=$('nu'),nm=$('nm');
-if(a.n>1&&a.t!=='plain'){tc='#111';[tx,nm].forEach(function(e,i){e.setAttribute('stroke','#fff');e.setAttribute('stroke-width',i?3:4);e.setAttribute('paint-order','stroke')})}else{tx.removeAttribute('stroke');nm.removeAttribute('stroke')}
-tx.setAttribute('fill',tc);nm.setAttribute('fill',tc)}
-document.querySelectorAll('.ctl2 input,.ctl2 select').forEach(function(x){x.oninput=up;x.onchange=up});up()})();
+function lum(c){return parseInt(c.slice(1,3),16)*.3+parseInt(c.slice(3,5),16)*.59+parseInt(c.slice(5,7),16)*.11}
+var ST='stroke="#111" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"';
+function piece(id,d,i,extra,tf){var p=P[i];var n=p.t==='plain'?1:p.n;return '<clipPath id="'+id+'"><path d="'+d+'"/></clipPath><g'+(tf?' transform="'+tf+'"':'')+'><path d="'+d+'" fill="'+p.c[0]+'"/><g clip-path="url(#'+id+')">'+pat(BB[i],p.t,p.c,n)+'</g><path d="'+d+'" fill="none" '+ST+'/>'+(extra||'')+'</g>'}
+function kit(u){var a=P[0],n0=a.t==='plain'?1:a.n,tc=lum(a.c[0])>150?'#111':'#fff',ol='';
+ if(n0>1&&a.t!=='plain'){tc='#111';ol=' stroke="#fff" stroke-width="5" paint-order="stroke"'}
+ var o='<defs></defs>';
+ o+=piece(u+'s',SH,0,'<path d="M130 14 Q160 50 190 14" fill="none" '+ST+'/><path d="M135 20 Q160 46 185 20" fill="none" stroke="#111" stroke-width="1.6" opacity=".6"/>');
+ o+='<text x="164" y="112" text-anchor="middle" font-size="24" font-weight="800" fill="'+tc+'"'+ol+'>'+nm.replace(/[<&>]/g,'')+'</text><text x="164" y="200" text-anchor="middle" font-size="76" font-weight="800" fill="'+tc+'"'+ol+'>'+num.replace(/[<&>]/g,'')+'</text>';
+ o+=piece(u+'r',SR,1,'<path d="M163 284 L163 422" fill="none" '+ST+'/>');
+ var tp='<path d="M52 636 Q66 626 82 632" fill="none" stroke="#111" stroke-width="1.6" opacity=".55"/><path d="M112 590 Q124 596 126 612" fill="none" stroke="#111" stroke-width="1.6" opacity=".55"/>';
+ o+=piece(u+'k1',SK,2,tp)+piece(u+'k2',SK,2,tp,'translate(320,0) scale(-1,1)');return o}
+function draw(){var big=$('kbig'),mini=$('kmini');big.setAttribute('viewBox',VB[step]);big.innerHTML=kit('b');
+ mini.setAttribute('viewBox','0 0 320 665');mini.innerHTML=kit('m');
+ var full=step===3;document.querySelector('.kit').classList.toggle('kfull',full);
+ $('knext').style.display=full?'none':'';$('kprev').style.display=step?'':'none';$('knext').textContent=step===2?'Δες ολόκληρη τη στολή →':'Επόμενο: '+(NM[step+1]||'').replace(/^\S+ /,'')+' →'}
+function ctl(){var h='';if(step<3){var p=P[step];
+ h+='<label>Σχέδιο <select id="kpt"><option value="plain">Μονόχρωμο</option><option value="vs">Κάθετες ρίγες</option><option value="hs">Οριζόντιες ρίγες</option><option value="blk">Κομμάτια (κάθετα)</option><option value="hv">Κομμάτια (οριζόντια)</option><option value="band">Ζώνη στη μέση</option></select></label>';
+ h+='<label>Χρώματα <select id="kn"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></label><span class="cc" id="kcc"></span>';
+ if(step===0)h+='<label>Αριθμός <input type="text" id="knum" maxlength="2" value="'+num+'" style="width:70px"></label><label>Όνομα <input type="text" id="knm" maxlength="12" placeholder="π.χ. ΚΙΜΩΝ" value="'+nm+'"></label>'}
+ $('kctl').style.display=step<3?'':'none';$('kctl').innerHTML=h;
+ if(step<3){var p2=P[step];$('kpt').value=p2.t;$('kn').value=p2.n;cc()}}
+function cc(){var p=P[step],n=p.t==='plain'?1:p.n;$('kn').disabled=p.t==='plain';$('kcc').innerHTML=p.c.map(function(c,i){return '<input type="color" value="'+c+'" data-i="'+i+'" aria-label="Χρώμα '+(i+1)+'"'+(i<n?'':' style="display:none"')+'>'}).join('')}
+$('kctl').addEventListener('input',function(e){var t=e.target;if(step>2)return;var p=P[step];
+ if(t.id==='kpt'){p.t=t.value;if(p.t!=='plain'&&p.n<2)p.n=2;if(p.t==='band'&&p.n<2)p.n=2;$('kn').value=p.n;cc()}
+ else if(t.id==='kn'){p.n=+t.value;cc()}
+ else if(t.dataset&&t.dataset.i!==undefined){p.c[+t.dataset.i]=t.value}
+ else if(t.id==='knum')num=t.value.replace(/[^0-9]/g,'').slice(0,2)||'';
+ else if(t.id==='knm')nm=t.value.toUpperCase();
+ save();draw()});
+function go(k){step=Math.max(0,Math.min(3,k));$('kst').querySelectorAll('button').forEach(function(b,i){b.classList.toggle('on',i===step)});ctl();draw();if(step===3&&window.scrollTo)try{document.querySelector('.kit').scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}}
+$('kst').innerHTML=NM.map(function(t,i){return '<button type="button" class="btn" data-s="'+i+'">'+(i<3?(i+1)+'. ':'')+t+'</button>'}).join('');
+$('kst').onclick=function(e){var b=e.target.closest('button');if(b)go(+b.dataset.s)};
+$('knext').onclick=function(){go(step+1)};$('kprev').onclick=function(){go(step-1)};
+$('ksave').onclick=function(){var sv=document.createElementNS('http://www.w3.org/2000/svg','svg');sv.setAttribute('xmlns','http://www.w3.org/2000/svg');sv.setAttribute('viewBox','0 0 320 665');sv.setAttribute('width','640');sv.setAttribute('height','1330');sv.innerHTML='<rect width="320" height="665" fill="#fff"/>'+kit('x');
+ var img=new Image();img.onload=function(){var c=document.createElement('canvas');c.width=640;c.height=1330;c.getContext('2d').drawImage(img,0,0);var a=document.createElement('a');a.download='i-stoli-mou.png';a.href=c.toDataURL('image/png');a.click()};
+ img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(sv))};
+go(0)})();
 </script><script src="/drastiriotites/ui.js" defer></script></body></html>
