@@ -76,6 +76,7 @@ h2 small{display:block;font-size:15px;font-weight:700;color:var(--g);letter-spac
 .subj{display:flex;gap:10px;flex-wrap:wrap}.subj span{background:#fff;border:3px solid var(--line);border-radius:14px;padding:6px 14px;font-weight:800;box-shadow:0 4px 0 var(--line)}
 .three{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .three .box{margin:0}.three h3{margin:0 0 4px;font-size:20px}
+.bkph{display:block;width:100%;max-width:560px;margin:0 auto 14px;padding:0;border:3px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;cursor:zoom-in;box-shadow:0 5px 0 var(--line)}.bkph img{width:100%;height:auto;display:block}
 .gal{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .gal button{padding:0;border:3px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;cursor:zoom-in;box-shadow:0 5px 0 var(--line);aspect-ratio:3/4}
 .gal img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
@@ -157,6 +158,7 @@ footer{text-align:center;color:var(--mu);font-size:14px;margin-top:40px}
 </div></details>
 <details class="acc"><summary><small>ΤΟ ΒΙΒΛΙΑΡΑΚΙ ΤΩΝ ΠΑΙΔΙΩΝ</small>Φύλλα εργασίας</summary><div class="accb">
 <p>Κάθε παιδί παίρνει ένα βιβλιαράκι με φύλλα εργασίας και γραφική ύλη. Μερικές σελίδες (πάτησε για μεγέθυνση):</p>
+<button class="bkph" id="bkph" aria-label="Μεγέθυνση: τα βιβλιαράκια και τα μολύβια"><img loading="lazy" src="/xenagisi/bk-vivliaraki.webp" width="1200" height="900" alt="Τα βιβλιαράκια «Ξενάγηση στην Αρένα» και τα μολύβια που παίρνει κάθε παιδί"></button>
 <div class="gal" id="gal">
 <button data-i="0" aria-label="Μεγέθυνση: μέτρηση του γηπέδου"><img loading="lazy" src="/xenagisi/w-metrisi.webp" width="760" height="951" alt="Φύλλο εργασίας: μέτρηση, περίμετρος και εμβαδόν του γηπέδου"></button>
 <button data-i="2" aria-label="Μεγέθυνση: αθλητική εφημερίδα"><img loading="lazy" src="/xenagisi/w-efimerida.webp" width="760" height="1033" alt="Φύλλο εργασίας: γράψε ρεπορτάζ για την πρώτη σελίδα μιας αθλητικής εφημερίδας"></button>
@@ -252,7 +254,7 @@ function go(i){cur=(i+S.length)%S.length;$('pan').parentElement.classList.add('o
  $('pan').scrollIntoView({block:'nearest',behavior:'smooth'})}
 $('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);
 /* lightbox */
-document.querySelectorAll('#gal button').forEach(b=>b.onclick=()=>{const im=b.querySelector('img');li.src=im.src;li.alt=im.alt;lb.classList.add('on')});
+document.querySelectorAll('#gal button,#bkph').forEach(b=>b.onclick=()=>{const im=b.querySelector('img');li.src=im.src;li.alt=im.alt;lb.classList.add('on')});
 (function(){const q=document.querySelector('.qs'),c=document.getElementById('qc'),cards=[...q.children],n=cards.length;
 const idx=()=>{let b=0,d=1e9;cards.forEach((x,i)=>{const t=Math.abs(x.offsetLeft-q.offsetLeft-q.scrollLeft);if(t<d){d=t;b=i}});return b};
 const go=i=>{i=Math.max(0,Math.min(n-1,i));q.scrollTo({left:cards[i].offsetLeft-q.offsetLeft,behavior:'smooth'})};
