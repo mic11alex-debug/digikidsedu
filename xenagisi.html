@@ -35,7 +35,7 @@ h2 small{display:block;font-size:15px;font-weight:700;color:var(--g);letter-spac
 .qq div::before{content:"❓ ";}
 .nums{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .num{background:var(--sun);border:4px solid var(--line);border-radius:20px;box-shadow:0 6px 0 var(--line);padding:14px 10px;text-align:center}
-.nyr{font-size:15px;letter-spacing:.5px;margin:18px 0 8px;color:var(--mu)}.nyr:first-of-type{margin-top:0}
+.n3{grid-template-columns:repeat(3,1fr)}.nyr{font-size:15px;letter-spacing:.5px;margin:18px 0 8px;color:var(--mu)}.nyr:first-of-type{margin-top:0}
 .num b{display:block;font-size:clamp(30px,5vw,46px);line-height:1}.num span{font-weight:700;font-size:15px}
 /* route */
 .route{background:var(--card);border:5px solid var(--line);border-radius:26px;box-shadow:9px 9px 0 var(--line);padding:18px}
@@ -102,7 +102,7 @@ details p{margin:0;padding:0 18px 14px}
 .cta2{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px}.cta2 .btn{text-decoration:none;display:inline-block;font-size:18px;padding:10px 20px}.book{background:#fff7d6;overflow:hidden}.kbook{float:right;width:min(260px,38%);height:auto;margin:0 0 8px 16px;border-radius:16px;border:4px solid var(--line)}@media(max-width:600px){.kbook{float:none;display:block;width:min(300px,90%);margin:0 auto 12px}}
 .lb{position:fixed;inset:0;background:#000e;display:none;place-items:start center;overflow:auto;z-index:50;padding:12px;cursor:zoom-out}.lb.on{display:grid}.lb img{width:min(100%,820px);height:auto;border:5px solid #fff;border-radius:14px;background:#fff}
 footer{text-align:center;color:var(--mu);font-size:14px;margin-top:40px}
-@media(max-width:800px){.steps{grid-template-columns:repeat(4,1fr);gap:7px}.st{font-size:9.5px;letter-spacing:-.3px}.st .lab{padding:7px 0}.st .n{width:22px;height:22px;font-size:11px;left:4px;top:4px}.route{padding:12px}.accb{padding:12px 6px 2px}.acc{border-width:3px}.four{grid-template-columns:1fr}.shots img{max-height:none}.hero{grid-template-columns:1fr}.hero img{max-width:300px;margin:0 auto}.two,.qq,.three,.mapb{grid-template-columns:1fr}.nums{grid-template-columns:repeat(2,1fr)}.gal{grid-template-columns:repeat(4,1fr);gap:6px}.gal button{border-width:2px;border-radius:10px}.pan{grid-template-columns:1fr}.pan .big{font-size:54px}}
+@media(max-width:800px){.steps{grid-template-columns:repeat(4,1fr);gap:7px}.st{font-size:9.5px;letter-spacing:-.3px}.st .lab{padding:7px 0}.st .n{width:22px;height:22px;font-size:11px;left:4px;top:4px}.route{padding:12px}.accb{padding:12px 6px 2px}.acc{border-width:3px}.four{grid-template-columns:1fr}.shots img{max-height:none}.hero{grid-template-columns:1fr}.hero img{max-width:300px;margin:0 auto}.two,.qq,.three,.mapb{grid-template-columns:1fr}.nums{grid-template-columns:repeat(2,1fr)}.n3 .num:last-child{grid-column:1/-1}.gal{grid-template-columns:repeat(4,1fr);gap:6px}.gal button{border-width:2px;border-radius:10px}.pan{grid-template-columns:1fr}.pan .big{font-size:54px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .tabs{display:flex;gap:8px;margin:2px 0 18px;flex-wrap:wrap}.tabs a{flex:1 1 200px;text-align:center;text-decoration:none;color:var(--tx);font-weight:800;background:#fff;border:3px solid var(--line);border-radius:14px;padding:9px 10px;box-shadow:0 4px 0 var(--line);font-size:16px;line-height:1.3}.tabs a.on{background:var(--g);color:#fff}
 .gonav{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:22px 0 6px}.gonav .btn{text-decoration:none;display:inline-block;font-size:16px;padding:9px 16px}.gonav .btn.home{background:var(--g);color:#fff}
@@ -194,8 +194,7 @@ footer{text-align:center;color:var(--mu);font-size:14px;margin-top:40px}
 </div></details>
 <h2><small>ΣΕ ΑΡΙΘΜΟΥΣ</small>Ένα πρόγραμμα που μεγαλώνει</h2>
 <h3 class="nyr">2025–26</h3>
-<div class="nums">
-<div class="num"><b data-n="2017">0</b><span>χρονιά έναρξης</span></div>
+<div class="nums n3">
 <div class="num"><b data-n="150" data-p="+">0</b><span>ξεναγήσεις το 2025–26</span></div>
 <div class="num"><b data-n="3500" data-p="+">0</b><span>παιδιά το 2025–26</span></div>
 <div class="num"><b data-n="50" data-p="+">0</b><span>σχολεία το 2025–26</span></div>
