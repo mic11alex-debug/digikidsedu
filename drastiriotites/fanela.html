@@ -116,7 +116,8 @@ function kit(u){var a=P[0],n0=a.t==='plain'?1:a.n,tc=lum(a.c[0])>150?'#111':'#ff
  var o='<defs></defs>';
  o+=piece(u+'s',SH,0,'<path d="M130 14 Q160 50 190 14" fill="none" '+ST+'/><path d="M135 20 Q160 46 185 20" fill="none" stroke="#111" stroke-width="1.6" opacity=".6"/>');
  o+='<text x="164" y="112" text-anchor="middle" font-size="24" font-weight="800" fill="'+tc+'"'+ol+'>'+nm.replace(/[<&>]/g,'')+'</text><text x="164" y="200" text-anchor="middle" font-size="76" font-weight="800" fill="'+tc+'"'+ol+'>'+num.replace(/[<&>]/g,'')+'</text>';
- o+=piece(u+'r',SR,1,'<path d="M163 284 L163 422" fill="none" '+ST+'/>');
+ var b1=P[1],nb=b1.t==='plain'?1:b1.n,tc2=lum(b1.c[0])>150?'#111':'#fff',ol2='';if(nb>1&&b1.t!=='plain'){tc2='#111';ol2=' stroke="#fff" stroke-width="4" paint-order="stroke"'}
+ o+=piece(u+'r',SR,1,'<path d="M163 284 L163 422" fill="none" '+ST+'/><text x="212" y="402" text-anchor="middle" font-size="38" font-weight="800" fill="'+tc2+'"'+ol2+'>'+num.replace(/[<&>]/g,'')+'</text>');
  var tp='<path d="M52 636 Q66 626 82 632" fill="none" stroke="#111" stroke-width="1.6" opacity=".55"/><path d="M112 590 Q124 596 126 612" fill="none" stroke="#111" stroke-width="1.6" opacity=".55"/>';
  o+=piece(u+'k1',SK,2,tp)+piece(u+'k2',SK,2,tp,'translate(320,0) scale(-1,1)');return o}
 function draw(){var big=$('kbig'),mini=$('kmini');big.setAttribute('viewBox',VB[step]);big.innerHTML=kit('b');
