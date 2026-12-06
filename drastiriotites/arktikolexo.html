@@ -79,6 +79,7 @@ table.cw{border-collapse:collapse;margin:8px auto}table.cw td{position:relative;
 <div id="acro"></div><button class="btn g" id="acChk">Έλεγξε</button> <button class="btn" id="acSol">Δείξε τη λύση</button><p id="acm" class="msg"></p></div></div>
 <div class="cta"><a class="btn" href="/drastiriotites.html">🎮 Όλες οι δραστηριότητες</a> <a class="btn g" href="/drastiriotites/anagrammatismoi.html">Επόμενο: Βάλε τα γράμματα στη σωστή σειρά →</a></div>
 </div>
+<script src="/drastiriotites/modes.js"></script>
 <script>
 
 var $=function(i){return document.getElementById(i)};
@@ -91,6 +92,7 @@ function shuf(a){return a.slice().sort(function(){return Math.random()-.5})}
 var h='<table class="ac">';A.forEach(function(a,r){h+='<tr><td class="cl">'+(r+1)+'. '+a[1]+'</td><td class="cells">';for(var i=0;i<a[0].length;i++)h+='<input maxlength="1" data-r="'+r+'" data-i="'+i+'"'+(i===0?' class="k"':'')+'>';h+='</td></tr>'});$('acro').innerHTML=h+'</table>';
 $('acro').addEventListener('input',function(e){var t=e.target;t.value=norm(t.value).slice(0,1);if(t.value){var n=t.nextElementSibling;if(n)n.focus()}});
 $('acro').addEventListener('keydown',function(e){if(e.key==='Backspace'&&!e.target.value&&e.target.previousElementSibling)e.target.previousElementSibling.focus()});
-$('acChk').onclick=function(){var ok=0,tot=0;$('acro').querySelectorAll('input').forEach(function(x){var c=A[+x.dataset.r][0][+x.dataset.i];tot++;x.classList.remove('good','wrong');if(x.value){if(x.value===c){x.classList.add('good');ok++}else x.classList.add('wrong')}});$('acm').textContent=ok===tot?'🏆 Μπράβο! Το γήπεδο λέγεται ΑΕΚ ΑΡΕΝΑ!':'Σωστά γράμματα: '+ok+' από '+tot};
+var paid={};window.DKMreset=function(){paid={};$('acro').querySelectorAll('input').forEach(function(x){x.value='';x.classList.remove('good','wrong')});$('acm').textContent=''};
+$('acChk').onclick=function(){var ok=0,tot=0,rw={},rt={},rb={};$('acro').querySelectorAll('input').forEach(function(x){var c=A[+x.dataset.r][0][+x.dataset.i];tot++;var rr=+x.dataset.r;rt[rr]=(rt[rr]||0)+1;x.classList.remove('good','wrong');if(x.value){if(x.value===c){x.classList.add('good');ok++;rw[rr]=(rw[rr]||0)+1}else{x.classList.add('wrong');rb[rr]=1}}});if(window.DKM){Object.keys(rt).forEach(function(r){if(rw[r]===rt[r]){if(!paid[r]){paid[r]=1;DKM.ok()}}else if(rb[r])DKM.bad()});if(ok===tot)setTimeout(DKM.end,700)}$('acm').textContent=ok===tot?'🏆 Μπράβο! Το γήπεδο λέγεται ΑΕΚ ΑΡΕΝΑ!':'Σωστά γράμματα: '+ok+' από '+tot};
 $('acSol').onclick=function(){$('acro').querySelectorAll('input').forEach(function(x){x.value=A[+x.dataset.r][0][+x.dataset.i];x.classList.remove('wrong');x.classList.add('good')});$('acm').textContent='ΑΕΚ ΑΡΕΝΑ!'}})();
 </script><script src="/drastiriotites/ui.js" defer></script></body></html>

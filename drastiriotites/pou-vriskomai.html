@@ -79,6 +79,7 @@ table.cw{border-collapse:collapse;margin:8px auto}table.cw td{position:relative;
 <div class="gm"><div class="gtop"><span id="phN"></span><span id="phS"></span></div><img id="phI" class="phimg" alt="Φωτογραφία από το γήπεδο"><div id="phO" class="opts"></div><p id="phM" class="msg"></p><button class="btn g" id="phNext" type="button" hidden>Επόμενη →</button></div></div></div>
 <div class="cta"><a class="btn" href="/drastiriotites.html">🎮 Όλες οι δραστηριότητες</a> <a class="btn g" href="/drastiriotites/xenoi-oroi.html">Επόμενο: Ξένοι ποδοσφαιρικοί όροι →</a></div>
 </div>
+<script src="/drastiriotites/modes.js"></script>
 <script>
 
 var $=function(i){return document.getElementById(i)};
@@ -91,7 +92,7 @@ function shuf(a){return a.slice().sort(function(){return Math.random()-.5})}
 var Q,i,sc,done;function start(){Q=shuf(P);i=0;sc=0;show()}
 function show(){done=false;var q=Q[i];$('phN').textContent='Φωτογραφία '+(i+1)+' από '+P.length;$('phS').textContent='Πόντοι: '+sc;$('phI').src='/xenagisi/'+q[0]+'.webp';$('phM').textContent='';$('phNext').hidden=true;$('phNext').textContent='Επόμενη →';
 var o=shuf([q[1]].concat(shuf(P.map(function(p){return p[1]}).filter(function(x){return x!==q[1]})).slice(0,3)));$('phO').innerHTML=o.map(function(t){return '<button class="ma" type="button">'+esc(t)+'</button>'}).join('')}
-$('phO').onclick=function(e){var b=e.target.closest('.ma');if(!b||done)return;done=true;var q=Q[i],ok=b.textContent===q[1];$('phO').querySelectorAll('.ma').forEach(function(x){if(x.textContent===q[1])x.classList.add('right');x.disabled=true});if(!ok)b.classList.add('wrong');if(ok)sc++;$('phS').textContent='Πόντοι: '+sc;
+$('phO').onclick=function(e){var b=e.target.closest('.ma');if(!b||done)return;done=true;var q=Q[i],ok=b.textContent===q[1];$('phO').querySelectorAll('.ma').forEach(function(x){if(x.textContent===q[1])x.classList.add('right');x.disabled=true});if(!ok)b.classList.add('wrong');if(window.DKM){ok?DKM.ok():DKM.bad();if(i>=P.length-1)setTimeout(DKM.end,1300)}if(ok)sc++;$('phS').textContent='Πόντοι: '+sc;
 $('phM').textContent=ok?'✅ Σωστά!':'❌ Ήταν: '+q[1];if(i>=P.length-1){$('phM').textContent+=' · Τέλος! '+sc+' από '+P.length;$('phNext').textContent='🔁 Παίξε ξανά'}$('phNext').hidden=false};
-$('phNext').onclick=function(){if(i>=P.length-1){start();return}i++;show()};start()})();
+window.DKMreset=function(){start()};$('phNext').onclick=function(){if(i>=P.length-1){start();return}i++;show()};start()})();
 </script><script src="/drastiriotites/ui.js" defer></script></body></html>

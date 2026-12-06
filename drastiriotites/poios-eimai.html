@@ -79,6 +79,7 @@ table.cw{border-collapse:collapse;margin:8px auto}table.cw td{position:relative;
 <div class="gm"><div class="gtop"><span id="whoN"></span><span id="whoS"></span></div><div id="whoC" class="clues2"></div><div id="whoO" class="opts"></div><button class="btn" id="whoMore" type="button">💡 Άλλη ένδειξη</button> <button class="btn g" id="whoNext" type="button" hidden>Επόμενο →</button><p id="whoM" class="msg"></p></div></div></div>
 <div class="cta"><a class="btn" href="/drastiriotites.html">🎮 Όλες οι δραστηριότητες</a> <a class="btn g" href="/drastiriotites/mnimi.html">Επόμενο: Παιχνίδι μνήμης →</a></div>
 </div>
+<script src="/drastiriotites/modes.js"></script>
 <script>
 
 var $=function(i){return document.getElementById(i)};
@@ -95,7 +96,7 @@ function draw(){var r=Q[i];$('whoC').innerHTML=r[1].slice(0,c).map(function(t,k)
 $('whoMore').onclick=function(){if(done||c>=3)return;c++;draw()};
 $('whoO').onclick=function(e){var b=e.target.closest('.ma');if(!b||done)return;done=true;var r=Q[i],ok=b.textContent===r[0];
 $('whoO').querySelectorAll('.ma').forEach(function(x){if(x.textContent===r[0])x.classList.add('right');x.disabled=true});if(!ok)b.classList.add('wrong');
-if(ok){var p=4-c;sc+=p;$('whoM').textContent='✅ Μπράβο! +'+p+' πόντοι'}else $('whoM').textContent='❌ Ήταν «'+r[0]+'».';$('whoS').textContent='Πόντοι: '+sc;$('whoMore').hidden=true;
+if(window.DKM){ok?DKM.ok():DKM.bad();if(i>=R.length-1)setTimeout(DKM.end,1300)}if(ok){var p=4-c;sc+=p;$('whoM').textContent='✅ Μπράβο! +'+p+' πόντοι'}else $('whoM').textContent='❌ Ήταν «'+r[0]+'».';$('whoS').textContent='Πόντοι: '+sc;$('whoMore').hidden=true;
 if(i<R.length-1)$('whoNext').hidden=false;else{$('whoM').textContent+=' · Τέλος! Σύνολο: '+sc+' από '+(R.length*3)+' πόντους.';$('whoNext').hidden=false;$('whoNext').textContent='🔁 Παίξε ξανά'}};
-$('whoNext').onclick=function(){if(i>=R.length-1){$('whoNext').textContent='Επόμενο →';start();return}i++;show()};start()})();
+window.DKMreset=function(){$('whoNext').textContent='Επόμενο →';start()};$('whoNext').onclick=function(){if(i>=R.length-1){$('whoNext').textContent='Επόμενο →';start();return}i++;show()};start()})();
 </script><script src="/drastiriotites/ui.js" defer></script></body></html>

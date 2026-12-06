@@ -80,6 +80,7 @@ table.cw{border-collapse:collapse;margin:8px auto}table.cw td{position:relative;
 <div class="tfb"><button class="btn g" id="tfT" type="button">✅ Σωστό</button><button class="btn" id="tfF" type="button" style="background:#ff6b6b;color:#fff">❌ Λάθος</button></div><p id="tfM" class="msg"></p><button class="btn g" id="tfR" type="button" hidden>🔁 Παίξε ξανά</button></div></div></div>
 <div class="cta"><a class="btn" href="/drastiriotites.html">🎮 Όλες οι δραστηριότητες</a> <a class="btn g" href="/drastiriotites/kremala.html">Επόμενο: Κρεμάλα του γηπέδου →</a></div>
 </div>
+<script src="/drastiriotites/modes.js"></script>
 <script>
 
 var $=function(i){return document.getElementById(i)};
@@ -92,7 +93,7 @@ function shuf(a){return a.slice().sort(function(){return Math.random()-.5})}
 function pickU(n,k,key){var seen=[];try{seen=JSON.parse(localStorage.getItem(key)||'[]')}catch(e){}var ids=[];for(var q=0;q<n;q++)ids.push(q);var fresh=ids.filter(function(q){return seen.indexOf(q)<0});if(fresh.length<k){seen=[];fresh=ids}var out=shuf(fresh).slice(0,k);seen=seen.concat(out);try{localStorage.setItem(key,JSON.stringify(seen))}catch(e){}return out}
 var Q,i,sc,tm,t0,open;function start(){var T=Q0.filter(function(q){return q[1]}),F=Q0.filter(function(q){return !q[1]});Q=shuf(pickU(T.length,5,'sl_t').map(function(k){return T[k]}).concat(pickU(F.length,5,'sl_f').map(function(k){return F[k]})));i=0;sc=0;$('tfR').hidden=true;show()}
 function show(){open=true;$('tfN').textContent='Πρόταση '+(i+1)+' από 10';$('tfS').textContent='Πόντοι: '+sc;$('tfQ').textContent=Q[i][0];$('tfM').textContent='';t0=Date.now();clearInterval(tm);tm=setInterval(function(){var el=(Date.now()-t0)/1000;$('tfB').style.width=Math.max(0,100-el*10)+'%';if(el>=10){clearInterval(tm);ans(-1)}},100)}
-function ans(v){if(!open)return;open=false;clearInterval(tm);var ok=v===Q[i][1];if(ok)sc++;$('tfS').textContent='Πόντοι: '+sc;var ex=Q[i][2];$('tfM').innerHTML=ok?'✅ Σωστά!'+(ex?'<br><small>'+esc(ex)+'</small>':''):(v<0?'⏰ Τέλος χρόνου! ':'❌ Λάθος! ')+'<br><b>Η σωστή απάντηση: η πρόταση ήταν '+(Q[i][1]?'ΣΩΣΤΗ':'ΛΑΘΟΣ')+'.</b>'+(ex?'<br><small>'+esc(ex)+'</small>':'');
+function ans(v){if(!open)return;open=false;clearInterval(tm);var ok=v===Q[i][1];if(window.DKM){ok?DKM.ok():DKM.bad();if(i>=9)setTimeout(DKM.end,1500)}if(ok)sc++;$('tfS').textContent='Πόντοι: '+sc;var ex=Q[i][2];$('tfM').innerHTML=ok?'✅ Σωστά!'+(ex?'<br><small>'+esc(ex)+'</small>':''):(v<0?'⏰ Τέλος χρόνου! ':'❌ Λάθος! ')+'<br><b>Η σωστή απάντηση: η πρόταση ήταν '+(Q[i][1]?'ΣΩΣΤΗ':'ΛΑΘΟΣ')+'.</b>'+(ex?'<br><small>'+esc(ex)+'</small>':'');
 setTimeout(function(){i++;if(i<10)show();else{$('tfQ').textContent='Τέλος! Σωστές απαντήσεις: '+sc+' από 10 '+(sc>=9?'🏆':sc>=6?'👏':'💪');$('tfM').textContent='';$('tfB').style.width='0';$('tfR').hidden=false}},ok?1300:3400)}
-$('tfT').onclick=function(){ans(1)};$('tfF').onclick=function(){ans(0)};$('tfR').onclick=start;start()})();
+$('tfT').onclick=function(){ans(1)};$('tfF').onclick=function(){ans(0)};window.DKMreset=start;$('tfR').onclick=start;start()})();
 </script><script src="/drastiriotites/ui.js" defer></script></body></html>

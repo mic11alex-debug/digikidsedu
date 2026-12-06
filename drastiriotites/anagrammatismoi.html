@@ -78,6 +78,7 @@ table.cw{border-collapse:collapse;margin:8px auto}table.cw td{position:relative;
 <p>Τα γράμματα έχουν μπερδευτεί. Ποια λέξη κρύβεται;</p><div id="ana"></div><p id="anm" class="msg"></p></div></div>
 <div class="cta"><a class="btn" href="/drastiriotites.html">🎮 Όλες οι δραστηριότητες</a> <a class="btn g" href="/drastiriotites/fanela.html">Επόμενο: Σχεδίασε τη φανέλα της ομάδας σου →</a></div>
 </div>
+<script src="/drastiriotites/modes.js"></script>
 <script>
 
 var $=function(i){return document.getElementById(i)};
@@ -88,5 +89,5 @@ function shuf(a){return a.slice().sort(function(){return Math.random()-.5})}
 
 (function(){var W=[['ΔΟΗΓΠΕ','ΓΗΠΕΔΟ'],['ΡΑΕΑΝ','ΑΡΕΝΑ'],['ΜΟΑΑΔ','ΟΜΑΔΑ'],['ΛΑΝΕΦΑ','ΦΑΝΕΛΑ'],['ΩΚΙΜΣΝΑ','ΚΙΜΩΝΑΣ'],['ΣΡΟΠΠΟΗΤΝΗ','ΠΡΟΠΟΝΗΤΗΣ']];
 $('ana').innerHTML=W.map(function(w,i){return '<div class="an"><span class="sc">'+w[0].split('').join(' ')+'</span><input data-i="'+i+'" placeholder="η λέξη…" autocomplete="off"><span class="r"></span></div>'}).join('');
-var done=0;$('ana').addEventListener('input',function(e){var t=e.target,i=+t.dataset.i,r=t.parentNode.querySelector('.r');if(norm(t.value)===W[i][1]){if(!t.disabled){t.disabled=true;done++}r.textContent='✅';t.classList.add('good');$('anm').textContent=done===W.length?'🏆 Τα βρήκες όλα!':done+'/'+W.length}else r.textContent=''})})();
+var done=0;window.DKMreset=function(){done=0;$('ana').querySelectorAll('input').forEach(function(x){x.disabled=false;x.value='';x.classList.remove('good');x.parentNode.querySelector('.r').textContent=''});$('anm').textContent=''};$('ana').addEventListener('input',function(e){var t=e.target,i=+t.dataset.i,r=t.parentNode.querySelector('.r');if(norm(t.value)===W[i][1]){if(!t.disabled){t.disabled=true;done++;window.DKM&&DKM.ok()}r.textContent='✅';t.classList.add('good');$('anm').textContent=done===W.length?'🏆 Τα βρήκες όλα!':done+'/'+W.length;if(done===W.length&&window.DKM)setTimeout(DKM.end,700)}else{r.textContent='';if(norm(t.value).length===W[i][1].length&&window.DKM)DKM.bad()}})})();
 </script><script src="/drastiriotites/ui.js" defer></script></body></html>

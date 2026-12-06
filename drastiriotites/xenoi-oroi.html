@@ -79,6 +79,7 @@ table.cw{border-collapse:collapse;margin:8px auto}table.cw td{position:relative;
 <div class="match"><div id="mL"></div><div id="mR"></div></div><p id="mm" class="msg"></p></div></div>
 <div class="cta"><a class="btn" href="/drastiriotites.html">🎮 Όλες οι δραστηριότητες</a> <a class="btn g" href="/drastiriotites/arktikolexo.html">Επόμενο: Αρκτικόλεξο: το όνομα του γηπέδου →</a></div>
 </div>
+<script src="/drastiriotites/modes.js"></script>
 <script>
 
 var $=function(i){return document.getElementById(i)};
@@ -93,6 +94,6 @@ $('mL').innerHTML=P.map(function(p,i){return '<button class="mt" data-i="'+i+'">
 $('mR').innerHTML=order.map(function(i){return '<button class="mt d" data-i="'+i+'">'+P[i][1]+'</button>'}).join('');
 function pick(e){var b=e.target.closest('.mt');if(!b||b.classList.contains('ok'))return;var isD=b.classList.contains('d');
 document.querySelectorAll('.mt.sel').forEach(function(x){if(x!==b&&x.classList.contains('d')===isD)x.classList.remove('sel')});b.classList.toggle('sel');
-var a=document.querySelector('.mt.sel:not(.d)'),d=document.querySelector('.mt.sel.d');if(a&&d){if(a.dataset.i===d.dataset.i){var c='hsl('+hue[+a.dataset.i]+',70%,82%)';[a,d].forEach(function(x){x.classList.remove('sel');x.classList.add('ok');x.style.background=c});done++;$('mm').textContent=done===10?'🏆 Μπράβο! Τα βρήκες όλα!':'✅ Σωστά! '+done+'/10'}else{$('mm').textContent='❌ Δεν ταιριάζουν. Δοκίμασε πάλι.';[a,d].forEach(function(x){x.classList.remove('sel');x.classList.add('bad');setTimeout(function(){x.classList.remove('bad')},500)})}}}
-$('mL').onclick=pick;$('mR').onclick=pick})();
+var a=document.querySelector('.mt.sel:not(.d)'),d=document.querySelector('.mt.sel.d');if(a&&d){if(a.dataset.i===d.dataset.i){var c='hsl('+hue[+a.dataset.i]+',70%,82%)';[a,d].forEach(function(x){x.classList.remove('sel');x.classList.add('ok');x.style.background=c});done++;window.DKM&&DKM.ok();if(done===10&&window.DKM)setTimeout(DKM.end,900);$('mm').textContent=done===10?'🏆 Μπράβο! Τα βρήκες όλα!':'✅ Σωστά! '+done+'/10'}else{window.DKM&&DKM.bad();$('mm').textContent='❌ Δεν ταιριάζουν. Δοκίμασε πάλι.';[a,d].forEach(function(x){x.classList.remove('sel');x.classList.add('bad');setTimeout(function(){x.classList.remove('bad')},500)})}}}
+window.DKMreset=function(){done=0;document.querySelectorAll('.mt').forEach(function(x){x.classList.remove('ok','sel','bad');x.style.background=''});$('mm').textContent=''};$('mL').onclick=pick;$('mR').onclick=pick})();
 </script><script src="/drastiriotites/ui.js" defer></script></body></html>

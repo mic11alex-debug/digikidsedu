@@ -87,6 +87,7 @@ table.cw{border-collapse:collapse;margin:8px auto}table.cw td{position:relative;
 <div class="pgm"><p style="text-align:right;margin:0 0 6px"><button class="btn" id="snd" type="button">🔊</button></p><p class="tip" id="tip"></p><div class="arena" id="ar"></div></div><div id="fx"></div>
 <div class="cta"><a class="btn" href="/drastiriotites.html">🎮 Όλες οι δραστηριότητες</a> <a class="btn g" href="/drastiriotites/poios-eimai.html">Επόμενο: Ποιος είμαι; →</a></div>
 </div>
+<script src="/drastiriotites/modes.js"></script>
 <script>
 document.getElementById('bk').onclick=function(e){if(window.opener){e.preventDefault();window.close();setTimeout(function(){location.href='/drastiriotites.html'},300)}};
 const $=s=>document.querySelector(s),fx=$('#fx');
@@ -124,11 +125,11 @@ G.pen=(ar,T)=>{const cv=document.createElement('canvas');ar.innerHTML='';ar.appe
   if(ax>1.07||s.fy>1.07)r='out';else if(ax>.93||s.fy>.93)r='post';
   else{const k=kpos(s.Tf),rx=lv().rad,ry=lv().rad*1.3;const dd=((s.fx-k.x)/rx)**2+((s.fy-k.y)/ry)**2;r=(dd<1||(dd<1.9&&Math.random()<.4))?'save':'goal'}
   s.res=r;s.tr=now();
-  if(r==='goal'){const pt=(100+((ax>.7||s.fy>.7)?50:0))*(L+1);score+=pt;goals++;ok();say('ΓΚΟΟΟΛ'+(TEAM.n?' '+TEAM.n:'')+'! +'+pt);burst(innerWidth/2,innerHeight/2,['⚽','⭐','🎉'])}
-  else{no();say(r==='save'?'Την έβγαλε ο τερματοφύλακας! 🧤':r==='post'?'Δοκάρι! Παραλίγο!':(s.fy>1?'Πάνω από το δοκάρι!':'Άουτ! Έξω από το τέρμα!'))}
+  if(r==='goal'){const pt=(100+((ax>.7||s.fy>.7)?50:0))*(L+1);score+=pt;goals++;ok();window.DKM&&DKM.ok();say('ΓΚΟΟΟΛ'+(TEAM.n?' '+TEAM.n:'')+'! +'+pt);burst(innerWidth/2,innerHeight/2,['⚽','⭐','🎉'])}
+  else{no();window.DKM&&DKM.bad();say(r==='save'?'Την έβγαλε ο τερματοφύλακας! 🧤':r==='post'?'Δοκάρι! Παραλίγο!':(s.fy>1?'Πάνω από το δοκάρι!':'Άουτ! Έξω από το τέρμα!'))}
   phase='after';pause=Date.now()+1700};
- const next=()=>{if(goals>=lv().need){const bn=shots*50*(L+1);score+=bn;L++;if(L>=LV.length){L=LV.length-1;done=true;T('🏆 Πρωταθλητές'+(TEAM.n?' οι «'+TEAM.n+'»':'')+'! Πόντοι: '+score);setTimeout(()=>win('pen',Math.max(1,3-(DF().lives-lives)),()=>play('pen'),score),500);return}say('Επόμενο επίπεδο! Μπόνους +'+bn);start();return}
-  if(shots<=0||lv().need-goals>shots){lives--;if(lives<=0){T('Τέλος παιχνιδιού! Πόντοι: '+score+' (έφτασες στο επίπεδο '+(L+1)+'). Ξαναδοκίμασε!');done=true;setTimeout(()=>play('pen'),2300);return}say('Ξαναπροσπάθησε το επίπεδο!');start();return}
+ const next=()=>{if(goals>=lv().need){const bn=shots*50*(L+1);score+=bn;L++;if(L>=LV.length){L=LV.length-1;done=true;T('🏆 Πρωταθλητές'+(TEAM.n?' οι «'+TEAM.n+'»':'')+'! Πόντοι: '+score);window.DKM&&setTimeout(DKM.end,900);setTimeout(()=>win('pen',Math.max(1,3-(DF().lives-lives)),()=>play('pen'),score),500);return}say('Επόμενο επίπεδο! Μπόνους +'+bn);start();return}
+  if(shots<=0||lv().need-goals>shots){lives--;if(lives<=0){T('Τέλος παιχνιδιού! Πόντοι: '+score+' (έφτασες στο επίπεδο '+(L+1)+'). Ξαναδοκίμασε!');done=true;window.DKM&&setTimeout(DKM.end,1200);setTimeout(()=>play('pen'),2300);return}say('Ξαναπροσπάθησε το επίπεδο!');start();return}
   phase='ready';sh=null;p=0;pd=1;info()};
  const step=dt=>{t+=dt;
   if(phase==='ready'){tx=Math.max(-1.3,Math.min(1.3,tx+((K.R?1:0)-(K.L?1:0))*dt*1.3));ty=Math.max(0,Math.min(1.3,ty+((K.U?1:0)-(K.D?1:0))*dt*1.1));
@@ -219,5 +220,5 @@ G.pen=(ar,T)=>{const cv=document.createElement('canvas');ar.innerHTML='';ar.appe
  addEventListener('keydown',kd);addEventListener('keyup',ku);start();last=performance.now();raf=requestAnimationFrame(loop);
  return()=>{done=true;cancelAnimationFrame(raf);removeEventListener('keydown',kd);removeEventListener('keyup',ku);panel.remove();sb.remove();document.body.style.paddingBottom=''}};
 
-play('pen');
+window.DKMreset=function(){play('pen')};play('pen');
 </script><script src="/drastiriotites/ui.js" defer></script></body></html>

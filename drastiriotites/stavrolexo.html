@@ -79,6 +79,7 @@ table.cw{border-collapse:collapse;margin:8px auto}table.cw td{position:relative;
 <button class="btn g" id="cwChk">Έλεγξε</button> <button class="btn" id="cwSol">Δείξε τη λύση</button><p id="cwm" class="msg"></p></div></div>
 <div class="cta"><a class="btn" href="/drastiriotites.html">🎮 Όλες οι δραστηριότητες</a> <a class="btn g" href="/drastiriotites/zografiki.html">Επόμενο: Ζωγράφισε το γήπεδο των ονείρων σου →</a></div>
 </div>
+<script src="/drastiriotites/modes.js"></script>
 <script>
 
 var $=function(i){return document.getElementById(i)};
@@ -95,6 +96,7 @@ var A=D.words.filter(function(w){return w.d==='A'}).sort(function(a,b){return a.
 $('ca').innerHTML=A.map(function(w){return '<li value="'+w.n+'">'+esc(w.cl)+' <i>('+w.w.length+')</i></li>'}).join('');$('cd').innerHTML=B.map(function(w){return '<li value="'+w.n+'">'+esc(w.cl)+' <i>('+w.w.length+')</i></li>'}).join('');
 function cell(r,c){return document.querySelector('#cwg input[data-r="'+r+'"][data-c="'+c+'"]')}
 $('cwg').addEventListener('input',function(e){var t=e.target;t.value=norm(t.value).slice(0,1);t.classList.remove('good','wrong');if(!t.value)return;var r=+t.dataset.r,c=+t.dataset.c;var nx=g[r][c+1]&&(g[r][c-1]||!(g[r+1]&&g[r+1][c]))?cell(r,c+1):(g[r+1]&&g[r+1][c]?cell(r+1,c):null);if(nx)nx.focus()});
-$('cwChk').onclick=function(){var ok=0,tot=0,fill=0;$('cwg').querySelectorAll('input').forEach(function(x){tot++;x.classList.remove('good','wrong');if(x.value){fill++;if(x.value===g[+x.dataset.r][+x.dataset.c]){ok++;x.classList.add('good')}else x.classList.add('wrong')}});$('cwm').textContent=ok===tot?'🏆 Μπράβο! Έλυσες το σταυρόλεξο!':'Σωστά γράμματα: '+ok+' από '+tot};
+var paid={};window.DKMreset=function(){paid={};$('cwg').querySelectorAll('input').forEach(function(x){x.value='';x.classList.remove('good','wrong')});$('cwm').textContent=''};
+$('cwChk').onclick=function(){var ok=0,tot=0,fill=0;$('cwg').querySelectorAll('input').forEach(function(x){tot++;x.classList.remove('good','wrong');if(x.value){fill++;if(x.value===g[+x.dataset.r][+x.dataset.c]){ok++;x.classList.add('good')}else x.classList.add('wrong')}});$('cwm').textContent=ok===tot?'🏆 Μπράβο! Έλυσες το σταυρόλεξο!':'Σωστά γράμματα: '+ok+' από '+tot;if(window.DKM){D.words.forEach(function(w,wi){var good=true,bad=false;for(var q=0;q<w.w.length;q++){var x=cell(w.r+(w.d==='D'?q:0),w.c+(w.d==='A'?q:0));if(x.value!==w.w[q])good=false;if(x.value&&x.value!==w.w[q])bad=true}if(good){if(!paid[wi]){paid[wi]=1;DKM.ok()}}else if(bad)DKM.bad()});if(ok===tot)setTimeout(DKM.end,800)}};
 $('cwSol').onclick=function(){$('cwg').querySelectorAll('input').forEach(function(x){x.value=g[+x.dataset.r][+x.dataset.c];x.classList.remove('wrong');x.classList.add('good')});$('cwm').textContent=''}})();
 </script><script src="/drastiriotites/ui.js" defer></script></body></html>

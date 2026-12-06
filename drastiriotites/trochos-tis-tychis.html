@@ -84,6 +84,7 @@ table.cw{border-collapse:collapse;margin:8px auto}table.cw td{position:relative;
 <p id="wmsg" class="msg"></p><div id="wkeys" class="keys"></div></div></div></div>
 <div class="cta"><a class="btn" href="/drastiriotites.html">🎮 Όλες οι δραστηριότητες</a> <a class="btn g" href="/drastiriotites/penalti.html">Επόμενο: Πέναλτι →</a></div>
 </div>
+<script src="/drastiriotites/modes.js"></script>
 <script>
 
 var $=function(i){return document.getElementById(i)};
@@ -105,14 +106,14 @@ function render(){$('wpz').innerHTML=phrase.split(' ').map(function(w){return '<
 function keys(on){$('wkeys').querySelectorAll('button').forEach(function(b){b.disabled=!on||!!used[b.dataset.l]})}
 function nw(){function pickU(n,k,key){var seen=[];try{seen=JSON.parse(localStorage.getItem(key)||'[]')}catch(e){}var ids=[];for(var q=0;q<n;q++)ids.push(q);var fresh=ids.filter(function(q){return seen.indexOf(q)<0});if(fresh.length<k){seen=[];fresh=ids}var out=shuf(fresh).slice(0,k);seen=seen.concat(out);try{localStorage.setItem(key,JSON.stringify(seen))}catch(e){}return out}
 var p=PZ[pickU(PZ.length,1,'tx_seen')[0]];phrase=p[1];$('wclue').textContent='Κατηγορία: '+p[0];shown={};used={};lives=5;if(score===undefined)score=0;over=false;phase='spin';$('wmsg').textContent='Γύρισε τον τροχό!';$('wsbox').hidden=true;$('wspin').disabled=false;keys(false);hearts();render()}
-function lose(m){lives--;hearts();if(lives<=0){over=true;phase='over';keys(false);$('wspin').disabled=true;phrase.split('').forEach(function(ch){shown[ch]=1});render();$('wmsg').textContent=m+' Τέλος παιχνιδιού! Η φράση ήταν: «'+phrase+'». Πάτησε «Νέο παζλ».'}else{$('wmsg').textContent=m;phase='spin';$('wspin').disabled=false;keys(false)}}
-function won(b){over=true;phase='over';score+=b;hearts();phrase.split('').forEach(function(ch){shown[ch]=1});render();keys(false);$('wspin').disabled=true;$('wmsg').textContent='🏆 Μπράβο! Βρήκες τη φράση! +'+b+' μπόνους πόντοι.'}
+function lose(m){lives--;hearts();window.DKM&&DKM.bad();if(lives<=0){over=true;window.DKM&&setTimeout(DKM.end,1800);phase='over';keys(false);$('wspin').disabled=true;phrase.split('').forEach(function(ch){shown[ch]=1});render();$('wmsg').textContent=m+' Τέλος παιχνιδιού! Η φράση ήταν: «'+phrase+'». Πάτησε «Νέο παζλ».'}else{$('wmsg').textContent=m;phase='spin';$('wspin').disabled=false;keys(false)}}
+function won(b){over=true;window.DKM&&setTimeout(DKM.end,1800);phase='over';score+=b;hearts();phrase.split('').forEach(function(ch){shown[ch]=1});render();keys(false);$('wspin').disabled=true;$('wmsg').textContent='🏆 Μπράβο! Βρήκες τη φράση! +'+b+' μπόνους πόντοι.'}
 function solved(){return phrase.replace(/ /g,'').split('').every(function(ch){return shown[ch]})}
 $('wspin').onclick=function(){if(spinning||phase!=='spin'||over)return;spinning=true;this.disabled=true;$('wmsg').textContent='Ο τροχός γυρίζει…';var add=360*5+Math.floor(Math.random()*360);rot+=add;cv.style.transition='transform 4s cubic-bezier(.12,.6,.1,1)';cv.style.transform='rotate('+rot+'deg)';
 setTimeout(function(){spinning=false;var a=((360-(rot%360))%360);var k=Math.floor(a/A)%N;var s=SEG[k];if(s==='💥'){score=0;hearts();phase='spin';$('wspin').disabled=false;$('wmsg').textContent='💥 ΧΡΕΟΚΟΠΙΑ! Έχασες τους πόντους σου. Γύρνα ξανά.'}else if(s==='⏭'){lose('⏭ Έχασες τη σειρά σου!')}else{val=s;phase='pick';$('wmsg').textContent='Έπεσε '+s+'! Διάλεξε ένα γράμμα.';keys(true)}},4100)};
 $('wkeys').onclick=function(e){var b=e.target.closest('.wk');if(!b||phase!=='pick'||over)return;var l=b.dataset.l;used[l]=1;b.disabled=true;var n=phrase.split('').filter(function(c){return c===l}).length;
-if(n){shown[l]=1;score+=val*n;hearts();render();if(solved()){won(500);return}phase='spin';$('wspin').disabled=false;keys(false);$('wmsg').textContent='✅ Το «'+l+'» υπάρχει '+n+' φορ'+(n>1?'ές':'ά')+'! +'+(val*n)+'. Γύρνα ξανά.'}else lose('❌ Δεν υπάρχει το «'+l+'».')};
+if(n){window.DKM&&DKM.ok();shown[l]=1;score+=val*n;hearts();render();if(solved()){won(500);return}phase='spin';$('wspin').disabled=false;keys(false);$('wmsg').textContent='✅ Το «'+l+'» υπάρχει '+n+' φορ'+(n>1?'ές':'ά')+'! +'+(val*n)+'. Γύρνα ξανά.'}else lose('❌ Δεν υπάρχει το «'+l+'».')};
 $('wsolve').onclick=function(){if(over)return;$('wsbox').hidden=false;$('wsin').focus()};
 $('wsok').onclick=function(){if(over)return;var g=norm($('wsin').value),p=phrase.replace(/ /g,'');if(g===p){$('wsbox').hidden=true;won(500+phrase.split('').filter(function(c){return c!==' '&&!shown[c]}).length*50)}else{$('wsin').value='';lose('❌ Δεν είναι αυτή η φράση.')}};
-$('wnew').onclick=nw;nw()})();
+window.DKMreset=function(){score=0;nw()};$('wnew').onclick=nw;nw()})();
 </script><script src="/drastiriotites/ui.js" defer></script></body></html>

@@ -82,6 +82,7 @@ table.cw{border-collapse:collapse;margin:8px auto}table.cw td{position:relative;
 <ol class="ladder" id="mlad"></ol></div></div></div>
 <div class="cta"><a class="btn" href="/drastiriotites.html">🎮 Όλες οι δραστηριότητες</a> <a class="btn g" href="/drastiriotites/trochos-tis-tychis.html">Επόμενο: Ο τροχός της τύχης →</a></div>
 </div>
+<script src="/drastiriotites/modes.js"></script>
 <script>
 
 var $=function(i){return document.getElementById(i)};
@@ -167,12 +168,12 @@ function mark(){$('mlad').querySelectorAll('li').forEach(function(l){l.classList
 function safe(){return i>=10?PR[9]:i>=5?PR[4]:0}
 function endGame(txt,pr){over=true;lock=true;$('mend').innerHTML='<div class="box2">'+txt+' <b>'+fm(pr)+' πόντοι</b></div><button class="btn g" id="mrs" type="button">🔁 Παίξε ξανά</button>';$('mrs').onclick=start}
 $('mans').onclick=function(e){var b=e.target.closest('.ma');if(!b||lock||b.disabled)return;lock=true;var k=+b.dataset.k;b.classList.add('pick');
-setTimeout(function(){var ok=k===cur.c;$('mans').querySelectorAll('.ma')[cur.c].classList.add('right');if(!ok)b.classList.add('wrong');
-setTimeout(function(){if(ok){if(i===14){i=15;mark();endGame('🏆 ΕΙΣΑΙ ΕΚΑΤΟΜΜΥΡΙΟΥΧΟΣ! Κέρδισες',PR[14]);return}i++;show()}else endGame('Λάθος απάντηση. Η σωστή ήταν «'+esc(cur.o[cur.c])+'». Φεύγεις με',safe())},1200)},900)};
-$('lwd').onclick=function(){if(over||lock)return;endGame('Αποσύρθηκες με',i>0?PR[i-1]:0)};
+setTimeout(function(){var ok=k===cur.c,dm=window.DKM&&DKM.active();if(dm)ok?DKM.ok():DKM.bad();$('mans').querySelectorAll('.ma')[cur.c].classList.add('right');if(!ok)b.classList.add('wrong');
+setTimeout(function(){if(ok){if(i===14){i=15;mark();endGame('🏆 ΕΙΣΑΙ ΕΚΑΤΟΜΜΥΡΙΟΥΧΟΣ! Κέρδισες',PR[14]);if(dm)setTimeout(DKM.end,1200);return}i++;show()}else if(dm){if(i===14){i=15;mark();endGame('Τέλος των ερωτήσεων! Σύνολο',PR[9]);setTimeout(DKM.end,1200);return}i++;show()}else endGame('Λάθος απάντηση. Η σωστή ήταν «'+esc(cur.o[cur.c])+'». Φεύγεις με',safe())},1200)},900)};
+$('lwd').onclick=function(){if(over||lock)return;if(window.DKM&&DKM.active())setTimeout(DKM.end,400);endGame('Αποσύρθηκες με',i>0?PR[i-1]:0)};
 $('l50').onclick=function(){if(over||lock||used.f)return;used.f=1;this.disabled=true;var w=[0,1,2,3].filter(function(k){return k!==cur.c}).sort(function(){return Math.random()-.5}).slice(0,2);w.forEach(function(k){var b=$('mans').querySelectorAll('.ma')[k];b.disabled=true;b.style.visibility='hidden'});rm=w};
 $('lau').onclick=function(){if(over||lock||used.a)return;used.a=1;this.disabled=true;var s=Math.max(35,75-i*3),p=[0,0,0,0],left=100-s;p[cur.c]=s;var oth=[0,1,2,3].filter(function(k){return k!==cur.c&&rm.indexOf(k)<0});oth.forEach(function(k,j){var v=j===oth.length-1?left:Math.floor(Math.random()*left*.7);p[k]=v;left-=v});
 $('mhelp').innerHTML='<b>👥 Το κοινό ψήφισε:</b> '+[0,1,2,3].map(function(k){return rm.indexOf(k)>=0?'':'<span class="vb"><i style="height:'+Math.max(4,p[k])+'px"></i>'+'ΑΒΓΔ'[k]+' '+p[k]+'%</span>'}).join('')};
 $('lfr').onclick=function(){if(over||lock||used.p)return;used.p=1;this.disabled=true;var sure=Math.random()<(.95-i*.03);var k=sure?cur.c:[0,1,2,3].filter(function(x){return x!==cur.c&&rm.indexOf(x)<0})[0];$('mhelp').innerHTML='<b>📞 Ο φίλος σου λέει:</b> «'+(sure?'Είμαι σχεδόν σίγουρος ότι είναι το ':'Δεν είμαι σίγουρος, αλλά μάλλον το ')+'<b>'+'ΑΒΓΔ'[k]+'</b>.»'};
-start()})();
+window.DKMreset=start;start()})();
 </script><script src="/drastiriotites/ui.js" defer></script></body></html>

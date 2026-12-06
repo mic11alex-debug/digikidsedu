@@ -79,6 +79,7 @@ table.cw{border-collapse:collapse;margin:8px auto}table.cw td{position:relative;
 <div class="gtop"><span id="hClue"></span><span id="hLives"></span></div><div id="hWord" class="puz"></div><div id="hKeys" class="keys"></div><p id="hM" class="msg"></p><button class="btn" id="hNew" type="button">🔄 Νέα λέξη</button></div></div>
 <div class="cta"><a class="btn" href="/drastiriotites.html">🎮 Όλες οι δραστηριότητες</a> <a class="btn g" href="/drastiriotites/pou-vriskomai.html">Επόμενο: Πού βρίσκομαι στο γήπεδο; →</a></div>
 </div>
+<script src="/drastiriotites/modes.js"></script>
 <script>
 
 var $=function(i){return document.getElementById(i)};
@@ -92,6 +93,6 @@ var AL='ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩ'.split(''),w,sh,lv,over
 function rd(){$('hWord').innerHTML='<span class="pw">'+w[1].split('').map(function(c){return '<span class="pt'+(sh[c]?' on':'')+'">'+(sh[c]?c:'')+'</span>'}).join('')+'</span>';$('hLives').textContent='⚽'.repeat(lv)||'💔'}
 function pickU(n,k,key){var seen=[];try{seen=JSON.parse(localStorage.getItem(key)||'[]')}catch(e){}var ids=[];for(var q=0;q<n;q++)ids.push(q);var fresh=ids.filter(function(q){return seen.indexOf(q)<0});if(fresh.length<k){seen=[];fresh=ids}var out=shuf(fresh).slice(0,k);seen=seen.concat(out);try{localStorage.setItem(key,JSON.stringify(seen))}catch(e){}return out}
 function nw(){w=W[pickU(W.length,1,'kr_seen')[0]];sh={};lv=6;over=false;$('hClue').textContent='Βοήθεια: '+w[0];$('hM').textContent='';$('hKeys').querySelectorAll('button').forEach(function(b){b.disabled=false});rd()}
-$('hKeys').onclick=function(e){var b=e.target.closest('.wk');if(!b||over||b.disabled)return;b.disabled=true;var l=b.dataset.l;if(w[1].indexOf(l)>=0){sh[l]=1;rd();if(w[1].split('').every(function(c){return sh[c]})){over=true;$('hM').textContent='🏆 Μπράβο! Η λέξη είναι «'+w[1]+'»!'}}else{lv--;rd();if(lv<=0){over=true;w[1].split('').forEach(function(c){sh[c]=1});rd();$('hM').textContent='Έχασες! Η λέξη ήταν «'+w[1]+'».'}}};
-$('hNew').onclick=nw;nw()})();
+$('hKeys').onclick=function(e){var b=e.target.closest('.wk');if(!b||over||b.disabled)return;b.disabled=true;var l=b.dataset.l;if(w[1].indexOf(l)>=0){sh[l]=1;rd();window.DKM&&DKM.ok();if(w[1].split('').every(function(c){return sh[c]})){over=true;window.DKM&&setTimeout(DKM.end,900);$('hM').textContent='🏆 Μπράβο! Η λέξη είναι «'+w[1]+'»!'}}else{lv--;rd();window.DKM&&DKM.bad();if(lv<=0){over=true;window.DKM&&setTimeout(DKM.end,1200);w[1].split('').forEach(function(c){sh[c]=1});rd();$('hM').textContent='Έχασες! Η λέξη ήταν «'+w[1]+'».'}}};
+window.DKMreset=function(){nw()};$('hNew').onclick=nw;nw()})();
 </script><script src="/drastiriotites/ui.js" defer></script></body></html>

@@ -79,6 +79,7 @@ table.cw{border-collapse:collapse;margin:8px auto}table.cw td{position:relative;
 <div class="gtop"><span id="memS"></span><button class="btn" id="memR" type="button">🔄 Από την αρχή</button></div><div id="memG" class="mem"></div><p id="memM" class="msg"></p></div></div>
 <div class="cta"><a class="btn" href="/drastiriotites.html">🎮 Όλες οι δραστηριότητες</a> <a class="btn g" href="/drastiriotites/sosto-lathos.html">Επόμενο: Σωστό ή Λάθος; →</a></div>
 </div>
+<script src="/drastiriotites/modes.js"></script>
 <script>
 
 var $=function(i){return document.getElementById(i)};
@@ -92,7 +93,7 @@ var first,lock,moves,found;function start(){var cards=[];P.forEach(function(p,k)
 $('memG').innerHTML=cards.map(function(c,j){return '<button class="mc" type="button" data-k="'+c.k+'" data-j="'+j+'"><span class="f">❓</span><span class="b'+(c.big?' big':'')+'">'+esc(c.t)+'</span></button>'}).join('');$('memS').textContent='Κινήσεις: 0 · Ζευγάρια: 0/8';$('memM').textContent=''}
 $('memG').onclick=function(e){var b=e.target.closest('.mc');if(!b||lock||b.classList.contains('open')||b.classList.contains('ok'))return;b.classList.add('open');
 if(!first){first=b;return}moves++;var a=first;first=null;
-if(a.dataset.k===b.dataset.k){a.classList.add('ok');b.classList.add('ok');found++;if(found===8)$('memM').textContent='🏆 Μπράβο! Τα βρήκες όλα σε '+moves+' κινήσεις!'}else{lock=true;setTimeout(function(){a.classList.remove('open');b.classList.remove('open');lock=false},900)}
+if(a.dataset.k===b.dataset.k){a.classList.add('ok');b.classList.add('ok');found++;window.DKM&&DKM.ok();if(found===8&&window.DKM)setTimeout(DKM.end,900);if(found===8)$('memM').textContent='🏆 Μπράβο! Τα βρήκες όλα σε '+moves+' κινήσεις!'}else{window.DKM&&DKM.bad();lock=true;setTimeout(function(){a.classList.remove('open');b.classList.remove('open');lock=false},900)}
 $('memS').textContent='Κινήσεις: '+moves+' · Ζευγάρια: '+found+'/8'};
-$('memR').onclick=start;start()})();
+window.DKMreset=start;$('memR').onclick=start;start()})();
 </script><script src="/drastiriotites/ui.js" defer></script></body></html>
