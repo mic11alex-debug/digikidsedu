@@ -78,7 +78,7 @@ table.cw{border-collapse:collapse;margin:8px auto}table.cw td{position:relative;
 <p>Γράψε τον τίτλο και το άρθρο για τον αγώνα που είδες. Πρόσθεσε φωτογραφία ή εικονίδια!</p>
 <input id="nh" maxlength="70" placeholder="Τίτλος…" style="width:100%"><textarea id="nb" rows="4" placeholder="Το άρθρο σου…" style="width:100%;margin-top:8px"></textarea>
 <div class="nctl"><label class="btn g" for="nfile">📷 Βάλε φωτογραφία</label><input type="file" id="nfile" accept="image/*" hidden>
-<button class="btn" id="nk1" type="button">Ο Κιμωνούλης</button><button class="btn" id="nk2" type="button">Κιμωνούλης με ασπίδα</button><button class="btn" id="nrm" type="button">✖ Χωρίς φωτογραφία</button></div>
+<button class="btn" id="nk1" type="button">Ο Κιμωνούλης</button><button class="btn" id="nk2" type="button">Κιμωνούλης με ασπίδα</button><button class="btn" id="nk3" type="button">Κιμωνούλης με μπάλα</button><button class="btn" id="nk4" type="button">Κιμωνούλης 3D</button><button class="btn" id="nk5" type="button">Κιμωνούλης κινούμενος</button><button class="btn" id="nrm" type="button">✖ Χωρίς φωτογραφία</button></div>
 <input id="ncap" maxlength="80" placeholder="Λεζάντα φωτογραφίας (προαιρετικά)…" style="width:100%;margin-top:8px">
 <p style="margin:10px 0 4px"><b>Εικονίδια:</b> πάτησε για να προσθέσεις. Πάτησε πάνω στην εφημερίδα για να το βγάλεις.</p><div class="stk" id="stk"></div>
 <div class="paper"><div class="mast">ΑΘΛΗΤΙΚΑ ΝΕΑ</div><div class="sub2">ΕΒΔΟΜΑΔΙΑΙΑ ΑΘΛΗΤΙΚΗ ΕΦΗΜΕΡΙΔΑ</div><div class="hl" id="hl">Ο τίτλος σου εδώ</div><div class="icons" id="icons"></div>
@@ -99,6 +99,6 @@ $('stk').onclick=function(e){var b=e.target.closest('.sk');if(!b)return;var n=$(
 $('icons').onclick=function(e){if(e.target!==this)this.removeChild(e.target)};
 function ph(src){if(!src){$('nfig').hidden=true;$('nimg').removeAttribute('src');return}$('nimg').src=src;$('nfig').hidden=false}
 var url=null;$('nfile').onchange=function(){var f=this.files&&this.files[0];if(!f)return;if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(f);ph(url)};
-$('nk1').onclick=function(){ph('/xenagisi/kimon.webp')};$('nk2').onclick=function(){ph('/xenagisi/bk-kimon.webp')};$('nrm').onclick=function(){$('nfile').value='';ph(null)};
+$('nk1').onclick=function(){ph('/xenagisi/kimon.webp')};$('nk2').onclick=function(){ph('/xenagisi/bk-kimon.webp')};$('nk3').onclick=function(){ph('/xenagisi/kimon-static.webp')};$('nk4').onclick=function(){ph('/xenagisi/kimon-3d.webp')};$('nk5').onclick=function(){ph('/xenagisi/kimon-anim.gif')};$('nrm').onclick=function(){$('nfile').value='';ph(null)};
 $('ncap').oninput=function(){$('ncp').textContent=this.value}})();
 </script></body></html>
