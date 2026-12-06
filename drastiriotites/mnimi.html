@@ -75,7 +75,7 @@ table.cw{border-collapse:collapse;margin:8px auto}table.cw td{position:relative;
 <nav class="tabs"><a href="/xenagisi.html">🏟️ Το πρόγραμμα</a><a href="/vivliaraki.html">📖 Πληροφορίες με τον Κιμωνούλη</a><a href="/drastiriotites.html" class="on">🎮 Επιπρόσθετο υλικό</a></nav>
 <div class="hero"><small>ΕΠΙΠΡΟΣΘΕΤΟ ΥΛΙΚΟ · ΔΡΑΣΤΗΡΙΟΤΗΤΑ 5</small><h1>🧩 Παιχνίδι μνήμης</h1></div>
 <div class="act" id="aMem" style="display:block;margin-top:18px"><div class="bd">
-<p>Βρες τα ζευγάρια: κάθε εικόνα ταιριάζει με τη λέξη της.</p>
+<p>Βρες τα ζευγάρια: κάθε εικόνα υπάρχει δύο φορές.</p>
 <div class="gtop"><span id="memS"></span><button class="btn" id="memR" type="button">🔄 Από την αρχή</button></div><div id="memG" class="mem"></div><p id="memM" class="msg"></p></div></div>
 <div class="cta"><a class="btn" href="/drastiriotites.html">🎮 Όλες οι δραστηριότητες</a> <a class="btn g" href="/drastiriotites/sosto-lathos.html">Επόμενο: Σωστό ή Λάθος; →</a></div>
 </div>
@@ -88,8 +88,8 @@ function norm(s){return (s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperC
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function shuf(a){return a.slice().sort(function(){return Math.random()-.5})}
 
-(function(){var P=[['kimon','Κιμωνούλης'],['mpala','Μπάλα'],['synthimata','Συνθήματα ΟΥΕΦΑ'],['efimerida','Αθλητικά Νέα'],['apodytiria','Αποδυτήρια'],['kerkides','Κερκίδες'],['theoreio','Θεωρείο'],['eisodos','Είσοδος']];
-var first,lock,moves,found;function start(){var cards=[];P.forEach(function(p,k){cards.push({k:k,t:p[0],img:1});cards.push({k:k,t:p[1]})});cards=shuf(cards);first=null;lock=false;moves=0;found=0;
+(function(){var P=['kimon','kimon2','mpala','apodytiria','kerkides','theoreio','eisodos','ixos'];
+var first,lock,moves,found;function start(){var cards=[];P.forEach(function(p,k){cards.push({k:k,t:p,img:1});cards.push({k:k,t:p,img:1})});cards=shuf(cards);first=null;lock=false;moves=0;found=0;
 $('memG').innerHTML=cards.map(function(c,j){return '<button class="mc" type="button" data-k="'+c.k+'" data-j="'+j+'"><span class="f">❓</span><span class="b'+(c.img?' pic':'')+'">'+(c.img?'<img src="/drastiriotites/mn/'+c.t+'.webp" alt="" width="240" height="240">':esc(c.t))+'</span></button>'}).join('');$('memS').textContent='Κινήσεις: 0 · Ζευγάρια: 0/8';$('memM').textContent=''}
 $('memG').onclick=function(e){var b=e.target.closest('.mc');if(!b||lock||b.classList.contains('open')||b.classList.contains('ok'))return;b.classList.add('open');
 if(!first){first=b;return}moves++;var a=first;first=null;
