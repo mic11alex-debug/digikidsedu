@@ -37,7 +37,7 @@ p{margin:8px 0;overflow-wrap:anywhere}mark{background:var(--sun);color:inherit;p
 .gk,.gb{position:absolute;transform:translate(-50%,-50%);font-size:clamp(34px,9vw,56px);line-height:1;pointer-events:none;z-index:3}.gb{font-size:clamp(28px,7vw,44px)}
 @media(max-width:700px){.mil{grid-template-columns:1fr}.ladder{font-size:12px;columns:2;column-gap:10px}.mans{grid-template-columns:1fr}}
 .gm .gtop,.gtop{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-weight:800;margin-bottom:8px}.clues2{display:flex;flex-direction:column;gap:6px;margin:8px 0}.cl2{background:var(--sun);border:3px solid var(--line);border-radius:12px;padding:8px 12px;font-weight:700}.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
-.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:520px;margin:8px auto}.mc{font:inherit;aspect-ratio:1;border:3px solid var(--line);border-radius:14px;background:var(--g);color:#fff;font-weight:800;cursor:pointer;padding:2px;display:grid;place-items:center;font-size:clamp(12px,3vw,16px);line-height:1.15;overflow-wrap:anywhere}.mc .b{display:none}.mc .b{font-size:clamp(10px,2.7vw,15px);overflow-wrap:normal;hyphens:none}.mc .pic{width:100%;height:100%;display:none}.mc.open .pic,.mc.ok .pic{display:block}.mc .pic img{width:100%;height:100%;object-fit:cover;border-radius:9px;display:block}.mc .big{font-size:clamp(26px,7vw,40px)}.mc.open,.mc.ok{background:#fff;color:var(--tx)}.mc.open .f,.mc.ok .f{display:none}.mc.open .b,.mc.ok .b{display:block}.mc.ok{background:#b8f0a0}
+.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:520px;margin:8px auto}.mc{font:inherit;aspect-ratio:1;border:3px solid var(--line);border-radius:14px;background:var(--g);color:#fff;font-weight:800;cursor:pointer;padding:2px;display:grid;place-items:center;font-size:clamp(12px,3vw,16px);line-height:1.15;overflow-wrap:anywhere}.mc .b{display:none}.lv{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}.lv button{font:inherit;font-weight:800;font-size:15px;padding:8px 12px;border:3px solid var(--line);border-radius:14px;background:#fff;color:var(--tx);cursor:pointer;box-shadow:0 3px 0 var(--line)}.lv button.on{background:var(--sun)}.mc.free{background:var(--sun);cursor:default;font-size:clamp(28px,8vw,44px)}.mem.c2{max-width:260px;grid-template-columns:repeat(2,1fr)}.mem.c3{max-width:390px;grid-template-columns:repeat(3,1fr)}.mc .b{font-size:clamp(10px,2.7vw,15px);overflow-wrap:normal;hyphens:none}.mc .pic{width:100%;height:100%;display:none}.mc.open .pic,.mc.ok .pic{display:block}.mc .pic img{width:100%;height:100%;object-fit:cover;border-radius:9px;display:block}.mc .big{font-size:clamp(26px,7vw,40px)}.mc.open,.mc.ok{background:#fff;color:var(--tx)}.mc.open .f,.mc.ok .f{display:none}.mc.open .b,.mc.ok .b{display:block}.mc.ok{background:#b8f0a0}
 .tbar{height:12px;background:#e3efd4;border:3px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:10px}.tbar i{display:block;height:100%;width:100%;background:var(--g);transition:width .1s linear}.tfb{display:flex;gap:10px;margin:12px 0}.tfb .btn{flex:1;font-size:19px;padding:10px}
 .phimg{display:block;width:100%;max-width:520px;max-height:340px;object-fit:cover;margin:6px auto;border:4px solid var(--line);border-radius:16px;background:#f4fbe8}
 @media(max-width:700px){.opts{grid-template-columns:1fr}}
@@ -76,6 +76,7 @@ table.cw{border-collapse:collapse;margin:8px auto}table.cw td{position:relative;
 <div class="hero"><small>ΕΠΙΠΡΟΣΘΕΤΟ ΥΛΙΚΟ · ΔΡΑΣΤΗΡΙΟΤΗΤΑ 5</small><h1>🧩 Παιχνίδι μνήμης</h1></div>
 <div class="act" id="aMem" style="display:block;margin-top:18px"><div class="bd">
 <p>Βρες τα ζευγάρια: κάθε εικόνα υπάρχει δύο φορές.</p>
+<div class="lv" id="memL"><button type="button" data-n="2" class="on">🟢 Εύκολο · 2×2</button><button type="button" data-n="4">🟡 Μέτριο · 3×3</button><button type="button" data-n="8">🔴 Δύσκολο · 4×4</button></div>
 <div class="gtop"><span id="memS"></span><button class="btn" id="memR" type="button">🔄 Από την αρχή</button></div><div id="memG" class="mem"></div><p id="memM" class="msg"></p></div></div>
 <div class="cta"><a class="btn" href="/drastiriotites.html">🎮 Όλες οι δραστηριότητες</a> <a class="btn g" href="/drastiriotites/sosto-lathos.html">Επόμενο: Σωστό ή Λάθος; →</a></div>
 </div>
@@ -89,11 +90,15 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
 function shuf(a){return a.slice().sort(function(){return Math.random()-.5})}
 
 (function(){var P=['kimon','kimon2','mpala','apodytiria','kerkides','theoreio','eisodos','ixos'];
-var first,lock,moves,found;function start(){var cards=[];P.forEach(function(p,k){cards.push({k:k,t:p,img:1});cards.push({k:k,t:p,img:1})});cards=shuf(cards);first=null;lock=false;moves=0;found=0;
-$('memG').innerHTML=cards.map(function(c,j){return '<button class="mc" type="button" data-k="'+c.k+'" data-j="'+j+'"><span class="f">❓</span><span class="b'+(c.img?' pic':'')+'">'+(c.img?'<img src="/drastiriotites/mn/'+c.t+'.webp" alt="" width="240" height="240">':esc(c.t))+'</span></button>'}).join('');$('memS').textContent='Κινήσεις: 0 · Ζευγάρια: 0/8';$('memM').textContent=''}
-$('memG').onclick=function(e){var b=e.target.closest('.mc');if(!b||lock||b.classList.contains('open')||b.classList.contains('ok'))return;b.classList.add('open');
+var N=2,first,lock,moves,found;
+function start(){var cards=shuf(P).slice(0,N).map(function(p){return [p,p]}).reduce(function(a,b){return a.concat(b)},[]).map(function(p,i){return {k:P.indexOf(p),t:p}});cards=shuf(cards);first=null;lock=false;moves=0;found=0;
+var cols=N===2?2:N===4?3:4;if(N===4)cards.splice(4,0,{free:1});
+$('memG').className='mem'+(cols===2?' c2':cols===3?' c3':'');
+$('memG').innerHTML=cards.map(function(c,j){if(c.free)return '<div class="mc free ok" aria-hidden="true">⭐</div>';return '<button class="mc" type="button" data-k="'+c.k+'" data-j="'+j+'"><span class="f">❓</span><span class="b pic"><img src="/drastiriotites/mn/'+c.t+'.webp" alt="" width="240" height="240"></span></button>'}).join('');$('memS').textContent='Κινήσεις: 0 · Ζευγάρια: 0/'+N;$('memM').textContent=''}
+$('memG').onclick=function(e){var b=e.target.closest('button.mc');if(!b||lock||b.classList.contains('open')||b.classList.contains('ok'))return;b.classList.add('open');
 if(!first){first=b;return}moves++;var a=first;first=null;
-if(a.dataset.k===b.dataset.k){a.classList.add('ok');b.classList.add('ok');found++;window.DKM&&DKM.ok();if(found===8&&window.DKM)setTimeout(DKM.end,900);if(found===8)$('memM').textContent='🏆 Μπράβο! Τα βρήκες όλα σε '+moves+' κινήσεις!'}else{window.DKM&&DKM.bad();lock=true;setTimeout(function(){a.classList.remove('open');b.classList.remove('open');lock=false},900)}
-$('memS').textContent='Κινήσεις: '+moves+' · Ζευγάρια: '+found+'/8'};
+if(a.dataset.k===b.dataset.k){a.classList.add('ok');b.classList.add('ok');found++;window.DKM&&DKM.ok();if(found===N&&window.DKM)setTimeout(DKM.end,900);if(found===N)$('memM').textContent='🏆 Μπράβο! Τα βρήκες όλα σε '+moves+' κινήσεις!'}else{window.DKM&&DKM.bad();lock=true;setTimeout(function(){a.classList.remove('open');b.classList.remove('open');lock=false},900)}
+$('memS').textContent='Κινήσεις: '+moves+' · Ζευγάρια: '+found+'/'+N};
+$('memL').onclick=function(e){var b=e.target.closest('button');if(!b)return;N=+b.dataset.n;[].forEach.call($('memL').children,function(x){x.classList.toggle('on',x===b)});start()};
 window.DKMreset=start;$('memR').onclick=start;start()})();
 </script><script src="/drastiriotites/ui.js" defer></script></body></html>
