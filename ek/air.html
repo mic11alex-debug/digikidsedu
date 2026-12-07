@@ -116,9 +116,9 @@ const T=[['1. Ο Αντρέας ταξιδεύει','Σε ποια αεροδρ�
  svg.addEventListener('wheel',e=>{e.preventDefault();const [cx,cy]=pt(e);zoomAt(e.deltaY<0?.8:1.25,cx,cy)},{passive:false});
  let drag=null,moved=0;svg.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY};moved=0;svg.setPointerCapture(e.pointerId)});
  svg.addEventListener('pointermove',e=>{if(!drag)return;const r=svg.getBoundingClientRect();const dx=(e.clientX-drag.x)/r.width*vb.w,dy=(e.clientY-drag.y)/r.height*vb.h;moved+=Math.abs(e.clientX-drag.x)+Math.abs(e.clientY-drag.y);drag={x:e.clientX,y:e.clientY};vb.x-=dx;vb.y-=dy;clamp();apply()});
- svg.addEventListener('pointerup',e=>{drag=null});
- MK.forEach(([g,a])=>g.addEventListener('click',()=>{if(moved>6)return;const okz=zoom()>=2;if(!okz){info.innerHTML='<p class="bad-t">Πλησίασε λίγο ακόμα για να δεις το αεροδρόμιο.</p>';return}
-  info.innerHTML=`<div class="sc2" style="max-width:420px"><img src="${IM[a.id]}" alt=""><div><b>${a.n}</b><br>${a.txt}</div></div>`;if(ms==2&&a.id=='pfo'){ms=3;stat()}else if(ms==3&&a.id=='lca'){ms=4;stat();adv()}}));
+ svg.addEventListener('pointerup',e=>{const was=drag;drag=null;if(was&&moved<=6){const el2=document.elementFromPoint(e.clientX,e.clientY);const g=el2&&el2.closest&&el2.closest('g.cd');const m=g&&MK.find(x=>x[0]==g);if(m)hit(m[1])}});
+ const hit=(a)=>{if(moved>6)return;const okz=zoom()>=2;if(!okz){info.innerHTML='<p class="bad-t">Πλησίασε λίγο ακόμα για να δεις το αεροδρόμιο.</p>';return}
+  info.innerHTML=`<div class="sc2" style="max-width:420px"><img src="${IM[a.id]}" alt=""><div><b>${a.n}</b><br>${a.txt}</div></div>`;if(ms==2&&a.id=='pfo'){ms=3;stat()}else if(ms==3&&a.id=='lca'){ms=4;stat();adv()}};
  const zb=el('div','zb','');const pl=el('button','','+'),mi=el('button','','−'),rs=el('button','btn g','↺ Όλος ο χάρτης');pl.setAttribute('aria-label','Πλησιάζω');mi.setAttribute('aria-label','Απομακρύνομαι');
  const cx=()=>[vb.x+vb.w/2,vb.y+vb.h/2];pl.onclick=()=>zoomAt(.7,...cx());mi.onclick=()=>zoomAt(1.4,...cx());rs.onclick=()=>{Object.assign(vb,BASE);apply()};zb.append(pl,mi,rs,el('span','','🖱️ ροδέλα πάνω = πλησιάζω, ροδέλα κάτω = απομακρύνομαι'));
  v.append(w,zb,zl,ul,info);stat();apply()}],
