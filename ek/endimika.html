@@ -196,30 +196,72 @@ function tAni(v){viewer(v,AN,1,'ζώα')}
 function tPl(v){viewer(v,PL,2,'φυτά')}
 
 /* ---- 4. Παιχνίδια ---- */
-function gm(k){done[k]=1;save();if(done.g1&&done.g2&&done.g3)mark(3);else tabs()}
+function gm(k){done[k]=1;save();if(done.g1&&done.g2&&done.g3&&done.g4&&done.g5)mark(3);else tabs()}
 function tGames(v){
- v.appendChild(el('p','lead','Παίξε και τα 3 παιχνίδια για να πάρεις το ✓.'));
+ v.appendChild(el('p','lead','Παίξε και τα 5 παιχνίδια για να πάρεις το ✓.'));
  const menu=el('div','zb','');const box=el('div','','');
- const G=[['🃏 Μνήμη','g1',memory],['❓ Ποιος είμαι;','g2',who],['🏝️ Ενδημικό ή όχι;','g3',endo]];
+ const G=[['🃏 Μνήμη','g1',memMenu],['❓ Ποιος είμαι;','g2',who],['🏝️ Ενδημικό ή όχι;','g3',endo],['🧩 Σταυρόλεξο','g4',cross],['🔤 Κρεμάλα','g5',hang]];
  const open=k=>{[...menu.children].forEach((b,j)=>b.className='btn '+(j==k?'b':'g')+(done[G[j][1]]?'':''));box.innerHTML='';G[k][2](box)};
  G.forEach((g,k)=>{const b=el('button','btn g',g[0]+(done[g[1]]?' ✅':''));b.onclick=()=>open(k);menu.appendChild(b)});
  v.append(menu,box);open(0)}
-function memory(box){
- const P=sh(SP).slice(0,6);const C=sh(P.flatMap(s=>[{s,t:'i'},{s,t:'n'}]));let first=null,lock=false,pairs=0,mv=0;
+function memMenu(box){
+ box.appendChild(el('p','','Διάλεξε παιχνίδι μνήμης:'));
+ [['🐾 Ζώα (βρες τις ίδιες φωτογραφίες)',AN,'ii'],['🌷 Φυτά (βρες τις ίδιες φωτογραφίες)',PL,'ii'],['🔀 Ζώα και φυτά (φωτογραφία και όνομα)',SP,'in']].forEach(m=>{const b=el('button','btn g',m[0]);b.onclick=()=>{box.innerHTML='';memory(box,m[1],m[2])};box.appendChild(b)})}
+function memory(box,L,mode){
+ const P=sh(L).slice(0,6);const C=sh(P.flatMap(s=>[{s,t:'i'},{s,t:mode=='ii'?'i':'n'}]));let first=null,lock=false,pairs=0,mv=0;
  const st=el('div','zb','Κινήσεις: 0');const g=el('div','mg','');
  C.forEach(c=>{const b=el('button','mc','❓');b.setAttribute('aria-label','κάρτα');c.b=b;b.onclick=()=>{if(lock||b.classList.contains('up')||b.classList.contains('dn'))return;b.classList.add('up');b.innerHTML=c.t=='i'?'<img src="'+D+c.s.id+'.webp" alt="">':esc(c.s.s);
   if(!first){first=c;return}mv++;st.textContent='Κινήσεις: '+mv;
-  if(first.s===c.s&&first!==c){first.b.classList.add('dn');b.classList.add('dn');first=null;pairs++;if(pairs==6){box.appendChild(el('div','win','<div class="big">🌟</div><b>Τα βρήκες όλα σε '+mv+' κινήσεις!</b>'));const r=el('button','btn g','↺ Ξανά');r.onclick=()=>{box.innerHTML='';memory(box)};box.appendChild(r);gm('g1')}}
+  if(first.s===c.s&&first!==c){first.b.classList.add('dn');b.classList.add('dn');first=null;pairs++;if(pairs==6){box.appendChild(el('div','win','<div class="big">🌟</div><b>Τα βρήκες όλα σε '+mv+' κινήσεις!</b>'));const r=el('button','btn g','↺ Άλλο παιχνίδι μνήμης');r.onclick=()=>{box.innerHTML='';memMenu(box)};box.appendChild(r);gm('g1')}}
   else{lock=true;const a=first;first=null;setTimeout(()=>{[a,c].forEach(x=>{x.b.classList.remove('up');x.b.textContent='❓'});lock=false},900)}};g.appendChild(b)});
- box.append(el('p','','Βρες το ζευγάρι: <b>φωτογραφία</b> και <b>όνομα</b>.'),st,g)}
+ box.append(el('p','',mode=='ii'?'Βρες τα ζευγάρια με την ίδια <b>φωτογραφία</b>.':'Βρες το ζευγάρι: <b>φωτογραφία</b> και <b>όνομα</b>.'),st,g)}
 function who(box){
- const Q=sh(SP).slice(0,6).map(s=>{const o=sh([s,...sh(SP.filter(x=>x!==s&&x.k==s.k)).slice(0,3)]).map(x=>x.s);return [s.e,'Ποιος είμαι;<br><small>'+s.cl.map(esc).join(' ')+'</small>',o,o.indexOf(s.s)]});
- box.appendChild(el('p','','Διάβασε τις ενδείξεις και βρες ποιο ζώο ή φυτό είναι.'));const b=el('div','','');box.appendChild(b);qz(b,Q,5,()=>gm('g2'))}
+ const mk=(s,ph)=>{const o=sh([s,...sh(SP.filter(x=>x!==s&&x.k==s.k)).slice(0,3)]).map(x=>x.s);return ph?['<img src="'+D+s.id+'.webp" alt="" style="height:150px;border-radius:14px;max-width:100%;object-fit:cover">','Ποιο είδος βλέπεις;',o,o.indexOf(s.s)]:[s.e,'Ποιος είμαι;<br><small>'+s.cl.map(esc).join(' ')+'</small>',o,o.indexOf(s.s)]};const S6=sh(SP).slice(0,8);const Q=sh([...S6.slice(0,4).map(s=>mk(s,0)),...S6.slice(4).map(s=>mk(s,1))]);
+ box.appendChild(el('p','','Διάβασε τις ενδείξεις και βρες ποιο ζώο ή φυτό είναι.'));const b=el('div','','');box.appendChild(b);qz(b,Q,6,()=>gm('g2'))}
 function endo(box){
  const Y='Ενδημικό της Κύπρου',N='Δεν είναι ενδημικό';
  const E=[['🐏','Το αγρινό'],['🪲','Ο προπόμακρος'],['🌷','Η τουλίπα η κυπρία'],['🌸','Η κενταύρεια η ακαμαντίς'],['🐦','Η σκαλιφούρτα'],['🐍','Το κυπριακό νερόφιδο']].map(x=>[x[0],'<b>'+x[1]+'</b> είναι ενδημικό της Κύπρου;',[Y,N],0,'Ναι! Ζει φυσικά μόνο στην Κύπρο.']);
  const O=[['🐢','Η πράσινη χελώνα','Ζει σε πολλές θάλασσες του κόσμου. Στην Κύπρο έρχεται για να γεννήσει.'],['🦇','Ο αιγυπτιακός νυχτοπάππαρος','Ζει και σε άλλες χώρες, όχι μόνο στην Κύπρο.'],['🫒','Η ελιά','Φυτρώνει σε όλη τη Μεσόγειο.'],['🦩','Το φλαμίνγκο','Επισκέπτεται την Αλυκή της Λάρνακας, αλλά ζει και σε άλλες χώρες.']].map(x=>[x[0],'<b>'+x[1]+'</b> είναι ενδημικό της Κύπρου;',[Y,N],1,'Όχι. '+x[2]]);
  box.appendChild(el('p','','Ενδημικό ή όχι; Χρειάζεσαι 8 σωστά στα 10.'));const b=el('div','','');box.appendChild(b);qz(b,sh([...E,...O]),8,()=>gm('g3'))}
+
+const CW=[["ΧΙΟΝΟΔΟΞΑ", 6, 1, "a", "Γαλάζιο λουλούδι. Το όνομά της σημαίνει «δόξα του χιονιού»."], ["ΝΕΡΟΦΙΔΟ", 0, 6, "d", "Φίδι που τρώει βατράχους και ζει κοντά στο νερό."], ["ΚΥΠΡΟΣ", 2, 3, "a", "Το νησί μας."], ["ΚΡΟΚΟΣ", 2, 3, "d", "Μικρό φυτό που ανθίζει τον χειμώνα, με πορτοκαλί στίγμα."], ["ΚΥΑΝΟΥΣ", 0, 3, "a", "Μικρό πουλί με μαύρη κεφαλή και άσπρο σημάδι στον αυχένα."], ["ΦΛΟΜΙΣ", 4, 6, "a", "Θάμνος με κίτρινα λουλούδια. Ανθίζει Μάιο–Ιούνιο."], ["ΑΓΡΙΝΟ", 6, 9, "d", "Το μεγαλύτερο άγριο ζώο της Κύπρου, με κυρτά κέρατα."], ["ΠΡΟΠΟΜΑΚΡΟΣ", 11, 0, "a", "Μεγάλο σκαθάρι που ανακαλύφθηκε το 2002."], ["ΣΚΙΛΛΑ", 4, 11, "d", "Φυτό με λευκά λουλούδια σαν αστέρια."], ["ΒΑΤΡΑΧΙΟ", 1, 1, "d", "Φυτό με κίτρινα λουλούδια. Πήρε το όνομά του από τον Κύκκο."], ["ΤΟΥΛΙΠΑ", 9, 5, "a", "Φυτό με ένα κόκκινο λουλούδι σε κάθε βλαστό."]];
+const HW=['ΑΓΡΙΝΟ','ΚΡΟΚΟΣ','ΤΟΥΛΙΠΑ','ΣΚΙΛΛΑ','ΝΕΡΟΦΙΔΟ','ΒΑΤΡΑΧΙΟ','ΦΛΟΜΙΣ','ΚΥΑΝΟΥΣ','ΔΕΝΤΡΟΒΑΤΗΣ','ΠΡΟΠΟΜΑΚΡΟΣ','ΧΙΟΝΟΔΟΞΑ','ΣΚΑΛΙΦΟΥΡΤΑ','ΤΡΥΠΟΜΑΖΗΣ','ΚΕΝΤΑΥΡΕΙΑ'];
+const HS=['Αγρινό','Κρόκος','Τουλίπα','Σκίλλα','Νερόφιδο','Βατράχιο','Φλομίς','Κυανούς','Δεντροβάτης','Προπόμακρος','Χιονόδοξα','Σκαλιφούρτα','Τρυπομάζης','Κενταύρεια'];
+const norm=c=>c.normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase().replace('ς','Σ');
+function cross(box){
+ const R=Math.max(...CW.map(w=>w[1]+(w[3]=='d'?w[0].length:1))),C=Math.max(...CW.map(w=>w[2]+(w[3]=='a'?w[0].length:1)));
+ const cells={},num={};let n=0;const starts={};
+ CW.forEach((w,i)=>{const k=w[1]+','+w[2];if(!starts[k])starts[k]=++n;w.push(starts[k]);w.cells=[];[...w[0]].forEach((ch,j)=>{const r=w[1]+(w[3]=='d'?j:0),c=w[2]+(w[3]=='a'?j:0);const kk=r+','+c;cells[kk]=cells[kk]||{r,c,ch,ws:[]};cells[kk].ws.push(i);w.cells.push(kk)})});
+ box.appendChild(el('p','','Λύσε το σταυρόλεξο. Πάτα στον αριθμό της ερώτησης και γράψε τη λέξη με ελληνικά κεφαλαία (ο τόνος δεν χρειάζεται).'));
+ const grid=el('div','',''),SZ='min(36px,calc((100vw - 76px)/'+C+'))';
+ grid.style.cssText='display:grid;grid-template-columns:repeat('+C+','+SZ+');grid-auto-rows:'+SZ+';gap:2px;justify-content:center;margin:10px 0';
+ let act=0;const inp={};
+ for(let r=0;r<R;r++)for(let c=0;c<C;c++){const k=r+','+c,d=cells[k];if(!d){grid.appendChild(el('div','',''));continue}
+  const w=el('div','','');w.style.cssText='position:relative';const i=el('input','','');i.maxLength=2;i.setAttribute('aria-label','γράμμα');i.style.cssText='width:100%;height:100%;text-align:center;font:700 clamp(14px,4.5vw,22px) Fredoka,system-ui,sans-serif;border:2px solid var(--bd);border-radius:6px;padding:0;background:var(--card);color:var(--tx);text-transform:uppercase';
+  const nn=CW.filter(x=>x[1]==r&&x[2]==c).map(x=>x[5])[0];if(nn){const s=el('span','',nn);s.style.cssText='position:absolute;left:2px;top:0;font-size:10px;color:var(--mu);pointer-events:none;line-height:1.2';w.appendChild(s)}
+  inp[k]=i;i.onfocus=()=>{if(!d.ws.includes(act))act=d.ws[0];hl()};
+  i.oninput=()=>{const v=norm(i.value.slice(-1));i.value=v;i.style.background='var(--card)';if(v){const cs=CW[act].cells,j=cs.indexOf(k);const nx=cs[j+1];if(nx&&inp[nx])inp[nx].focus()}};
+  i.onkeydown=e=>{if(e.key=='Backspace'&&!i.value){const cs=CW[act].cells,j=cs.indexOf(k);if(j>0)inp[cs[j-1]].focus()}};
+  w.appendChild(i);grid.appendChild(w)}
+ const hl=()=>{Object.values(inp).forEach(i=>i.style.borderColor='var(--bd)');CW[act].cells.forEach(k=>inp[k].style.borderColor='#d97706');[...cl.children].forEach((x,j)=>x.style.background=j==ord.indexOf(act)?'var(--hl)':'')};
+ const ord=CW.map((_,i)=>i).sort((a,b)=>CW[a][5]-CW[b][5]||(CW[a][3]=='a'?-1:1));
+ const cl=el('div','','');ord.forEach(i=>{const w=CW[i];const b=el('div','','<b>'+w[5]+(w[3]=='a'?' →':' ↓')+'</b> '+esc(w[4])+' <small>('+w[0].length+' γράμματα)</small>');b.style.cssText='padding:6px 8px;border-radius:10px;cursor:pointer;font-size:17px';b.onclick=()=>{act=i;inp[w.cells[0]].focus();hl()};cl.appendChild(b)});
+ const msg=el('div','',''),chk=el('button','btn','✔️ Έλεγχος');
+ chk.onclick=()=>{let ok=0,all=0;Object.entries(cells).forEach(([k,d])=>{all++;const g=inp[k].value;if(g==d.ch){ok++;inp[k].style.background='#bbf7d0'}else inp[k].style.background=g?'#fecaca':'var(--card)'});
+  if(ok==all){msg.innerHTML='<div class="win"><div class="big">🏆</div><b>Μπράβο! Έλυσες το σταυρόλεξο!</b></div>';gm('g4')}else msg.innerHTML='<p class="bad-t">Σωστά: '+ok+' από '+all+' γράμματα. Τα κόκκινα είναι λάθος, δοκίμασε ξανά!</p>'};
+ const hint=el('button','btn g','💡 Βοήθεια');hint.onclick=()=>{const w=CW[act];const k=w.cells.find(k=>inp[k].value!=cells[k].ch);if(k){inp[k].value=cells[k].ch;inp[k].style.background='var(--hl)'}};
+ box.append(grid,el('div','zb','').appendChild(chk)&&chk.parentNode,msg,cl);chk.parentNode.appendChild(hint);hl()}
+function hang(box){
+ const ix=sh(HW.map((_,i)=>i)).slice(0,3);let n=0,wins=0;
+ const nextRound=()=>{box.innerHTML='';if(n>=3){box.innerHTML='<div class="win"><div class="big">'+(wins>=2?'🏅':'👏')+'</div><b>Βρήκες '+wins+' από 3 λέξεις!</b></div>';if(wins>=2)gm('g5');const b=el('button','btn g','↺ Ξανά');b.onclick=()=>hang(box);box.appendChild(b);return}
+  const w=HW[ix[n]],sp=SP.find(x=>x.s==HS[ix[n]]),got=new Set();let bad=0;
+  const draw=()=>{const won=[...w].every(c=>got.has(c)),lost=bad>=6;
+   const ps=['<circle cx="150" cy="60" r="16"/>','<line x1="150" y1="76" x2="150" y2="125"/>','<line x1="150" y1="88" x2="125" y2="110"/>','<line x1="150" y1="88" x2="175" y2="110"/>','<line x1="150" y1="125" x2="130" y2="160"/>','<line x1="150" y1="125" x2="170" y2="160"/>'].slice(0,bad).join('');
+   box.innerHTML=`<p>Λέξη ${n+1} από 3 · ${sp?sp.e:''} <b>Ένδειξη:</b> ${esc(sp?sp.cl[0]:'')}</p><svg viewBox="0 0 220 190" style="width:170px;display:block;margin:0 auto" stroke="var(--tx)" stroke-width="5" fill="none" stroke-linecap="round"><line x1="20" y1="180" x2="120" y2="180"/><line x1="70" y1="180" x2="70" y2="15"/><line x1="70" y1="15" x2="150" y2="15"/><line x1="150" y1="15" x2="150" y2="44"/>${ps}</svg><div style="text-align:center;font:700 clamp(22px,6vw,34px) Fredoka,system-ui,sans-serif;letter-spacing:4px;margin:8px 0">${[...w].map(c=>got.has(c)||lost?c:'_').join(' ')}</div><p style="text-align:center;margin:2px">Λάθη: ${bad} / 6</p>`;
+   if(won||lost){box.appendChild(el('div','qx',won?'🎉 Μπράβο! Είναι το <b>'+esc(HS[ix[n]])+'</b>!':'Ήταν το <b>'+esc(HS[ix[n]])+'</b>.'));if(won)wins++;const b=el('button','btn','Συνέχεια ▶');b.onclick=()=>{n++;nextRound()};box.appendChild(b);return}
+   const kb=el('div','','');kb.style.cssText='display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0';
+   [...'ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩ'].forEach(c=>{const b=el('button','opt',c);b.style.cssText+=';width:42px;padding:8px 0;font-size:19px';b.onclick=()=>{if(got.has(c))return;got.add(c);if(![...w].includes(c))bad++;draw()};if(got.has(c)){b.disabled=true;b.style.opacity=.35}kb.appendChild(b)});box.appendChild(kb)};draw()};
+ nextRound()}
 
 /* ---- 5. Η παρουσίασή μου ---- */
 function absU(u){return new URL(u,location.href).href}
