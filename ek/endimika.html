@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ενδημικά ζώα και φυτά της Κύπρου</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f0fdf4;--card:#fff;--tx:#1e293b;--mu:#64748b;--bd:#d1e7da;--teal:#14b8a6;--blue:#3b82f6;--amber:#f59e0b;--green:#10b981;--red:#ef4444;--soft:#f1f5f9;--hl:#fef9c3}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b2018;--card:#12301f;--tx:#f1f5f9;--mu:#a7c4b5;--bd:#2a5a40;--soft:#1b4030;--hl:#4a3f10}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;font-family:Fredoka,system-ui,sans-serif;background:var(--bg);color:var(--tx);font-size:19px}
+header{background:linear-gradient(135deg,#16a34a,#0d9488);color:#fff;padding:14px 16px;text-align:center}
+header h1{margin:0;font-size:clamp(23px,5vw,34px)}header p{margin:2px 0 0;opacity:.92;font-size:15px}
+#tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:12px 10px 0}
+#tabs button{border:3px solid var(--bd);background:var(--card);color:var(--tx);font:700 16px Fredoka,system-ui,sans-serif;border-radius:99px;padding:8px 14px;cursor:pointer;position:relative}
+#tabs button.on{background:var(--amber);border-color:#d97706;color:#fff}
+#tabs button.ok::after{content:"✓";position:absolute;right:-4px;top:-8px;background:var(--green);color:#fff;border-radius:50%;width:22px;height:22px;font-size:14px;display:grid;place-items:center}
+main{max-width:900px;margin:0 auto;padding:12px 14px 40px}
+.card{background:var(--card);border:3px solid var(--bd);border-radius:24px;padding:18px;box-shadow:0 8px 0 rgba(0,0,0,.07)}
+h2{margin:0 0 6px;font-size:clamp(22px,4.5vw,30px)}h3{margin:14px 0 6px;font-size:21px}.lead{color:var(--mu);margin:0 0 14px}
+.btn{border:0;cursor:pointer;font:700 19px Fredoka,system-ui,sans-serif;color:#fff;background:var(--teal);padding:12px 24px;border-radius:16px;box-shadow:0 5px 0 #0d9488;margin:4px}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #0d9488}.btn.b{background:var(--blue);box-shadow:0 5px 0 #1d4ed8}.btn.g{background:var(--soft);color:var(--tx);box-shadow:0 5px 0 var(--bd)}.btn:disabled{opacity:.45}a.btn{text-decoration:none;display:inline-block}
+.win{text-align:center;padding:14px}.win .big{font-size:76px}
+.opt{border:3px solid var(--bd);background:var(--card);color:var(--tx);border-radius:18px;padding:12px;font:600 19px Fredoka,system-ui,sans-serif;cursor:pointer}
+.opt.right{background:#bbf7d0;border-color:var(--green);color:#14532d}.opt.wrong{background:#fecaca;border-color:var(--red);color:#7f1d1d}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:8px 0}
+.qe{font-size:64px;text-align:center}.qq{font-size:clamp(20px,4.5vw,26px);font-weight:600;text-align:center;margin:6px 0 12px}.qx{margin-top:10px;padding:10px 12px;border-radius:14px;background:var(--hl);font-size:17px;text-align:center}
+.def{background:var(--hl);border-radius:20px;padding:16px;font-size:clamp(20px,4vw,25px);font-weight:600;text-align:center;margin:8px 0 14px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:8px 0}.steps div{background:var(--soft);border-radius:18px;padding:12px;text-align:center}.steps b{display:block;font-size:34px}
+.pin{display:flex;align-items:center;justify-content:center;gap:10px;font-size:46px;margin:6px 0}.pin small{font-size:17px;color:var(--mu);max-width:260px}
+.cpk{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.cp{border:3px solid var(--bd);background:var(--card);color:var(--tx);font:700 16px Fredoka,system-ui,sans-serif;border-radius:14px;padding:6px 10px;cursor:pointer;text-align:left;display:flex;align-items:center;gap:8px}.cp.on{background:var(--amber);border-color:#d97706;color:#fff}.cp img{width:36px;height:36px;object-fit:cover;border-radius:8px}
+.th{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.th button{border:3px solid var(--bd);border-radius:12px;padding:0;width:54px;height:54px;overflow:hidden;cursor:pointer;background:var(--card)}.th button.on{border-color:var(--amber);box-shadow:0 0 0 3px var(--amber)}.th img{width:100%;height:100%;object-fit:cover;display:block}
+.sp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:16px;align-items:start}.sp img{width:100%;border-radius:18px;border:3px solid var(--bd);max-height:380px;object-fit:cover;display:block}
+.nm{font:700 clamp(24px,5vw,32px) Fredoka,system-ui,sans-serif;line-height:1.1}.lt{font-style:italic;color:var(--mu);margin:2px 0 8px;font-size:17px}.sp ul{margin:6px 0;padding-left:22px}.sp li{margin:4px 0}.fun{background:var(--hl);border-radius:14px;padding:10px 12px;margin-top:8px;font-size:17px}.badge{display:inline-block;background:#16a34a;color:#fff;border-radius:99px;padding:2px 12px;font-size:15px;font-weight:700}
+.src{font-size:13px;color:var(--mu);margin-top:12px}
+.zb{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;align-items:center;justify-content:center}
+.mg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}.mc{aspect-ratio:1;border:3px solid var(--bd);border-radius:14px;background:#10b981;color:#fff;font:700 28px Fredoka,system-ui,sans-serif;cursor:pointer;overflow:hidden;padding:0;display:grid;place-items:center}.mc.up{background:var(--card);color:var(--tx);font-size:15px;padding:4px;line-height:1.15}.mc.dn{border-color:var(--green);background:#bbf7d0;color:#14532d}.mc img{width:100%;height:100%;object-fit:cover;display:block}
+@media(max-width:560px){.sp{grid-template-columns:1fr}.mg{grid-template-columns:repeat(3,1fr)}}
+.ms{list-style:none;padding:0;margin:8px 0}.ms li{padding:4px 0}
+.ib{font:600 19px Fredoka,system-ui,sans-serif;border:3px solid var(--bd);border-radius:14px;padding:10px;width:100%;margin:4px 0;background:var(--card);color:var(--tx)}
+.ps{aspect-ratio:16/9;max-width:640px;margin:10px auto;border:8px solid #16a34a;border-radius:16px;padding:14px;background:linear-gradient(135deg,#dcfce7,#fff);display:flex;flex-direction:column;gap:6px;text-align:center;color:#14532d;justify-content:center;align-items:center}
+.ps .t1{font:700 clamp(22px,5vw,36px) Fredoka,system-ui,sans-serif;line-height:1.1}.ps .t2{font-size:clamp(14px,2.6vw,20px);color:#475569}.ps .t3{font-size:clamp(14px,2.6vw,20px);font-weight:600}
+.ps .rw{display:flex;gap:10px;align-items:center;justify-content:center;width:100%}.ps .rw img{width:42%;max-height:130px;object-fit:cover;border-radius:10px;border:2px solid #16a34a}.ps .tx{font-size:clamp(14px,2.7vw,20px);text-align:left;flex:1}
+.ps .ph1{display:flex;gap:10px;justify-content:center}.ps .ph1 img{height:clamp(60px,14vw,110px);width:auto;max-width:44%;object-fit:cover;border-radius:10px;border:2px solid #16a34a}
+.pst{--pf:15px;font-size:var(--pf);max-width:520px;margin:12px auto;border:.6em solid #16a34a;border-radius:1.2em;background:linear-gradient(#ecfdf5,#fff);padding:1em;text-align:center;color:#14532d;break-inside:avoid}
+.pst .h{font:700 2em Fredoka,sans-serif;line-height:1.1;margin:.2em 0 .4em}.pst .ph{display:flex;gap:.6em;justify-content:center}.pst .ph figure{margin:0;flex:1}.pst .ph img{width:100%;height:11em;object-fit:cover;border-radius:.8em;border:.2em solid #16a34a;display:block}.pst figcaption{font-weight:700;font-size:1em;margin-top:.2em}
+.pst .sl{font-size:1.15em;font-weight:700;margin:.6em 0;color:#b45309}.pst ul{text-align:left;margin:.4em auto;padding-left:1.3em;font-size:1em;max-width:30em}.pst li{margin:.25em 0}.pst .ft{margin-top:.6em;font-size:.85em;color:#475569}.pst .hd{font-weight:700;font-size:1.1em;margin-top:.5em}
+</style>
+<style id="prcss">
+#prn .pst{--pf:19pt;max-width:none;margin:0 auto;min-height:240mm;display:flex;flex-direction:column;justify-content:space-around}#prn .pst .ph img{height:14em}#prn .dpr{margin:0 0 6mm;break-inside:avoid}#prn .ps{max-width:none;width:80%;margin:0 auto}
+#prn{display:none}
+#prn .ph{margin:0 0 3mm;font-size:22pt;text-align:center}
+#prn .pn{display:flex;gap:6mm;align-items:flex-end;font-size:12pt;margin:0 0 6mm;color:#444}
+#prn .pn i{flex:1;border-bottom:1.5px solid #888;height:1em}
+#prn .pf{margin-top:8mm;text-align:center;font-size:9pt;color:#777}
+#prn svg{max-width:100%;height:auto}
+#prn .ptb{border-collapse:collapse;margin:4mm 0;font-size:13pt}#prn .ptb th,#prn .ptb td{border:1.5px solid #94a3b8;padding:2mm 4mm;text-align:left}#prn .ptb th{background:#e2e8f0}#prn .ptb td.n{text-align:right}
+#prn .ds,#prn .slide{max-width:none!important;width:75%;margin:0 auto 4mm!important;break-inside:avoid}
+#prn .pdoc{font:16pt/1.5 'Times New Roman',Georgia,serif;color:#000;padding:4mm 2mm;min-height:120mm}
+#prn .pslide{aspect-ratio:16/9;width:78%;margin:0 auto 7mm;border:2px solid #94a3b8;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;break-inside:avoid;padding:4mm;overflow:hidden}
+#prn .pslide .pe{font-size:54pt;line-height:1.1}#prn .pslide .pt{font-size:28pt;font-weight:700}#prn .pslide .px{font-size:16pt;margin-top:2mm}#prn .pslide .pn2{position:absolute;right:8px;bottom:5px;font-size:10pt;color:#64748b}
+#prn .hero{display:grid;grid-template-columns:70px 1fr;gap:12px;align-items:center;border:1.5px solid #cbd5e1;border-radius:12px;padding:8px;margin-bottom:8px;break-inside:avoid}
+#prn .prpg{position:relative;width:680px;height:382px;overflow:hidden;margin:0 auto 8mm;border:2px solid #94a3b8;break-inside:avoid}#prn .prpg>div{transform:scale(.85);transform-origin:0 0}
+#prn .pimg{display:block;width:100%;height:auto;border:2px solid #94a3b8;margin:0 auto}
+#prn .dip{border:8px double #d97706;border-radius:18px;padding:16mm 10mm;text-align:center;margin:20mm auto 0;break-inside:avoid}#prn .dip .dt{font-size:34pt;font-weight:700;margin:4mm 0}#prn .dip .dn{font-size:30pt;font-weight:700;margin:8mm 0;border-bottom:2px solid #d97706;display:inline-block;min-width:60%}#prn .dip .dx{font-size:18pt}
+#prn-toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#1e293b;color:#fff;padding:10px 18px;border-radius:14px;font:600 16px system-ui,sans-serif;z-index:99999;max-width:90vw;text-align:center}
+@media print{
+ body.printing>*:not(#prn){display:none!important}
+ body.printing{background:#fff!important;color:#111!important;margin:0!important;--bg:#fff;--card:#fff;--tx:#111;--mu:#555;--bd:#cbd5e1;--soft:#f1f5f9;--hl:#fef9c3}
+ body.printing #prn{display:block!important;font-family:Fredoka,system-ui,sans-serif;color:#111;font-size:14pt}
+ #prn,#prn *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head><body>
+<header><h1>🌿 Ενδημικά ζώα και φυτά της Κύπρου</h1><p>Ζουν μόνο εδώ και πουθενά αλλού στον κόσμο!</p></header>
+<div id="tabs"></div><main><div class="card" id="v"></div></main>
+<script>
+const $=id=>document.getElementById(id);
+const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const sh=a=>[...a].sort(()=>Math.random()-.5);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let done={};const KEY='endimika.done';
+try{done=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}};
+const mark=i=>{if(!done[i]){done[i]=1;save();tabs()}};
+let cur=0;
+const D='/ek/endim/';
+const SP=[
+{k:'a',id:'agrino',n:'Κυπριακό αγριόγιδο (αγρινό)',s:'Αγρινό',lat:'Ovis gmelini ophion',e:'🐏',
+ f:['Είναι το μεγαλύτερο άγριο ζώο της Κύπρου.','Τα αρσενικά έχουν μεγάλα, κυρτά κέρατα.','Είναι πολύ ντροπαλό και τρέχει γρήγορα στις απότομες πλαγιές.'],
+ w:'Στο δάσος της Πάφου και στα βουνά γύρω από το Τρίπυλο.',fun:'Έχει κινδυνεύσει από το λαθροκυνήγι και σήμερα προστατεύεται αυστηρά.',
+ cl:['Είμαι το μεγαλύτερο άγριο ζώο της Κύπρου.','Τα αρσενικά έχουν μεγάλα κυρτά κέρατα.'],
+ sent:'Το αγρινό ζει στο δάσος της Πάφου και έχει μεγάλα κυρτά κέρατα.'},
+{k:'a',id:'dentrovatis',n:'Κυπριακός δεντροβάτης',s:'Δεντροβάτης',lat:'Certhia brachydactyla dorotheae',e:'🐦',
+ f:['Είναι ένα μικρό πουλί, μόλις 12,5 εκατοστά.','Τρέχει πάνω στους κορμούς των δέντρων και ψάχνει έντομα.','Φωλιάζει σε τρύπες δέντρων ή πίσω από τον φλοιό.'],
+ w:'Στα δάση του Τροόδους και της Πάφου.',fun:'Γεννά 5–7 άσπρα αυγά με κόκκινα στίγματα.',
+ cl:['Είμαι μικρό πουλί που τρέχω πάνω στους κορμούς.','Ψάχνω έντομα κάτω από τον φλοιό των δέντρων.'],
+ sent:'Ο δεντροβάτης είναι μικρό πουλί που τρέχει στους κορμούς και ψάχνει έντομα.'},
+{k:'a',id:'skalifourta',n:'Κυπριακή σκαλιφούρτα',s:'Σκαλιφούρτα',lat:'Oenanthe cypriaca',e:'🐦',
+ f:['Το αρσενικό έχει μαύρα και άσπρα χρώματα.','Φωλιάζει σε τρύπες βράχων, τοίχων και πρανών.','Τρέφεται με έντομα και γεννά 4–5 γαλάζια αυγά.'],
+ w:'Σε ανοιχτούς χώρους, από την ακτή μέχρι τις κορφές του Τροόδους.',fun:'Είναι αποδημητικό: έρχεται στην Κύπρο την άνοιξη και φεύγει το φθινόπωρο.',
+ cl:['Έρχομαι στην Κύπρο την άνοιξη και φεύγω το φθινόπωρο.','Φτιάχνω τη φωλιά μου σε τρύπες βράχων και τοίχων.'],
+ sent:'Η σκαλιφούρτα φωλιάζει σε τρύπες βράχων και φεύγει από την Κύπρο το φθινόπωρο.'},
+{k:'a',id:'mavros',n:'Κυπριακός κυανούς (πεμπετσούιν)',s:'Κυανούς',lat:'Parus ater cypriotes',e:'🐦',
+ f:['Έχει μαύρη κεφαλή και ένα άσπρο σημάδι στον αυχένα.','Μένει στην Κύπρο όλο τον χρόνο.','Φτιάχνει τη φωλιά του με βρύα, φτερά και τρίχες ζώων.'],
+ w:'Στα δάση με πεύκα, από χαμηλά υψόμετρα μέχρι τις κορφές του Τροόδους.',fun:'Γεννά 7–11 αυγά και συνήθως δεν φοβάται τον άνθρωπο.',
+ cl:['Έχω μαύρη κεφαλή και άσπρο σημάδι στον αυχένα.','Μένω στα πευκοδάση όλο τον χρόνο.'],
+ sent:'Ο κυανούς έχει μαύρη κεφαλή και μένει στα πευκοδάση της Κύπρου όλο τον χρόνο.'},
+{k:'a',id:'trypomazis',n:'Τρυπομάζης (Σύλβια η μελανοθώραξ)',s:'Τρυπομάζης',lat:'Sylvia melanothorax',e:'🐦',
+ f:['Είναι ένα μικρό γκρι-καφέ πουλί, 13,5 εκατοστά.','Φτιάχνει φωλιά σε αγκαθωτούς θάμνους.','Γεννά 3–5 αυγά.'],
+ w:'Σε θάμνους, από τη θάλασσα μέχρι ψηλά υψόμετρα.',fun:'Μερικά πουλιά ταξιδεύουν τον χειμώνα μέχρι το Ισραήλ και την Αίγυπτο.',
+ cl:['Είμαι μικρό πουλί και φωλιάζω σε αγκαθωτούς θάμνους.','Κάποια από εμάς ταξιδεύουμε τον χειμώνα στην Αίγυπτο.'],
+ sent:'Ο τρυπομάζης φωλιάζει σε αγκαθωτούς θάμνους και τρέφεται με έντομα.'},
+{k:'a',id:'fidi',n:'Κυπριακό φίδι',s:'Κυπριακό φίδι',lat:'Coluber cypriensis',e:'🐍',
+ f:['Είναι λεπτό φίδι, μέχρι 115 εκατοστά, χωρίς δηλητήριο.','Κινείται πολύ γρήγορα, ακόμα και σε βράχια.','Τρέφεται με σαύρες, φίδια, βατράχους και έντομα.'],
+ w:'Μόνο στην Κύπρο, ψηλά στα βουνά, κυρίως στον Τρόοδος.',fun:'Συχνά πέφτει θύμα επειδή οι άνθρωποι το σκοτώνουν από άγνοια.',
+ cl:['Είμαι λεπτό φίδι χωρίς δηλητήριο.','Ζω ψηλά στο Τρόοδος και τρέχω πολύ γρήγορα.'],
+ sent:'Το κυπριακό φίδι δεν έχει δηλητήριο και ζει ψηλά στα βουνά του Τροόδους.'},
+{k:'a',id:'nerofido',n:'Κυπριακό νερόφιδο',s:'Νερόφιδο',lat:'Natrix natrix cypriaca',e:'🐍',
+ f:['Είναι από τα πιο σπάνια φίδια της Κύπρου.','Δεν έχει δηλητήριο και δεν δαγκώνει.','Τρέφεται κυρίως με βατράχους.'],
+ w:'Κοντά σε νερό: ρυάκια, βόρβορους και μια λίμνη στα ανατολικά.',fun:'Όταν φοβηθεί, αποβάλλει ένα δυσάρεστο υγρό για να αμυνθεί.',
+ cl:['Ζω κοντά στο νερό και τρώω βατράχους.','Αν φοβηθώ, δεν δαγκώνω αλλά βρομάω!'],
+ sent:'Το νερόφιδο ζει κοντά στο νερό και τρέφεται κυρίως με βατράχους.'},
+{k:'a',id:'propomakros',n:'Κυπριακός προπόμακρος',s:'Προπόμακρος',lat:'Propomacrus cypriacus',e:'🪲',
+ f:['Είναι ένα μεγάλο σκαθάρι, περίπου 40 χιλιοστά.','Έχει γυαλιστερό μαύρο-καφέ χρώμα.','Μεγαλώνει μέσα σε σάπιο ξύλο από παλιές βαλανιδιές.'],
+ w:'Κυρίως στις πλαγιές του Τροόδους.',fun:'Οι επιστήμονες τον ανακάλυψαν μόλις το 2002!',
+ cl:['Είμαι μεγάλο σκαθάρι με γυαλιστερό χρώμα.','Με ανακάλυψαν οι επιστήμονες μόλις το 2002.'],
+ sent:'Ο προπόμακρος είναι μεγάλο σκαθάρι που ζει μόνο στην Κύπρο.'},
+{k:'p',id:'kentavreia',n:'Κενταύρεια η ακαμαντίς',s:'Κενταύρεια',lat:'Centaurea akamantis',e:'🌸',
+ f:['Έχει ροζ-μοβ λουλούδι που μοιάζει με αγκάθι.','Φτάνει σε ύψος 40–60 εκατοστά.','Ανθίζει από τον Μάιο μέχρι τον Νοέμβριο.'],
+ w:'Σε σκιερούς βράχους στον Ακάμα.',fun:'Είναι πολύ σπάνιο φυτό.',
+ cl:['Έχω ροζ-μοβ λουλούδι που μοιάζει με αγκάθι.','Ζω στους βράχους του Ακάμα.'],
+ sent:'Η κενταύρεια έχει ροζ λουλούδι και ζει στους βράχους του Ακάμα.'},
+{k:'p',id:'chionodoxa',n:'Χιονόδοξα η Λοχεία',s:'Χιονόδοξα',lat:'Chionodoxa lochiae',e:'💠',
+ f:['Είναι μικρό φυτό με βολβό, ύψους 10–30 εκατοστών.','Έχει γαλάζια-μπλε λουλούδια με 6 πέταλα.','Ανθίζει Μάρτιο–Απρίλιο.'],
+ w:'Σε υγρά πευκοδάση του Τροόδους, ψηλά πάνω από 900 μέτρα.',fun:'Το όνομά της σημαίνει «δόξα του χιονιού».',
+ cl:['Έχω γαλάζια λουλούδια με 6 πέταλα.','Ανθίζω ψηλά στο Τρόοδος, όταν λιώνουν τα χιόνια.'],
+ sent:'Η χιονόδοξα έχει γαλάζια λουλούδια και ανθίζει ψηλά στο Τρόοδος.'},
+{k:'p',id:'krokos',n:'Κρόκος ο κύπριος',s:'Κρόκος',lat:'Crocus cyprius',e:'🌷',
+ f:['Είναι μικρό φυτό, μόλις 5–10 εκατοστά.','Τα λουλούδια του είναι λευκά-ρόδινα με πορτοκαλί στίγμα.','Ανθίζει από τον Φεβρουάριο ως τον Απρίλιο.'],
+ w:'Στο Τρόοδος, σε πευκοδάση και θαμνότοπους.',fun:'Κινδυνεύει, γιατί οι πληθυσμοί του μειώνονται.',
+ cl:['Είμαι ένα μικρό φυτό και ανθίζω νωρίς, τον χειμώνα.','Τα λουλούδια μου έχουν πορτοκαλί στίγμα.'],
+ sent:'Ο κύπριος κρόκος ανθίζει νωρίς και ζει στα βουνά του Τροόδους.'},
+{k:'p',id:'vatrachio',n:'Βατράχιο του Κύκκου',s:'Βατράχιο',lat:'Ranunculus kykkoensis',e:'🌼',
+ f:['Έχει λαμπερά κίτρινα λουλούδια.','Φτάνει σε ύψος 20–40 εκατοστά.','Ανθίζει Μάρτιο–Απρίλιο.'],
+ w:'Σε μια μικρή περιοχή του δάσους της Πάφου, σε υγρές πλαγιές.',fun:'Πήρε το όνομά του από την περιοχή του Κύκκου.',
+ cl:['Έχω λαμπερά κίτρινα λουλούδια.','Ζω σε μια μικρή περιοχή του δάσους της Πάφου.'],
+ sent:'Το βατράχιο έχει κίτρινα λουλούδια και ζει σε μια μικρή περιοχή του δάσους της Πάφου.'},
+{k:'p',id:'skilla',n:'Σκίλλα η μορρίσεια',s:'Σκίλλα',lat:'Scilla morrisii',e:'🤍',
+ f:['Έχει λευκά λουλούδια σαν αστέρια.','Έχει βολβό και ανθίζει Μάρτιο–Απρίλιο.','Φυτρώνει κάτω από βαλανιδιές.'],
+ w:'Μόνο σε μια περιοχή της Πάφου.',fun:'Είναι από τα πιο σπάνια ενδημικά φυτά της Κύπρου.',
+ cl:['Έχω λευκά λουλούδια σαν αστέρια.','Είμαι από τα πιο σπάνια φυτά της Κύπρου.'],
+ sent:'Η σκίλλα έχει λευκά λουλούδια σαν αστέρια και είναι πολύ σπάνια.'},
+{k:'p',id:'toulipa',n:'Τουλίπα η κυπρία',s:'Τουλίπα',lat:'Tulipa cypria',e:'🌷',
+ f:['Έχει ένα κόκκινο λουλούδι σε κάθε βλαστό.','Φτάνει σε ύψος 15–40 εκατοστά.','Ανθίζει Απρίλιο–Μάιο.'],
+ w:'Σε λίγες περιοχές, κυρίως στον Ακάμα, σε δάση με άρκευθο.',fun:'Ζει σε πολύ λίγες περιοχές, γι᾽ αυτό είναι ευάλωτη.',
+ cl:['Έχω ένα κόκκινο λουλούδι σε κάθε βλαστό.','Ανθίζω την άνοιξη και ζω σε λίγες περιοχές.'],
+ sent:'Η κυπριακή τουλίπα έχει κόκκινο λουλούδι και ζει σε λίγες περιοχές.'},
+{k:'p',id:'phlomis',n:'Φλομίς η βραχυβρακτιοειδής',s:'Φλομίς',lat:'Phlomis brevibracteata',e:'🌻',
+ f:['Είναι θάμνος που φτάνει μέχρι 2 μέτρα.','Έχει κίτρινα λουλούδια, πολλά μαζί.','Ανθίζει Μάιο–Ιούνιο.'],
+ w:'Σε λίγες περιοχές της Κύπρου, σε πλαγιές με πέτρες.',fun:'Είναι σχετικά σπάνιο είδος.',
+ cl:['Είμαι θάμνος με κίτρινα λουλούδια.','Ανθίζω Μάιο–Ιούνιο και ζω σε λίγες περιοχές.'],
+ sent:'Η φλομίς είναι θάμνος με κίτρινα λουλούδια που ανθίζει Μάιο–Ιούνιο.'}
+];
+const AN=SP.filter(x=>x.k=='a'),PL=SP.filter(x=>x.k=='p');
+const CR='Φωτογραφίες: έκδοση του Υπουργείου Γεωργίας, Φυσικών Πόρων και Περιβάλλοντος «Κυπριακά είδη πανίδας και χλωρίδας».';
+function qz(box,Q,need,cb){let i=0,okn=0;const draw=()=>{box.innerHTML='';if(i>=Q.length){box.innerHTML=`<div class="win"><div class="big">${okn>=need?'🏅':'👏'}</div><b>${okn} σωστά στα ${Q.length}!</b></div>`;if(okn>=need)cb();const b=el('button','btn g','↺ Ξανά');b.onclick=()=>{i=0;okn=0;draw()};box.appendChild(b);return}
+ const q=Q[i];box.innerHTML=`<div class="qe">${q[0]}</div><div class="qq">${q[1]}</div>`;const g=el('div','opts','');
+ sh(q[2].map((o,k)=>[o,k])).forEach(([o,k])=>{const b=el('button','opt',o);b.dataset.k=k;b.onclick=()=>{if(g.dataset.d)return;g.dataset.d=1;const r=k==q[3];if(r)okn++;b.classList.add(r?'right':'wrong');if(!r)[...g.children].find(c=>c.dataset.k==q[3]).classList.add('right');if(q[4])box.appendChild(el('div','qx',q[4]));setTimeout(()=>{i++;draw()},q[4]?2200:1100)};g.appendChild(b)});box.appendChild(g)};draw()}
+function tabs(){const t=$('tabs');t.innerHTML='';T.forEach((x,i)=>{const b=el('button',(i==cur?'on ':'')+(done[i]?'ok':''),(i+1)+'. '+x[0]);b.onclick=()=>go(i);t.appendChild(b)})}
+function go(i){cur=i;tabs();const v=$('v');v.innerHTML='';v.appendChild(el('h2','',T[i][1]));T[i][2](v);scrollTo(0,0)}
+
+/* ---- 1. Τι είναι ενδημικό ---- */
+function tIntro(v){
+ v.appendChild(el('p','lead','Διάβασε και μετά απάντησε στις 4 ερωτήσεις.'));
+ v.appendChild(el('div','def','🏝️ <b>Ενδημικό είδος</b> είναι ένα ζώο ή φυτό που ζει φυσικά <u>μόνο σε ένα συγκεκριμένο μέρος</u> του κόσμου και πουθενά αλλού.'));
+ v.appendChild(el('div','pin','🌍 ➜ 📍🇨🇾 <small>Ενδημικό της Κύπρου = ζει φυσικά στην Κύπρο και πουθενά αλλού στη Γη.</small>'));
+ v.appendChild(el('h3','','Πώς γίνεται ένα είδος ενδημικό;'));
+ v.appendChild(el('div','steps','<div><b>🏝️</b>Η Κύπρος είναι νησί, μακριά από άλλες στεριές. Τα είδη δεν μπορούν εύκολα να φύγουν ή να έρθουν.</div><div><b>🌱</b>Τα ζώα και τα φυτά προσαρμόζονται στο κλίμα, στο έδαφος και στα βουνά του νησιού.</div><div><b>✨</b>Με τα χρόνια γίνονται διαφορετικά από τα συγγενικά τους είδη. Έτσι δημιουργούνται είδη που υπάρχουν μόνο εδώ.</div>'));
+ v.appendChild(el('h3','','Γιατί πρέπει να τα προστατεύουμε;'));
+ v.appendChild(el('ul','','<li>Αν ένα ενδημικό είδος χαθεί από την Κύπρο, <b>χάνεται για πάντα από όλο τον κόσμο</b>.</li><li>Συχνά ζουν σε πολύ μικρές περιοχές και έχουν λίγα άτομα.</li><li>Κινδυνεύουν από την καταστροφή των βιοτόπων τους, το λαθροκυνήγι και το μάζεμα λουλουδιών.</li><li>Είναι ο φυσικός μας πλούτος, ένα δώρο που δεν υπάρχει αλλού.</li>'));
+ v.appendChild(el('h3','','Ας δοκιμάσουμε τι κατάλαβες'));
+ const b=el('div','','');v.appendChild(b);
+ qz(b,[['🏝️','Τι σημαίνει «ενδημικό είδος»;',['Ζει φυσικά μόνο σε ένα συγκεκριμένο μέρος και πουθενά αλλού','Ζει σε όλο τον κόσμο','Είναι κατοικίδιο ζώο','Ήρθε από άλλη χώρα'],0],
+ ['🐏','Το κυπριακό αγριόγιδο ζει φυσικά μόνο στην Κύπρο. Πώς το λέμε;',['Ενδημικό','Αποδημητικό','Κατοικίδιο','Εξημερωμένο'],0],
+ ['🌊','Γιατί υπάρχουν τόσα ενδημικά είδη στα νησιά;',['Επειδή το νησί είναι απομονωμένο και τα είδη εξελίσσονται μόνα τους','Επειδή οι άνθρωποι τα έφεραν','Επειδή δεν βρέχει ποτέ','Επειδή είναι μικρά'],0],
+ ['⚠️','Τι γίνεται αν ένα ενδημικό είδος της Κύπρου εξαφανιστεί;',['Θα ζει ακόμα σε άλλη χώρα','Χάνεται για πάντα από όλο τον κόσμο','Το ξαναφέρνουμε από το εξωτερικό','Δεν αλλάζει τίποτα'],1]],3,()=>mark(0))}
+
+/* ---- 2/3. Παρουσίαση ειδών ---- */
+function viewer(v,L,idx,what){
+ v.appendChild(el('p','lead','Πάτα ◀ ▶ ή τις μικρές φωτογραφίες για να δεις όλα τα '+what+'. Όταν τα δεις όλα, θα εμφανιστεί ✓.'));
+ let i=0;const seen=new Set([0]);const th=el('div','th','');const box=el('div','','');
+ const draw=()=>{seen.add(i);const s=L[i];th.innerHTML='';L.forEach((x,k)=>{const b=el('button',k==i?'on':'','<img src="'+D+x.id+'.webp" alt="'+esc(x.s)+'">');b.setAttribute('aria-label',x.s);b.onclick=()=>{i=k;draw()};th.appendChild(b)});
+  box.innerHTML=`<div class="sp"><img src="${D}${s.id}.webp" alt="${esc(s.n)}"><div><span class="badge">ενδημικό της Κύπρου</span><div class="nm">${esc(s.n)}</div><div class="lt">${esc(s.lat)}</div><ul>${s.f.map(x=>'<li>'+esc(x)+'</li>').join('')}</ul><div><b>📍 Πού ζει:</b> ${esc(s.w)}</div><div class="fun">💡 ${esc(s.fun)}</div></div></div>`;
+  const nv=el('div','zb','');const p=el('button','btn g','◀ Πίσω');p.disabled=i==0;p.onclick=()=>{i--;draw()};const n=el('button','btn',i==L.length-1?'Τέλος ✓':'Επόμενο ▶');n.disabled=i==L.length-1;n.onclick=()=>{i++;draw()};nv.append(p,el('span','',(i+1)+' / '+L.length),n);box.appendChild(nv);
+  if(seen.size>=L.length)mark(idx)};
+ v.append(th,box,el('div','src',CR));draw()}
+function tAni(v){viewer(v,AN,1,'ζώα')}
+function tPl(v){viewer(v,PL,2,'φυτά')}
+
+/* ---- 4. Παιχνίδια ---- */
+function gm(k){done[k]=1;save();if(done.g1&&done.g2&&done.g3)mark(3);else tabs()}
+function tGames(v){
+ v.appendChild(el('p','lead','Παίξε και τα 3 παιχνίδια για να πάρεις το ✓.'));
+ const menu=el('div','zb','');const box=el('div','','');
+ const G=[['🃏 Μνήμη','g1',memory],['❓ Ποιος είμαι;','g2',who],['🏝️ Ενδημικό ή όχι;','g3',endo]];
+ const open=k=>{[...menu.children].forEach((b,j)=>b.className='btn '+(j==k?'b':'g')+(done[G[j][1]]?'':''));box.innerHTML='';G[k][2](box)};
+ G.forEach((g,k)=>{const b=el('button','btn g',g[0]+(done[g[1]]?' ✅':''));b.onclick=()=>open(k);menu.appendChild(b)});
+ v.append(menu,box);open(0)}
+function memory(box){
+ const P=sh(SP).slice(0,6);const C=sh(P.flatMap(s=>[{s,t:'i'},{s,t:'n'}]));let first=null,lock=false,pairs=0,mv=0;
+ const st=el('div','zb','Κινήσεις: 0');const g=el('div','mg','');
+ C.forEach(c=>{const b=el('button','mc','❓');b.setAttribute('aria-label','κάρτα');c.b=b;b.onclick=()=>{if(lock||b.classList.contains('up')||b.classList.contains('dn'))return;b.classList.add('up');b.innerHTML=c.t=='i'?'<img src="'+D+c.s.id+'.webp" alt="">':esc(c.s.s);
+  if(!first){first=c;return}mv++;st.textContent='Κινήσεις: '+mv;
+  if(first.s===c.s&&first!==c){first.b.classList.add('dn');b.classList.add('dn');first=null;pairs++;if(pairs==6){box.appendChild(el('div','win','<div class="big">🌟</div><b>Τα βρήκες όλα σε '+mv+' κινήσεις!</b>'));const r=el('button','btn g','↺ Ξανά');r.onclick=()=>{box.innerHTML='';memory(box)};box.appendChild(r);gm('g1')}}
+  else{lock=true;const a=first;first=null;setTimeout(()=>{[a,c].forEach(x=>{x.b.classList.remove('up');x.b.textContent='❓'});lock=false},900)}};g.appendChild(b)});
+ box.append(el('p','','Βρες το ζευγάρι: <b>φωτογραφία</b> και <b>όνομα</b>.'),st,g)}
+function who(box){
+ const Q=sh(SP).slice(0,6).map(s=>{const o=sh([s,...sh(SP.filter(x=>x!==s&&x.k==s.k)).slice(0,3)]).map(x=>x.s);return [s.e,'Ποιος είμαι;<br><small>'+s.cl.map(esc).join(' ')+'</small>',o,o.indexOf(s.s)]});
+ box.appendChild(el('p','','Διάβασε τις ενδείξεις και βρες ποιο ζώο ή φυτό είναι.'));const b=el('div','','');box.appendChild(b);qz(b,Q,5,()=>gm('g2'))}
+function endo(box){
+ const Y='Ενδημικό της Κύπρου',N='Δεν είναι ενδημικό';
+ const E=[['🐏','Το αγρινό'],['🪲','Ο προπόμακρος'],['🌷','Η τουλίπα η κυπρία'],['🌸','Η κενταύρεια η ακαμαντίς'],['🐦','Η σκαλιφούρτα'],['🐍','Το κυπριακό νερόφιδο']].map(x=>[x[0],'<b>'+x[1]+'</b> είναι ενδημικό της Κύπρου;',[Y,N],0,'Ναι! Ζει φυσικά μόνο στην Κύπρο.']);
+ const O=[['🐢','Η πράσινη χελώνα','Ζει σε πολλές θάλασσες του κόσμου. Στην Κύπρο έρχεται για να γεννήσει.'],['🦇','Ο αιγυπτιακός νυχτοπάππαρος','Ζει και σε άλλες χώρες, όχι μόνο στην Κύπρο.'],['🫒','Η ελιά','Φυτρώνει σε όλη τη Μεσόγειο.'],['🦩','Το φλαμίνγκο','Επισκέπτεται την Αλυκή της Λάρνακας, αλλά ζει και σε άλλες χώρες.']].map(x=>[x[0],'<b>'+x[1]+'</b> είναι ενδημικό της Κύπρου;',[Y,N],1,'Όχι. '+x[2]]);
+ box.appendChild(el('p','','Ενδημικό ή όχι; Χρειάζεσαι 8 σωστά στα 10.'));const b=el('div','','');box.appendChild(b);qz(b,sh([...E,...O]),8,()=>gm('g3'))}
+
+/* ---- 5. Η παρουσίασή μου ---- */
+function absU(u){return new URL(u,location.href).href}
+function dl(s){const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext('2d').drawImage(im,0,0);c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=s.id+'.jpg';document.body.appendChild(a);a.click();a.remove()},'image/jpeg',.92)};im.src=D+s.id+'.webp'}
+function pick(L,get,set,ph){const w=el('div','cpk','');L.forEach((s,k)=>{const b=el('button','cp','<img src="'+D+s.id+'.webp" alt="">'+esc(s.s));b.onclick=()=>{set(k);[...w.children].forEach(x=>x.classList.remove('on'));b.classList.add('on')};w.appendChild(b)});return w}
+function tPres(v){
+ v.appendChild(el('p','lead','Φτιάξε παρουσίαση με 3 διαφάνειες: τίτλος, ένα <b>ενδημικό ζώο</b> και ένα <b>ενδημικό φυτό</b> της Κύπρου.'));
+ const P={t:'',s:'',a:-1,p:-1,ta:'',tp:''};
+ const inp=(ph,k,ml)=>{const i=el('input','ib','');i.placeholder=ph;i.maxLength=ml;i.setAttribute('aria-label',ph);i.oninput=()=>{P[k]=i.value;draw()};return i};
+ const ti=inp('1) Τίτλος της παρουσίασης','t',50),su=inp('2) Υπότιτλος (π.χ. το όνομά σου και η τάξη σου)','s',60),ta=inp('4) Μία πρόταση για το ζώο','ta',110),tp=inp('6) Μία πρόταση για το φυτό','tp',110);
+ const pa=pick(AN,0,k=>{P.a=k;draw()}),pp=pick(PL,0,k=>{P.p=k;draw()});
+ const ha=el('button','btn g','💡 Έτοιμη πρόταση');ha.onclick=()=>{if(P.a>=0){P.ta=AN[P.a].sent;ta.value=P.ta;draw()}};
+ const hp=el('button','btn g','💡 Έτοιμη πρόταση');hp.onclick=()=>{if(P.p>=0){P.tp=PL[P.p].sent;tp.value=P.tp;draw()}};
+ const sl=el('div','','');let c=0;const nav=el('div','zb','');const out=el('div','','');const ck=el('ul','ms','');
+ const A=()=>P.a>=0?AN[P.a]:null,Pl=()=>P.p>=0?PL[P.p]:null;
+ const im=(s,rel)=>s?'<img src="'+(rel?D+s.id+'.webp':absU(D+s.id+'.webp'))+'" alt="">':'';
+ const slides=rel=>[
+  `<div class="ps"><div class="t1">${esc(P.t)||'Ο τίτλος μου'}</div><div class="t2">${esc(P.s)||'Ο υπότιτλός μου'}</div><div class="ph1">${im(A(),rel)}${im(Pl(),rel)}</div><div class="t3">🏝️ Ενδημικά της Κύπρου</div></div>`,
+  `<div class="ps"><div class="t1">${A()?esc(A().n):'Το ενδημικό ζώο μου'}</div><div class="rw">${im(A(),rel)||'<span style="font-size:60px">🐾</span>'}<div class="tx">${esc(P.ta)||'Εδώ θα φανεί η πρότασή σου'}</div></div></div>`,
+  `<div class="ps"><div class="t1">${Pl()?esc(Pl().n):'Το ενδημικό φυτό μου'}</div><div class="rw">${im(Pl(),rel)||'<span style="font-size:60px">🌿</span>'}<div class="tx">${esc(P.tp)||'Εδώ θα φανεί η πρότασή σου'}</div></div></div>`];
+ const words=t=>t.trim().split(/\s+/).filter(Boolean).length;
+ const draw=()=>{const S=slides(1);sl.innerHTML=S[c];nav.innerHTML='';[0,1,2].forEach(i=>{const b=el('button','btn '+(c===i?'b':'g'),'Διαφάνεια '+(i+1));b.onclick=()=>{c=i;draw()};nav.appendChild(b)});
+  const ok=[P.t.trim().length>=3,P.s.trim().length>=2,P.a>=0,words(P.ta)>=4,P.p>=0,words(P.tp)>=4];
+  ck.innerHTML=['Έβαλα <b>τίτλο</b>','Έβαλα <b>υπότιτλο</b>','Διάλεξα <b>ενδημικό ζώο</b>','Έγραψα <b>πρόταση για το ζώο</b> (4 λέξεις τουλάχιστον)','Διάλεξα <b>ενδημικό φυτό</b>','Έγραψα <b>πρόταση για το φυτό</b> (4 λέξεις τουλάχιστον)'].map((x,i)=>`<li>${ok[i]?'✅':'⬜'} ${x}</li>`).join('');
+  out.innerHTML='';if(ok.every(Boolean)){mark(4);out.appendChild(el('div','win','<div class="big">🌟</div><b>Η παρουσίασή σου είναι έτοιμη! Εκτύπωσέ την ή κατέβασε τις φωτογραφίες για να τη φτιάξεις και στο πρόγραμμα παρουσιάσεων της τάξης.</b>'));
+   const pb=el('button','btn','🖨️ Εκτύπωση');pb.onclick=()=>prnOut('Η παρουσίασή μου',slides(0).map(x=>'<div class="dpr">'+x+'</div>').join(''),{land:1,noName:0});out.appendChild(pb);
+   [A(),Pl()].forEach(s=>{const b=el('button','btn g','⬇️ Φωτογραφία: '+s.s);b.onclick=()=>dl(s);out.appendChild(b)})}};
+ v.append(ti,su,el('p','','<b>3) Διάλεξε ένα ενδημικό ζώο</b>'),pa,ta,ha,el('p','','<b>5) Διάλεξε ένα ενδημικό φυτό</b>'),pp,tp,hp,nav,sl,ck,out,el('div','src',CR));draw()}
+
+/* ---- 6. Αφίσα ---- */
+const ACT=['Δεν κόβω και δεν μαζεύω άγρια λουλούδια.','Δεν πετάω σκουπίδια στη φύση.','Μένω στα μονοπάτια και δεν ενοχλώ τα ζώα.','Δεν παίρνω αυγά ή φωλιές πουλιών.','Δεν ανάβω φωτιές στο δάσος.','Δεν σκοτώνω τα φίδια· τα κοιτάζω από μακριά.','Λέω στους φίλους μου για τα ενδημικά μας είδη.'];
+const HD=['Προστατεύουμε τα ενδημικά της Κύπρου!','Υπάρχουν μόνο εδώ!','Αν χαθούν εδώ, χάνονται για πάντα!'];
+function tPoster(v){
+ v.appendChild(el('p','lead','Φτιάξε αφίσα για να προστατέψουμε τα ενδημικά είδη της Κύπρου.'));
+ const Q={h:'',a:-1,p:-1,acts:[],sl:'',nm:''};
+ const inp=(ph,k,ml)=>{const i=el('input','ib','');i.placeholder=ph;i.maxLength=ml;i.setAttribute('aria-label',ph);i.oninput=()=>{Q[k]=i.value;draw()};return i};
+ const hi=inp('ή γράψε δικό σου τίτλο','h',45),sli=inp('Σύνθημα (προαιρετικό)','sl',60),ni=inp('Το όνομά σου','nm',30);
+ const hw=el('div','cpk','');HD.forEach(h=>{const b=el('button','cp',esc(h));b.onclick=()=>{Q.h=h;hi.value=h;draw()};hw.appendChild(b)});
+ const pa=pick(AN,0,k=>{Q.a=k;draw()}),pp=pick(PL,0,k=>{Q.p=k;draw()});
+ const aw=el('div','cpk','');ACT.forEach((a,k)=>{const b=el('button','cp',esc(a));b.onclick=()=>{const j=Q.acts.indexOf(k);if(j>=0){Q.acts.splice(j,1)}else if(Q.acts.length<3){Q.acts.push(k)}else return;b.classList.toggle('on',Q.acts.includes(k));draw()};aw.appendChild(b)});
+ const pv=el('div','','');const ck=el('ul','ms','');const out=el('div','','');
+ const html=rel=>{const f=(s,t)=>s?`<figure><img src="${rel?D+s.id+'.webp':absU(D+s.id+'.webp')}" alt=""><figcaption>${esc(s.s)}</figcaption></figure>`:'<figure><div style="height:11em;display:grid;place-items:center;font-size:3em;border:.2em dashed #86efac;border-radius:.8em">'+t+'</div></figure>';
+  return `<div class="pst"><div class="h">${esc(Q.h)||'Ο τίτλος της αφίσας'}</div><div class="ph">${f(Q.a>=0?AN[Q.a]:null,'🐾')}${f(Q.p>=0?PL[Q.p]:null,'🌿')}</div>${Q.sl.trim()?'<div class="sl">'+esc(Q.sl)+'</div>':''}<div class="hd">Πώς τα προστατεύουμε:</div><ul>${(Q.acts.length?Q.acts.map(k=>'<li>'+esc(ACT[k])+'</li>'):['<li>…διάλεξε 3 τρόπους…</li>']).join('')}</ul><div class="ft">${Q.nm.trim()?'Δημιουργός: '+esc(Q.nm):'🌿 Ενδημικά ζώα και φυτά της Κύπρου'}</div></div>`};
+ const draw=()=>{pv.innerHTML=html(1);const ok=[Q.h.trim().split(/\s+/).filter(Boolean).length>=3,Q.a>=0,Q.p>=0,Q.acts.length==3,Q.nm.trim().length>=2];
+  ck.innerHTML=['Έβαλα <b>τίτλο</b> (3 λέξεις τουλάχιστον)','Διάλεξα <b>ενδημικό ζώο</b>','Διάλεξα <b>ενδημικό φυτό</b>','Διάλεξα <b>3 τρόπους προστασίας</b>','Έγραψα το <b>όνομά μου</b>'].map((x,i)=>`<li>${ok[i]?'✅':'⬜'} ${x}</li>`).join('');
+  out.innerHTML='';if(ok.every(Boolean)){mark(5);out.appendChild(el('div','win','<div class="big">🌟</div><b>Η αφίσα σου είναι έτοιμη!</b>'));const pb=el('button','btn','🖨️ Εκτύπωση αφίσας');pb.onclick=()=>prnOut('Προστατεύουμε τα ενδημικά είδη',html(0),{land:0,noName:1});out.appendChild(pb)}};
+ v.append(el('p','','<b>1) Τίτλος</b>'),hw,hi,el('p','','<b>2) Ένα ενδημικό ζώο</b>'),pa,el('p','','<b>3) Ένα ενδημικό φυτό</b>'),pp,el('p','','<b>4) Διάλεξε 3 τρόπους προστασίας</b>'),aw,el('p','','<b>5) Σύνθημα και όνομα</b>'),sli,ni,pv,ck,out,el('div','src',CR));draw()}
+
+const T=[['Τι είναι ενδημικό;','🏝️ Τι είναι ενδημικό είδος;',tIntro],['Ζώα','🐏 Ενδημικά ζώα της Κύπρου',tAni],['Φυτά','🌷 Ενδημικά φυτά της Κύπρου',tPl],['Παιχνίδια','🎮 Παιγνιώδεις δραστηριότητες',tGames],['Η παρουσίασή μου','🖥️ Φτιάχνω παρουσίαση',tPres],['Αφίσα','📢 Αφίσα για την προστασία των ειδών',tPoster]];
+tabs();go(0);
+</script><script id="prjs">
+
+const escP=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function prBtn(fn,t,cls){const b=document.createElement('button');b.className=cls||'btn g';b.type='button';b.textContent=t||'🖨️ Εκτύπωση';b.onclick=fn;return b}
+function prMsg(t){let m=document.getElementById('prn-toast');if(m)m.remove();m=document.createElement('div');m.id='prn-toast';m.textContent=t;document.body.appendChild(m);setTimeout(()=>m.remove(),6000)}
+function prPop(title,inner){const w=window.open('','_blank');if(!w){prMsg('Η εκτύπωση δεν άνοιξε. Δοκίμασε Ctrl+P ή άνοιξε το παιχνίδι σε νέα καρτέλα.');return}
+ const css=[...document.querySelectorAll('style')].map(s=>s.textContent).join('\n');
+ w.document.write('<!doctype html><html lang="el"><head><meta charset="utf-8"><title>'+escP(title)+'</title><style>'+css+'#prn{display:block!important;max-width:800px;margin:0 auto;padding:12px}</style></head><body class="printing"><div id="prn">'+inner+'</div></body></html>');w.document.close();setTimeout(()=>{try{w.focus();w.print()}catch(e){}},700)}
+function prnOut(title,html,o){o=o||{};
+ const old=document.getElementById('prn');if(old)old.remove();
+ const p=document.createElement('div');p.id='prn';
+ html=String(html).replace(/\sid="([^"]*)"/g,' id="p_$1"').replace(/url\(#([^)]+)\)/g,'url(#p_$1)');
+ p.innerHTML='<h1 class="ph">'+escP(title)+'</h1>'+(o.noName?'':'<div class="pn">Όνομα: <i></i> Τάξη: <i></i></div>')+html+'<p class="pf">DigiKidsEdu</p>';
+ document.body.appendChild(p);
+ let st=document.getElementById('prs');if(!st){st=document.createElement('style');st.id='prs';document.head.appendChild(st)}
+ st.textContent='@page{size:A4 '+(o.land?'landscape':'portrait')+';margin:10mm}';
+ document.body.classList.add('printing');
+ let started=false,ended=false;
+ const end=()=>{if(ended)return;ended=true;document.body.classList.remove('printing');const q=document.getElementById('prn');if(q)q.remove();removeEventListener('afterprint',end)};
+ addEventListener('beforeprint',()=>{started=true},{once:true});addEventListener('afterprint',end);
+ setTimeout(()=>{try{window.print()}catch(e){}
+  setTimeout(()=>{if(!started){const inner=p.innerHTML;end();prPop(title,inner)}else if(!ended){addEventListener('pointerdown',end,{once:true,capture:true});setTimeout(end,120000)}},500)},60)}
+
+
+</script></body></html>
