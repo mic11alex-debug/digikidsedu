@@ -80,7 +80,7 @@ table.cw{border-collapse:collapse;margin:8px auto}table.cw td{position:relative;
 <div class="kit"><div class="kst" id="kst"></div>
 <div class="kgrid"><div class="kbig"><svg id="kbig" role="img" aria-label="Το κομμάτι που σχεδιάζεις"></svg></div>
 <div class="kside"><div class="kctl" id="kctl"></div><div class="kmini" id="kminiw"><b>🧩 Η στολή μου μέχρι τώρα</b><svg id="kmini" role="img" aria-label="Ολόκληρη η στολή"></svg></div></div></div>
-<div class="knav"><button type="button" class="btn" id="kprev">← Πίσω</button><button type="button" class="btn g" id="knext">Επόμενο →</button><button type="button" class="btn" id="ksave">💾 Αποθήκευση εικόνας</button></div></div>
+<div class="knav"><button type="button" class="btn" id="kprev">← Πίσω</button><button type="button" class="btn g" id="knext">Επόμενο →</button><button type="button" class="btn" id="ksave">💾 Αποθήκευση εικόνας</button><button type="button" class="btn" id="kclr">🧽 Καθάρισε</button></div></div>
 </div></div>
 <div class="cta"><a class="btn" href="/drastiriotites.html">🎮 Όλες οι δραστηριότητες</a> <a class="btn g" href="/drastiriotites/efimerida.html">Επόμενο: Φτιάξε το πρωτοσέλιδο της εφημερίδας →</a></div>
 </div>
@@ -117,6 +117,7 @@ function kit(u){var a=P[0],n0=a.t==='plain'?1:a.n,tc=lum(a.c[0])>150?'#111':'#ff
  if(n0>1&&a.t!=='plain'){tc='#111';ol=' stroke="#fff" stroke-width="5" paint-order="stroke"'}
  var o='<defs></defs>';
  o+=piece(u+'s',SH,0,'<path d="M130 14 Q160 50 190 14" fill="none" '+ST+'/><path d="M135 20 Q160 46 185 20" fill="none" stroke="#111" stroke-width="1.6" opacity=".6"/>');
+ o+='<path d="M206 54 L236 54 L236 78 Q236 91 221 98 Q206 91 206 78 Z" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round" opacity=".85"/><path d="M206 54 L236 54 L236 78 Q236 91 221 98 Q206 91 206 78 Z" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>';
  o+='<text x="164" y="112" text-anchor="middle" font-size="24" font-weight="800" fill="'+tc+'"'+ol+'>'+nm.replace(/[<&>]/g,'')+'</text><text x="164" y="200" text-anchor="middle" font-size="76" font-weight="800" fill="'+tc+'"'+ol+'>'+num.replace(/[<&>]/g,'')+'</text>';
  var b1=P[1],nb=b1.t==='plain'?1:b1.n,tc2=lum(b1.c[0])>150?'#111':'#fff',ol2='';if(nb>1&&b1.t!=='plain'){tc2='#111';ol2=' stroke="#fff" stroke-width="4" paint-order="stroke"'}
  o+=piece(u+'r',SR,1,'<path d="M163 284 L163 422" fill="none" '+ST+'/><text x="212" y="402" text-anchor="middle" font-size="38" font-weight="800" fill="'+tc2+'"'+ol2+'>'+num.replace(/[<&>]/g,'')+'</text>');
@@ -143,6 +144,7 @@ $('kctl').addEventListener('input',function(e){var t=e.target;if(step>2)return;v
 function go(k){step=Math.max(0,Math.min(3,k));$('kst').querySelectorAll('button').forEach(function(b,i){b.classList.toggle('on',i===step)});ctl();draw();if(step===3&&window.scrollTo)try{document.querySelector('.kit').scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}}
 $('kst').innerHTML=NM.map(function(t,i){return '<button type="button" class="btn" data-s="'+i+'">'+(i<3?(i+1)+'. ':'')+t+'</button>'}).join('');
 $('kst').onclick=function(e){var b=e.target.closest('button');if(b)go(+b.dataset.s)};
+$('kclr').onclick=function(){P=JSON.parse(JSON.stringify(DEF));num='10';nm='';save();go(step)};
 $('knext').onclick=function(){go(step+1)};$('kprev').onclick=function(){go(step-1)};
 $('ksave').onclick=function(){var sv=document.createElementNS('http://www.w3.org/2000/svg','svg');sv.setAttribute('xmlns','http://www.w3.org/2000/svg');sv.setAttribute('viewBox','0 0 320 665');sv.setAttribute('width','640');sv.setAttribute('height','1330');sv.innerHTML='<rect width="320" height="665" fill="#fff"/>'+kit('x');
  var img=new Image();img.onload=function(){var c=document.createElement('canvas');c.width=640;c.height=1330;c.getContext('2d').drawImage(img,0,0);var a=document.createElement('a');a.download='i-stoli-mou.png';a.href=c.toDataURL('image/png');a.click()};
