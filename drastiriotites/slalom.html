@@ -95,7 +95,7 @@ $('snd').onclick=function(e){mute=!mute;e.target.textContent=mute?'🔇':'🔊'}
 var LV=5,GY0=H/2-85,GY1=H/2+85,SX=70;
 var L=0,score=0,hits=0,phase='dribble',ball,cones=[],defs=[],drag=false,auto=false,tgt,msg='',msgT=0,keeper,shot=null,t=0,last=0,wait=0,done=false,raf=0;
 function T(s){$('tip').textContent=s}
-function build(){var n=3+L,x0=190,x1=590,i;cones=[];for(i=0;i<n;i++){var amp=55+L*8;cones.push({x:x0+(x1-x0)*i/(n-1),y:H/2+(i%2?amp:-amp),down:false,fall:0})}
+function build(){var n=Math.round(5+L*1.2),x0=165,x1=620,i;cones=[];for(i=0;i<n;i++){var amp=14+L*2;cones.push({x:x0+(x1-x0)*i/(n-1),y:H/2+(i%2?amp:-amp),down:false,fall:0})}
  defs=[];for(i=0;i<Math.max(0,L-1);i++){defs.push({x:(cones[i].x+cones[i+1].x)/2,ph:i*1.9,sp:1+L*.15,amp:150})}
  ball={x:SX,y:H/2};tgt={x:ball.x,y:ball.y};phase='dribble';hits=0;shot=null;drag=false;auto=false;keeper={y:H/2};
  T('Επίπεδο '+(L+1)+' από '+LV+': σύρε τη μπάλα ή πάτα (κλικ) εκεί που θέλεις να πάει, ανάμεσα στους κώνους. Μην τους ακουμπήσεις!')}
