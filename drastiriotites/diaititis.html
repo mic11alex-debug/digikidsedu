@@ -81,9 +81,12 @@ table.cw{border-collapse:collapse;margin:8px auto}table.cw td{position:relative;
 .dgm .ch{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:640px;margin:0 auto}@media(max-width:560px){.dgm .ch{grid-template-columns:1fr}}
 .dgm .ch button{font:inherit;font-weight:800;font-size:clamp(16px,2.6vw,19px);background:#fff;color:var(--tx);border:3px solid var(--line);border-radius:16px;padding:12px 10px;cursor:pointer;box-shadow:0 4px 0 var(--line)}.dgm .ch button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
 .dgm .ch button.right{background:#7cc242;color:#fff}.dgm .ch button.wrong{background:#ff6b6b;color:#fff}.dgm .ch button:disabled{cursor:default}
-.dgm .fb{max-width:640px;margin:12px auto 0;text-align:center;font-weight:700;min-height:2.4em}.dgm .fb.ok{color:#2b8a3e}.dgm .fb.no{color:#c92a2a}
+.dgm .fb{max-width:640px;margin:12px auto 0;text-align:center;font-weight:700;min-height:2.4em}.dgm .fb.good{color:#2b8a3e}.dgm .fb.bad{color:#c92a2a}
 .dgm .nx{text-align:center;margin:10px 0}
 .dgm .end{max-width:560px;margin:10px auto;text-align:center;background:#fff;border:4px solid var(--line);border-radius:22px;box-shadow:0 6px 0 var(--line);padding:22px}.dgm .end .big{font-size:60px}
+.dgm .rw{display:flex;align-items:center;gap:10px;max-width:700px;margin:12px auto}.dgm .rw .txt{margin:0;flex:1;position:relative}.dgm .rw .txt:before{content:"";position:absolute;left:-13px;top:50%;margin-top:-10px;border:10px solid transparent;border-right-color:var(--line);border-left:0}
+.dgm .rf{flex:0 0 112px}.dgm .rf svg{display:block;width:112px;height:auto}.dgm .rf.bad svg{animation:rfs .45s}@keyframes rfs{20%{transform:translateX(-5px)}60%{transform:translateX(5px)}}.dgm .rf.good svg{animation:rfj .5s}@keyframes rfj{40%{transform:translateY(-10px)}}
+@media(max-width:480px){.dgm .rf{flex-basis:76px}.dgm .rf svg{width:76px}}
 </style>
 <div class="dgm"><div id="dgs"></div></div>
 <div class="cta"><a class="btn" href="/drastiriotites.html">🎮 Όλες οι δραστηριότητες</a> <a class="btn g" href="/drastiriotites/pazl.html">Επόμενο: Παζλ του γηπέδου →</a></div>
@@ -121,7 +124,20 @@ var Q=[
 ];
 var st;
 function start(){st={q:shuf(Q).slice(0,8),i:0,ok:0,lock:false};show()}
-function show(){var q=st.q[st.i],o=shuf([q.a].concat(q.d)),h='<div class="stat"><span>🧑‍⚖️ Φάση '+(st.i+1)+' από '+st.q.length+'</span><span>✅ '+st.ok+' σωστές</span></div><div class="scn">'+q.s()+'</div><div class="txt">'+esc(q.t)+'</div><div class="ch">'+o.map(function(k){return '<button type="button" data-k="'+k+'">'+OPT[k]+'</button>'}).join('')+'</div><div class="fb" id="fb"></div><div class="nx" id="nx"></div>';
+function REF(m){var sk='#e8b48a',o='<svg viewBox="0 0 130 222" role="img" aria-label="Ο διαιτητής"><ellipse cx="62" cy="214" rx="40" ry="5" fill="#000" opacity=".2"/>';
+ o+='<rect x="40" y="158" width="14" height="24" fill="'+sk+'"/><rect x="68" y="158" width="14" height="24" fill="'+sk+'"/><rect x="39" y="178" width="16" height="30" rx="3" fill="#15151a"/><rect x="67" y="178" width="16" height="30" rx="3" fill="#15151a"/><rect x="39" y="187" width="16" height="3" fill="#fff"/><rect x="67" y="187" width="16" height="3" fill="#fff"/><ellipse cx="45" cy="209" rx="13" ry="5" fill="#000"/><ellipse cx="77" cy="209" rx="13" ry="5" fill="#000"/>';
+ o+='<path d="M36 126 L86 126 L90 162 L64 162 L61 150 L58 162 L32 162Z" fill="#101014"/>';
+ o+='<clipPath id="rfc"><path d="M34 58 Q61 52 88 58 L100 84 L88 90 L86 78 L86 130 L36 130 L36 78 L34 90 L22 84 Z"/></clipPath><path d="M34 58 Q61 52 88 58 L100 84 L88 90 L86 78 L86 130 L36 130 L36 78 L34 90 L22 84 Z" fill="#1b1b20"/><g clip-path="url(#rfc)" fill="#3b3b45"><rect x="40" y="52" width="5" height="80"/><rect x="51" y="52" width="5" height="80"/><rect x="66" y="52" width="5" height="80"/><rect x="77" y="52" width="5" height="80"/></g>';
+ o+='<path d="M52 55 L61 67 L70 55" fill="#fff" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><rect x="71" y="72" width="9" height="12" rx="2" fill="#fff"/>';
+ if(m==='ok'){o+='<line x1="90" y1="86" x2="108" y2="56" stroke="'+sk+'" stroke-width="10" stroke-linecap="round"/><circle cx="109" cy="52" r="7" fill="'+sk+'"/><rect x="106" y="38" width="6" height="14" rx="3" fill="'+sk+'"/>'}
+ else if(m==='no'){o+='<line x1="90" y1="86" x2="104" y2="54" stroke="'+sk+'" stroke-width="10" stroke-linecap="round"/><circle cx="105" cy="50" r="6" fill="'+sk+'"/><rect x="99" y="22" width="16" height="24" rx="2" fill="#facc15" stroke="#111" stroke-width="2.5" transform="rotate(8 107 34)"/>'}
+ else o+='<rect x="90" y="84" width="10" height="36" rx="5" fill="'+sk+'"/>';
+ o+='<rect x="19" y="84" width="10" height="36" rx="5" fill="'+sk+'"/><rect x="55" y="48" width="12" height="10" fill="'+sk+'"/><circle cx="61" cy="34" r="17" fill="'+sk+'"/><path d="M43 32 Q43 14 61 14 Q79 14 79 32 Q72 23 61 23 Q50 23 43 32Z" fill="#1f1a17"/><circle cx="54" cy="34" r="2.2" fill="#222"/><circle cx="68" cy="34" r="2.2" fill="#222"/>';
+ if(m==='no')o+='<path d="M52 29 L58 31 M70 29 L64 31" stroke="#222" stroke-width="2" stroke-linecap="round"/><circle cx="61" cy="44" r="3.4" fill="#cfd5dc" stroke="#555" stroke-width="1.2"/>';
+ else o+='<path d="M54 43 Q61 49 68 43" fill="none" stroke="#7a3e20" stroke-width="2" stroke-linecap="round"/><circle cx="61" cy="45" r="3.4" fill="#cfd5dc" stroke="#555" stroke-width="1.2"/>';
+ o+='<path d="M61 48 Q66 66 74 70" fill="none" stroke="#999" stroke-width="1.4"/><circle cx="116" cy="204" r="0" fill="none"/>';
+ return o+'</svg>'}
+function show(){var q=st.q[st.i],o=shuf([q.a].concat(q.d)),h='<div class="stat"><span>🧑‍⚖️ Φάση '+(st.i+1)+' από '+st.q.length+'</span><span>✅ '+st.ok+' σωστές</span></div><div class="scn">'+q.s()+'</div><div class="rw"><div class="rf" id="rf">'+REF('idle')+'</div><div class="txt">'+esc(q.t)+'</div></div><div class="ch">'+o.map(function(k){return '<button type="button" data-k="'+k+'">'+OPT[k]+'</button>'}).join('')+'</div><div class="fb" id="fb"></div><div class="nx" id="nx"></div>';
  $('dgs').innerHTML=h;st.lock=false;whistle()}
 $('dgs').addEventListener('click',function(e){var b=e.target.closest('.ch button');if(b){pick(b)}var n=e.target.closest('#nxb');if(n){st.i++;if(st.i>=st.q.length)end();else show()}var r=e.target.closest('#agb');if(r)start()});
 function pick(b){if(st.lock)return;st.lock=true;var q=st.q[st.i],k=b.dataset.k,ok=k===q.a;
@@ -129,7 +145,7 @@ function pick(b){if(st.lock)return;st.lock=true;var q=st.q[st.i],k=b.dataset.k,o
  if(!ok)b.classList.add('wrong');
  if(ok){st.ok++;beep(660,.1);setTimeout(function(){beep(880,.15)},90)}else beep(180,.25,'square');
  if(window.DKM&&DKM.active())ok?DKM.ok():DKM.bad();
- var fb=$('fb');fb.className='fb '+(ok?'ok':'no');fb.textContent=(ok?'Σωστά! ':'Όχι ακριβώς. ')+q.e;
+ var rf=$('rf');rf.className='rf '+(ok?'good':'bad');rf.innerHTML=REF(ok?'ok':'no');var fb=$('fb');fb.className='fb '+(ok?'good':'bad');fb.textContent=(ok?'Σωστά! ':'Όχι ακριβώς. ')+q.e;
  $('nx').innerHTML='<button type="button" class="btn g" id="nxb">'+(st.i>=st.q.length-1?'Δες το αποτέλεσμα →':'Επόμενη φάση →')+'</button>'}
 function end(){var n=st.ok,m=st.q.length,r=n===m?['🏆','Διεθνής διαιτητής!']:n>=m-2?['🥇','Εξαιρετικός διαιτητής!']:n>=m/2?['🧑‍⚖️','Καλός διαιτητής!']:['📖','Δόκιμος διαιτητής, ξαναδοκίμασε!'];
  $('dgs').innerHTML='<div class="end"><div class="big">'+r[0]+'</div><h2 style="margin:6px 0">'+r[1]+'</h2><p style="font-size:22px">Σωστές αποφάσεις: <b>'+n+' από '+m+'</b></p><button type="button" class="btn g" id="agb">🔄 Νέος αγώνας</button></div>';

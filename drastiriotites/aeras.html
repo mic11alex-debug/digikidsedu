@@ -127,8 +127,13 @@ function draw(){c.save();if(shake>0)c.translate((Math.random()-.5)*10,(Math.rand
  c.fillStyle='rgba(255,255,255,.07)';c.fillRect(0,GR*.55+22,W,GR*.45-22);
  for(i=0;i<8;i++){c.fillStyle=i%2?'#2f9e44':'#37b24d';c.fillRect(i*W/8,GR,W/8+1,H-GR)}c.fillStyle='#fff';c.fillRect(0,GR,W,4);
  c.fillStyle='rgba(0,0,0,.28)';c.beginPath();c.ellipse(b.x,GR+8,R*(.9-Math.min(.5,(GR-b.y)/900)),8,0,0,7);c.fill();
- c.save();c.translate(b.x,b.y);c.rotate(b.rot);var gg=c.createRadialGradient(-R*.3,-R*.4,R*.1,0,0,R);gg.addColorStop(0,'#fff');gg.addColorStop(1,'#cbd5e1');c.fillStyle=gg;c.beginPath();c.arc(0,0,R,0,7);c.fill();c.fillStyle='#111827';
- for(i=0;i<5;i++){var a=i*1.2566-1.57;c.beginPath();c.arc(Math.cos(a)*R*.66,Math.sin(a)*R*.66,R*.22,0,7);c.fill()}c.beginPath();c.arc(0,0,R*.3,0,7);c.fill();c.strokeStyle='#111827';c.lineWidth=3;c.beginPath();c.arc(0,0,R,0,7);c.stroke();c.restore();
+ c.save();c.translate(b.x,b.y);c.rotate(b.rot);var gg=c.createRadialGradient(-R*.3,-R*.4,R*.1,0,0,R);gg.addColorStop(0,'#fff');gg.addColorStop(1,'#d5dde8');c.fillStyle=gg;c.beginPath();c.arc(0,0,R,0,7);c.fill();c.save();c.beginPath();c.arc(0,0,R,0,7);c.clip();c.fillStyle='#111827';c.strokeStyle='#111827';c.lineWidth=2.4;c.lineJoin='round';
+ function pg(x0,y0,r,rt){c.beginPath();for(var k=0;k<5;k++){var an=rt+k*1.2566;var px=x0+Math.cos(an)*r,py=y0+Math.sin(an)*r;k?c.lineTo(px,py):c.moveTo(px,py)}c.closePath();c.fill()}
+ pg(0,0,R*.36,-1.5708);
+ for(var q=0;q<5;q++){var a0=-1.5708+q*1.2566,ca=Math.cos(a0),sa=Math.sin(a0);c.beginPath();c.moveTo(ca*R*.36,sa*R*.36);c.lineTo(ca*R*.66,sa*R*.66);c.stroke();
+  for(var sg=-1;sg<=1;sg+=2){var a1=a0+sg*.6283;c.beginPath();c.moveTo(ca*R*.66,sa*R*.66);c.lineTo(Math.cos(a1)*R*.98,Math.sin(a1)*R*.98);c.stroke()}
+  pg(ca*R*1.04,sa*R*1.04,R*.36,a0+Math.PI)}
+ c.restore();c.strokeStyle='#111827';c.lineWidth=3;c.beginPath();c.arc(0,0,R,0,7);c.stroke();c.restore();
  sp.forEach(function(p){c.globalAlpha=1-p.t/.7;c.font='22px serif';c.textAlign='center';c.fillText(p.e,p.x,p.y)});c.globalAlpha=1;
  pops.forEach(function(p){c.globalAlpha=1-p.t/.9;c.fillStyle='#ffe45e';c.font=(p.big?'800 46px':'800 28px')+' system-ui,sans-serif';c.textAlign='center';c.fillText(p.s,p.x,p.y-p.t*70)});c.globalAlpha=1;
  c.fillStyle='rgba(0,0,0,.45)';c.fillRect(10,10,W-20,50);c.fillStyle='#ffe45e';c.font='800 26px system-ui,sans-serif';c.textAlign='left';c.textBaseline='middle';c.fillText('⚽ '+n,24,36);c.textAlign='right';c.fillText('🏆 '+best,W-24,36);
