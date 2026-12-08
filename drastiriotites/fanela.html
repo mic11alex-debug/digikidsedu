@@ -71,14 +71,14 @@ table.cw{border-collapse:collapse;margin:8px auto}table.cw td{position:relative;
 #cv{width:100%;height:auto;aspect-ratio:800/520;border:4px solid var(--line);border-radius:12px;touch-action:none;background:#fff;cursor:crosshair}.pal{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}.sz{font-weight:700;font-size:15px;display:flex;align-items:center;gap:6px;margin-left:8px}
 .cta{text-align:center;margin:30px 0 0;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 @media(max-width:620px){.three{grid-template-columns:1fr}.match{grid-template-columns:1fr 1.6fr}.shirt{grid-template-columns:1fr}.shirt svg{max-width:240px;margin:0 auto}.clues{grid-template-columns:1fr}.art{column-count:1}.cl{width:auto;display:block}table.ac tr{display:block;margin-bottom:8px}table.ac td{display:block;border:0}.cells input{width:30px;height:34px}table.cw td{width:24px;height:26px}table.cw input{width:24px;height:26px;font-size:13px;padding:6px 0 0}.no{font-size:8px;left:2px}}
-</style><style id="tabsc">.tabs{float:right;display:flex;gap:8px;margin:0 0 12px 12px;flex-wrap:nowrap}.tabs a{flex:0 0 auto!important;padding:7px 14px!important;font-size:15px!important;white-space:nowrap}.tabs a.on{display:none}.tabs+*{clear:both}@media(max-width:700px){.tabs{float:none;margin:0 0 14px;flex-wrap:wrap}.tabs a{flex:1 1 auto!important;white-space:normal;text-align:center}}</style></head><body><div class="wrap">
+#kcrest{width:100%;display:none;justify-content:center}.cw{position:relative;width:min(300px,100%);aspect-ratio:300/440;background:repeating-conic-gradient(#e9e9e9 0 25%,#fff 0 50%) 0 0/16px 16px;border-radius:6px}#ccv{width:100%;height:100%;display:block;touch-action:none;cursor:crosshair}.cov{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.ct{display:flex;flex-direction:column;gap:8px}.ct .tl{display:flex;flex-wrap:wrap;gap:5px}.ct .tl button{padding:6px 9px;font-size:14px;border:2.5px solid #111;border-radius:10px;background:#fff;cursor:pointer;font-weight:700}.ct .tl button.on{background:#ffd23f}.ct .csw{display:flex;flex-wrap:wrap;gap:4px;align-items:center;flex-direction:row}.ct .csw button{width:26px;height:26px;padding:0;border:2px solid #111;border-radius:6px;cursor:pointer}.ct input[type=color]{width:46px;height:32px;padding:0;border:2.5px solid #111;border-radius:8px;background:#fff;cursor:pointer}.ct label{display:flex;align-items:center;gap:6px;font-weight:700;font-size:14px}.ct h4{margin:4px 0 0;font-size:13px;color:#2b7a2b;text-transform:uppercase}@media(min-width:700px){.kit.kcr .kgrid{grid-template-columns:1fr 1fr}}</style><style id="tabsc">.tabs{float:right;display:flex;gap:8px;margin:0 0 12px 12px;flex-wrap:nowrap}.tabs a{flex:0 0 auto!important;padding:7px 14px!important;font-size:15px!important;white-space:nowrap}.tabs a.on{display:none}.tabs+*{clear:both}@media(max-width:700px){.tabs{float:none;margin:0 0 14px;flex-wrap:wrap}.tabs a{flex:1 1 auto!important;white-space:normal;text-align:center}}</style></head><body><div class="wrap">
 <a class="back" id="bk" href="/drastiriotites.html">← Επιπρόσθετο υλικό</a>
 <nav class="tabs"><a href="/xenagisi.html">🏟️ Το πρόγραμμα</a><a href="/vivliaraki.html">📖 Πληροφορίες με τον Κιμωνούλη</a><a href="/drastiriotites.html" class="on">🎮 Επιπρόσθετο υλικό</a></nav>
 <div class="hero"><small>ΕΠΙΠΡΟΣΘΕΤΟ ΥΛΙΚΟ · ΔΡΑΣΤΗΡΙΟΤΗΤΑ 12</small><h1>👕 Σχεδίασε τη στολή της ομάδας σου</h1></div>
 <div class="act" id="a9" style="display:block;margin-top:18px"><div class="bd">
 <p>Σχεδίασε πρώτα χωριστά τη φανέλα, το σορτσάκι και τις κάλτσες. Στο τέλος δες ολόκληρη τη στολή σου!</p>
 <div class="kit"><div class="kst" id="kst"></div>
-<div class="kgrid"><div class="kbig"><svg id="kbig" role="img" aria-label="Το κομμάτι που σχεδιάζεις"></svg></div>
+<div class="kgrid"><div class="kbig"><svg id="kbig" role="img" aria-label="Το κομμάτι που σχεδιάζεις"></svg><div id="kcrest" style="display:none"><div class="cw"><canvas id="ccv" width="300" height="440" aria-label="Ζωγράφισε το σήμα της ομάδας"></canvas><svg viewBox="0 0 300 440" class="cov"><path d="M0 0 L300 0 L300 240 Q300 370 150 440 Q0 370 0 240 Z" fill="none" stroke="#111" stroke-width="5" stroke-linejoin="round"/></svg></div></div></div>
 <div class="kside"><div class="kctl" id="kctl"></div><div class="kmini" id="kminiw"><b>🧩 Η στολή μου μέχρι τώρα</b><svg id="kmini" role="img" aria-label="Ολόκληρη η στολή"></svg></div></div></div>
 <div class="knav"><button type="button" class="btn" id="kprev">← Πίσω</button><button type="button" class="btn g" id="knext">Επόμενο →</button><button type="button" class="btn" id="ksave">💾 Αποθήκευση εικόνας</button><button type="button" class="btn" id="kclr">🧽 Καθάρισε</button></div></div>
 </div></div>
@@ -98,9 +98,9 @@ var SR='M97 284 L238 284 Q245 352 264 414 L168 426 L163 422 L158 426 L64 416 Q86
 var SK='M92 453 L137 453 Q134 520 134 575 Q130 600 125 612 Q140 645 100 650 L45 650 Q36 640 48 630 L88 615 Q96 600 92 560 Q88 500 92 453 Z';
 var BB=[[36,6,246,284],[62,284,204,144],[36,450,104,204]];
 var DEF=[{t:'blk',n:2,c:['#3f9b3a','#ffd23f','#ffffff','#111111']},{t:'plain',n:1,c:['#111111','#ffffff','#3f9b3a','#ffd23f']},{t:'plain',n:1,c:['#ffd23f','#3f9b3a','#ffffff','#111111']}];
-var P,num='10',nm='',step=0,NM=['👕 Φανέλα','🩳 Σορτσάκι','🧦 Κάλτσες','⭐ Η στολή μου'],VB=['20 0 280 288','40 282 250 150','20 445 280 215','0 0 320 665'];
+var P,num='10',nm='',step=0,NM=['👕 Φανέλα','🩳 Σορτσάκι','🧦 Κάλτσες','🛡️ Σήμα ομάδας','⭐ Η στολή μου'],VB=['20 0 280 288','40 282 250 150','20 445 280 215','0 0 320 665','0 0 320 665'],crest=null;
 try{var sv=JSON.parse(localStorage.getItem('dkKit')||'null');if(sv&&sv.P&&sv.P.length===3){P=sv.P;num=sv.num||'10';nm=sv.nm||''}}catch(e){}
-if(!P)P=JSON.parse(JSON.stringify(DEF));
+if(!P)P=JSON.parse(JSON.stringify(DEF));try{crest=localStorage.getItem('dkCrest')||null}catch(e){}
 function save(){try{localStorage.setItem('dkKit',JSON.stringify({P:P,num:num,nm:nm}))}catch(e){}}
 function pat(bb,type,c,n){var o='',x=bb[0],y=bb[1],w=bb[2],h=bb[3];if(type==='plain'||n<2)return o;
 if(type==='vs'){var k=8,sw=w/k;for(var i=0;i<k;i++)o+='<rect x="'+(x+i*sw)+'" y="'+y+'" width="'+(sw+.5)+'" height="'+h+'" fill="'+c[i%n]+'"/>'}
@@ -117,7 +117,9 @@ function kit(u){var a=P[0],n0=a.t==='plain'?1:a.n,tc=lum(a.c[0])>150?'#111':'#ff
  if(n0>1&&a.t!=='plain'){tc='#111';ol=' stroke="#fff" stroke-width="5" paint-order="stroke"'}
  var o='<defs></defs>';
  o+=piece(u+'s',SH,0,'<path d="M130 14 Q160 50 190 14" fill="none" '+ST+'/><path d="M135 20 Q160 46 185 20" fill="none" stroke="#111" stroke-width="1.6" opacity=".6"/>');
- o+='<path d="M206 54 L236 54 L236 78 Q236 91 221 98 Q206 91 206 78 Z" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round" opacity=".85"/><path d="M206 54 L236 54 L236 78 Q236 91 221 98 Q206 91 206 78 Z" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>';
+ var CP='M200 50 L236 50 L236 74.2 Q236 90 218 103 Q200 90 200 74.2 Z';
+ if(crest)o+='<clipPath id="'+u+'cc"><path d="'+CP+'"/></clipPath><image href="'+crest+'" x="200" y="50" width="36" height="52.8" preserveAspectRatio="none" clip-path="url(#'+u+'cc)"/><path d="'+CP+'" fill="none" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/>';
+ else o+='<path d="'+CP+'" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round" opacity=".85"/><path d="'+CP+'" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>';
  o+='<text x="164" y="112" text-anchor="middle" font-size="24" font-weight="800" fill="'+tc+'"'+ol+'>'+nm.replace(/[<&>]/g,'')+'</text><text x="164" y="200" text-anchor="middle" font-size="76" font-weight="800" fill="'+tc+'"'+ol+'>'+num.replace(/[<&>]/g,'')+'</text>';
  var b1=P[1],nb=b1.t==='plain'?1:b1.n,tc2=lum(b1.c[0])>150?'#111':'#fff',ol2='';if(nb>1&&b1.t!=='plain'){tc2='#111';ol2=' stroke="#fff" stroke-width="4" paint-order="stroke"'}
  o+=piece(u+'r',SR,1,'<path d="M163 284 L163 422" fill="none" '+ST+'/><text x="212" y="402" text-anchor="middle" font-size="38" font-weight="800" fill="'+tc2+'"'+ol2+'>'+num.replace(/[<&>]/g,'')+'</text>');
@@ -125,13 +127,13 @@ function kit(u){var a=P[0],n0=a.t==='plain'?1:a.n,tc=lum(a.c[0])>150?'#111':'#ff
  o+=piece(u+'k1',SK,2,tp)+piece(u+'k2',SK,2,tp,'translate(320,0) scale(-1,1)');return o}
 function draw(){var big=$('kbig'),mini=$('kmini');big.setAttribute('viewBox',VB[step]);big.innerHTML=kit('b');
  mini.setAttribute('viewBox','0 0 320 665');mini.innerHTML=kit('m');
- var full=step===3;document.querySelector('.kit').classList.toggle('kfull',full);
- $('knext').style.display=full?'none':'';$('kprev').style.display=step?'':'none';$('knext').textContent=step===2?'Δες ολόκληρη τη στολή →':'Επόμενο: '+(NM[step+1]||'').replace(/^\S+ /,'')+' →'}
-function ctl(){var h='';if(step<3){var p=P[step];
+ var full=step===4;document.querySelector('.kit').classList.toggle('kfull',full);
+ $('knext').style.display=full?'none':'';document.querySelector('.kit').classList.toggle('kcr',step===3);$('kbig').style.display=step===3?'none':'';$('kcrest').style.display=step===3?'flex':'none';$('kprev').style.display=step?'':'none';$('knext').textContent=step===3?'Δες ολόκληρη τη στολή →':'Επόμενο: '+(NM[step+1]||'').replace(/^\S+ /,'')+' →'}
+function ctl(){var h='';if(step===3){ctl3();return}if(step<3){var p=P[step];
  h+='<label>Σχέδιο <select id="kpt"><option value="plain">Μονόχρωμο</option><option value="vs">Κάθετες ρίγες</option><option value="hs">Οριζόντιες ρίγες</option><option value="blk">Κομμάτια (κάθετα)</option><option value="hv">Κομμάτια (οριζόντια)</option><option value="band">Οριζόντια ζώνη στη μέση</option><option value="vband">Κάθετη ζώνη στη μέση</option><option value="chk">Τετράγωνα (σκάκι)</option></select></label>';
  h+='<label>Χρώματα <select id="kn"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></label><span class="cc" id="kcc"></span>';
  if(step===0)h+='<label>Αριθμός <input type="text" id="knum" maxlength="2" value="'+num+'" style="width:70px"></label><label>Όνομα <input type="text" id="knm" maxlength="12" placeholder="π.χ. ΚΙΜΩΝ" value="'+nm+'"></label>'}
- $('kctl').style.display=step<3?'':'none';$('kctl').innerHTML=h;
+ $('kctl').style.display=step<4?'':'none';$('kctl').innerHTML=h;
  if(step<3){var p2=P[step];$('kpt').value=p2.t;$('kn').value=p2.n;cc()}}
 function cc(){var p=P[step],n=p.t==='plain'?1:p.n;$('kn').disabled=p.t==='plain';$('kcc').innerHTML=p.c.map(function(c,i){return '<input type="color" value="'+c+'" data-i="'+i+'" aria-label="Χρώμα '+(i+1)+'"'+(i<n?'':' style="display:none"')+'>'}).join('')}
 $('kctl').addEventListener('input',function(e){var t=e.target;if(step>2)return;var p=P[step];
@@ -141,10 +143,77 @@ $('kctl').addEventListener('input',function(e){var t=e.target;if(step>2)return;v
  else if(t.id==='knum')num=t.value.replace(/[^0-9]/g,'').slice(0,2)||'';
  else if(t.id==='knm')nm=t.value.toUpperCase();
  save();draw()});
-function go(k){step=Math.max(0,Math.min(3,k));$('kst').querySelectorAll('button').forEach(function(b,i){b.classList.toggle('on',i===step)});ctl();draw();if(step===3&&window.scrollTo)try{document.querySelector('.kit').scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}}
-$('kst').innerHTML=NM.map(function(t,i){return '<button type="button" class="btn" data-s="'+i+'">'+(i<3?(i+1)+'. ':'')+t+'</button>'}).join('');
+
+var cv=$('ccv'),cx=cv.getContext('2d'),CW=300,CH=440,SHP=new Path2D('M0 0 L300 0 L300 240 Q300 370 150 440 Q0 370 0 240 Z');
+var ct='pen',ccol='#d62828',csz=8,cfil=true,cem='⚽',bk='plain',cb1='#1d4ed8',cb2='#ffffff',cun=[],cdn=false,csn=null,cst0=null,cinit=false;
+var SWC=['#000000','#ffffff','#d62828','#f77f00','#ffd23f','#3f9b3a','#0b6e4f','#1d4ed8','#4cc9f0','#7b2cbf','#f72585','#8b5a2b','#9aa0a6','#ffc8a2'];
+var EMO=['⚽','🦁','🦅','🐺','🐉','🐯','🐻','🦈','🐴','👑','⭐','⚡','🔥','🏆','🌊','🌲'];
+var TL=[['pen','✏️ Μολύβι'],['brush','🖌️ Πινέλο'],['spray','💨 Σπρέι'],['erase','🧽 Γόμα'],['fill','🪣 Γέμισμα'],['line','📏 Γραμμή'],['rect','⬜ Ορθογώνιο'],['circ','⭕ Κύκλος'],['tri','🔺 Τρίγωνο'],['star','⭐ Αστέρι'],['heart','❤️ Καρδιά'],['stamp','😀 Σφραγίδα']];
+function ccommit(sv){try{crest=cv.toDataURL('image/png');localStorage.setItem('dkCrest',crest)}catch(e){}draw()}
+function cpush(){try{cun.push(cx.getImageData(0,0,CW,CH));if(cun.length>25)cun.shift()}catch(e){}}
+function cbg(k,a,b){cx.save();cx.clearRect(0,0,CW,CH);cx.clip(SHP);cx.fillStyle=a;cx.fillRect(0,0,CW,CH);cx.fillStyle=b;
+ if(k==='vs')for(var i=1;i<8;i+=2)cx.fillRect(i*CW/8,0,CW/8,CH);
+ else if(k==='hs')for(var j=1;j<10;j+=2)cx.fillRect(0,j*CH/10,CW,CH/10);
+ else if(k==='half')cx.fillRect(CW/2,0,CW/2,CH);
+ else if(k==='half2')cx.fillRect(0,CH/2,CW,CH/2);
+ else if(k==='cross'){cx.fillRect(CW*.4,0,CW*.2,CH);cx.fillRect(0,CH*.3,CW,CH*.16)}
+ else if(k==='diag'){cx.beginPath();cx.moveTo(0,0);cx.lineTo(CW,0);cx.lineTo(0,CH*.7);cx.closePath();cx.fill()}
+ else if(k==='quad'){cx.fillRect(0,0,CW/2,CH*.4);cx.fillRect(CW/2,CH*.4,CW/2,CH*.6)}
+ cx.restore()}
+function cinit0(){if(cinit)return;cinit=true;if(crest){var im=new Image();im.onload=function(){cx.drawImage(im,0,0,CW,CH)};im.src=crest}else cbg('plain','#ffffff','#ffffff')}
+function cpt(e){var r=cv.getBoundingClientRect();return {x:(e.clientX-r.left)*CW/r.width,y:(e.clientY-r.top)*CH/r.height}}
+function hexrgb(h){return [parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)]}
+function cflood(px,py){var x0=Math.round(px),y0=Math.round(py);if(x0<0||y0<0||x0>=CW||y0>=CH)return;var im=cx.getImageData(0,0,CW,CH),d=im.data,i0=(y0*CW+x0)*4;if(d[i0+3]<40)return;
+ var t=[d[i0],d[i0+1],d[i0+2],d[i0+3]],c=hexrgb(ccol),seen=new Uint8Array(CW*CH),st=[x0,y0];
+ function ok(i){return Math.abs(d[i]-t[0])+Math.abs(d[i+1]-t[1])+Math.abs(d[i+2]-t[2])+Math.abs(d[i+3]-t[3])<=150}
+ while(st.length){var y=st.pop(),x=st.pop();var p=y*CW+x;if(seen[p])continue;var i=p*4;if(!ok(i))continue;seen[p]=1;d[i]=c[0];d[i+1]=c[1];d[i+2]=c[2];d[i+3]=255;
+  if(x>0)st.push(x-1,y);if(x<CW-1)st.push(x+1,y);if(y>0)st.push(x,y-1);if(y<CH-1)st.push(x,y+1)}
+ cx.putImageData(im,0,0)}
+function shape(k,a,b){var x=Math.min(a.x,b.x),y=Math.min(a.y,b.y),w=Math.abs(b.x-a.x),h=Math.abs(b.y-a.y);cx.beginPath();
+ if(k==='line'){cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke();return}
+ if(k==='rect')cx.rect(x,y,w,h);
+ else if(k==='circ')cx.ellipse(x+w/2,y+h/2,w/2,h/2,0,0,7);
+ else if(k==='tri'){cx.moveTo(x+w/2,y);cx.lineTo(x+w,y+h);cx.lineTo(x,y+h);cx.closePath()}
+ else if(k==='star'){var cxx=x+w/2,cyy=y+h/2;for(var i=0;i<10;i++){var r=i%2?.42:1,an=-Math.PI/2+i*Math.PI/5;var px=cxx+Math.cos(an)*r*w/2,py=cyy+Math.sin(an)*r*h/2;i?cx.lineTo(px,py):cx.moveTo(px,py)}cx.closePath()}
+ else if(k==='heart'){cx.moveTo(x+w/2,y+h);cx.bezierCurveTo(x-w*.2,y+h*.45,x+w*.15,y-h*.1,x+w/2,y+h*.3);cx.bezierCurveTo(x+w*.85,y-h*.1,x+w*1.2,y+h*.45,x+w/2,y+h)}
+ if(cfil)cx.fill();else cx.stroke()}
+function sty(){cx.strokeStyle=ccol;cx.fillStyle=ccol;cx.lineCap='round';cx.lineJoin='round';cx.lineWidth=csz;if(ct==='erase'){cx.strokeStyle='#ffffff';cx.fillStyle='#ffffff';cx.lineWidth=Math.max(csz,10)}if(ct==='pen')cx.lineWidth=Math.min(csz,4)}
+var lp=null;
+cv.addEventListener('pointerdown',function(e){if(step!==3)return;e.preventDefault();var p=cpt(e);
+ if(ct==='fill'){cpush();ccol=$('ccol')?$('ccol').value:ccol;cflood(p.x,p.y);ccommit();return}
+ cpush();cdn=true;lp=p;cst0=p;try{cv.setPointerCapture(e.pointerId)}catch(_){}
+ cx.save();cx.clip(SHP);sty();
+ if(ct==='stamp'){cx.font=Math.max(44,csz*5)+'px serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillText(cem,p.x,p.y);cx.restore();cdn=false;ccommit();return}
+ if(ct==='pen'||ct==='brush'||ct==='erase'){cx.beginPath();cx.arc(p.x,p.y,cx.lineWidth/2,0,7);cx.fill()}
+ else if(ct==='spray')spr(p);
+ else{csn=cx.getImageData(0,0,CW,CH)}
+ cx.restore()});
+function spr(p){var r=Math.max(10,csz*1.6);for(var i=0;i<26;i++){var a=Math.random()*6.283,d=Math.random()*r;cx.fillRect(p.x+Math.cos(a)*d,p.y+Math.sin(a)*d,2.2,2.2)}}
+cv.addEventListener('pointermove',function(e){if(!cdn)return;e.preventDefault();var p=cpt(e);cx.save();cx.clip(SHP);sty();
+ if(ct==='pen'||ct==='brush'||ct==='erase'){cx.beginPath();cx.moveTo(lp.x,lp.y);cx.lineTo(p.x,p.y);cx.stroke();lp=p}
+ else if(ct==='spray'){spr(p)}
+ else{cx.putImageData(csn,0,0);cx.restore();cx.save();cx.clip(SHP);sty();shape(ct,cst0,p)}
+ cx.restore()});
+function cup(){if(!cdn)return;cdn=false;csn=null;ccommit()}
+cv.addEventListener('pointerup',cup);cv.addEventListener('pointercancel',cup);
+function ctl3(){cinit0();var h='<div class="ct"><h4>Εργαλεία</h4><div class="tl" data-g="t">'+TL.map(function(t){return '<button type="button" data-t="'+t[0]+'"'+(t[0]===ct?' class="on"':'')+'>'+t[1]+'</button>'}).join('')+'</div>'
+ +'<h4>Χρώμα</h4><div class="csw">'+SWC.map(function(c){return '<button type="button" data-c="'+c+'" style="background:'+c+'" title="'+c+'" aria-label="Χρώμα"></button>'}).join('')+'<input type="color" id="ccol" value="'+ccol+'" aria-label="Δικό σου χρώμα"></div>'
+ +'<label>Μέγεθος <input type="range" id="csz" min="2" max="40" value="'+csz+'"></label><label><input type="checkbox" id="cfil"'+(cfil?' checked':'')+'> Γεμάτα σχήματα</label>'
+ +'<h4>Σφραγίδες (διάλεξε και πάτα στο σήμα)</h4><div class="tl" data-g="e">'+EMO.map(function(m){return '<button type="button" data-e="'+m+'"'+(m===cem&&ct==='stamp'?' class="on"':'')+'>'+m+'</button>'}).join('')+'</div>'
+ +'<h4>Φόντο του σήματος</h4><div class="tl"><select id="cbk"><option value="plain">Μονόχρωμο</option><option value="vs">Κάθετες ρίγες</option><option value="hs">Οριζόντιες ρίγες</option><option value="half">Μισό-μισό (αριστερά/δεξιά)</option><option value="half2">Μισό-μισό (πάνω/κάτω)</option><option value="cross">Σταυρός</option><option value="diag">Διαγώνιο</option><option value="quad">Τέταρτα</option></select><input type="color" id="cb1" value="'+cb1+'" aria-label="Χρώμα 1"><input type="color" id="cb2" value="'+cb2+'" aria-label="Χρώμα 2"><button type="button" data-a="bg">Εφαρμογή</button></div>'
+ +'<div class="tl"><button type="button" data-a="un">↩️ Αναίρεση</button></div><small>Το σήμα εμφανίζεται πάνω δεξιά στη φανέλα!</small></div>';
+ $('kctl').innerHTML=h;$('cbk').value=bk}
+$('kctl').addEventListener('click',function(e){if(step!==3)return;var b=e.target.closest('button,i');if(!b)return;
+ if(b.dataset.t){ct=b.dataset.t;ctl3()}
+ else if(b.dataset.e){cem=b.dataset.e;ct='stamp';ctl3()}
+ else if(b.dataset.c){ccol=b.dataset.c;ctl3()}
+ else if(b.dataset.a==='un'){var u=cun.pop();if(u){cx.putImageData(u,0,0);ccommit()}}
+ else if(b.dataset.a==='bg'){bk=$('cbk').value;cb1=$('cb1').value;cb2=$('cb2').value;cpush();cbg(bk,cb1,cb2);ccommit()}});
+$('kctl').addEventListener('input',function(e){if(step!==3)return;var t=e.target;if(t.id==='ccol')ccol=t.value;else if(t.id==='csz')csz=+t.value;else if(t.id==='cfil')cfil=t.checked;else if(t.id==='cb1')cb1=t.value;else if(t.id==='cb2')cb2=t.value});
+function go(k){step=Math.max(0,Math.min(4,k));$('kst').querySelectorAll('button').forEach(function(b,i){b.classList.toggle('on',i===step)});ctl();draw();if(step===4&&window.scrollTo)try{document.querySelector('.kit').scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}}
+$('kst').innerHTML=NM.map(function(t,i){return '<button type="button" class="btn" data-s="'+i+'">'+(i<4?(i+1)+'. ':'')+t+'</button>'}).join('');
 $('kst').onclick=function(e){var b=e.target.closest('button');if(b)go(+b.dataset.s)};
-$('kclr').onclick=function(){P=JSON.parse(JSON.stringify(DEF));num='10';nm='';save();go(step)};
+$('kclr').onclick=function(){if(step===3){cpush();cbg('plain','#ffffff','#ffffff');ccommit(true);return}P=JSON.parse(JSON.stringify(DEF));num='10';nm='';save();go(step)};
 $('knext').onclick=function(){go(step+1)};$('kprev').onclick=function(){go(step-1)};
 $('ksave').onclick=function(){var sv=document.createElementNS('http://www.w3.org/2000/svg','svg');sv.setAttribute('xmlns','http://www.w3.org/2000/svg');sv.setAttribute('viewBox','0 0 320 665');sv.setAttribute('width','640');sv.setAttribute('height','1330');sv.innerHTML='<rect width="320" height="665" fill="#fff"/>'+kit('x');
  var img=new Image();img.onload=function(){var c=document.createElement('canvas');c.width=640;c.height=1330;c.getContext('2d').drawImage(img,0,0);var a=document.createElement('a');a.download='i-stoli-mou.png';a.href=c.toDataURL('image/png');a.click()};
