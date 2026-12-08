@@ -100,7 +100,7 @@ document.getElementById('bk').onclick=function(e){if(window.opener){e.preventDef
 (function(){
 var $=function(i){return document.getElementById(i)},AC;
 function beep(f,d,t){try{AC=AC||new AudioContext();var o=AC.createOscillator(),g=AC.createGain();o.type=t||'sine';o.frequency.value=f;g.gain.value=.08;o.connect(g);g.connect(AC.destination);o.start();g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+d);o.stop(AC.currentTime+d)}catch(e){}}
-var IM=[['/xenagisi/bk-ph2.webp','Αεροφωτογραφία'],['/xenagisi/bk-ph3.webp','Η κεντρική κερκίδα'],['/xenagisi/bk-ph1.webp','Η εξέδρα'],['/xenagisi/bk-ph0.webp','Το τέρμα στο λυκόφως'],['/xenagisi/bk-ph4.webp','Θέα από την εξέδρα'],['/xenagisi/bk-ph5.webp','Το γήπεδο']];
+var IM=[['/xenagisi/bk-ph2.webp','Αεροφωτογραφία'],['/xenagisi/bk-ph3.webp','Η κεντρική κερκίδα'],['/xenagisi/bk-ph1.webp','Η εξέδρα'],['/xenagisi/bk-ph0.webp','Το τέρμα στο λυκόφως'],['/xenagisi/bk-ph4.webp','Θέα από την εξέδρα'],['/xenagisi/bk-ph5.webp','Το γήπεδο'],['/xenagisi/bk-gipedo-banner.webp','Το γήπεδο σε καρτούν']];
 var LV=[{n:'🙂 Εύκολο',c:3,r:2},{n:'😎 Κανονικό',c:3,r:3},{n:'🤩 Δύσκολο',c:4,r:4}];
 var pic=0,lv=1,pos=[],sel=-1,mv=0,t0=0,tm=null,won=false,solved=0,size={w:4,h:3};
 $('pth').innerHTML=IM.map(function(m,i){return '<button type="button" data-i="'+i+'" aria-label="'+m[1]+'"><img src="'+m[0]+'" alt="'+m[1]+'" loading="lazy"></button>'}).join('')+'<button type="button" data-i="r" aria-label="Τυχαία" style="font-size:30px">🎲</button>';
