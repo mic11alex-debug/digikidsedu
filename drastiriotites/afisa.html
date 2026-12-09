@@ -75,31 +75,40 @@ table.cw{border-collapse:collapse;margin:8px auto}table.cw td{position:relative;
 <nav class="tabs"><a href="/xenagisi.html">🏟️ Το πρόγραμμα</a><a href="/vivliaraki.html">📖 Πληροφορίες με τον Κιμωνούλη</a><a href="/drastiriotites.html" class="on">🎮 Επιπρόσθετο υλικό</a></nav>
 <div class="hero"><small>ΕΠΙΠΡΟΣΘΕΤΟ ΥΛΙΚΟ · ΔΡΑΣΤΗΡΙΟΤΗΤΑ 24</small><h1>📣 Αφίσα για αθλητική κουλτούρα</h1></div>
 <style>
-.afx{margin:14px 0}.afx .bar{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;margin:8px 0}
+.afx{margin:10px 0}.afx .bar{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;margin:8px 0}
 .afx .bar>b{font-size:14px;color:var(--g);text-transform:uppercase;letter-spacing:1px;margin-right:4px}
 .afx button{font:inherit;font-weight:800;font-size:15px;background:#fff;color:var(--tx);border:3px solid var(--line);border-radius:12px;padding:6px 10px;cursor:pointer;box-shadow:0 3px 0 var(--line)}
 .afx button.on{background:var(--sun)}.afx button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
-.afx input[type=text]{font:inherit;font-weight:700;border:3px solid var(--line);border-radius:12px;padding:7px 10px;min-width:200px;flex:1 1 200px;max-width:420px}
-.afx .rules{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}@media(max-width:620px){.afx .rules{grid-template-columns:1fr}}
-.afx .rules label{display:flex;gap:8px;align-items:flex-start;background:#fff;border:3px solid var(--line);border-radius:12px;padding:6px 10px;font-weight:700;font-size:16px;line-height:1.3;cursor:pointer}.afx .rules input{width:20px;height:20px;margin-top:2px;flex:0 0 auto}
+.afx input[type=text]{font:inherit;font-weight:700;border:3px solid var(--line);border-radius:12px;padding:7px 10px;min-width:0;flex:1 1 100%;max-width:100%}
+.afx input[type=checkbox]{accent-color:#2f9e44}
+.afx .rules{display:grid;grid-template-columns:1fr;gap:6px;margin:6px 0}
+.afx .rules label{display:flex;gap:8px;align-items:flex-start;background:#fff;border:3px solid var(--line);border-radius:12px;padding:6px 10px;font-weight:700;font-size:15px;line-height:1.3;cursor:pointer}.afx .rules input{width:20px;height:20px;margin-top:2px;flex:0 0 auto}
 .afx .sw{width:34px;height:34px;padding:0;border-radius:50%}.afx .sw.on{outline:4px solid var(--sun);outline-offset:1px}
-#afc{display:block;width:100%;max-width:520px;height:auto;margin:10px auto;border:4px solid var(--line);border-radius:8px;background:#fff;touch-action:none;box-shadow:0 6px 0 var(--line)}
+.afl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:start}
+.afx details{display:block;width:100%;box-sizing:border-box;background:#fff;border:4px solid var(--line);border-radius:16px;box-shadow:0 4px 0 var(--line);margin:0 0 10px;overflow:hidden}
+.afx summary{cursor:pointer;font-weight:800;font-size:17px;padding:10px 14px;list-style:none;display:flex;align-items:center;gap:8px;user-select:none}
+.afx summary::-webkit-details-marker{display:none}.afx summary::after{content:'▾';margin-left:auto;transition:transform .15s}.afx details[open]>summary{background:var(--sun)}.afx details[open]>summary::after{transform:rotate(180deg)}
+.afx .dc{padding:6px 12px 12px}
+.afx .pv{position:sticky;top:8px}
+#afc{display:block;height:calc(100vh - 86px);min-height:420px;width:auto;aspect-ratio:800/1131;max-width:100%;margin:0 auto;border:4px solid var(--line);border-radius:8px;background:#fff;touch-action:none;box-shadow:0 6px 0 var(--line)}
 .afx .hint{text-align:center;font-size:16px;color:var(--mu);margin:6px 0}
-html.fsm #afc{max-width:min(100%,calc((100vh - 120px)*.707))}
+@media(max-width:900px){.afl{grid-template-columns:minmax(0,1fr)}.afx .pv{position:static;order:-1}#afc{height:auto;width:100%;max-width:440px;min-height:0}}
+html.fsm #afc{height:calc(100vh - 86px)}
 </style>
 <div class="afx">
-<p class="hint">Φτιάξε αφίσα για την <b>αθλητική κουλτούρα</b>. Διάλεξε <b>θέμα</b> (τίμιο παιχνίδι, σεβασμός, όχι στον ρατσισμό, όχι στη βία, αντίπαλοι μόνο για 90 λεπτά), κανόνες και εικόνα. Μπορείς να σύρεις τα αυτοκόλλητα!</p>
-<div class="bar"><b>Θέμα</b><span id="atl" style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center"></span></div>
-<div class="bar"><input type="text" id="ati" maxlength="34" placeholder="ή γράψε δικό σου τίτλο…" aria-label="Τίτλος"><input type="text" id="asu" maxlength="50" placeholder="Υπότιτλος" aria-label="Υπότιτλος"></div>
-<div class="bar"><b>Χρώματα</b><span id="acl"></span></div>
-<div class="bar"><b>Εικόνα</b><span id="aim" style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center"></span></div>
-<div class="bar"><button type="button" id="aup">📁 Δική μου φωτογραφία</button><button type="button" id="afit">🔳 Γέμισμα / Ολόκληρη εικόνα</button><input type="file" id="afile" accept="image/*" hidden></div>
-<div class="bar"><b>Οι κανόνες μας</b></div><div class="rules" id="arl"></div>
-<div class="bar"><input type="text" id="aru" maxlength="70" placeholder="Πρόσθεσε δικό σου κανόνα…" aria-label="Δικός σου κανόνας"><button type="button" id="aradd">➕ Πρόσθεσε</button></div>
-<div class="bar"><input type="text" id="aty" maxlength="40" placeholder="Η ομάδα / η τάξη μας…" aria-label="Η ομάδα μας"><label style="font-weight:700"><input type="checkbox" id="acd" checked> 🃏 Κάρτα του θέματος</label></div>
-<div class="bar" id="afx"><b>Αυτοκόλλητα</b></div>
-<canvas id="afc" width="800" height="1131" aria-label="Η αφίσα σου"></canvas>
-<div class="bar"><button type="button" id="abig">➕</button><button type="button" id="asm">➖</button><button type="button" id="adel">🗑️ Σβήσε αυτοκόλλητο</button><button type="button" id="acx">🧹 Καθάρισε αυτοκόλλητα</button><button type="button" id="adl" class="btn g" style="background:var(--g);color:#fff">💾 Κατέβασε την αφίσα</button></div>
+<p class="hint">Φτιάξε αφίσα για την <b>αθλητική κουλτούρα</b>: διάλεξε θέμα, κανόνες και εικόνα και δες την αφίσα να αλλάζει αμέσως!</p>
+<div class="afl"><div class="ctl" id="ctl">
+<details open><summary>🎯 Θέμα και τίτλος</summary><div class="dc"><div class="bar"><span id="atl" style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center"></span></div>
+<div class="bar"><input type="text" id="ati" maxlength="34" placeholder="ή γράψε δικό σου τίτλο…" aria-label="Τίτλος"><input type="text" id="asu" maxlength="50" placeholder="Υπότιτλος" aria-label="Υπότιτλος"></div></div></details>
+<details><summary>🎨 Χρώματα</summary><div class="dc"><div class="bar"><span id="acl"></span></div></div></details>
+<details><summary>🖼️ Εικόνα</summary><div class="dc"><div class="bar"><span id="aim" style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center"></span></div>
+<div class="bar"><button type="button" id="aup">📁 Δική μου φωτογραφία</button><button type="button" id="afit">🔳 Γέμισμα / Ολόκληρη εικόνα</button><input type="file" id="afile" accept="image/*" hidden></div></div></details>
+<details><summary>✔ Οι κανόνες μας</summary><div class="dc"><div class="rules" id="arl"></div>
+<div class="bar"><input type="text" id="aru" maxlength="70" placeholder="Πρόσθεσε δικό σου κανόνα…" aria-label="Δικός σου κανόνας"><button type="button" id="aradd">➕ Πρόσθεσε</button></div></div></details>
+<details><summary>👥 Ομάδα και κάρτα</summary><div class="dc"><div class="bar"><input type="text" id="aty" maxlength="40" placeholder="Η ομάδα / η τάξη μας…" aria-label="Η ομάδα μας"></div><div class="bar"><label style="font-weight:700"><input type="checkbox" id="acd" checked> 🃏 Κάρτα του θέματος</label></div></div></details>
+<details><summary>⭐ Αυτοκόλλητα</summary><div class="dc"><div class="bar" id="afx"></div><div class="bar"><button type="button" id="abig">➕ Μεγαλύτερο</button><button type="button" id="asm">➖ Μικρότερο</button><button type="button" id="adel">🗑️ Σβήσε</button><button type="button" id="acx">🧹 Καθάρισε όλα</button></div><p class="hint">Σύρε το αυτοκόλλητο πάνω στην αφίσα.</p></div></details>
+</div>
+<div class="pv"><div class="bar" style="margin:0 0 6px"><button type="button" id="adl" class="btn g" style="background:var(--g);color:#fff">💾 Κατέβασε την αφίσα</button></div><canvas id="afc" width="800" height="1131" aria-label="Η αφίσα σου"></canvas></div></div>
 </div><div class="cta"><a class="btn" href="/drastiriotites.html">🎮 Όλες οι δραστηριότητες</a> <a class="btn g" href="/drastiriotites/thesi.html">Επόμενο: Βρες τη θέση σου στην κερκίδα →</a></div>
 </div>
 <script>
@@ -173,6 +182,8 @@ $('adl').onclick=function(){render(true);var a=document.createElement('a');a.dow
 $('aup').onclick=function(){$('afile').click()};
 $('afile').onchange=function(){var f=this.files[0];this.value='';if(!f||!/^image\//.test(f.type))return;var fr=new FileReader();fr.onload=function(){var im=new Image();im.onload=function(){var k=Math.min(1,1000/Math.max(im.naturalWidth,im.naturalHeight)),cc=document.createElement('canvas');cc.width=Math.round(im.naturalWidth*k);cc.height=Math.round(im.naturalHeight*k);var x=cc.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cc.width,cc.height);x.drawImage(im,0,0,cc.width,cc.height);S.upsrc=cc.toDataURL('image/jpeg',.85);S.im='up';S.fit=null;[].forEach.call($('aim').children,function(y){y.classList.remove('on')});draw()};im.src=fr.result};fr.readAsDataURL(f)};
 $('afit').onclick=function(){var inf=imInfo();if(!inf)return;S.fit=(S.fit||inf.fit)==='cover'?'contain':'cover';draw()};
+[].forEach.call(document.querySelectorAll('#ctl details'),function(d){d.addEventListener('toggle',function(){if(d.open)[].forEach.call(document.querySelectorAll('#ctl details'),function(o){if(o!==d)o.open=false})})});
+if(window.innerWidth>900){setTimeout(function(){var e=document.querySelector('.afl');if(e&&window.scrollY<20)window.scrollTo(0,Math.max(0,e.getBoundingClientRect().top+window.scrollY-10))},60)}
 draw();
 window.__af={get:function(){return {tm:S.tm,stickers:st.length,title:S.title,rules:S.rules.filter(Boolean).length+S.extra.length}}}
 })();
