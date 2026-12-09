@@ -94,11 +94,11 @@ table.cw{border-collapse:collapse;margin:8px auto}table.cw td{position:relative;
 <div class="intro"><svg viewBox="-130 -140 260 275" width="150" height="158" aria-label="Πυξίδα"><circle r="100" fill="#fff7d6" stroke="#14301a" stroke-width="5"/><g stroke="#14301a" stroke-width="4"><line x1="0" y1="-92" x2="0" y2="92"/><line x1="-92" y1="0" x2="92" y2="0"/></g><g stroke="#8a9a8a" stroke-width="3"><line x1="-60" y1="-60" x2="60" y2="60"/><line x1="60" y1="-60" x2="-60" y2="60"/></g><polygon points="0,-88 14,0 -14,0" fill="#e03131" stroke="#14301a" stroke-width="3"/><g font-family="system-ui,sans-serif" font-weight="800" font-size="26" text-anchor="middle" fill="#14301a"><text y="-100" dy="-6">Β</text><text y="118">Ν</text><text x="-108" y="10">Δ</text><text x="108" y="10">Α</text></g><g font-family="system-ui,sans-serif" font-weight="800" font-size="16" text-anchor="middle" fill="#555"><text x="58" y="-52">ΒΑ</text><text x="-58" y="-52">ΒΔ</text><text x="58" y="68">ΝΑ</text><text x="-58" y="68">ΝΔ</text></g></svg>
 <div><p>🧭 Η πυξίδα έχει τέσσερις κύριες κατευθύνσεις: <b>Βορράς</b>, <b>Ανατολή</b>, <b>Νότος</b>, <b>Δύση</b>. Ανάμεσά τους είναι τα ενδιάμεσα σημεία: <b>βορειοανατολικά</b>, <b>βορειοδυτικά</b>, <b>νοτιοανατολικά</b>, <b>νοτιοδυτικά</b>.</p>
 <p>🌅 Ο ήλιος ανατέλλει στην <b>ανατολή</b> και δύει στη <b>δύση</b>.</p>
-<p>📍 Στην εικόνα, η <b>Δυτική</b> κερκίδα είναι η μεγάλη στεγασμένη κερκίδα πάνω αριστερά (σημειωμένη με κόκκινο).</p></div></div>
+<p>📍 Στην εικόνα, η <b>Δυτική</b> κερκίδα είναι η στεγασμένη κερκίδα, αυτή που φαίνεται στο βάθος της εικόνας (σημειωμένη με κόκκινο).</p></div></div>
 <div class="bar" id="lvb"></div>
 <div class="stat"><span id="s1">Ερώτηση 1/3</span><span id="s2">Λάθη: 0</span></div>
 <div class="q" id="qq"></div><div class="msg" id="mg"></div>
-<div class="map" id="mp"><img src="/xenagisi/aek-arena-cartoon.webp" alt="Καρτούν του γηπέδου από ψηλά" width="1448" height="1086"><svg id="sv" viewBox="0 0 1448 1086" preserveAspectRatio="xMidYMid meet"><g id="cmp" class="cmp"></g><g id="hs"></g><g id="ch"></g></svg></div>
+<div class="map" id="mp"><img src="/drastiriotites/img/arena-kato.webp" alt="Καρτούν του γηπέδου" width="1230" height="930"><svg id="sv" viewBox="0 0 1448 1095" preserveAspectRatio="xMidYMid meet"><g id="cmp" class="cmp"></g><g id="hs"></g><g id="ch"></g></svg></div>
 <div class="bar"><button type="button" id="hlp">🧭 Δείξε πυξίδα στο γήπεδο</button><button type="button" id="nx" hidden>Επόμενο →</button></div>
 <div id="dn"></div>
 </div><div class="cta"><a class="btn" href="/drastiriotites.html">🎮 Όλες οι δραστηριότητες</a> <a class="btn g" href="/drastiriotites/ekatommyrioychos.html">Επόμενο: Ποιος θέλει να γίνει εκατομμυριούχος; →</a></div>
@@ -110,14 +110,14 @@ document.getElementById('bk').onclick=function(e){if(window.opener){e.preventDef
 function $(i){return document.getElementById(i)}
 var NS='http://www.w3.org/2000/svg';
 var P={
-W:{n:'ΔΥΤΙΚΗ',full:'Δυτική κερκίδα',type:'poly',pts:'235,610 300,500 790,450 840,520 660,575 340,650',cx:540,cy:545},
-N:{n:'ΒΟΡΕΙΑ',full:'Βόρεια κερκίδα',type:'poly',pts:'880,522 960,495 1272,548 1262,590 1190,592 1050,565',cx:1075,cy:545},
-E:{n:'ΑΝΑΤΟΛΙΚΗ',full:'Ανατολική κερκίδα',type:'poly',pts:'1215,640 1342,598 1362,640 1340,690 800,930 735,830',cx:1040,cy:745},
-S:{n:'ΝΟΤΙΑ',full:'Νότια κερκίδα',type:'poly',pts:'150,625 215,640 590,800 585,905 470,885 155,672',cx:370,cy:735},
-NW:{n:'ΒΔ',full:'Βορειοδυτικά',hint:'ανάμεσα στη Βόρεια και τη Δυτική κερκίδα',type:'c',x:800,y:495},
-NE:{n:'ΒΑ',full:'Βορειοανατολικά',hint:'ανάμεσα στη Βόρεια και την Ανατολική κερκίδα',type:'c',x:1330,y:605},
-SE:{n:'ΝΑ',full:'Νοτιοανατολικά',hint:'ανάμεσα στη Νότια και την Ανατολική κερκίδα',type:'c',x:745,y:885},
-SW:{n:'ΝΔ',full:'Νοτιοδυτικά',hint:'ανάμεσα στη Νότια και τη Δυτική κερκίδα',type:'c',x:190,y:640}};
+W:{n:'ΔΥΤΙΚΗ',full:'Δυτική κερκίδα',type:'poly',pts:'388,553 436,461 1031,461 1064,553 1055,617 412,617',cx:730,cy:537},
+N:{n:'ΒΟΡΕΙΑ',full:'Βόρεια κερκίδα',type:'poly',pts:'1125,607 1224,565 1441,647 1441,812 1389,777 1177,671',cx:1295,cy:695},
+E:{n:'ΑΝΑΤΟΛΙΚΗ',full:'Ανατολική κερκίδα',type:'poly',pts:'94,801 1389,801 1413,890 71,890',cx:742,cy:848},
+S:{n:'ΝΟΤΙΑ',full:'Νότια κερκίδα',type:'poly',pts:'323,607 224,565 7,640 7,812 59,777 264,671',cx:153,cy:695},
+NW:{n:'ΒΔ',full:'Βορειοδυτικά',hint:'ανάμεσα στη Βόρεια και τη Δυτική κερκίδα',type:'c',x:1083,y:589},
+NE:{n:'ΒΑ',full:'Βορειοανατολικά',hint:'ανάμεσα στη Βόρεια και την Ανατολική κερκίδα',type:'c',x:1389,y:812},
+SE:{n:'ΝΑ',full:'Νοτιοανατολικά',hint:'ανάμεσα στη Νότια και την Ανατολική κερκίδα',type:'c',x:71,y:812},
+SW:{n:'ΝΔ',full:'Νοτιοδυτικά',hint:'ανάμεσα στη Νότια και τη Δυτική κερκίδα',type:'c',x:365,y:589}};
 var LV=[{n:'Επίπεδο 1 · Βόρεια, Νότια, Ανατολική',keys:['N','S','E'],show:['W'],corners:false},{n:'Επίπεδο 2 · Ενδιάμεσα σημεία',keys:['NE','NW','SE','SW'],show:['W','N','S','E'],corners:true},{n:'Επίπεδο 3 · Πρόκληση (όλα)',keys:['N','S','E','NE','NW','SE','SW'],show:['W'],corners:true}];
 var L=0,Q=[],qi=0,mis=0,tmis=0,locked=false,shown={};
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
@@ -132,9 +132,9 @@ function pick(k,e){if(locked)return;var lv=LV[L],want=Q[qi];
   qi++;if(qi>=Q.length){if(L<LV.length-1){$('nx').textContent='Πάμε στο επόμενο επίπεδο →';$('nx').onclick=function(){L++;start()}}else{$('nx').textContent='Τέλος! 🏁';$('nx').onclick=finish}}else{$('nx').textContent='Επόμενο →';$('nx').onclick=ask}$('nx').hidden=false}
  else if(shown[k]){$('mg').textContent='Αυτή είναι η '+P[k].full.toLowerCase()+' (την έχεις ήδη). Ψάχνεις: '+P[want].full+'.';$('mg').className='msg bad'}
  else{mis++;tmis++;$('s2').textContent='Λάθη: '+tmis;window.DKM&&DKM.bad();e.setAttribute('class','hs no');setTimeout(function(){e.setAttribute('class','hs')},500);
-  var h='Όχι, δοκίμασε ξανά!';if(mis>=2){h+=' Βοήθεια: από τη Δύση, δεξιόστροφα: Βορράς → Ανατολή → Νότος.';compass(true)}$('mg').textContent=h;$('mg').className='msg bad'}}
+  var h='Όχι, δοκίμασε ξανά!';if(mis>=2){h+=' Βοήθεια: από τη Δύση (στο βάθος), δεξιόστροφα: Βορράς (δεξιά) → Ανατολή (μπροστά) → Νότος (αριστερά).';compass(true)}$('mg').textContent=h;$('mg').className='msg bad'}}
 /* compass overlay in perspective */
-var CX=800,CY=690,EV=[260,130],NV=[280,-150];
+var CX=730,CY=700,EV=[0,260],NV=[800,0];
 function pos(x,y,k){return [CX+k*(x*EV[0]+y*NV[0]),CY+k*(x*EV[1]+y*NV[1])]}
 function compass(on){var g=$('cmp');g.innerHTML='';if(!on)return;var s=Math.SQRT1_2,D={N:[0,1],E:[1,0],S:[0,-1],W:[-1,0],NE:[s,s],NW:[-s,s],SE:[s,-s],SW:[-s,-s]};
  Object.keys(D).forEach(function(k){var p=pos(D[k][0],D[k][1],.62),l=document.createElementNS(NS,'line');l.setAttribute('x1',CX);l.setAttribute('y1',CY);l.setAttribute('x2',p[0]);l.setAttribute('y2',p[1]);g.appendChild(l);
