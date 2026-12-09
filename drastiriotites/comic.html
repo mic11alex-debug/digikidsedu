@@ -73,7 +73,7 @@ table.cw{border-collapse:collapse;margin:8px auto}table.cw td{position:relative;
 </style><style id="tabsc">.tabs{float:right;display:flex;gap:8px;margin:0 0 12px 12px;flex-wrap:nowrap}.tabs a{flex:0 0 auto!important;padding:7px 14px!important;font-size:15px!important;white-space:nowrap}.tabs a.on{display:none}.tabs+*{clear:both}@media(max-width:700px){.tabs{float:none;margin:0 0 14px;flex-wrap:wrap}.tabs a{flex:1 1 auto!important;white-space:normal;text-align:center}}</style></head><body><div class="wrap">
 <a class="back" id="bk" href="/drastiriotites.html">← Επιπρόσθετο υλικό</a>
 <nav class="tabs"><a href="/xenagisi.html">🏟️ Το πρόγραμμα</a><a href="/vivliaraki.html">📖 Πληροφορίες με τον Κιμωνούλη</a><a href="/drastiriotites.html" class="on">🎮 Επιπρόσθετο υλικό</a></nav>
-<div class="hero"><small>ΕΠΙΠΡΟΣΘΕΤΟ ΥΛΙΚΟ · ΔΡΑΣΤΗΡΙΟΤΗΤΑ 21</small><h1>💥 Φτιάξε το δικό σου comic του γηπέδου</h1></div>
+<div class="hero"><small>ΕΠΙΠΡΟΣΘΕΤΟ ΥΛΙΚΟ · ΔΡΑΣΤΗΡΙΟΤΗΤΑ 21</small><h1>📖 Φτιάξε το δικό σου comic του γηπέδου</h1></div>
 <style>
 .cmx{margin:14px 0}.cmx .bar{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;margin:8px 0}
 .cmx .bar>b{font-size:14px;color:var(--g);text-transform:uppercase;letter-spacing:1px;margin-right:4px}
@@ -90,6 +90,12 @@ html.fsm #cmc{max-width:min(100%,calc(100vh - 140px))}
 <div class="bar"><b>Πλαίσια</b><button type="button" data-lay="4" class="on">4 πλαίσια</button><button type="button" data-lay="6">6 πλαίσια</button><input type="text" id="cmt" maxlength="40" placeholder="Τίτλος του comic…" aria-label="Τίτλος"></div>
 <div class="bar" id="cbg"><b>Φόντο</b></div>
 <div class="bar" id="cch"><b>Ήρωες</b></div>
+<div class="bar"><button type="button" id="dpo">✏️ Ζωγράφισε τον δικό σου οπαδό (ή ήρωα)</button></div>
+<div id="dpn" hidden style="background:#fffdf3;border:4px solid var(--line);border-radius:16px;padding:10px;margin:8px auto;max-width:420px;text-align:center"><b>✏️ Ζωγράφισε με το ποντίκι ή το δάχτυλο</b>
+<canvas id="dpc" width="360" height="460" style="display:block;width:100%;max-width:360px;height:auto;margin:8px auto;border:3px solid var(--line);border-radius:10px;background:#fff;touch-action:none;cursor:crosshair"></canvas>
+<div class="bar" id="dco"></div>
+<div class="bar"><button type="button" id="dsm">🖊️ Λεπτό</button><button type="button" id="dmd" class="on">🖌️ Μεσαίο</button><button type="button" id="dlg">🖍️ Χοντρό</button><button type="button" id="der">🧽 Γόμα</button><button type="button" id="dun">↩️ Αναίρεση</button><button type="button" id="dcl">🗑️ Καθάρισε</button></div>
+<div class="bar"><button type="button" id="dok" class="btn g" style="background:var(--g);color:#fff">✅ Βάλ' τον στο comic</button><button type="button" id="dcx">Κλείσε</button></div></div>
 <div class="bar" id="csk"><b>Χρώμα δέρματος</b></div>
 <canvas id="cmc" width="902" height="1000" aria-label="Το comic σου"></canvas>
 <div class="bar"><input type="text" id="ctx" maxlength="90" placeholder="Γράψε εδώ τι λέει ο ήρωας…" aria-label="Κείμενο"><button type="button" id="bsay">💬 Φυσαλίδα</button><button type="button" id="bthk">💭 Σκέψη</button><button type="button" id="bsh">📢 Φωνή</button><button type="button" id="bcap">📝 Λεζάντα πλαισίου</button></div>
@@ -123,9 +129,9 @@ function bgPanel(k){var g;
    c.fillStyle='#fff';c.fillRect(PW-86,PH*.26,6,60);c.fillRect(PW-30,PH*.26,6,60);c.fillRect(PW-86,PH*.26,62,6);c.strokeStyle='rgba(255,255,255,.7)';c.lineWidth=1;for(var j=0;j<6;j++){c.beginPath();c.moveTo(PW-86+j*10,PH*.26);c.lineTo(PW-86+j*10,PH*.26+60);c.stroke()}
    c.fillStyle='#e9eef4';c.fillRect(0,PH*.30,PW,PH*.08);c.fillStyle='#c9d4de';for(var q=0;q<18;q++)c.fillRect(q*25+3,PH*.31,18,PH*.06)}
   else{c.fillStyle='#ffe45e';c.beginPath();c.arc(70,70,34,0,7);c.fill();c.fillStyle='#fff';for(var cl=0;cl<2;cl++){c.beginPath();c.arc(220+cl*90,60+cl*20,26,0,7);c.arc(246+cl*90,64+cl*20,20,0,7);c.arc(196+cl*90,66+cl*20,18,0,7);c.fill()}}
- }else if(k==='locker'){c.fillStyle='#e9d9a6';c.fillRect(0,0,PW,PH);c.fillStyle='#8a6a3a';c.fillRect(0,PH*.78,PW,PH*.22);
-  for(var l=0;l<5;l++){var x=14+l*82;c.fillStyle=l%2?'#2f9e44':'#ffd23f';c.fillRect(x,40,70,PH*.62);c.strokeStyle='#1b3a17';c.lineWidth=3;c.strokeRect(x,40,70,PH*.62);c.beginPath();c.moveTo(x+35,40);c.lineTo(x+35,40+PH*.62);c.stroke();c.fillStyle='#1b3a17';c.fillRect(x+25,PH*.35,6,18);c.fillRect(x+39,PH*.35,6,18);c.font='800 20px system-ui';c.textAlign='center';c.fillText(String(l*3+1),x+35,72)}
-  c.fillStyle='#6b4a22';c.fillRect(20,PH*.7,PW-40,14);c.fillRect(30,PH*.7+14,10,40);c.fillRect(PW-40,PH*.7+14,10,40)}
+ }else if(k==='locker'){c.fillStyle='#e5e7eb';c.fillRect(0,0,PW,PH);c.fillStyle='#9ca3af';c.fillRect(0,PH*.78,PW,PH*.22);
+  for(var l=0;l<5;l++){var x=14+l*82;c.fillStyle=l%2?'#9fb0c0':'#b8c4d0';c.fillRect(x,40,70,PH*.62);c.strokeStyle='#374151';c.lineWidth=3;c.strokeRect(x,40,70,PH*.62);c.beginPath();c.moveTo(x+35,40);c.lineTo(x+35,40+PH*.62);c.stroke();c.fillStyle='#1b3a17';c.fillRect(x+25,PH*.35,6,18);c.fillRect(x+39,PH*.35,6,18);c.font='800 20px system-ui';c.textAlign='center';c.fillText(String(l*3+1),x+35,72)}
+  c.fillStyle='#6b7280';c.fillRect(20,PH*.7,PW-40,14);c.fillRect(30,PH*.7+14,10,40);c.fillRect(PW-40,PH*.7+14,10,40)}
  else if(k==='med'){c.fillStyle='#e7f6f2';c.fillRect(0,0,PW,PH);c.fillStyle='#bfe3da';c.fillRect(0,PH*.8,PW,PH*.2);
   c.fillStyle='#fff';c.fillRect(PW/2-26,36,52,52);c.fillStyle='#e03131';c.fillRect(PW/2-6,44,12,36);c.fillRect(PW/2-18,56,36,12);
   c.fillStyle='#fff';rr(30,PH*.58,230,36,10);c.fill();c.strokeStyle='#1b3a17';c.lineWidth=3;c.stroke();c.fillStyle='#9ecbd6';c.fillRect(46,PH*.58+36,12,70);c.fillRect(232,PH*.58+36,12,70);
@@ -192,6 +198,7 @@ function drawItem(it){
  c.save();c.translate(it.x,it.y);c.scale(it.s*(it.f?-1:1),it.s);
  if(it.t==='ch'){if(it.k==='kimon'){var w=170,h=w*(kimg.naturalHeight||259)/(kimg.naturalWidth||700);if(kimg.complete)c.drawImage(kimg,-w/2,-h,w,h);it.bb={x0:-w/2,x1:w/2,y0:-h,y1:0}}
   else{person(it.k,it.sk,it.id,it.k==='fan');it.bb={x0:-50,x1:60,y0:-175,y1:0}}}
+ else if(it.t==='dr'){if(it.im&&it.im.complete){var w=200,h=w*it.im.naturalHeight/it.im.naturalWidth;c.drawImage(it.im,-w/2,-h,w,h);it.bb={x0:-w/2,x1:w/2,y0:-h,y1:0}}else it.bb={x0:-50,x1:50,y0:-100,y1:0}}
  else if(it.t==='fx'){c.font='64px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(it.e,0,0);it.bb={x0:-36,x1:36,y0:-36,y1:36}}
  c.restore()
 }
@@ -222,6 +229,22 @@ mk('cbg',BG,function(k,b){panels[act].bg=k;[].forEach.call($('cbg').querySelecto
 mk('cch',CH,function(k,b){mode={t:'ch',k:k};[].forEach.call($('cch').querySelectorAll('button'),function(y){y.classList.toggle('on',y===b)});hint('Τώρα πάτησε μέσα σε ένα πλαίσιο για να βάλεις: '+b.textContent)});
 SK.forEach(function(s){var b=document.createElement('button');b.type='button';b.className='sk'+(s===skin?' on':'');b.style.background=s;b.setAttribute('aria-label','Χρώμα δέρματος');b.onclick=function(){skin=s;[].forEach.call($('csk').querySelectorAll('.sk'),function(y){y.classList.toggle('on',y===b)});if(sel&&sel.t==='ch'&&sel.k!=='kimon'){sel.sk=s;draw()}};$('csk').appendChild(b)});
 FX.forEach(function(e){var b=document.createElement('button');b.type='button';b.textContent=e;b.onclick=function(){mode={t:'fx',e:e};hint('Πάτησε μέσα σε ένα πλαίσιο για να βάλεις το '+e)};$('cfx').appendChild(b)});
+
+/* drawing pad */
+var dc=$('dpc'),dx=dc.getContext('2d'),dcol='#111111',dw=6,dera=false,dhist=[],dpen=null;
+['#111111','#e03131','#ff922b','#ffd23f','#2f9e44','#1971c2','#7b2cbf','#8d5524','#f1c27d','#ffdbac','#ffffff'].forEach(function(col){var b=document.createElement('button');b.type='button';b.className='sk';b.style.background=col;b.setAttribute('aria-label','Χρώμα '+col);b.onclick=function(){dcol=col;dera=false;[].forEach.call($('dco').children,function(y){y.classList.toggle('on',y===b)});$('der').classList.remove('on')};if(col===dcol)b.classList.add('on');$('dco').appendChild(b)});
+function dsnap(){try{dhist.push(dx.getImageData(0,0,dc.width,dc.height));if(dhist.length>25)dhist.shift()}catch(e){}}
+function dpos(e){var r=dc.getBoundingClientRect();return {x:(e.clientX-r.left)*dc.width/r.width,y:(e.clientY-r.top)*dc.height/r.height}}
+dc.addEventListener('pointerdown',function(e){e.preventDefault();dsnap();dpen=dpos(e);dx.lineCap='round';dx.lineJoin='round';dx.lineWidth=dera?dw*3:dw;dx.strokeStyle=dera?'#ffffff':dcol;dx.globalCompositeOperation=dera?'destination-out':'source-over';dx.beginPath();dx.moveTo(dpen.x,dpen.y);dx.lineTo(dpen.x+.01,dpen.y);dx.stroke();try{dc.setPointerCapture(e.pointerId)}catch(_){}});
+dc.addEventListener('pointermove',function(e){if(!dpen)return;var p=dpos(e);dx.beginPath();dx.moveTo(dpen.x,dpen.y);dx.lineTo(p.x,p.y);dx.stroke();dpen=p});
+['pointerup','pointercancel'].forEach(function(t){dc.addEventListener(t,function(){dpen=null})});
+function wset(id,w){dw=w;['dsm','dmd','dlg'].forEach(function(k){$(k).classList.toggle('on',k===id)})}
+$('dsm').onclick=function(){wset('dsm',3)};$('dmd').onclick=function(){wset('dmd',6)};$('dlg').onclick=function(){wset('dlg',14)};
+$('der').onclick=function(){dera=!dera;this.classList.toggle('on',dera)};
+$('dun').onclick=function(){var h=dhist.pop();if(h){dx.globalCompositeOperation='source-over';dx.putImageData(h,0,0)}};
+$('dcl').onclick=function(){dsnap();dx.globalCompositeOperation='source-over';dx.clearRect(0,0,dc.width,dc.height)};
+$('dpo').onclick=function(){$('dpn').hidden=!$('dpn').hidden};$('dcx').onclick=function(){$('dpn').hidden=true};
+$('dok').onclick=function(){var im=new Image();im.onload=function(){var it={t:'dr',im:im,x:PW/2,y:Math.min(PH-8,PH-20),s:1,f:false,id:uid++,pi:act};panels[act].items.push(it);sel=it;hint('Το σχέδιό σου μπήκε στο πλαίσιο '+(act+1)+'. Σύρε το για να το μετακινήσεις!');draw()};im.src=dc.toDataURL('image/png');$('dpn').hidden=true};
 function hint(t){var h=document.querySelector('.cmx .hint');h.innerHTML=t}
 function panelAt(x,y){for(var i=0;i<lay;i++){var o=origin(i);if(x>=o.x&&x<=o.x+PW&&y>=o.y&&y<=o.y+PH)return i}return -1}
 function pos(e){var r=cv.getBoundingClientRect();return {x:(e.clientX-r.left)*cv.width/r.width,y:(e.clientY-r.top)*cv.height/r.height}}
