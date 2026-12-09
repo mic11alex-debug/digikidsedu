@@ -117,7 +117,7 @@ document.getElementById('bk').onclick=function(e){if(window.opener){e.preventDef
 (function(){
 function $(i){return document.getElementById(i)}
 var LV=[{n:'Επίπεδο 1 · Μικρή κερκίδα',R:6,C:8,show:true,sec:false},{n:'Επίπεδο 2 · Μεγαλύτερη κερκίδα',R:9,C:12,show:false,sec:false},{n:'Επίπεδο 3 · Τμήμα, σειρά και θέση',R:10,C:14,show:false,sec:true}];
-var STANDS=['Γ. ΚΑΡΑΠΑΤΑΚΗΣ'];var SECS=[101,102,103,104,105,106];
+var STANDS=['ΑΓΙΟΣ ΝΙΚΟΛΑΟΣ'];var SECS=[101,102,103,104,105,106];
 var L=0,N=0,T=null,mis=0,tmis=0,step=0,fin=false,used={};
 function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
 function newT(){var lv=LV[L],r,c,k;do{r=rnd(1,lv.R);c=rnd(1,lv.C);k=r+'-'+c}while(used[k]);used[k]=1;T={r:r,c:c,sec:SECS[rnd(0,SECS.length-1)],st:STANDS[rnd(0,STANDS.length-1)]}}
