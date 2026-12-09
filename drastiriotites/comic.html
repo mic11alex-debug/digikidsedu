@@ -79,7 +79,7 @@ table.cw{border-collapse:collapse;margin:8px auto}table.cw td{position:relative;
 .cmx .bar>b{font-size:14px;color:var(--g);text-transform:uppercase;letter-spacing:1px;margin-right:4px}
 .cmx button{font:inherit;font-weight:800;font-size:15px;background:#fff;color:var(--tx);border:3px solid var(--line);border-radius:12px;padding:6px 10px;cursor:pointer;box-shadow:0 3px 0 var(--line)}
 .cmx button.on{background:var(--sun)}.cmx button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
-.cmx .sk{width:34px;height:34px;padding:0;border-radius:50%}.cmx .sk.on{outline:4px solid var(--sun);outline-offset:1px}
+.cmx #fnb label{font-weight:700;font-size:14px;display:flex;align-items:center;gap:4px}.cmx #fnb input[type=color]{width:38px;height:32px;padding:0;border:3px solid var(--line);border-radius:8px;background:#fff}.cmx .sk{width:34px;height:34px;padding:0;border-radius:50%}.cmx .sk.on{outline:4px solid var(--sun);outline-offset:1px}
 .cmx input[type=text]{font:inherit;font-weight:700;border:3px solid var(--line);border-radius:12px;padding:7px 10px;min-width:220px;flex:1 1 220px;max-width:420px}
 #cmc{display:block;width:100%;max-width:640px;height:auto;margin:10px auto;border:4px solid var(--line);border-radius:12px;background:#fff;touch-action:none;cursor:crosshair;box-shadow:0 6px 0 var(--line)}
 .cmx .hint{text-align:center;font-size:16px;color:var(--mu);margin:6px 0}
@@ -96,6 +96,7 @@ html.fsm #cmc{max-width:min(100%,calc(100vh - 140px))}
 <div class="bar" id="dco"></div>
 <div class="bar"><button type="button" id="dsm">🖊️ Λεπτό</button><button type="button" id="dmd" class="on">🖌️ Μεσαίο</button><button type="button" id="dlg">🖍️ Χοντρό</button><button type="button" id="der">🧽 Γόμα</button><button type="button" id="dun">↩️ Αναίρεση</button><button type="button" id="dcl">🗑️ Καθάρισε</button></div>
 <div class="bar"><button type="button" id="dok" class="btn g" style="background:var(--g);color:#fff">✅ Βάλ' τον στο comic</button><button type="button" id="dcx">Κλείσε</button></div></div>
+<div class="bar" id="fnb"><b>🧣 Οπαδός</b><label>Φανέλα <input type="color" id="fnt" value="#ffd23f"></label><label>Κασκόλ 1 <input type="color" id="fn1" value="#2f9e44"></label><label>Κασκόλ 2 <input type="color" id="fn2" value="#ffd23f"></label><label>Παντελόνι <input type="color" id="fnp" value="#334155"></label><label>Μαλλιά <input type="color" id="fnh" value="#3b2a1a"></label></div>
 <div class="bar" id="csk"><b>Χρώμα δέρματος</b></div>
 <canvas id="cmc" width="902" height="1000" aria-label="Το comic σου"></canvas>
 <div class="bar"><input type="text" id="ctx" maxlength="90" placeholder="Γράψε εδώ τι λέει ο ήρωας…" aria-label="Κείμενο"><button type="button" id="bsay">💬 Φυσαλίδα</button><button type="button" id="bthk">💭 Σκέψη</button><button type="button" id="bsh">📢 Φωνή</button><button type="button" id="bcap">📝 Λεζάντα πλαισίου</button></div>
@@ -145,6 +146,7 @@ function bgPanel(k){var g;
 }
 /* ---------- characters ---------- */
 function ball(x,y,r){c.fillStyle='#fff';c.strokeStyle='#1b2a1b';c.lineWidth=3;c.beginPath();c.arc(x,y,r,0,7);c.fill();c.stroke();c.fillStyle='#1b2a1b';c.beginPath();for(var i=0;i<5;i++){var a=-1.57+i*1.2566;var px=x+Math.cos(a)*r*.42,py=y+Math.sin(a)*r*.42;i?c.lineTo(px,py):c.moveTo(px,py)}c.fill()}
+var FC=null;
 function person(role,sk,seed,raise){
  var top='#ffd23f',pants='#2f9e44',sock='#ffd23f',sh='#222',hair=['#3b2a1a','#111','#7a4a21','#c9a227','#6b3410'][Math.floor(hash(seed)*5)],hs=Math.floor(hash(seed+7)*4);
  if(role==='coach'){top='#1d3b7a';pants='#27334d';sock='#27334d'}
@@ -154,7 +156,7 @@ function person(role,sk,seed,raise){
  if(role==='keeper'){top='#2f9e44';pants='#2f9e44';sock='#2f9e44'}
  if(role==='reporter'){top='#3b82f6';pants='#333c4d';sock='#333c4d'}
  if(role==='ref'){top='#161616';pants='#161616';sock='#161616'}
- if(role==='fan'){top='#ffd23f';pants='#334155';sock='#334155'}
+ var F=(role==='fan'&&FC)||{};if(role==='fan'){top=F.top||'#ffd23f';pants=F.pants||'#334155';sock=pants;if(F.hair)hair=F.hair}
  c.lineJoin='round';c.lineCap='round';c.strokeStyle='#1b2a1b';c.lineWidth=4;
  /* legs */
  c.fillStyle=pants;rr(-22,-70,18,56,6);c.fill();c.stroke();rr(4,-70,18,56,6);c.fill();c.stroke();
@@ -174,7 +176,7 @@ function person(role,sk,seed,raise){
  if(role==='keeper'){c.fillStyle='#14301a';c.fillRect(-20,-122,8,24);c.fillRect(12,-122,8,24);c.fillStyle='#ffd23f';c.fillRect(-6,-96,12,12)}
  if(role==='reporter'){c.fillStyle='#fff';c.fillRect(-18,-110,36,10);c.fillStyle='#ffd23f';c.font='800 11px system-ui';c.textAlign='center';c.fillText('ΤΥΠΟΣ',0,-102)}
  if(role==='ref'){c.fillStyle='#4a4a4a';for(var i=-24;i<26;i+=12)c.fillRect(i,-122,5,62);c.fillStyle='#fff';c.beginPath();c.moveTo(-9,-122);c.lineTo(0,-108);c.lineTo(9,-122);c.fill()}
- if(role==='fan'){c.fillStyle='#2f9e44';rr(-34,-126,68,16,8);c.fill();c.strokeStyle='#1b2a1b';c.lineWidth=3;c.stroke();c.fillStyle='#ffd23f';for(var s=-26;s<30;s+=18)c.fillRect(s,-125,8,14);c.fillStyle='#2f9e44';c.fillRect(8,-112,14,38);c.strokeRect(8,-112,14,38)}
+ if(role==='fan'){var s1=F.s1||'#2f9e44',s2=F.s2||'#ffd23f';c.fillStyle=s1;rr(-34,-126,68,16,8);c.fill();c.strokeStyle='#1b2a1b';c.lineWidth=3;c.stroke();c.fillStyle=s2;for(var s=-26;s<30;s+=18)c.fillRect(s,-125,8,14);c.fillStyle=s1;c.fillRect(8,-112,14,38);c.strokeRect(8,-112,14,38)}
  /* head */
  c.fillStyle=sk;c.strokeStyle='#1b2a1b';c.lineWidth=4;c.fillRect(-7,-132,14,12);c.beginPath();c.arc(0,-146,25,0,7);c.fill();c.stroke();
  c.fillStyle=hair;
@@ -197,7 +199,7 @@ function person(role,sk,seed,raise){
 function drawItem(it){
  c.save();c.translate(it.x,it.y);c.scale(it.s*(it.f?-1:1),it.s);
  if(it.t==='ch'){if(it.k==='kimon'){var w=170,h=w*(kimg.naturalHeight||259)/(kimg.naturalWidth||700);if(kimg.complete)c.drawImage(kimg,-w/2,-h,w,h);it.bb={x0:-w/2,x1:w/2,y0:-h,y1:0}}
-  else{person(it.k,it.sk,it.id,it.k==='fan');it.bb={x0:-50,x1:60,y0:-175,y1:0}}}
+  else{FC=it.fc||null;person(it.k,it.sk,it.id,it.k==='fan');it.bb={x0:-50,x1:60,y0:-175,y1:0}}}
  else if(it.t==='dr'){if(it.im&&it.im.complete){var w=200,h=w*it.im.naturalHeight/it.im.naturalWidth;c.drawImage(it.im,-w/2,-h,w,h);it.bb={x0:-w/2,x1:w/2,y0:-h,y1:0}}else it.bb={x0:-50,x1:50,y0:-100,y1:0}}
  else if(it.t==='fx'){c.font='64px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(it.e,0,0);it.bb={x0:-36,x1:36,y0:-36,y1:36}}
  c.restore()
@@ -245,13 +247,17 @@ $('dun').onclick=function(){var h=dhist.pop();if(h){dx.globalCompositeOperation=
 $('dcl').onclick=function(){dsnap();dx.globalCompositeOperation='source-over';dx.clearRect(0,0,dc.width,dc.height)};
 $('dpo').onclick=function(){$('dpn').hidden=!$('dpn').hidden};$('dcx').onclick=function(){$('dpn').hidden=true};
 $('dok').onclick=function(){var im=new Image();im.onload=function(){var it={t:'dr',im:im,x:PW/2,y:Math.min(PH-8,PH-20),s:1,f:false,id:uid++,pi:act};panels[act].items.push(it);sel=it;hint('Το σχέδιό σου μπήκε στο πλαίσιο '+(act+1)+'. Σύρε το για να το μετακινήσεις!');draw()};im.src=dc.toDataURL('image/png');$('dpn').hidden=true};
+var fanDef={top:'#ffd23f',s1:'#2f9e44',s2:'#ffd23f',pants:'#334155',hair:'#3b2a1a'};
+var FIDS={top:'fnt',s1:'fn1',s2:'fn2',pants:'fnp',hair:'fnh'};
+Object.keys(FIDS).forEach(function(k){$(FIDS[k]).oninput=function(){var v=this.value;fanDef[k]=v;if(sel&&sel.t==='ch'&&sel.k==='fan'){sel.fc=sel.fc||{};sel.fc[k]=v;draw()}else hint('Ο οπαδός που θα βάλεις τώρα θα έχει αυτά τα χρώματα. Ή διάλεξε έναν οπαδό στο πλαίσιο για να του τα αλλάξεις.')}});
+function syncFan(){if(sel&&sel.t==='ch'&&sel.k==='fan'){var f=sel.fc||fanDef;Object.keys(FIDS).forEach(function(k){$(FIDS[k]).value=f[k]||fanDef[k]})}}
 function hint(t){var h=document.querySelector('.cmx .hint');h.innerHTML=t}
 function panelAt(x,y){for(var i=0;i<lay;i++){var o=origin(i);if(x>=o.x&&x<=o.x+PW&&y>=o.y&&y<=o.y+PH)return i}return -1}
 function pos(e){var r=cv.getBoundingClientRect();return {x:(e.clientX-r.left)*cv.width/r.width,y:(e.clientY-r.top)*cv.height/r.height}}
 function hit(pi,lx,ly){var L=panels[pi].items;for(var i=L.length-1;i>=0;i--){var it=L[i],b=it.bb;if(!b)continue;var dx=(lx-it.x)/it.s*(it.f?-1:1),dy=(ly-it.y)/it.s;if(dx>=b.x0&&dx<=b.x1&&dy>=b.y0&&dy<=b.y1)return it}return null}
 cv.addEventListener('pointerdown',function(e){e.preventDefault();var p=pos(e),pi=panelAt(p.x,p.y);if(pi<0)return;act=pi;var o=origin(pi),lx=p.x-o.x,ly=p.y-o.y;
- if(mode){var it;if(mode.t==='ch')it={t:'ch',k:mode.k,x:lx,y:Math.min(PH-8,ly+90),s:mode.k==='kimon'?1:.95,f:false,sk:skin,id:uid++,pi:pi};else it={t:'fx',e:mode.e,x:lx,y:ly,s:1,f:false,id:uid++,pi:pi};panels[pi].items.push(it);sel=it;mode=null;[].forEach.call($('cch').querySelectorAll('button'),function(y){y.classList.remove('on')});hint('Σύρε τον ήρωα για να τον μετακινήσεις. Πάτησε <b>💬 Φυσαλίδα</b> για να μιλήσει!');draw();return}
- var h=hit(pi,lx,ly);sel=h;if(h){drag={it:h,dx:lx-h.x,dy:ly-h.y,pi:pi};try{cv.setPointerCapture(e.pointerId)}catch(_){};if(h.t==='bub')$('ctx').value=h.txt}draw()});
+ if(mode){var it;if(mode.t==='ch')it={t:'ch',k:mode.k,x:lx,y:Math.min(PH-8,ly+90),s:mode.k==='kimon'?1:.95,f:false,sk:skin,id:uid++,pi:pi};if(mode.k==='fan')it.fc=JSON.parse(JSON.stringify(fanDef));else it={t:'fx',e:mode.e,x:lx,y:ly,s:1,f:false,id:uid++,pi:pi};panels[pi].items.push(it);sel=it;mode=null;[].forEach.call($('cch').querySelectorAll('button'),function(y){y.classList.remove('on')});hint('Σύρε τον ήρωα για να τον μετακινήσεις. Πάτησε <b>💬 Φυσαλίδα</b> για να μιλήσει!');draw();return}
+ var h=hit(pi,lx,ly);sel=h;syncFan();if(h){drag={it:h,dx:lx-h.x,dy:ly-h.y,pi:pi};try{cv.setPointerCapture(e.pointerId)}catch(_){};if(h.t==='bub')$('ctx').value=h.txt}draw()});
 cv.addEventListener('pointermove',function(e){if(!drag)return;var p=pos(e),o=origin(drag.pi);drag.it.x=Math.max(0,Math.min(PW,p.x-o.x-drag.dx));drag.it.y=Math.max(0,Math.min(PH+120,p.y-o.y-drag.dy));draw()});
 ['pointerup','pointercancel'].forEach(function(t){cv.addEventListener(t,function(){drag=null})});
 function addBub(k){var t=$('ctx').value.trim();if(!t){hint('Γράψε πρώτα τι λέει ο ήρωας στο πλαίσιο κειμένου 👆');$('ctx').focus();return}var it={t:'bub',k:k,txt:t,x:PW/2,y:90,s:1,f:false,id:uid++,pi:act};panels[act].items.push(it);sel=it;$('ctx').value='';draw()}
