@@ -14,6 +14,10 @@ goto :eof
 # =====================================================================
 $ErrorActionPreference = 'SilentlyContinue'
 try { [Console]::OutputEncoding = [Text.Encoding]::UTF8; [Console]::InputEncoding = [Text.Encoding]::UTF8 } catch {}
+# Για αυτόματες δοκιμές: απαντήσεις από τη μεταβλητή AKIDA_ANSWERS (χωρισμένες με |)
+$ans = New-Object System.Collections.Queue
+if ($env:AKIDA_ANSWERS) { foreach ($x in ($env:AKIDA_ANSWERS -split '\|')) { $ans.Enqueue($x) } }
+function RH([string]$p) { if ($ans.Count -gt 0) { $v = [string]$ans.Dequeue(); Write-Host "$p : $v"; return $v }; return (Read-Host $p) }
 
 $log   = New-Object System.Collections.ArrayList
 $stats = @{ unhidden = 0; quarantined = 0; recovered = 0 }
@@ -24,7 +28,7 @@ function Log([string]$t, [string]$c = 'Gray') {
     [void]$log.Add("$(Get-Date -Format 'HH:mm:ss')  $t")
 }
 function Ask([string]$q) {
-    $a = (Read-Host "$q  [Enter = Ναι, 0 = Όχι]").Trim().ToLower()
+    $a = (RH "$q  [Enter = Ναι, 0 = Όχι]").Trim().ToLower()
     return -not ($a -in @('0', 'n', 'no', 'ο', 'ό', 'όχι', 'οχι'))
 }
 
@@ -47,7 +51,7 @@ if ($drives.Count -gt 0) {
     Log 'Δεν βρέθηκε αφαιρούμενος δίσκος. Μπορείτε να γράψετε το γράμμα του δίσκου.' Yellow
 }
 Log ''
-$inp = (Read-Host 'Γράψτε τον αριθμό από τη λίστα ή το γράμμα του δίσκου (π.χ. 1 ή E)').Trim().TrimEnd(':', '\')
+$inp = (RH 'Γράψτε τον αριθμό από τη λίστα ή το γράμμα του δίσκου (π.χ. 1 ή E)').Trim().TrimEnd(':', '\')
 
 # Αν γράφτηκε με ελληνικό πληκτρολόγιο (π.χ. ε αντί για E)
 $gr = @{ 'α'='A';'β'='B';'ψ'='C';'δ'='D';'ε'='E';'φ'='F';'γ'='G';'η'='H';'ι'='I';'ξ'='J';'κ'='K';'λ'='L';'μ'='M';'ν'='N';'ο'='O';'π'='P';'ρ'='R';'σ'='S';'τ'='T';'θ'='U';'ω'='V';'ς'='W';'χ'='X';'υ'='Y';'ζ'='Z' }

@@ -1,0 +1,19 @@
+name: test-windows-tools
+on:
+  push:
+    branches: [test-usb-tools]
+jobs:
+  usb:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test Katharismos_USB
+        shell: cmd
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File tests\test_usb.ps1
+  pc:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test Katharismos_Ypologisti
+        shell: cmd
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File tests\test_pc.ps1
