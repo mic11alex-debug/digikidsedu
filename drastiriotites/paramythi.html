@@ -73,7 +73,7 @@ table.cw{border-collapse:collapse;margin:8px auto}table.cw td{position:relative;
 </style><style id="tabsc">.tabs{float:right;display:flex;gap:8px;margin:0 0 12px 12px;flex-wrap:nowrap}.tabs a{flex:0 0 auto!important;padding:7px 14px!important;font-size:15px!important;white-space:nowrap}.tabs a.on{display:none}.tabs+*{clear:both}@media(max-width:700px){.tabs{float:none;margin:0 0 14px;flex-wrap:wrap}.tabs a{flex:1 1 auto!important;white-space:normal;text-align:center}}</style></head><body><div class="wrap">
 <a class="back" id="bk" href="/drastiriotites.html">← Επιπρόσθετο υλικό</a>
 <nav class="tabs"><a href="/xenagisi.html">🏟️ Το πρόγραμμα</a><a href="/vivliaraki.html">📖 Πληροφορίες με τον Κιμωνούλη</a><a href="/drastiriotites.html" class="on">🎮 Επιπρόσθετο υλικό</a></nav>
-<div class="hero"><small>ΕΠΙΠΡΟΣΘΕΤΟ ΥΛΙΚΟ · ΔΡΑΣΤΗΡΙΟΤΗΤΑ 23</small><h1>📖 Γράψε το δικό σου ποδοσφαιρικό παραμύθι</h1></div>
+<div class="hero"><small>ΕΠΙΠΡΟΣΘΕΤΟ ΥΛΙΚΟ · ΔΡΑΣΤΗΡΙΟΤΗΤΑ 23</small><h1>📚 Γράψε το δικό σου ποδοσφαιρικό παραμύθι</h1></div>
 <style>
 .stx{margin:14px 0}.stx .bar{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;margin:8px 0}
 .stx .bar>b{font-size:14px;color:var(--g);text-transform:uppercase;letter-spacing:1px;margin-right:4px}
@@ -84,7 +84,7 @@ table.cw{border-collapse:collapse;margin:8px auto}table.cw td{position:relative;
 .idea{background:#fff3c4;border:3px dashed var(--line);border-radius:16px;padding:12px 14px;margin:10px 0;font-weight:700}
 .book{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;background:#fdf6e3;border:4px solid var(--line);border-radius:22px;padding:16px;box-shadow:0 6px 0 var(--line);margin:12px 0}
 .book>div{min-width:0}@media(max-width:680px){.book{grid-template-columns:minmax(0,1fr)}}
-.book .pic{aspect-ratio:4/3;border:4px solid var(--line);border-radius:14px;overflow:hidden;background:#d9efc7;display:grid;place-items:center;font-size:54px}.book .pic img{width:100%;max-width:100%;height:100%;object-fit:cover;display:block}
+.stx .bar b{font-size:14px;color:var(--g);text-transform:uppercase;letter-spacing:1px}#sc{display:block;width:100%;height:auto;border:4px solid var(--line);border-radius:14px;background:#d9efc7;touch-action:none;cursor:pointer}.stx .sk{width:32px;height:32px;padding:0;border-radius:50%}.stx .sk.on{outline:4px solid var(--sun);outline-offset:1px}.stx .chb{padding:4px 8px;font-size:14px}.book .pic{aspect-ratio:4/3;border:4px solid var(--line);border-radius:14px;overflow:hidden;background:#d9efc7;display:grid;place-items:center;font-size:54px}.book .pic img{width:100%;max-width:100%;height:100%;object-fit:cover;display:block}
 .stx .th{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 8px}.stx .th button{padding:0;width:78px;height:58px;flex:0 0 auto;overflow:hidden;border-radius:10px}.stx .th img{width:100%;height:100%;object-fit:cover;display:block}
 .stx .th button.on{outline:4px solid var(--sun);outline-offset:1px}
 .pgn{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:8px 0}.pgn button{min-width:44px}
@@ -95,7 +95,11 @@ table.cw{border-collapse:collapse;margin:8px auto}table.cw td{position:relative;
 <div class="idea" id="idea"><b>💡 Χρειάζεσαι ιδέα;</b> Πάτησε το ζάρι και θα σου δώσω μια αρχή!<div id="ideatx" style="margin-top:6px"></div><div class="bar"><button type="button" id="bdice">🎲 Δώσε μου ιδέα</button><button type="button" id="buse" disabled>📋 Βάλ' την στη σελίδα</button></div></div>
 <div class="pgn" id="pgn"></div>
 <div class="book" id="bk1">
- <div><div class="pic" id="pic"></div><div class="th" id="thm"></div></div>
+ <div><canvas id="sc" width="640" height="480" aria-label="Η εικόνα της σελίδας"></canvas>
+ <div class="bar"><b>Φόντο</b><button type="button" id="bgup">📁 Φόντο από αρχείο</button></div><div class="th" id="thm"></div>
+ <div class="bar"><b>Χαρακτήρες</b></div><div class="bar" id="chs"></div><div class="bar" id="csk"></div>
+ <div class="bar"><button type="button" id="imup">📁 Εικόνα από αρχείο</button><button type="button" id="cbig">➕</button><button type="button" id="csm">➖</button><button type="button" id="cfl">↔️</button><button type="button" id="cdel">🗑️</button></div>
+ <input type="file" id="fbg" accept="image/*" hidden><input type="file" id="fim" accept="image/*" hidden></div>
  <div><div id="covF"><label><b>Τίτλος του παραμυθιού</b><input type="text" id="ttl" maxlength="60" placeholder="π.χ. Ο Κιμωνούλης και η χαμένη μπάλα"></label><label style="display:block;margin-top:8px"><b>Συγγραφέας</b><input type="text" id="aut" maxlength="40" placeholder="Το όνομά σου"></label></div>
  <div id="pgF"><b id="pgl">Σελίδα 1</b><textarea id="ptx" maxlength="420" placeholder="Γράψε εδώ τι συμβαίνει σε αυτή τη σελίδα…"></textarea><div class="cnt"><span id="cc">0</span>/420</div>
  <div class="bar" id="starters"></div></div></div>
@@ -108,47 +112,135 @@ table.cw{border-collapse:collapse;margin:8px auto}table.cw td{position:relative;
 document.getElementById('bk').onclick=function(e){if(window.opener){e.preventDefault();window.close();setTimeout(function(){location.href='/drastiriotites.html'},300)}};
 (function(){
 function $(i){return document.getElementById(i)}
+var c=null;
+function rr(x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+function hash(n){var x=Math.sin(n*127.1)*43758.5453;return x-Math.floor(x)}
+function ball(x,y,r){c.fillStyle='#fff';c.strokeStyle='#1b2a1b';c.lineWidth=3;c.beginPath();c.arc(x,y,r,0,7);c.fill();c.stroke();c.fillStyle='#1b2a1b';c.beginPath();for(var i=0;i<5;i++){var a=-1.57+i*1.2566;var px=x+Math.cos(a)*r*.42,py=y+Math.sin(a)*r*.42;i?c.lineTo(px,py):c.moveTo(px,py)}c.fill()}
+function person(role,sk,seed,raise){
+ var top='#ffd23f',pants='#2f9e44',sock='#ffd23f',sh='#222',hair=['#3b2a1a','#111','#7a4a21','#c9a227','#6b3410'][Math.floor(hash(seed)*5)],hs=Math.floor(hash(seed+7)*4);
+ if(role==='coach'){top='#1d3b7a';pants='#27334d';sock='#27334d'}
+ if(role==='gk'){top='#ff7a1a';pants='#1b2a1b';sock='#1b2a1b'}
+ if(role==='physio'){top='#fff';pants='#1d3b7a';sock='#fff'}
+ if(role==='doctor'){top='#fff';pants='#4a6fa5';sock='#4a6fa5'}
+ if(role==='keeper'){top='#2f9e44';pants='#2f9e44';sock='#2f9e44'}
+ if(role==='reporter'){top='#3b82f6';pants='#333c4d';sock='#333c4d'}
+ if(role==='ref'){top='#161616';pants='#161616';sock='#161616'}
+ if(role==='fan'){top='#ffd23f';pants='#334155';sock='#334155'}
+ c.lineJoin='round';c.lineCap='round';c.strokeStyle='#1b2a1b';c.lineWidth=4;
+ /* legs */
+ c.fillStyle=pants;rr(-22,-70,18,56,6);c.fill();c.stroke();rr(4,-70,18,56,6);c.fill();c.stroke();
+ if(role==='player'||role==='gk'){c.fillStyle=sock;c.fillRect(-21,-30,16,16);c.fillRect(5,-30,16,16);c.fillStyle=sk;c.fillRect(-21,-46,16,16);c.fillRect(5,-46,16,16);c.fillStyle=pants;rr(-24,-74,48,34,8);c.fill();c.stroke()}
+ c.fillStyle=sh;c.beginPath();c.ellipse(-14,-8,15,8,0,0,7);c.fill();c.stroke();c.beginPath();c.ellipse(14,-8,15,8,0,0,7);c.fill();c.stroke();
+ /* arms */
+ var hy=raise?-150:-82,hx=raise?46:46;
+ c.strokeStyle='#1b2a1b';c.lineWidth=16;c.beginPath();c.moveTo(-30,-110);c.lineTo(-hx,hy);c.moveTo(30,-110);c.lineTo(hx,hy);c.stroke();c.strokeStyle=(role==='doctor'||role==='physio'||role==='fan')?top:top;c.lineWidth=11;c.beginPath();c.moveTo(-30,-110);c.lineTo(-hx,hy);c.moveTo(30,-110);c.lineTo(hx,hy);c.stroke();
+ c.fillStyle=sk;c.strokeStyle='#1b2a1b';c.lineWidth=3;c.beginPath();c.arc(-hx,hy,8,0,7);c.fill();c.stroke();c.beginPath();c.arc(hx,hy,8,0,7);c.fill();c.stroke();
+ /* torso */
+ c.lineWidth=4;c.fillStyle=top;rr(-30,-122,60,62,12);c.fill();c.stroke();
+ if(role==='player'){c.fillStyle='#2f9e44';c.fillRect(-30,-122,10,62);c.fillRect(-10,-122,10,62);c.fillRect(10,-122,10,62);c.fillStyle='#ffd23f';c.font='800 26px system-ui';c.textAlign='center';c.strokeStyle='#14301a';c.lineWidth=3;c.strokeText('9',0,-80);c.fillText('9',0,-80)}
+ if(role==='gk'){c.fillStyle='#fff';c.font='800 24px system-ui';c.textAlign='center';c.fillText('1',0,-80)}
+ if(role==='coach'){c.fillStyle='#fff';c.beginPath();c.moveTo(-9,-122);c.lineTo(0,-96);c.lineTo(9,-122);c.fill();c.fillStyle='#c92a2a';c.fillRect(-3,-114,6,34)}
+ if(role==='physio'){c.fillStyle='#e03131';c.fillRect(-4,-108,8,26);c.fillRect(-13,-99,26,8)}
+ if(role==='doctor'){c.strokeStyle='#243b53';c.lineWidth=4;c.beginPath();c.arc(0,-112,14,0,3.14);c.stroke();c.beginPath();c.moveTo(0,-98);c.lineTo(0,-80);c.stroke();c.fillStyle='#8da2b6';c.beginPath();c.arc(0,-78,6,0,7);c.fill();c.fillStyle='#e03131';c.fillRect(12,-104,3,12);c.fillRect(8,-100,11,3);c.strokeStyle='#1b2a1b';c.lineWidth=2;c.beginPath();c.moveTo(0,-60);c.lineTo(0,-122);c.stroke()}
+ if(role==='keeper'){c.fillStyle='#14301a';c.fillRect(-20,-122,8,24);c.fillRect(12,-122,8,24);c.fillStyle='#ffd23f';c.fillRect(-6,-96,12,12)}
+ if(role==='reporter'){c.fillStyle='#fff';c.fillRect(-18,-110,36,10);c.fillStyle='#ffd23f';c.font='800 11px system-ui';c.textAlign='center';c.fillText('ΤΥΠΟΣ',0,-102)}
+ if(role==='ref'){c.fillStyle='#4a4a4a';for(var i=-24;i<26;i+=12)c.fillRect(i,-122,5,62);c.fillStyle='#fff';c.beginPath();c.moveTo(-9,-122);c.lineTo(0,-108);c.lineTo(9,-122);c.fill()}
+ if(role==='fan'){c.fillStyle='#2f9e44';rr(-34,-126,68,16,8);c.fill();c.strokeStyle='#1b2a1b';c.lineWidth=3;c.stroke();c.fillStyle='#ffd23f';for(var s=-26;s<30;s+=18)c.fillRect(s,-125,8,14);c.fillStyle='#2f9e44';c.fillRect(8,-112,14,38);c.strokeRect(8,-112,14,38)}
+ /* head */
+ c.fillStyle=sk;c.strokeStyle='#1b2a1b';c.lineWidth=4;c.fillRect(-7,-132,14,12);c.beginPath();c.arc(0,-146,25,0,7);c.fill();c.stroke();
+ c.fillStyle=hair;
+ if(hs===0){c.beginPath();c.arc(0,-150,25,3.4,6.0);c.fill()}
+ else if(hs===1){for(var q=-3;q<=3;q++){c.beginPath();c.arc(q*8,-166+Math.abs(q)*2,10,0,7);c.fill()}}
+ else if(hs===2){c.beginPath();c.arc(0,-152,26,3.3,6.1);c.lineTo(26,-110);c.lineTo(18,-120);c.lineTo(18,-146);c.lineTo(-18,-146);c.lineTo(-18,-120);c.lineTo(-26,-110);c.closePath();c.fill()}
+ if(role==='keeper'||role==='reporter'&&hs===3){c.fillStyle=role==='keeper'?'#2f9e44':'#3b82f6';c.beginPath();c.ellipse(0,-166,28,12,0,3.14,6.28);c.fill();c.strokeStyle='#1b2a1b';c.lineWidth=3;c.stroke();c.fillRect(0,-168,34,6);c.strokeRect(0,-168,34,6)}
+ if(role==='coach'||role==='doctor'||role==='physio'||role==='ref'||role==='fan'){}
+ c.fillStyle='#1b2a1b';c.beginPath();c.arc(-9,-148,3.2,0,7);c.arc(9,-148,3.2,0,7);c.fill();c.strokeStyle='#1b2a1b';c.lineWidth=3;c.beginPath();c.arc(0,-140,10,.2,2.9);c.stroke();
+ /* accessories */
+ if(role==='coach'){c.save();c.translate(46,-82);c.rotate(.25);c.fillStyle='#fff';c.fillRect(-4,-30,32,44);c.strokeStyle='#1b2a1b';c.lineWidth=3;c.strokeRect(-4,-30,32,44);c.fillStyle='#2f9e44';c.fillRect(2,-24,20,4);c.fillRect(2,-14,20,4);c.fillRect(2,-4,14,4);c.restore()}
+ if(role==='player'){ball(52,-12,13)}
+ if(role==='gk'){c.fillStyle='#ffd23f';c.strokeStyle='#1b2a1b';c.lineWidth=3;c.beginPath();c.arc(-hx,hy,12,0,7);c.fill();c.stroke();c.beginPath();c.arc(hx,hy,12,0,7);c.fill();c.stroke()}
+ if(role==='physio'){c.fillStyle='#e03131';rr(38,-96,36,28,5);c.fill();c.strokeStyle='#1b2a1b';c.lineWidth=3;c.stroke();c.fillStyle='#fff';c.fillRect(54,-90,4,16);c.fillRect(48,-84,16,4)}
+ if(role==='keeper'){c.strokeStyle='#8a5a22';c.lineWidth=5;c.beginPath();c.moveTo(56,-96);c.lineTo(62,-4);c.stroke();c.fillStyle='#8a5a22';c.fillRect(46,-8,34,6);for(var t=0;t<5;t++)c.fillRect(48+t*7,-2,3,8)}
+ if(role==='reporter'){c.strokeStyle='#1b2a1b';c.lineWidth=5;c.beginPath();c.moveTo(46,-82);c.lineTo(44,-128);c.stroke();c.fillStyle='#222';c.beginPath();c.arc(44,-134,9,0,7);c.fill();c.fillStyle='#ffd23f';c.fillRect(34,-110,20,12);c.fillStyle='#14301a';c.font='800 9px system-ui';c.textAlign='center';c.fillText('TV',44,-101)}
+ if(role==='ref'){c.fillStyle='#ffd23f';c.strokeStyle='#1b2a1b';c.lineWidth=3;c.fillRect(40,-110,18,26);c.strokeRect(40,-110,18,26);c.fillStyle='#bbb';c.beginPath();c.arc(0,-134,5,0,7);c.fill();c.stroke()}
+ if(role==='doctor'){c.fillStyle='#e03131';rr(-70,-92,30,24,4);c.fill();c.strokeStyle='#1b2a1b';c.lineWidth=3;c.stroke();c.fillStyle='#fff';c.fillRect(-58,-88,6,16);c.fillRect(-63,-83,16,6)}
+}
 var IMG=[['kimon-3d.webp','Κιμωνούλης'],['kimon-static.webp','Κιμωνούλης'],['kimon-ball.webp','Κιμωνούλης με μπάλα'],['bk-kimon.webp','Με ασπίδα'],['mascot.webp','Μασκότ'],['kimon/stratigos.webp','Στρατηγός'],['kimon/banner.webp','Banner'],['bk-ph0.webp','Γήπεδο'],['bk-ph1.webp','Γήπεδο'],['bk-ph2.webp','Γήπεδο'],['bk-ph3.webp','Γήπεδο'],['bk-ph4.webp','Γήπεδο'],['bk-ph5.webp','Γήπεδο'],['bk-ph7.webp','Καρτούν'],['bk-ph8.webp','Καρτούν'],['aek-arena-cartoon.webp','Καρτούν'],['bk-gipedo-banner.webp','ΑΕΚ Arena'],['bk-sh1.webp','Ασπίδα'],['bk-sh3.webp','Ασπίδα'],['bk-sh5.webp','Ασπίδα']];
+var CH=[['coach','🧑‍🏫','Προπονητής'],['player','⚽','Παίκτης'],['gk','🧤','Τερματοφύλακας'],['physio','💆','Φυσιοθεραπευτής'],['doctor','🩺','Γιατρός'],['keeper','🧑‍🌾','Φροντιστής'],['reporter','🎙️','Δημοσιογράφος'],['ref','🟨','Διαιτητής'],['fan','🧣','Οπαδός'],['kimon','⭐','Κιμωνούλης']];
+var SK=['#ffdbac','#f1c27d','#c68642','#8d5524','#5c3a21'],skin='#f1c27d',uid=1;
 var HER=['Ο Κιμωνούλης','Μια νεαρή τερματοφύλακας','Ένας ταλαντούχος αμυντικός','Η προπονήτρια της ομάδας','Ο φροντιστής του γηπέδου','Ένα μαγικό ποδοσφαιρικό παπούτσι','Ένας μικρός οπαδός'];
 var PL=['σε ένα μεγάλο γήπεδο','στα αποδυτήρια','σε ένα γήπεδο της γειτονιάς','σε ένα ξένο γήπεδο','σε ένα σχολείο με πολλά παιδιά'];
 var PR=['η μπάλα χάθηκε λίγο πριν από τον τελικό','η ομάδα έχανε με 0-3','ένα παιδί ένιωθε μόνο και κανείς δεν το έπαιζε','κάποιος πείραξε έναν συμπαίκτη για το χρώμα του','ο προπονητής έχασε τη φωνή του','έπιασε καταρρακτώδης βροχή','χάθηκε το κύπελλο'];
 var SO=['Όλοι μαζί βρήκαν τη λύση.','Ένας φίλος βοήθησε με σεβασμό και καλοσύνη.','Όλοι ζήτησαν συγγνώμη και αγκαλιάστηκαν.','Έμαθαν ότι το fair play μετράει περισσότερο από τη νίκη.'];
 var ST=['Μια φορά κι έναν καιρό…','Μια μέρα…','Ξαφνικά…','Όμως…','Ευτυχώς…','Τότε…','Και έζησαν όλοι καλά!'];
-var D={title:'',author:'',cover:0,pages:[{t:'',i:7},{t:'',i:7}]},cur=0,idea='';
-try{var s=localStorage.getItem('dkStory');if(s){var d=JSON.parse(s);if(d&&d.pages&&d.pages.length)D=d}}catch(e){}
-function save(){try{localStorage.setItem('dkStory',JSON.stringify(D))}catch(e){}}
-function pickIdx(){return cur===0?D.cover:D.pages[cur-1].i}
-function nav(){var h=$('pgn');h.innerHTML='';for(var i=0;i<=D.pages.length;i++){var b=document.createElement('button');b.type='button';b.textContent=i===0?'📕 Εξώφυλλο':String(i);b.className=i===cur?'on':'';(function(k){b.onclick=function(){cur=k;show()}})(i);h.appendChild(b)}}
-function pic(){var k=pickIdx(),p=$('pic');p.innerHTML='';var im=document.createElement('img');im.src='/xenagisi/'+IMG[k][0];im.alt=IMG[k][1];p.appendChild(im);[].forEach.call($('thm').children,function(b,j){b.classList.toggle('on',j===k)})}
-function show(){nav();$('covF').style.display=cur===0?'':'none';$('pgF').style.display=cur===0?'none':'';if(cur===0){$('ttl').value=D.title;$('aut').value=D.author}else{$('pgl').textContent='Σελίδα '+cur;$('ptx').value=D.pages[cur-1].t;$('cc').textContent=D.pages[cur-1].t.length}pic();$('pdel').disabled=cur===0||D.pages.length<=1}
-IMG.forEach(function(x,j){var b=document.createElement('button');b.type='button';b.title=x[1];var im=document.createElement('img');im.src='/xenagisi/'+x[0];im.alt=x[1];im.loading='lazy';b.appendChild(im);b.onclick=function(){if(cur===0)D.cover=j;else D.pages[cur-1].i=j;save();pic()};$('thm').appendChild(b)});
+function newSc(){return {bg:7,up:'',items:[]}}
+var D={title:'',author:'',cover:newSc(),pages:[{t:'',sc:newSc()},{t:'',sc:newSc()}]},cur=0,idea='',sel=null,drag=null;
+try{var s0=localStorage.getItem('dkStory2');if(s0){var d0=JSON.parse(s0);if(d0&&d0.pages&&d0.pages.length&&d0.cover)D=d0}}catch(e){}
+function save(){try{localStorage.setItem('dkStory2',JSON.stringify(D))}catch(e){}}
+function scene(){return cur===0?D.cover:D.pages[cur-1].sc}
+/* image cache */
+var cache={};function getIm(src,cb){var e=cache[src];if(e){if(e.complete&&e.naturalWidth)return e;return null}var im=new Image();cache[src]=im;im.onload=function(){cb&&cb()};im.src=src;return null}
+function coverFit(ctx,im,x,y,w,h){var s=Math.max(w/im.naturalWidth,h/im.naturalHeight),sw=w/s,sh=h/s;ctx.drawImage(im,(im.naturalWidth-sw)/2,(im.naturalHeight-sh)/2,sw,sh,x,y,w,h)}
+function drawScene(ctx,sc,x,y,w,h,showSel,done){c=ctx;ctx.save();ctx.translate(x,y);ctx.scale(w/640,h/480);ctx.beginPath();ctx.rect(0,0,640,480);ctx.clip();ctx.fillStyle='#d9efc7';ctx.fillRect(0,0,640,480);
+ var bs=sc.up?sc.up:'/xenagisi/'+IMG[sc.bg||0][0],bi=getIm(bs,done);if(bi)coverFit(ctx,bi,0,0,640,480);
+ sc.items.forEach(function(it){ctx.save();ctx.translate(it.x,it.y);ctx.scale(it.s*(it.f?-1:1),it.s);
+  if(it.k==='kimon'){var im=getIm('/xenagisi/kimon-kick-still.webp',done);if(im){var iw=170,ih=iw*im.naturalHeight/im.naturalWidth;ctx.drawImage(im,-iw/2,-ih,iw,ih);it.bb={x0:-iw/2,x1:iw/2,y0:-ih,y1:0}}else it.bb={x0:-85,x1:85,y0:-60,y1:0}}
+  else if(it.k==='img'){var im2=getIm(it.src,done);if(im2){var w2=160,h2=w2*im2.naturalHeight/im2.naturalWidth;ctx.drawImage(im2,-w2/2,-h2,w2,h2);it.bb={x0:-w2/2,x1:w2/2,y0:-h2,y1:0}}else it.bb={x0:-50,x1:50,y0:-100,y1:0}}
+  else{person(it.k,it.sk,it.id,it.k==='fan');it.bb={x0:-50,x1:60,y0:-175,y1:0}}
+  ctx.restore()});
+ if(showSel&&sel&&sc.items.indexOf(sel)>=0&&sel.bb){ctx.save();ctx.translate(sel.x,sel.y);ctx.scale(sel.s*(sel.f?-1:1),sel.s);ctx.strokeStyle='#1971c2';ctx.lineWidth=3/sel.s;ctx.setLineDash([8,6]);ctx.strokeRect(sel.bb.x0,sel.bb.y0,sel.bb.x1-sel.bb.x0,sel.bb.y1-sel.bb.y0);ctx.restore()}
+ ctx.restore()}
+var cv=$('sc');
+function redraw(){drawScene(cv.getContext('2d'),scene(),0,0,640,480,true,redraw)}
+function nav(){var h=$('pgn');h.innerHTML='';for(var i=0;i<=D.pages.length;i++){var b=document.createElement('button');b.type='button';b.textContent=i===0?'📕 Εξώφυλλο':String(i);b.className=i===cur?'on':'';(function(k){b.onclick=function(){cur=k;sel=null;show()}})(i);h.appendChild(b)}}
+function thumbs(){[].forEach.call($('thm').children,function(b,j){b.classList.toggle('on',!scene().up&&j===scene().bg)})}
+function show(){nav();$('covF').style.display=cur===0?'':'none';$('pgF').style.display=cur===0?'none':'';if(cur===0){$('ttl').value=D.title;$('aut').value=D.author}else{$('pgl').textContent='Σελίδα '+cur;$('ptx').value=D.pages[cur-1].t;$('cc').textContent=D.pages[cur-1].t.length}thumbs();$('pdel').disabled=cur===0||D.pages.length<=1;redraw()}
+IMG.forEach(function(x,j){var b=document.createElement('button');b.type='button';b.title=x[1];var im=document.createElement('img');im.src='/xenagisi/'+x[0];im.alt=x[1];im.loading='lazy';b.appendChild(im);b.onclick=function(){var sc=scene();sc.bg=j;sc.up='';save();thumbs();redraw()};$('thm').appendChild(b)});
+/* characters */
+function addItem(o){var sc=scene();var it={k:o.k,sk:skin,src:o.src||'',x:110+(sc.items.length%5)*105,y:445,s:o.k==='img'?1:1.1,f:false,id:uid++};sc.items.push(it);sel=it;save();redraw()}
+CH.forEach(function(x){var b=document.createElement('button');b.type='button';b.className='chb';b.textContent=x[1]+' '+x[2];b.onclick=function(){addItem({k:x[0]})};$('chs').appendChild(b)});
+SK.forEach(function(sk){var b=document.createElement('button');b.type='button';b.className='sk'+(sk===skin?' on':'');b.style.background=sk;b.setAttribute('aria-label','Χρώμα δέρματος');b.onclick=function(){skin=sk;[].forEach.call($('csk').children,function(y){y.classList.toggle('on',y===b)});if(sel&&sel.k!=='kimon'&&sel.k!=='img'){sel.sk=sk;save();redraw()}};$('csk').appendChild(b)});
+$('cbig').onclick=function(){if(sel){sel.s=Math.min(3,sel.s*1.15);save();redraw()}};$('csm').onclick=function(){if(sel){sel.s=Math.max(.3,sel.s/1.15);save();redraw()}};$('cfl').onclick=function(){if(sel){sel.f=!sel.f;save();redraw()}};
+$('cdel').onclick=function(){if(sel){var L=scene().items;L.splice(L.indexOf(sel),1);sel=null;save();redraw()}};
+function pos(e){var r=cv.getBoundingClientRect();return {x:(e.clientX-r.left)*640/r.width,y:(e.clientY-r.top)*480/r.height}}
+cv.addEventListener('pointerdown',function(e){var p=pos(e),L=scene().items,h=null;for(var i=L.length-1;i>=0;i--){var it=L[i],b=it.bb;if(!b)continue;var dx=(p.x-it.x)/it.s*(it.f?-1:1),dy=(p.y-it.y)/it.s;if(dx>=b.x0&&dx<=b.x1&&dy>=b.y0&&dy<=b.y1){h=it;break}}sel=h;if(h){e.preventDefault();drag={it:h,dx:p.x-h.x,dy:p.y-h.y};try{cv.setPointerCapture(e.pointerId)}catch(_){}}redraw()});
+cv.addEventListener('pointermove',function(e){if(!drag)return;var p=pos(e);drag.it.x=Math.max(0,Math.min(640,p.x-drag.dx));drag.it.y=Math.max(0,Math.min(600,p.y-drag.dy));redraw()});
+['pointerup','pointercancel'].forEach(function(t){cv.addEventListener(t,function(){if(drag){drag=null;save()}})});
+/* files */
+function readImg(file,max,type,cb){if(!file||!/^image\//.test(file.type))return;var fr=new FileReader();fr.onload=function(){var im=new Image();im.onload=function(){var s=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight)),cc=document.createElement('canvas');cc.width=Math.max(1,Math.round(im.naturalWidth*s));cc.height=Math.max(1,Math.round(im.naturalHeight*s));var x=cc.getContext('2d');if(type==='image/jpeg'){x.fillStyle='#fff';x.fillRect(0,0,cc.width,cc.height)}x.drawImage(im,0,0,cc.width,cc.height);cb(cc.toDataURL(type,.8))};im.src=fr.result};fr.readAsDataURL(file)}
+$('bgup').onclick=function(){$('fbg').click()};$('imup').onclick=function(){$('fim').click()};
+$('fbg').onchange=function(){var f=this.files[0];this.value='';readImg(f,900,'image/jpeg',function(u){var sc=scene();sc.up=u;save();thumbs();redraw()})};
+$('fim').onchange=function(){var f=this.files[0];this.value='';readImg(f,360,'image/png',function(u){addItem({k:'img',src:u})})};
+/* text */
 ST.forEach(function(t){var b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=function(){if(cur===0)return;var ta=$('ptx');ta.value=(ta.value?ta.value+' ':'')+t+' ';ta.focus();D.pages[cur-1].t=ta.value;$('cc').textContent=ta.value.length;save()};$('starters').appendChild(b)});
 $('ptx').oninput=function(){if(cur>0){D.pages[cur-1].t=this.value;$('cc').textContent=this.value.length;save()}};
 $('ttl').oninput=function(){D.title=this.value;save()};$('aut').oninput=function(){D.author=this.value;save()};
-$('padd').onclick=function(){if(D.pages.length<8){D.pages.push({t:'',i:7});cur=D.pages.length;save();show()}else{$('padd').textContent='Έως 8 σελίδες!';setTimeout(function(){$('padd').textContent='➕ Νέα σελίδα'},1500)}};
-$('pdel').onclick=function(){if(cur>0&&D.pages.length>1){D.pages.splice(cur-1,1);cur=Math.max(1,cur-1);save();show()}};
-$('pnew').onclick=function(){D={title:'',author:'',cover:0,pages:[{t:'',i:7},{t:'',i:7}]};cur=0;save();show()};
+$('padd').onclick=function(){if(D.pages.length<8){D.pages.push({t:'',sc:newSc()});cur=D.pages.length;sel=null;save();show()}else{$('padd').textContent='Έως 8 σελίδες!';setTimeout(function(){$('padd').textContent='➕ Νέα σελίδα'},1500)}};
+$('pdel').onclick=function(){if(cur>0&&D.pages.length>1){D.pages.splice(cur-1,1);cur=Math.max(1,cur-1);sel=null;save();show()}};
+$('pnew').onclick=function(){D={title:'',author:'',cover:newSc(),pages:[{t:'',sc:newSc()},{t:'',sc:newSc()}]};cur=0;sel=null;save();show()};
 function r(a){return a[Math.floor(Math.random()*a.length)]}
 $('bdice').onclick=function(){idea='Μια φορά κι έναν καιρό, '+r(HER).toLowerCase()+' βρισκόταν '+r(PL)+'. Μια μέρα, '+r(PR)+'. '+r(SO);$('ideatx').textContent=idea;$('buse').disabled=false};
 $('buse').onclick=function(){if(cur===0){cur=1;show()}var ta=$('ptx');ta.value=(ta.value?ta.value+' ':'')+idea;D.pages[cur-1].t=ta.value.slice(0,420);ta.value=D.pages[cur-1].t;$('cc').textContent=ta.value.length;save()};
 /* export */
-var cache={};function loadI(src,cb){if(cache[src]){cb(cache[src]);return}var im=new Image();im.onload=function(){cache[src]=im;cb(im)};im.onerror=function(){cb(null)};im.src=src}
-function wrap(c,t,w){var out=[];String(t).split('\n').forEach(function(par){var words=par.split(/\s+/),cur='';words.forEach(function(wd){var tt=cur?cur+' '+wd:wd;if(c.measureText(tt).width>w&&cur){out.push(cur);cur=wd}else cur=tt});out.push(cur)});return out}
-function cover(c,im,x,y,w,h){if(!im)return;var s=Math.max(w/im.naturalWidth,h/im.naturalHeight),sw=w/s,sh=h/s;c.drawImage(im,(im.naturalWidth-sw)/2,(im.naturalHeight-sh)/2,sw,sh,x,y,w,h)}
-function exportPng(){var cv=$('stc'),c=cv.getContext('2d'),PWd=560,PHd=380,M=20,cols=2,n=D.pages.length,rowsN=Math.ceil(n/cols),HH=170;cv.width=cols*PWd+(cols+1)*M;cv.height=HH+rowsN*(PHd+M)+M+30;
- var srcs=[IMG[D.cover][0]].concat(D.pages.map(function(p){return IMG[p.i][0]})),imgs=[],left=srcs.length;
- srcs.forEach(function(s,i){loadI('/xenagisi/'+s,function(im){imgs[i]=im;if(--left===0)paint()})});
- function paint(){c.fillStyle='#fdf6e3';c.fillRect(0,0,cv.width,cv.height);c.fillStyle='#ffd23f';c.fillRect(0,0,cv.width,HH);c.strokeStyle='#1b3a17';c.lineWidth=6;c.beginPath();c.moveTo(0,HH);c.lineTo(cv.width,HH);c.stroke();
-  c.save();c.beginPath();c.rect(M,M,HH*1.25,HH-2*M);c.clip();cover(c,imgs[0],M,M,HH*1.25,HH-2*M);c.restore();c.strokeStyle='#1b3a17';c.lineWidth=5;c.strokeRect(M,M,HH*1.25,HH-2*M);
-  c.fillStyle='#14301a';c.textAlign='left';c.textBaseline='middle';c.font='800 44px "Anek Greek",system-ui,sans-serif';var tl=wrap(c,D.title||'Το ποδοσφαιρικό μου παραμύθι',cv.width-HH*1.25-3*M);tl.slice(0,2).forEach(function(l,i){c.fillText(l,HH*1.25+2*M,HH/2-12+(i-(Math.min(2,tl.length)-1)/2)*50)});c.font='700 24px "Anek Greek",system-ui,sans-serif';c.fillText('✍️ '+(D.author||'—'),HH*1.25+2*M,HH-34);
-  D.pages.forEach(function(p,i){var col=i%cols,row=Math.floor(i/cols),x=M+col*(PWd+M),y=HH+M+row*(PHd+M);c.fillStyle='#fff';c.fillRect(x,y,PWd,PHd);c.strokeStyle='#1b3a17';c.lineWidth=5;c.strokeRect(x,y,PWd,PHd);
-   var iw=PWd*.46,ih=iw*.75;c.save();c.beginPath();c.rect(x+14,y+14,iw,ih);c.clip();cover(c,imgs[i+1],x+14,y+14,iw,ih);c.restore();c.strokeRect(x+14,y+14,iw,ih);
-   c.fillStyle='#14301a';c.textAlign='left';c.textBaseline='top';c.font='600 21px "Anek Greek",system-ui,sans-serif';var L=wrap(c,p.t||'…',PWd-iw-14*3-4);L.slice(0,13).forEach(function(l,j){c.fillText(l,x+iw+28,y+16+j*27)});
-   c.textAlign='center';c.fillStyle='#2f9e44';c.font='800 20px system-ui';c.fillText('— '+(i+1)+' —',x+PWd/2,y+PHd-30)});
-  c.fillStyle='#2f9e44';c.fillRect(0,cv.height-30,cv.width,30);c.fillStyle='#fff';c.font='700 15px system-ui';c.textAlign='center';c.textBaseline='middle';c.fillText('digikidsedu.com · Ξενάγηση στο γήπεδο',cv.width/2,cv.height-15);
-  var a=document.createElement('a');a.download='to-paramythi-mou.png';a.href=cv.toDataURL('image/png');document.body.appendChild(a);a.click();a.remove()}}
+function wrap(cx,t,w){var out=[];String(t).split('\n').forEach(function(par){var words=par.split(/\s+/),cu='';words.forEach(function(wd){var tt=cu?cu+' '+wd:wd;if(cx.measureText(tt).width>w&&cu){out.push(cu);cu=wd}else cu=tt});out.push(cu)});return out}
+function exportPng(){var ec=document.createElement('canvas'),x=ec.getContext('2d'),PWd=560,PHd=380,M=20,cols=2,n=D.pages.length,rowsN=Math.ceil(n/cols),HH=170;ec.width=cols*PWd+(cols+1)*M;ec.height=HH+rowsN*(PHd+M)+M+30;
+ function paint(){x.fillStyle='#fdf6e3';x.fillRect(0,0,ec.width,ec.height);x.fillStyle='#ffd23f';x.fillRect(0,0,ec.width,HH);x.strokeStyle='#1b3a17';x.lineWidth=6;x.beginPath();x.moveTo(0,HH);x.lineTo(ec.width,HH);x.stroke();
+  var cw=(HH-2*M)*4/3;drawScene(x,D.cover,M,M,cw,HH-2*M,false);c=x;x.strokeStyle='#1b3a17';x.lineWidth=5;x.strokeRect(M,M,cw,HH-2*M);
+  x.fillStyle='#14301a';x.textAlign='left';x.textBaseline='middle';x.font='800 44px "Anek Greek",system-ui,sans-serif';var tl=wrap(x,D.title||'Το ποδοσφαιρικό μου παραμύθι',ec.width-cw-3*M);tl.slice(0,2).forEach(function(l,i){x.fillText(l,cw+2*M,HH/2-12+(i-(Math.min(2,tl.length)-1)/2)*50)});x.font='700 24px "Anek Greek",system-ui,sans-serif';x.fillText('✍️ '+(D.author||'—'),cw+2*M,HH-34);
+  D.pages.forEach(function(p,i){var col=i%cols,row=Math.floor(i/cols),px=M+col*(PWd+M),py=HH+M+row*(PHd+M);x.fillStyle='#fff';x.fillRect(px,py,PWd,PHd);x.strokeStyle='#1b3a17';x.lineWidth=5;x.strokeRect(px,py,PWd,PHd);
+   var iw=PWd*.46,ih=iw*.75;drawScene(x,p.sc,px+14,py+14,iw,ih,false);x.strokeStyle='#1b3a17';x.lineWidth=5;x.strokeRect(px+14,py+14,iw,ih);
+   x.fillStyle='#14301a';x.textAlign='left';x.textBaseline='top';x.font='600 21px "Anek Greek",system-ui,sans-serif';var L=wrap(x,p.t||'…',PWd-iw-14*3-4);L.slice(0,13).forEach(function(l,j){x.fillText(l,px+iw+28,py+16+j*27)});
+   x.textAlign='center';x.fillStyle='#2f9e44';x.font='800 20px system-ui';x.fillText('— '+(i+1)+' —',px+PWd/2,py+PHd-30)});
+  x.fillStyle='#2f9e44';x.fillRect(0,ec.height-30,ec.width,30);x.fillStyle='#fff';x.font='700 15px system-ui';x.textAlign='center';x.textBaseline='middle';x.fillText('digikidsedu.com · Ξενάγηση στο γήπεδο',ec.width/2,ec.height-15);
+  var a=document.createElement('a');a.download='to-paramythi-mou.png';a.href=ec.toDataURL('image/png');document.body.appendChild(a);a.click();a.remove();redraw()}
+ /* preload all images then paint */
+ var all=[D.cover].concat(D.pages.map(function(p){return p.sc})),need=[];all.forEach(function(sc){need.push(sc.up?sc.up:'/xenagisi/'+IMG[sc.bg||0][0]);sc.items.forEach(function(it){if(it.k==='kimon')need.push('/xenagisi/kimon-kick-still.webp');else if(it.k==='img')need.push(it.src)})});
+ var left=0,fired=false;function go(){if(fired)return;fired=true;paint()}
+ var uniq=need.filter(function(v,i){return need.indexOf(v)===i});
+ uniq.forEach(function(s){var e=cache[s];if(e&&e.complete&&e.naturalWidth)return;left++;var im=e||new Image();cache[s]=im;var f=function(){if(--left<=0)go()};im.addEventListener('load',f);im.addEventListener('error',f);if(!e)im.src=s});
+ if(left<=0)go()}
 $('pdl').onclick=exportPng;
 show();
-window.__st={get:function(){return {cur:cur,n:D.pages.length,title:D.title}}}
+window.__st={get:function(){return {cur:cur,n:D.pages.length,title:D.title,items:scene().items.length}}}
 })();
 </script><script src="/drastiriotites/ui.js" defer></script></body></html>
