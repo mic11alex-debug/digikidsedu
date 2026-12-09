@@ -14,6 +14,10 @@ goto :eof
 # =====================================================================
 $ErrorActionPreference = 'SilentlyContinue'
 try { [Console]::OutputEncoding = [Text.Encoding]::UTF8; [Console]::InputEncoding = [Text.Encoding]::UTF8 } catch {}
+# Για αυτόματες δοκιμές: απαντήσεις από τη μεταβλητή AKIDA_ANSWERS (χωρισμένες με |)
+$ans = New-Object System.Collections.Queue
+if ($env:AKIDA_ANSWERS) { foreach ($x in ($env:AKIDA_ANSWERS -split '\|')) { $ans.Enqueue($x) } }
+function RH([string]$p) { if ($ans.Count -gt 0) { $v = [string]$ans.Dequeue(); Write-Host "$p : $v"; return $v }; return (Read-Host $p) }
 
 $log   = New-Object System.Collections.ArrayList
 $stats = @{ unhidden = 0; quarantined = 0; recovered = 0 }
@@ -24,7 +28,7 @@ function Log([string]$t, [string]$c = 'Gray') {
     [void]$log.Add("$(Get-Date -Format 'HH:mm:ss')  $t")
 }
 function Ask([string]$q) {
-    $a = (Read-Host "$q  [Enter = Ναι, 0 = Όχι]").Trim().ToLower()
+    $a = (RH "$q  [Enter = Ναι, 0 = Όχι]").Trim().ToLower()
     return -not ($a -in @('0', 'n', 'no', 'ο', 'ό', 'όχι', 'οχι'))
 }
 
@@ -47,15 +51,16 @@ if ($drives.Count -gt 0) {
     Log 'Δεν βρέθηκε αφαιρούμενος δίσκος. Μπορείτε να γράψετε το γράμμα του δίσκου.' Yellow
 }
 Log ''
-$inp = (Read-Host 'Γράψτε τον αριθμό από τη λίστα ή το γράμμα του δίσκου (π.χ. 1 ή E)').Trim().TrimEnd(':', '\')
+$inp = (RH 'Γράψτε τον αριθμό από τη λίστα ή το γράμμα του δίσκου (π.χ. 1 ή E)').Trim().TrimEnd(':', '\')
 
 # Αν γράφτηκε με ελληνικό πληκτρολόγιο (π.χ. ε αντί για E)
-$gr = @{ 'α'='A';'β'='B';'ψ'='C';'δ'='D';'ε'='E';'φ'='F';'γ'='G';'η'='H';'ι'='I';'ξ'='J';'κ'='K';'λ'='L';'μ'='M';'ν'='N';'ο'='O';'π'='P';'ρ'='R';'σ'='S';'τ'='T';'θ'='U';'ω'='V';'ς'='W';'χ'='X';'υ'='Y';'ζ'='Z' }
+$grKeys = 'αβψδεφγηιξκλμνοπρστθωςχυζ'
+$grLat  = 'ABCDEFGHIJKLMNOPRSTUVWXYZ'
 if ($inp -match '^\d+$' -and [int]$inp -ge 1 -and [int]$inp -le $drives.Count) {
     $letter = $drives[[int]$inp - 1].DeviceID.Substring(0, 1)
 } elseif ($inp.Length -eq 1) {
-    $k = $inp.ToLower()
-    if ($gr.ContainsKey($k)) { $letter = $gr[$k] } else { $letter = $inp.ToUpper() }
+    $gi = $grKeys.IndexOf($inp.ToLower()[0])
+    if ($gi -ge 0) { $letter = [string]$grLat[$gi] } else { $letter = $inp.ToUpper() }
 } else { $letter = '' }
 
 if ($letter -notmatch '^[A-Z]$') { Log 'Μη έγκυρη επιλογή. Ακύρωση.' Red; return }
@@ -106,6 +111,23 @@ function LnkBad([string]$p) {
     } catch { return $true }
 }
 
+# ---------- 0. Φάκελοι με «αόρατο» όνομα ----------
+# Ο ιός δίνει στον κρυφό φάκελο όνομα από ειδικά κενά (π.χ. U+00A0). Το PowerShell
+# δεν τα χειρίζεται σωστά, οπότε τον μετονομάζουμε πρώτα σε κανονικό όνομα.
+$renamed = New-Object System.Collections.ArrayList
+$lp = '\\?\' + $root
+foreach ($dd in @([IO.Directory]::GetDirectories($lp))) {
+    $nm = [IO.Path]::GetFileName($dd)
+    if (($nm -replace '[\u200B-\u200F\u2060\uFEFF]', '').Trim() -eq '') {
+        $n = 1; while ([IO.Directory]::Exists($lp + "Anaktisi_$n")) { $n++ }
+        try {
+            [IO.File]::SetAttributes($dd, [IO.FileAttributes]::Directory)
+            [IO.Directory]::Move($dd, $lp + "Anaktisi_$n")
+            [void]$renamed.Add("Anaktisi_$n")
+        } catch { Log "   [σφάλμα] Δεν μετονομάστηκε ο φάκελος χωρίς όνομα: $($_.Exception.Message)" Red }
+    }
+}
+
 # ---------- 1. Εμφάνιση κρυμμένων ----------
 Log ''
 Log '[1/5] Εμφάνιση κρυμμένων αρχείων και φακέλων...' Cyan
@@ -151,13 +173,13 @@ if (Test-Path -LiteralPath $ws) {
 # ---------- 4. Ανάκτηση από τον κρυφό φάκελο ----------
 Log ''
 Log '[4/5] Επαναφορά των αρχείων από τον φάκελο "χωρίς όνομα"...' Cyan
-$blank = @(Get-ChildItem -LiteralPath $root -Force -Directory | Where-Object {
-    ($_.Name -replace '[\s  -‏ 　_]', '') -eq ''
-})
+$blank = @($renamed | ForEach-Object { Get-Item -LiteralPath (Join-Path $root $_) -Force })
+$blank += @(Get-ChildItem -LiteralPath $root -Force -Directory | Where-Object { $_.Name -match '^_+$' })
 if ($blank.Count -eq 0) { Log '   Δεν βρέθηκε τέτοιος φάκελος.' Gray }
 foreach ($b in $blank) {
     $kids = @(Get-ChildItem -LiteralPath $b.FullName -Force)
-    Log "   Βρέθηκε φάκελος με όνομα «$($b.Name)» με $($kids.Count) στοιχεία." Yellow
+    if ($renamed -contains $b.Name) { $shown = 'χωρίς όνομα' } else { $shown = $b.Name }
+    Log "   Βρέθηκε κρυφός φάκελος «$shown» με $($kids.Count) στοιχεία." Yellow
     if (-not (Ask '   Να μεταφερθούν τα περιεχόμενά του στη ρίζα του USB;')) { continue }
     foreach ($k in $kids) {
         if (-not $k.PSIsContainer -and ($k.Name -match $rootBad -or $k.Name -ieq 'desktop.ini' -or $k.Extension -eq '.lnk')) {

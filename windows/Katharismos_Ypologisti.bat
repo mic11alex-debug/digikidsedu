@@ -24,6 +24,10 @@ goto :eof
 # =====================================================================
 $ErrorActionPreference = 'SilentlyContinue'
 try { [Console]::OutputEncoding = [Text.Encoding]::UTF8; [Console]::InputEncoding = [Text.Encoding]::UTF8 } catch {}
+# Για αυτόματες δοκιμές: απαντήσεις από τη μεταβλητή AKIDA_ANSWERS (χωρισμένες με |)
+$ans = New-Object System.Collections.Queue
+if ($env:AKIDA_ANSWERS) { foreach ($x in ($env:AKIDA_ANSWERS -split '\|')) { $ans.Enqueue($x) } }
+function RH([string]$p) { if ($ans.Count -gt 0) { $v = [string]$ans.Dequeue(); Write-Host "$p : $v"; return $v }; return (Read-Host $p) }
 
 $log   = New-Object System.Collections.ArrayList
 $stats = @{ procs = 0; reg = 0; files = 0; tasks = 0 }
@@ -33,7 +37,7 @@ function Log([string]$t, [string]$c = 'Gray') {
     [void]$log.Add("$(Get-Date -Format 'HH:mm:ss')  $t")
 }
 function Ask([string]$q) {
-    $a = (Read-Host "$q  [Enter = Ναι, 0 = Όχι]").Trim().ToLower()
+    $a = (RH "$q  [Enter = Ναι, 0 = Όχι]").Trim().ToLower()
     return -not ($a -in @('0', 'n', 'no', 'ο', 'ό', 'όχι', 'οχι'))
 }
 function SetDword([string]$path, [string]$name, [int]$val) {
@@ -52,7 +56,7 @@ Log ''
 Log '   1) Καθαρισμός υπολογιστή (προτείνεται)' White
 Log '   2) Αναίρεση των προστασιών εργαστηρίου (εκτέλεση από USB, Windows Script Host)' White
 Log ''
-$choice = (Read-Host 'Επιλογή (1 ή 2)').Trim()
+$choice = (RH 'Επιλογή (1 ή 2)').Trim()
 
 if ($choice -eq '2') {
     Remove-ItemProperty -Path $denyKey -Name 'Deny_Execute'
@@ -214,7 +218,7 @@ if (-not $st -or -not $st.AntivirusEnabled) {
     Log '   Ενημέρωση ορισμών ιών...' Gray
     Update-MpSignature
     Log '   Τύπος σάρωσης:  1 = Γρήγορη (λίγα λεπτά)   2 = Πλήρης (πολλή ώρα)   0 = Χωρίς σάρωση' White
-    $sc = (Read-Host '   Επιλογή').Trim()
+    $sc = (RH '   Επιλογή').Trim()
     $since = Get-Date
     if ($sc -eq '1') { Log '   Γρήγορη σάρωση σε εξέλιξη...' Gray; Start-MpScan -ScanType QuickScan }
     elseif ($sc -eq '2') { Log '   Πλήρης σάρωση σε εξέλιξη... (μην κλείσετε το παράθυρο)' Gray; Start-MpScan -ScanType FullScan }
