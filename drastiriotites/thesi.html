@@ -117,18 +117,18 @@ document.getElementById('bk').onclick=function(e){if(window.opener){e.preventDef
 (function(){
 function $(i){return document.getElementById(i)}
 var LV=[{n:'Επίπεδο 1 · Μικρή κερκίδα',R:6,C:8,show:true,sec:false},{n:'Επίπεδο 2 · Μεγαλύτερη κερκίδα',R:9,C:12,show:false,sec:false},{n:'Επίπεδο 3 · Τμήμα, σειρά και θέση',R:10,C:14,show:false,sec:true}];
-var STANDS=['ΑΓΙΟΣ ΝΙΚΟΛΑΟΣ'];var SECS=[101,102,103,104,105,106];
+var STANDS=['ΔΥΤΙΚΗ'];var SECS=[103,104,105,106],NM={103:'ΛΕΥΚΑΡΑ',104:'ΑΓΙΟΣ ΝΙΚΟΛΑΟΣ',105:'ΠΥΡΓΑ',106:'ΑΓΓΛΙΣΙΔΕΣ'};
 var L=0,N=0,T=null,mis=0,tmis=0,step=0,fin=false,used={};
 function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
 function newT(){var lv=LV[L],r,c,k;do{r=rnd(1,lv.R);c=rnd(1,lv.C);k=r+'-'+c}while(used[k]);used[k]=1;T={r:r,c:c,sec:SECS[rnd(0,SECS.length-1)],st:STANDS[rnd(0,STANDS.length-1)]}}
 function lvbtn(){var h=$('lvb');h.innerHTML='';LV.forEach(function(x,i){var b=document.createElement('button');b.type='button';b.textContent=x.n;b.style.background=i===L?'var(--sun)':'#fff';b.onclick=function(){L=i;start()};h.appendChild(b)})}
 function start(){N=0;mis=0;tmis=0;used={};fin=false;$('dn').innerHTML='';lvbtn();next()}
 function next(){newT();mis=0;step=LV[L].sec?0:1;$('nx').hidden=true;$('mg').textContent='';$('mg').className='msg';draw()}
-function tkt(){var lv=LV[L];$('tk').innerHTML='<div class="tkt"><div class="th"><span>🎟️ ΕΙΣΙΤΗΡΙΟ ΓΗΠΕΔΟΥ</span><span>ΠΑΙΔΙΚΟ</span></div><div class="tb">Αγώνας: Η ομάδα μας – Οι φίλοι μας<br><small>Κερκίδα:</small> '+T.st+'</div><div class="tn"><div><span>Τμήμα</span><b>'+T.sec+'</b></div><div><span>Σειρά</span><b>'+T.r+'</b></div><div><span>Θέση</span><b>'+T.c+'</b></div></div></div>'}
+function tkt(){var lv=LV[L];$('tk').innerHTML='<div class="tkt"><div class="th"><span>🎟️ ΕΙΣΙΤΗΡΙΟ ΓΗΠΕΔΟΥ</span><span>ΠΑΙΔΙΚΟ</span></div><div class="tb">Αγώνας: Η ομάδα μας – Οι φίλοι μας<br><small>Κερκίδα:</small> '+T.st+'<br><small>Τμήμα:</small> '+NM[T.sec]+'</div><div class="tn"><div><span>Τμήμα</span><b>'+T.sec+'</b></div><div><span>Σειρά</span><b>'+T.r+'</b></div><div><span>Θέση</span><b>'+T.c+'</b></div></div></div>'}
 function draw(){var lv=LV[L];tkt();$('s1').textContent='Εισιτήριο '+(N+1)+'/5';$('s2').textContent='Λάθη: '+tmis;
  var sc=$('sc');sc.innerHTML='';
- if(lv.sec&&step===0){$('mg').textContent='Πρώτα βρες το σωστό τμήμα της κερκίδας 👇';SECS.forEach(function(s){var b=document.createElement('button');b.type='button';b.textContent='Τμήμα '+s;b.onclick=function(){if(s===T.sec){step=1;$('mg').textContent='';$('mg').className='msg';window.DKM&&DKM.ok();draw()}else{tmis++;$('s2').textContent='Λάθη: '+tmis;window.DKM&&DKM.bad();$('mg').textContent='Όχι, αυτό είναι το τμήμα '+s+'. Κοίτα ξανά το εισιτήριο!';$('mg').className='msg bad'}};sc.appendChild(b)});$('gd').innerHTML='';return}
- if(lv.sec){var sb=document.createElement('div');sb.style.cssText='font-weight:800;text-align:center;width:100%';sb.textContent='Τμήμα '+T.sec+' ✔';sc.appendChild(sb)}
+ if(lv.sec&&step===0){$('mg').textContent='Πρώτα βρες το σωστό τμήμα της κερκίδας 👇';SECS.forEach(function(s){var b=document.createElement('button');b.type='button';b.textContent='Τμήμα '+s+' · '+NM[s];b.onclick=function(){if(s===T.sec){step=1;$('mg').textContent='';$('mg').className='msg';window.DKM&&DKM.ok();draw()}else{tmis++;$('s2').textContent='Λάθη: '+tmis;window.DKM&&DKM.bad();$('mg').textContent='Όχι, το τμήμα '+s+' λέγεται '+NM[s]+'. Κοίτα ξανά το εισιτήριο!';$('mg').className='msg bad'}};sc.appendChild(b)});$('gd').innerHTML='';return}
+ if(lv.sec){var sb=document.createElement('div');sb.style.cssText='font-weight:800;text-align:center;width:100%';sb.textContent='Τμήμα '+T.sec+' · '+NM[T.sec]+' ✔';sc.appendChild(sb)}
  else if(!$('mg').textContent)$('mg').textContent='Βρες τη σειρά και τη θέση στο εισιτήριο!';
  grid()}
 function grid(){var lv=LV[L],R=lv.R,C=lv.C,cs=Math.max(26,Math.min(46,Math.floor(560/(C+2)))),g=document.createElement('div');g.className='sgd';g.style.setProperty('--cs',cs+'px');g.style.gridTemplateColumns='30px repeat('+C+','+cs+'px) 30px';
