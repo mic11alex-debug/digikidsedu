@@ -9,6 +9,7 @@ function RegVal($k, $n) { (Get-ItemProperty -Path $k -Name $n -ErrorAction Silen
 # ---------- Δημιουργία "μολυσμένου" υπολογιστή (ακίνδυνα ψεύτικα αρχεία) ----------
 $run = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run'
 $runM = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Run'
+New-Item -Path $run -Force -ErrorAction SilentlyContinue | Out-Null
 New-ItemProperty $run -Name FakeWorm -Value "wscript.exe //B `"$env:APPDATA\fake.vbs`"" -Force | Out-Null
 New-ItemProperty $run -Name LegitApp -Value 'C:\Windows\notepad.exe' -Force | Out-Null
 New-ItemProperty $runM -Name FakeWorm2 -Value 'C:\Windows\System32\wscript.exe //B C:\ProgramData\w.vbs' -Force | Out-Null
@@ -60,8 +61,10 @@ $deny = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\RemovableStorageDevices\{53f5
 Check ((RegVal $deny 'Deny_Execute') -eq 1) 'απαγόρευση εκτέλεσης από USB'
 Check ((RegVal 'HKLM:\SOFTWARE\Microsoft\Windows Script Host\Settings' 'Enabled') -eq 0) 'Windows Script Host απενεργοποιήθηκε'
 # Μετά την απενεργοποίηση WSH, ένα .vbs δεν πρέπει να τρέχει
-$p = Start-Process wscript.exe -ArgumentList '//B C:\tmpw\sleep.vbs' -PassThru; Start-Sleep 3
-Check ($p.HasExited) 'με WSH κλειστό, ένα .vbs δεν μπορεί να τρέξει'
+Set-Content C:\tmpw\hello.vbs 'WScript.Echo "TREXEI"'
+$o = (cmd /c "cscript //nologo C:\tmpw\hello.vbs 2>&1") -join ' '
+Write-Host "cscript: $o"
+Check ($o -notmatch 'TREXEI') 'με WSH κλειστό, ένα .vbs δεν μπορεί να τρέξει'
 Get-Process wscript -ErrorAction SilentlyContinue | Stop-Process -Force
 
 Write-Host '--- ΑΝΑΙΡΕΣΗ (επιλογή 2) ---'
@@ -69,5 +72,7 @@ $env:AKIDA_ANSWERS = '2'
 cmd /c "windows\Katharismos_Ypologisti.bat < nul"
 Check ($null -eq (RegVal $deny 'Deny_Execute')) 'αναίρεση: εκτέλεση από USB επιτρέπεται'
 Check ((RegVal 'HKLM:\SOFTWARE\Microsoft\Windows Script Host\Settings' 'Enabled') -eq 1) 'αναίρεση: WSH ενεργό'
+$o = (cmd /c "cscript //nologo C:\tmpw\hello.vbs 2>&1") -join ' '
+Check ($o -match 'TREXEI') 'μετά την αναίρεση, τα .vbs τρέχουν ξανά'
 
 if ($fail) { Write-Host "ΑΠΟΤΥΧΙΕΣ: $fail" -ForegroundColor Red; exit 1 } else { Write-Host 'ΟΛΑ ΟΚ' -ForegroundColor Green; exit 0 }

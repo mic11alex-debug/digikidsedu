@@ -54,12 +54,13 @@ Log ''
 $inp = (RH 'Γράψτε τον αριθμό από τη λίστα ή το γράμμα του δίσκου (π.χ. 1 ή E)').Trim().TrimEnd(':', '\')
 
 # Αν γράφτηκε με ελληνικό πληκτρολόγιο (π.χ. ε αντί για E)
-$gr = @{ 'α'='A';'β'='B';'ψ'='C';'δ'='D';'ε'='E';'φ'='F';'γ'='G';'η'='H';'ι'='I';'ξ'='J';'κ'='K';'λ'='L';'μ'='M';'ν'='N';'ο'='O';'π'='P';'ρ'='R';'σ'='S';'τ'='T';'θ'='U';'ω'='V';'ς'='W';'χ'='X';'υ'='Y';'ζ'='Z' }
+$grKeys = 'αβψδεφγηιξκλμνοπρστθωςχυζ'
+$grLat  = 'ABCDEFGHIJKLMNOPRSTUVWXYZ'
 if ($inp -match '^\d+$' -and [int]$inp -ge 1 -and [int]$inp -le $drives.Count) {
     $letter = $drives[[int]$inp - 1].DeviceID.Substring(0, 1)
 } elseif ($inp.Length -eq 1) {
-    $k = $inp.ToLower()
-    if ($gr.ContainsKey($k)) { $letter = $gr[$k] } else { $letter = $inp.ToUpper() }
+    $gi = $grKeys.IndexOf($inp.ToLower()[0])
+    if ($gi -ge 0) { $letter = [string]$grLat[$gi] } else { $letter = $inp.ToUpper() }
 } else { $letter = '' }
 
 if ($letter -notmatch '^[A-Z]$') { Log 'Μη έγκυρη επιλογή. Ακύρωση.' Red; return }

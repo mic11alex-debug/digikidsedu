@@ -18,17 +18,20 @@ Set-Content "$u\Εργασίες\kryfo.txt" 'x'
 (Get-Item "$u\Εργασίες\kryfo.txt" -Force).Attributes = $H
 (Get-Item "$u\Εργασίες" -Force).Attributes = 'Directory, Hidden, System'
 $wsh = New-Object -ComObject WScript.Shell
-$s = $wsh.CreateShortcut("$u\Εργασίες.lnk"); $s.TargetPath = 'C:\Windows\System32\cmd.exe'; $s.Arguments = '/c start virus.vbs & start explorer Εργασίες'; $s.Save()
+$s = $wsh.CreateShortcut("$u\tmp1.lnk"); $s.TargetPath = 'C:\Windows\System32\cmd.exe'; $s.Arguments = '/c start virus.vbs & start explorer folder'; $s.Save(); Rename-Item "$u\tmp1.lnk" 'Εργασίες.lnk'
 Set-Content "$u\notes.docx" 'doc'
 # Παραλλαγή Β: όλα μέσα σε κρυφό φάκελο "χωρίς όνομα" (NBSP)
 $b = "$u\" + [char]0xA0
-New-Item -ItemType Directory $b | Out-Null
-Set-Content "$b\photo.jpg" 'x'
-New-Item -ItemType Directory "$b\Σχολείο" | Out-Null
-Set-Content "$b\Σχολείο\a.txt" 'a'
-Set-Content "$b\desktop.ini" '[.ShellClassInfo]'
-(Get-Item -LiteralPath $b -Force).Attributes = 'Directory, Hidden, System'
-$s = $wsh.CreateShortcut("$u\Σχολείο.lnk"); $s.TargetPath = 'C:\Windows\System32\rundll32.exe'; $s.Arguments = 'x.dll,y'; $s.Save()
+$bl = '\\?\' + $b
+[IO.Directory]::CreateDirectory("$bl\Σχολείο") | Out-Null
+[IO.File]::WriteAllText("$bl\photo.jpg", 'x')
+[IO.File]::WriteAllText("$bl\Σχολείο\a.txt", 'a')
+[IO.File]::WriteAllText("$bl\desktop.ini", '[.ShellClassInfo]')
+[IO.File]::SetAttributes($bl, [IO.FileAttributes]'Directory, Hidden, System')
+Write-Host ("κρυφός φάκελος NBSP υπάρχει: " + [IO.Directory]::Exists($bl))
+$s = $wsh.CreateShortcut("$u\tmp2.lnk"); $s.TargetPath = 'C:\Windows\System32\rundll32.exe'; $s.Arguments = 'x.dll,y'; $s.Save(); Rename-Item "$u\tmp2.lnk" 'Σχολείο.lnk'
+# Ένα κανονικό αρχείο-συντόμευση σε υποφάκελο (πρέπει να μείνει)
+$s = $wsh.CreateShortcut("$u\Εργασίες\site\notepad.lnk"); $s.TargetPath = 'C:\Windows\notepad.exe'; $s.Save()
 # Αρχεία του ιού
 Set-Content "$u\virus.vbs" 'WScript.Echo 1'
 (Get-Item "$u\virus.vbs").Attributes = $H
@@ -41,7 +44,7 @@ subst T: $u
 Write-Host '--- Αρχικό USB ---'; Get-ChildItem T:\ -Force -Recurse | ForEach-Object { "  $($_.FullName)  [$($_.Attributes)]" }
 
 # ---------- Εκτέλεση του εργαλείου ----------
-$env:AKIDA_ANSWERS = 'T||'
+$env:AKIDA_ANSWERS = 'τ||'   # γραμμένο με ελληνικό πληκτρολόγιο
 cmd /c "windows\Katharismos_USB.bat < nul"
 $env:AKIDA_ANSWERS = ''
 
@@ -57,7 +60,8 @@ Check (-not ((Get-Item "$u\Εργασίες\kryfo.txt" -Force).Attributes -band 
 Check (Test-Path "$u\Εργασίες\site\app.js") 'app.js σε υποφάκελο ΔΕΝ πειράχτηκε'
 Check (Test-Path "$u\photo.jpg") 'photo.jpg επανήλθε από τον κρυφό φάκελο'
 Check (Test-Path "$u\Σχολείο\a.txt") 'Σχολείο\a.txt επανήλθε'
-Check (-not (Test-Path -LiteralPath $b)) 'κρυφός φάκελος χωρίς όνομα αφαιρέθηκε'
+Check (-not [IO.Directory]::Exists($bl)) 'κρυφός φάκελος χωρίς όνομα αφαιρέθηκε'
+Check (Test-Path "$u\Εργασίες\site\notepad.lnk") 'κανονική συντόμευση σε υποφάκελο ΔΕΝ πειράχτηκε'
 Check (-not (Test-Path "$u\Εργασίες.lnk")) 'συντόμευση Εργασίες.lnk αφαιρέθηκε'
 Check (-not (Test-Path "$u\Σχολείο.lnk")) 'συντόμευση Σχολείο.lnk αφαιρέθηκε'
 Check (-not (Test-Path "$u\virus.vbs")) 'virus.vbs αφαιρέθηκε'
