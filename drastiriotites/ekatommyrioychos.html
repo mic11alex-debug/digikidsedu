@@ -77,7 +77,7 @@ table.cw{border-collapse:collapse;margin:8px auto}table.cw td{position:relative;
 <div class="act" id="aM" style="display:block;margin-top:18px"><div class="bd">
 <p>15 ερωτήσεις από το βιβλιαράκι και τους σταθμούς της ξενάγησης, από τις πιο εύκολες στις πιο δύσκολες. Κάθε φορά που παίζεις, οι ερωτήσεις αλλάζουν! Μπορείς να φτάσεις το 1.000.000 πόντους;</p>
 <div class="mil"><div class="mmain"><div id="mstat" class="mstat"></div><div id="mq" class="mq"></div><div id="mans" class="mans"></div>
-<div class="life"><button class="btn" id="l50" type="button">50:50</button><button class="btn" id="lau" type="button">👥 Κοινό</button><button class="btn" id="lfr" type="button">📞 Φίλος</button><button class="btn" id="lwd" type="button">🚪 Αποσύρομαι</button></div>
+<div class="life"><button class="btn" id="l50" type="button">50:50</button><button class="btn" id="lau" type="button">👥 Κοινό</button><button class="btn" id="lfr" type="button">📞 Φίλος</button><button class="btn" id="lsw" type="button">🔄 Αλλαγή ερώτησης</button><button class="btn" id="lwd" type="button">🚪 Αποσύρομαι</button></div>
 <div id="mhelp" class="mhelp"></div><div id="mend" class="mend"></div></div>
 <ol class="ladder" id="mlad"></ol></div></div></div>
 <div class="cta"><a class="btn" href="/drastiriotites.html">🎮 Όλες οι δραστηριότητες</a> <a class="btn g" href="/drastiriotites/trochos-tis-tychis.html">Επόμενο: Ο τροχός της τύχης →</a></div>
@@ -151,13 +151,13 @@ function pickGame(){var out=[];for(var t=1;t<=3;t++){var tier=[];B.forEach(funct
  if(fresh.length<5){seen=seen.filter(function(id){return tier.indexOf(id)<0});fresh=tier}
  rnd(fresh).slice(0,5).forEach(function(id){out.push(id);seen.push(id)})}
  try{localStorage.setItem('mil_seen',JSON.stringify(seen))}catch(e){}
- return out.map(function(id){var q=B[id];return [q[1],q.slice(2),0]})}
+ return out.map(function(id){var q=B[id];return [q[1],q.slice(2),0,id]})}
 var Q=[];
 var PR=[100,200,300,500,1000,2000,4000,8000,16000,32000,64000,125000,250000,500000,1000000];
 function fm(n){return n.toLocaleString('el-GR')}
 var i,lock,rm,used,over;
 $('mlad').innerHTML=PR.map(function(p,k){return '<li data-k="'+k+'"'+((k===4||k===9)?' class="safe"':'')+'><span>'+(k+1)+'</span>'+fm(p)+'</li>'}).reverse().join('');
-function start(){Q=pickGame();i=0;used={};over=false;$('mend').innerHTML='';$('mhelp').textContent='';['l50','lau','lfr'].forEach(function(x){$(x).disabled=false});$('lwd').disabled=false;show()}
+function start(){Q=pickGame();i=0;used={};over=false;$('mend').innerHTML='';$('mhelp').textContent='';['l50','lau','lfr','lsw'].forEach(function(x){$(x).disabled=false});$('lwd').disabled=false;show()}
 function show(){var q=Q[i],idx=[0,1,2,3].sort(function(){return Math.random()-.5});cur={q:q[0],o:idx.map(function(k){return q[1][k]}),c:idx.indexOf(q[2])};rm=[];lock=false;
 $('mstat').textContent='Ερώτηση '+(i+1)+' από 15 · Έπαθλο: '+fm(PR[i])+' πόντοι';$('mq').textContent=cur.q;
 $('mans').innerHTML=cur.o.map(function(t,k){return '<button type="button" class="ma" data-k="'+k+'"><b>'+'ΑΒΓΔ'[k]+'</b> '+esc(t)+'</button>'}).join('');$('mhelp').textContent='';mark()}
@@ -168,6 +168,8 @@ function endGame(txt,pr){over=true;lock=true;$('mend').innerHTML='<div class="bo
 $('mans').onclick=function(e){var b=e.target.closest('.ma');if(!b||lock||b.disabled)return;lock=true;var k=+b.dataset.k;b.classList.add('pick');
 setTimeout(function(){var ok=k===cur.c,dm=window.DKM&&DKM.active();if(dm)ok?DKM.ok():DKM.bad();$('mans').querySelectorAll('.ma')[cur.c].classList.add('right');if(!ok)b.classList.add('wrong');
 setTimeout(function(){if(ok){if(i===14){i=15;mark();endGame('🏆 ΕΙΣΑΙ ΕΚΑΤΟΜΜΥΡΙΟΥΧΟΣ! Κέρδισες',PR[14]);if(dm)setTimeout(DKM.end,1200);return}i++;show()}else if(dm){if(i===14){i=15;mark();endGame('Τέλος των ερωτήσεων! Σύνολο',PR[9]);setTimeout(DKM.end,1200);return}i++;show()}else endGame('Λάθος απάντηση. Η σωστή ήταν «'+esc(cur.o[cur.c])+'». Φεύγεις με',safe())},1200)},900)};
+$('lsw').onclick=function(){if(over||lock||used.s)return;var t=Math.floor(i/5)+1,inUse=Q.map(function(x){return x[3]}),c=[];B.forEach(function(q,id){if(q[0]===t&&inUse.indexOf(id)<0)c.push(id)});if(!c.length){$('mhelp').textContent='Δεν υπάρχει άλλη ερώτηση για αλλαγή.';return}
+var fr=c.filter(function(id){return seen.indexOf(id)<0}),id=rnd(fr.length?fr:c)[0],q=B[id];used.s=1;this.disabled=true;Q[i]=[q[1],q.slice(2),0,id];seen.push(id);try{localStorage.setItem('mil_seen',JSON.stringify(seen))}catch(e){}show();$('mhelp').textContent='🔄 Η ερώτηση άλλαξε! Ίδιο έπαθλο, νέα ερώτηση.'};
 $('lwd').onclick=function(){if(over||lock)return;if(window.DKM&&DKM.active())setTimeout(DKM.end,400);endGame('Αποσύρθηκες με',i>0?PR[i-1]:0)};
 $('l50').onclick=function(){if(over||lock||used.f)return;used.f=1;this.disabled=true;var w=[0,1,2,3].filter(function(k){return k!==cur.c}).sort(function(){return Math.random()-.5}).slice(0,2);w.forEach(function(k){var b=$('mans').querySelectorAll('.ma')[k];b.disabled=true;b.style.visibility='hidden'});rm=w};
 $('lau').onclick=function(){if(over||lock||used.a)return;used.a=1;this.disabled=true;var s=Math.max(35,75-i*3),p=[0,0,0,0],left=100-s;p[cur.c]=s;var oth=[0,1,2,3].filter(function(k){return k!==cur.c&&rm.indexOf(k)<0});oth.forEach(function(k,j){var v=j===oth.length-1?left:Math.floor(Math.random()*left*.7);p[k]=v;left-=v});
