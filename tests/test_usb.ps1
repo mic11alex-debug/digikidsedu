@@ -31,7 +31,7 @@ $bl = '\\?\' + $b
 Write-Host ("κρυφός φάκελος NBSP υπάρχει: " + [IO.Directory]::Exists($bl))
 $s = $wsh.CreateShortcut("$u\tmp2.lnk"); $s.TargetPath = 'C:\Windows\System32\rundll32.exe'; $s.Arguments = 'x.dll,y'; $s.Save(); Rename-Item "$u\tmp2.lnk" 'Σχολείο.lnk'
 # Ένα κανονικό αρχείο-συντόμευση σε υποφάκελο (πρέπει να μείνει)
-$s = $wsh.CreateShortcut("$u\Εργασίες\site\notepad.lnk"); $s.TargetPath = 'C:\Windows\notepad.exe'; $s.Save()
+$s = $wsh.CreateShortcut("$u\tmp3.lnk"); $s.TargetPath = 'C:\Windows\notepad.exe'; $s.Save(); Move-Item "$u\tmp3.lnk" "$u\Εργασίες\site\notepad.lnk"
 # Αρχεία του ιού
 Set-Content "$u\virus.vbs" 'WScript.Echo 1'
 (Get-Item "$u\virus.vbs").Attributes = $H
@@ -41,14 +41,15 @@ Set-Content "$u\WindowsServices\helper.vbs" 'x'
 Set-Content "$u\WindowsServices\installer.dat" 'x'
 
 subst T: $u
-Write-Host '--- Αρχικό USB ---'; Get-ChildItem T:\ -Force -Recurse | ForEach-Object { "  $($_.FullName)  [$($_.Attributes)]" }
+function Show($p) { foreach ($e in [IO.Directory]::EnumerateFileSystemEntries('\\?\' + $p, '*', 'AllDirectories')) { "  $e  [$([IO.File]::GetAttributes($e))]" } }
+Write-Host '--- Αρχικό USB ---'; Show 'T:\'
 
 # ---------- Εκτέλεση του εργαλείου ----------
 $env:AKIDA_ANSWERS = 'τ||'   # γραμμένο με ελληνικό πληκτρολόγιο
 cmd /c "windows\Katharismos_USB.bat < nul"
 $env:AKIDA_ANSWERS = ''
 
-Write-Host '--- USB μετά ---'; Get-ChildItem $u -Force -Recurse | ForEach-Object { "  $($_.FullName)  [$($_.Attributes)]" }
+Write-Host '--- USB μετά ---'; Show "$u\"
 $q = Get-ChildItem ([Environment]::GetFolderPath('Desktop') + '\Karantina_USB') -Directory | Select-Object -Last 1
 Write-Host "--- Καραντίνα: $($q.FullName) ---"; Get-ChildItem $q.FullName | ForEach-Object { "  $($_.Name)" }
 

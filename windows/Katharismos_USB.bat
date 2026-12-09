@@ -111,6 +111,23 @@ function LnkBad([string]$p) {
     } catch { return $true }
 }
 
+# ---------- 0. Φάκελοι με «αόρατο» όνομα ----------
+# Ο ιός δίνει στον κρυφό φάκελο όνομα από ειδικά κενά (π.χ. U+00A0). Το PowerShell
+# δεν τα χειρίζεται σωστά, οπότε τον μετονομάζουμε πρώτα σε κανονικό όνομα.
+$renamed = New-Object System.Collections.ArrayList
+$lp = '\\?\' + $root
+foreach ($dd in @([IO.Directory]::GetDirectories($lp))) {
+    $nm = [IO.Path]::GetFileName($dd)
+    if (($nm -replace '[\u200B-\u200F\u2060\uFEFF]', '').Trim() -eq '') {
+        $n = 1; while ([IO.Directory]::Exists($lp + "Anaktisi_$n")) { $n++ }
+        try {
+            [IO.File]::SetAttributes($dd, [IO.FileAttributes]::Directory)
+            [IO.Directory]::Move($dd, $lp + "Anaktisi_$n")
+            [void]$renamed.Add("Anaktisi_$n")
+        } catch { Log "   [σφάλμα] Δεν μετονομάστηκε ο φάκελος χωρίς όνομα: $($_.Exception.Message)" Red }
+    }
+}
+
 # ---------- 1. Εμφάνιση κρυμμένων ----------
 Log ''
 Log '[1/5] Εμφάνιση κρυμμένων αρχείων και φακέλων...' Cyan
@@ -156,13 +173,13 @@ if (Test-Path -LiteralPath $ws) {
 # ---------- 4. Ανάκτηση από τον κρυφό φάκελο ----------
 Log ''
 Log '[4/5] Επαναφορά των αρχείων από τον φάκελο "χωρίς όνομα"...' Cyan
-$blank = @(Get-ChildItem -LiteralPath $root -Force -Directory | Where-Object {
-    ($_.Name -replace '[\s  -‏ 　_]', '') -eq ''
-})
+$blank = @($renamed | ForEach-Object { Get-Item -LiteralPath (Join-Path $root $_) -Force })
+$blank += @(Get-ChildItem -LiteralPath $root -Force -Directory | Where-Object { $_.Name -match '^_+$' })
 if ($blank.Count -eq 0) { Log '   Δεν βρέθηκε τέτοιος φάκελος.' Gray }
 foreach ($b in $blank) {
     $kids = @(Get-ChildItem -LiteralPath $b.FullName -Force)
-    Log "   Βρέθηκε φάκελος με όνομα «$($b.Name)» με $($kids.Count) στοιχεία." Yellow
+    if ($renamed -contains $b.Name) { $shown = 'χωρίς όνομα' } else { $shown = $b.Name }
+    Log "   Βρέθηκε κρυφός φάκελος «$shown» με $($kids.Count) στοιχεία." Yellow
     if (-not (Ask '   Να μεταφερθούν τα περιεχόμενά του στη ρίζα του USB;')) { continue }
     foreach ($k in $kids) {
         if (-not $k.PSIsContainer -and ($k.Name -match $rootBad -or $k.Name -ieq 'desktop.ini' -or $k.Extension -eq '.lnk')) {
