@@ -156,7 +156,8 @@ function person(role,sk,seed,raise){
  if(role==='keeper'){top='#2f9e44';pants='#2f9e44';sock='#2f9e44'}
  if(role==='reporter'){top='#3b82f6';pants='#333c4d';sock='#333c4d'}
  if(role==='ref'){top='#161616';pants='#161616';sock='#161616'}
- var F=(role==='fan'&&FC)||{};if(role==='fan'){top=F.top||'#ffd23f';pants=F.pants||'#334155';sock=pants;if(F.hair)hair=F.hair}
+ var F=((role==='fan'||role==='player'||role==='gk')&&FC)||{};if(role==='fan'){top=F.top||'#ffd23f';pants=F.pants||'#334155';sock=pants;if(F.hair)hair=F.hair}
+ if(role==='player'||role==='gk'){if(F.top)top=F.top;if(F.pants)pants=F.pants;if(F.sock)sock=F.sock;if(F.hair)hair=F.hair}
  c.lineJoin='round';c.lineCap='round';c.strokeStyle='#1b2a1b';c.lineWidth=4;
  /* legs */
  c.fillStyle=pants;rr(-22,-70,18,56,6);c.fill();c.stroke();rr(4,-70,18,56,6);c.fill();c.stroke();
@@ -168,8 +169,8 @@ function person(role,sk,seed,raise){
  c.fillStyle=sk;c.strokeStyle='#1b2a1b';c.lineWidth=3;c.beginPath();c.arc(-hx,hy,8,0,7);c.fill();c.stroke();c.beginPath();c.arc(hx,hy,8,0,7);c.fill();c.stroke();
  /* torso */
  c.lineWidth=4;c.fillStyle=top;rr(-30,-122,60,62,12);c.fill();c.stroke();
- if(role==='player'){c.fillStyle='#2f9e44';c.fillRect(-30,-122,10,62);c.fillRect(-10,-122,10,62);c.fillRect(10,-122,10,62);c.fillStyle='#ffd23f';c.font='800 26px system-ui';c.textAlign='center';c.strokeStyle='#14301a';c.lineWidth=3;c.strokeText('9',0,-80);c.fillText('9',0,-80)}
- if(role==='gk'){c.fillStyle='#fff';c.font='800 24px system-ui';c.textAlign='center';c.fillText('1',0,-80)}
+ if(role==='player'){if(!F.plain){c.fillStyle=F.stripe||'#2f9e44';c.fillRect(-30,-122,10,62);c.fillRect(-10,-122,10,62);c.fillRect(10,-122,10,62)}c.fillStyle=F.numc||'#ffd23f';c.font='800 26px system-ui';c.textAlign='center';c.strokeStyle='#14301a';c.lineWidth=3;var nm=String(F.num||'9');c.strokeText(nm,0,-80);c.fillText(nm,0,-80)}
+ if(role==='gk'){c.fillStyle='#fff';c.font='800 24px system-ui';c.textAlign='center';c.fillText(String(F.num||'1'),0,-80)}
  if(role==='coach'){c.fillStyle='#fff';c.beginPath();c.moveTo(-9,-122);c.lineTo(0,-96);c.lineTo(9,-122);c.fill();c.fillStyle='#c92a2a';c.fillRect(-3,-114,6,34)}
  if(role==='physio'){c.fillStyle='#e03131';c.fillRect(-4,-108,8,26);c.fillRect(-13,-99,26,8)}
  if(role==='doctor'){c.strokeStyle='#243b53';c.lineWidth=4;c.beginPath();c.arc(0,-112,14,0,3.14);c.stroke();c.beginPath();c.moveTo(0,-98);c.lineTo(0,-80);c.stroke();c.fillStyle='#8da2b6';c.beginPath();c.arc(0,-78,6,0,7);c.fill();c.fillStyle='#e03131';c.fillRect(12,-104,3,12);c.fillRect(8,-100,11,3);c.strokeStyle='#1b2a1b';c.lineWidth=2;c.beginPath();c.moveTo(0,-60);c.lineTo(0,-122);c.stroke()}
