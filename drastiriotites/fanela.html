@@ -224,21 +224,21 @@ $('ksave').onclick=function(){var sv=document.createElementNS('http://www.w3.org
 go(0)})();
 </script><script>(function(){
 var $=function(i){return document.getElementById(i)};
-var META=[{"n":3,"c":["#fafafa","#0f0f0f","#444444"]},{"n":3,"c":["#fafafa","#0f0f0f","#444444"]},{"n":3,"c":["#fafafa","#0f0f0f","#444444"]},{"n":3,"c":["#fafafa","#0f0f0f","#444444"]},{"n":3,"c":["#fafafa","#0f0f0f","#444444"]},{"n":3,"c":["#fafafa","#0f0f0f","#444444"]},{"n":3,"c":["#fafafa","#0f0f0f","#444444"]},{"n":3,"c":["#fafafa","#0f0f0f","#444444"]},{"n":3,"c":["#fade25","#fbeb86","#e0b818"]},{"n":4,"c":["#f6f9f8","#313380","#437f95","#f6d930"]},{"n":4,"c":["#069248","#f7fbfc","#104f2a","#37b450"]},{"n":4,"c":["#2f2f7a","#fafcfc","#ce282e","#b7b3ba"]},{"n":4,"c":["#f8fbfa","#009d51","#27447a","#1f7459"]},{"n":3,"c":["#fafafa","#0f0f0f","#444444"]}],S=256,NAMES=['Χρώμα 1','Χρώμα 2','Χρώμα 3','Χρώμα 4'];
+var META=[{"n":3,"c":["#fafafa","#111111","#111111"]},{"n":3,"c":["#fafafa","#111111","#111111"]},{"n":4,"c":["#e2e2df","#b8bbb9","#5c5e54","#000000"]},{"n":4,"c":["#fafafa","#111111","#111111","#cfe8ff"]},{"n":4,"c":["#fafafa","#111111","#111111","#cfe8ff"]},{"n":3,"c":["#fafafa","#111111","#111111"]},{"n":3,"c":["#fafafa","#111111","#111111"]},{"n":3,"c":["#fafafa","#111111","#cfe8ff"]},{"n":2,"c":["#fafafa","#111111"]},{"n":3,"c":["#fafafa","#111111","#cfe8ff"]},{"n":3,"c":["#fafafa","#111111","#cfe8ff"]}],S=512,NAMES=['Χρώμα 1','Χρώμα 2','Χρώμα 3','Χρώμα 4'];
 var st={d:0,c:{}};try{var sv=JSON.parse(localStorage.getItem('dkBall')||'null');if(sv&&typeof sv.d==='number'&&sv.c){st=sv}}catch(e){}
 function cols(d){return (st.c[d]&&st.c[d].length===META[d].n)?st.c[d]:META[d].c.slice()}
 var LAB=[],ready=false;
 var im=new Image();im.onload=function(){var c=document.createElement('canvas');c.width=im.width;c.height=im.height;var x=c.getContext('2d');x.drawImage(im,0,0);var D=x.getImageData(0,0,c.width,c.height).data,W=c.width;
  for(var d=0;d<META.length;d++){var ox=(d%4)*S,oy=Math.floor(d/4)*S,a=new Uint8Array(S*S);for(var y=0;y<S;y++)for(var xx=0;xx<S;xx++)a[y*S+xx]=D[((oy+y)*W+ox+xx)*4];LAB.push(a)}
- ready=true;if(!$('ballw').hidden)all()};im.src='/drastiriotites/img/balls.png';
+ ready=true;if(!$('ballw').hidden)all()};im.src='/drastiriotites/img/balls.png?v=4';
 function rgb(h){return [parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)]}
 var tmp=document.createElement('canvas');tmp.width=S;tmp.height=S;
 function paint(cv,d,cs,withShadow){var W=cv.width,H=cv.height,x=cv.getContext('2d');x.clearRect(0,0,W,H);var lab=LAB[d],t=tmp.getContext('2d'),id=t.createImageData(S,S),p=id.data,rc=cs.map(rgb);
  for(var i=0;i<S*S;i++){var l=lab[i];if(!l)continue;var c=rc[l-1]||rc[0];p[i*4]=c[0];p[i*4+1]=c[1];p[i*4+2]=c[2];p[i*4+3]=255}
  t.putImageData(id,0,0);var sz=withShadow?Math.min(W,H-40)*.92:Math.min(W,H),bx=(W-sz)/2,by=withShadow?(H-40-sz)/2+8:(H-sz)/2;
  if(withShadow){x.fillStyle='rgba(0,0,0,.22)';x.beginPath();x.ellipse(W/2,by+sz+8,sz*.38,sz*.06,0,0,7);x.fill()}
- x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';try{x.filter='blur('+(sz/520*1.1).toFixed(2)+'px)'}catch(e){}x.drawImage(tmp,bx,by,sz,sz);x.filter='none';
- x.save();x.beginPath();x.arc(W/2,by+sz/2,sz/2*.925-1,0,7);x.clip();var g=x.createRadialGradient(bx+sz*.35,by+sz*.3,sz*.05,bx+sz*.5,by+sz*.5,sz*.52);g.addColorStop(0,'rgba(255,255,255,.28)');g.addColorStop(.55,'rgba(255,255,255,0)');g.addColorStop(1,'rgba(0,0,0,.28)');x.fillStyle=g;x.fillRect(bx,by,sz,sz);x.restore()}
+ x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(tmp,S*.04,S*.04,S*.92,S*.92,bx,by,sz,sz);
+ x.save();x.beginPath();x.arc(W/2,by+sz/2,sz/2-1,0,7);x.clip();var g=x.createRadialGradient(bx+sz*.35,by+sz*.3,sz*.05,bx+sz*.5,by+sz*.5,sz*.52);g.addColorStop(0,'rgba(255,255,255,.28)');g.addColorStop(.55,'rgba(255,255,255,0)');g.addColorStop(1,'rgba(0,0,0,.28)');x.fillStyle=g;x.fillRect(bx,by,sz,sz);x.restore()}
 function pick(){var h='';for(var d=0;d<META.length;d++)h+='<button type="button" data-d="'+d+'" aria-pressed="'+(d===st.d)+'" aria-label="Σχέδιο '+(d+1)+'"><canvas width="96" height="96"></canvas></button>';$('bpick').innerHTML=h;var b=$('bpick').querySelectorAll('canvas');for(var d=0;d<b.length;d++)paint(b[d],d,cols(d),false)}
 function ccol(){var d=st.d,c=cols(d);$('bnote').textContent='(μέχρι 4 · αυτό έχει '+META[d].n+')';$('bcols').innerHTML=c.map(function(v,i){return '<label>'+NAMES[i]+'<input type="color" data-i="'+i+'" value="'+v+'" aria-label="'+NAMES[i]+'"></label>'}).join('')}
 function big(){paint($('bcv'),st.d,cols(st.d),true)}
