@@ -88,7 +88,7 @@ function norm(s){return (s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperC
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function shuf(a){return a.slice().sort(function(){return Math.random()-.5})}
 
-(function(){var P=[['s-eisodos','Κεντρική είσοδος'],['s-apodyt1','Αποδυτήρια'],['s-gipedo1','Αγωνιστικός χώρος'],['s-synent1','Αίθουσα διασκέψεων τύπου'],['s-kerk1','Κερκίδες'],['s-theor1','Δημοσιογραφικά θεωρεία'],['s-ixos1','Boxes και αίθουσα ήχου']];
+(function(){var P=[['s-eisodos','Κεντρική είσοδος'],['s-apodyt1','Αποδυτήρια'],['s-gipedo1','Αγωνιστικός χώρος'],['s-synent1','Αίθουσα διασκέψεων τύπου'],['s-kerk1','Κερκίδες'],['s-theor1','Δημοσιογραφικά θεωρεία'],['s-ixos1','Αίθουσα ήχου']];
 var Q,i,sc,done;function start(){Q=shuf(P);i=0;sc=0;show()}
 function show(){done=false;var q=Q[i];$('phN').textContent='Φωτογραφία '+(i+1)+' από '+P.length;$('phS').textContent='Πόντοι: '+sc;$('phI').src='/xenagisi/'+q[0]+'.webp';$('phM').textContent='';$('phNext').hidden=true;$('phNext').textContent='Επόμενη →';
 var o=shuf([q[1]].concat(shuf(P.map(function(p){return p[1]}).filter(function(x){return x!==q[1]})).slice(0,3)));$('phO').innerHTML=o.map(function(t){return '<button class="ma" type="button">'+esc(t)+'</button>'}).join('')}
