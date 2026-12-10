@@ -80,12 +80,21 @@ table.cw{border-collapse:collapse;margin:8px auto}table.cw td{position:relative;
 .thx .intro{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:14px;align-items:center;background:#fff;border:4px solid var(--line);border-radius:20px;box-shadow:0 5px 0 var(--line);padding:12px;margin:10px 0}
 @media(max-width:560px){.thx .intro{grid-template-columns:minmax(0,1fr)}}
 .thx .intro img{width:100%;border-radius:12px;border:3px solid var(--line);display:block}.thx .intro p{margin:4px 0;font-weight:700;line-height:1.4}
-.tkt{display:grid;grid-template-columns:minmax(0,1fr) auto;background:#fff;border:4px solid var(--line);border-radius:14px;box-shadow:0 5px 0 var(--line);overflow:hidden;max-width:620px;margin:10px auto}
-.tkt .th{grid-column:1/-1;background:#2f6b2f;color:#ffe45e;font-weight:800;letter-spacing:.14em;padding:6px 14px;display:flex;justify-content:space-between;font-size:15px}
-.tkt .tb{padding:10px 14px;font-weight:700;font-size:15px;line-height:1.5}.tkt .tb small{color:var(--mu);font-weight:700}
-.tkt .tn{display:grid;grid-template-columns:repeat(3,auto);gap:8px;padding:10px 14px;align-items:center}
-.tkt .tn div{text-align:center;border:3px solid var(--line);border-radius:12px;padding:4px 10px;background:#fff7d6;min-width:66px}.tkt .tn div b{display:block;font-size:26px;line-height:1.1}.tkt .tn div span{font-size:12px;font-weight:800;color:var(--mu);text-transform:uppercase;letter-spacing:.06em}
-@media(max-width:480px){.tkt{grid-template-columns:minmax(0,1fr)}.tkt .tn{padding-top:0}}
+.tkt{display:grid;grid-template-columns:128px minmax(0,1fr);background:#fffdf0;border:4px solid var(--line);border-radius:18px;box-shadow:0 6px 0 var(--line);overflow:hidden;max-width:640px;margin:14px auto;position:relative;transform:rotate(-.6deg)}
+.tkt .ks{background:linear-gradient(160deg,#9be22b,#4caf2a);border-right:4px dashed var(--line);display:flex;align-items:flex-end;justify-content:center;position:relative;overflow:hidden;min-height:150px}
+.tkt .ks i{position:absolute;inset:0;background:url(/xenagisi/ticket-kimon.webp) 7% 62%/285% auto no-repeat;animation:kw 2.6s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes kw{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg) scale(1.03)}}
+@media(prefers-reduced-motion:reduce){.tkt .ks i{animation:none}}
+.tkt .ks:before,.tkt .ks:after{content:"";position:absolute;right:-12px;width:20px;height:20px;border-radius:50%;background:#eaf6d9;border:4px solid var(--line);z-index:2}.tkt .ks:before{top:-14px}.tkt .ks:after{bottom:-14px}
+.tkt .km{min-width:0;display:flex;flex-direction:column}
+.tkt .th{background:#2f6b2f;color:#ffe45e;font-weight:800;letter-spacing:.1em;padding:6px 12px;display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:14px}
+.tkt .th em{font-style:normal;background:#ffd23f;color:#1b3a1b;border-radius:99px;padding:1px 10px;letter-spacing:.04em;transform:rotate(3deg);box-shadow:0 2px 0 #1b3a1b;font-size:13px}
+.tkt .tb{padding:8px 12px 2px;font-weight:700;font-size:15px;line-height:1.5}.tkt .tb small{color:var(--mu);font-weight:700}
+.tkt .tn{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:6px 12px 6px}
+.tkt .tn div{text-align:center;border:3px solid var(--line);border-radius:12px;padding:3px 6px;background:#fff0b3;box-shadow:0 3px 0 var(--line)}.tkt .tn div b{display:block;font-size:26px;line-height:1.1}.tkt .tn div span{font-size:12px;font-weight:800;color:var(--mu);text-transform:uppercase;letter-spacing:.06em}
+.tkt .bc{border-top:3px dashed #9aa98f;margin:4px 12px 0;padding:6px 0 8px;display:flex;flex-direction:column;align-items:center}
+.tkt .bc svg{width:100%;max-width:300px;height:38px;display:block}.tkt .bc code{font:700 11px/1.2 ui-monospace,Menlo,monospace;letter-spacing:.22em;color:#333;margin-top:2px}
+@media(max-width:480px){.tkt{grid-template-columns:84px minmax(0,1fr)}.tkt .th{font-size:12px;letter-spacing:.04em}.tkt .tn div b{font-size:22px}}
 .thx .msg{text-align:center;font-weight:800;font-size:18px;min-height:28px;margin:6px 0}.thx .msg.good{color:#1f7a2f}.thx .msg.bad{color:#c92a2a}
 .thx .sec{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:8px 0}.thx .sec button{min-width:92px}
 .stw{overflow-x:auto;padding:6px 2px 10px;margin:0 auto;max-width:100%}
@@ -124,7 +133,8 @@ function newT(){var lv=LV[L],r,c,k;do{r=rnd(1,lv.R);c=rnd(1,lv.C);k=r+'-'+c}whil
 function lvbtn(){var h=$('lvb');h.innerHTML='';LV.forEach(function(x,i){var b=document.createElement('button');b.type='button';b.textContent=x.n;b.style.background=i===L?'var(--sun)':'#fff';b.onclick=function(){L=i;start()};h.appendChild(b)})}
 function start(){N=0;mis=0;tmis=0;used={};fin=false;$('dn').innerHTML='';lvbtn();next()}
 function next(){newT();mis=0;step=LV[L].sec?0:1;$('nx').hidden=true;$('mg').textContent='';$('mg').className='msg';draw()}
-function tkt(){var lv=LV[L];$('tk').innerHTML='<div class="tkt"><div class="th"><span>🎟️ ΕΙΣΙΤΗΡΙΟ ΓΗΠΕΔΟΥ</span><span>ΠΑΙΔΙΚΟ</span></div><div class="tb">Αγώνας: Η ομάδα μας – Οι φίλοι μας<br><small>Κερκίδα:</small> '+T.st+'<br><small>Τμήμα:</small> '+NM[T.sec]+'</div><div class="tn"><div><span>Τμήμα</span><b>'+T.sec+'</b></div><div><span>Σειρά</span><b>'+T.r+'</b></div><div><span>Θέση</span><b>'+T.c+'</b></div></div></div>'}
+function bars(seed){var x=0,o='',r=seed;function R(){r=(r*1103515245+12345)&0x7fffffff;return r}while(x<300){var w=1+R()%4,g=1+R()%3;if(x+w>300)break;o+='<rect x="'+x+'" y="0" width="'+w+'" height="38" fill="#111"/>';x+=w+g}return '<svg viewBox="0 0 300 38" preserveAspectRatio="none" aria-hidden="true">'+o+'</svg>'}
+function tkt(){var num=('0'+T.sec).slice(-4)+String(T.r).padStart(2,'0')+String(T.c).padStart(2,'0');$('tk').innerHTML='<div class="tkt"><div class="ks"><i role="img" aria-label="Ο Κιμωνούλης κλωτσάει μπάλα"></i></div><div class="km"><div class="th"><span>🎟️ ΕΙΣΙΤΗΡΙΟ ΓΗΠΕΔΟΥ</span><em>⭐ ΠΑΙΔΙΚΟ</em></div><div class="tb">⚽ Αγώνας: Η ομάδα μας – Οι φίλοι μας<br><small>Κερκίδα:</small> '+T.st+'<br><small>Τμήμα:</small> '+NM[T.sec]+'</div><div class="tn"><div><span>Τμήμα</span><b>'+T.sec+'</b></div><div><span>Σειρά</span><b>'+T.r+'</b></div><div><span>Θέση</span><b>'+T.c+'</b></div></div><div class="bc">'+bars(T.sec*7919+T.r*131+T.c*17)+'<code>'+num+'0426</code></div></div></div>'}
 function draw(){var lv=LV[L];tkt();$('s1').textContent='Εισιτήριο '+(N+1)+'/5';$('s2').textContent='Λάθη: '+tmis;
  var sc=$('sc');sc.innerHTML='';
  if(lv.sec&&step===0){$('mg').textContent='Πρώτα βρες το σωστό τμήμα της κερκίδας 👇';SECS.forEach(function(s){var b=document.createElement('button');b.type='button';b.textContent='Τμήμα '+s+' · '+NM[s];b.onclick=function(){if(s===T.sec){step=1;$('mg').textContent='';$('mg').className='msg';window.DKM&&DKM.ok();draw()}else{tmis++;$('s2').textContent='Λάθη: '+tmis;window.DKM&&DKM.bad();$('mg').textContent='Όχι, το τμήμα '+s+' λέγεται '+NM[s]+'. Κοίτα ξανά το εισιτήριο!';$('mg').className='msg bad'}};sc.appendChild(b)});$('gd').innerHTML='';return}
@@ -145,4 +155,4 @@ function finish(){fin=true;$('tk').innerHTML='';$('gd').innerHTML='';$('sc').inn
 start();
 window.__th={get:function(){return {L:L,N:N,T:T,step:step}}}
 })();
-</script><script src="/drastiriotites/ui.js" defer></script><script id="ddjs">(function(){var ds=document.querySelectorAll(".tabs .dd");function close(except){ds.forEach(function(d){if(d===except)return;var m=d.querySelector(".ddm"),b=d.querySelector(".ddb");m.hidden=true;b.setAttribute("aria-expanded","false")})}ds.forEach(function(d){var b=d.querySelector(".ddb"),m=d.querySelector(".ddm");b.onclick=function(e){e.stopPropagation();var o=m.hidden;close(d);m.hidden=!o;b.setAttribute("aria-expanded",o)}});document.addEventListener("click",function(e){ds.forEach(function(d){if(!d.contains(e.target))close(null)})});document.addEventListener("keydown",function(e){if(e.key==="Escape")close(null)})})()</script></body></html>
+</script><script src="/drastiriotites/ui.js" defer></script></body></html>
