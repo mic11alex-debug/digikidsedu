@@ -29,6 +29,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 .tip{position:fixed;left:50%;top:64px;transform:translateX(-50%);z-index:3;background:#1a1446cc;color:#fff;padding:6px 14px;border-radius:99px;font-weight:700;font-size:14px;pointer-events:none;transition:opacity .4s;white-space:nowrap}
 #stg{display:inline-flex;flex-wrap:wrap;gap:0;justify-content:center}.card{max-height:96vh;overflow:auto}#dtool{position:fixed;left:0;right:0;bottom:0;z-index:5;display:none;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;padding:8px}.dp{width:auto!important;padding:10px 16px!important;font-size:16px!important}.dif{margin-top:10px;font-weight:700;font-size:14px}.dif button{font:700 13px 'Anek Greek',system-ui,sans-serif;border:3px solid #1a1446;border-radius:10px;background:#fff;padding:4px 8px;margin:2px;cursor:pointer}.dif button.on{background:#ffd23f;box-shadow:0 2px 0 #1a1446}
 .mb{position:fixed;top:8px;right:8px;z-index:4;width:42px;height:42px;border-radius:12px;border:3px solid #1a1446;background:#fff7ec;font:800 18px 'Anek Greek';cursor:pointer;display:none}
+#nm{margin:6px 0;text-align:center;font-weight:800;font-size:14px}#nm summary{cursor:pointer;padding:6px}#nmb{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}#nmb div{display:flex;flex-direction:column;gap:5px}#nmb input{font:700 14px "Anek Greek",sans-serif;padding:6px 8px;border:3px solid #1a1446;border-radius:10px;width:100%;box-sizing:border-box;background:#fff;color:#1a1446}#nmb .tn{border-width:3px;font-weight:800}
 </style></head><body>
 <canvas id="c"></canvas>
 <button class="mb" id="mb" onclick="toMenu()" aria-label="Μενού">☰</button>
@@ -45,6 +46,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
  <p>Δύο ομάδες σκουληκάκια σε ένα νησί! Σημάδεψε, πρόσεξε τον <b>αέρα</b> 🌬️ και ρίξε. Με το <b>Tab</b> διαλέγεις ποιο σκουλήκι θα παίξει. Νικάει η ομάδα που θα μείνει τελευταία.</p>
  <div class="grid2"><button class="bt b1" onclick="start(1)">🤖 Με τον υπολογιστή<small>εσύ: Κόκκινοι</small></button><button class="bt b2" onclick="start(2)">👫 Δύο παίκτες<small>στον ίδιο υπολογιστή</small></button></div>
  <div class="dif">Στάδιο: <span id="stg"></span></div>
+ <details id="nm"><summary>✏️ Ονόματα ομάδων και παικτών</summary><div id="nmb"></div></details>
  <div class="dif">Υπολογιστής: <button id="df0" onclick="setDiff(0)">😊 Εύκολος</button><button id="df1" onclick="setDiff(1)">🙂 Μέτριος</button><button id="df2" onclick="setDiff(2)">😈 Δύσκολος</button></div>
  <button class="bt b4" style="width:100%;margin-top:8px" onclick="startDraw()">🖌️ Σχεδίασε το δικό σου τερέν</button>
  <div class="keys">🖱️ Σύρε από το σκουληκάκι για να σημαδέψεις και άφησε για βολή<br><b>←</b><b>→</b> περπάτημα · <b>↑</b><b>↓</b> σημάδι · <b>Enter</b> άλμα · <b>Space</b> (κράτα) βολή · <b>1</b><b>2</b><b>3</b> όπλα</div>
@@ -311,4 +313,11 @@ function loop(now){requestAnimationFrame(loop);const dt=Math.min(.033,(now-last)
 (function(){const c=$('logo'),x=c.getContext('2d');const save=cx;cx=x;const oK=K,oOX=OX,oOY=OY;K=2.6;OX=0;OY=0;const fake=[{x:50,y:28,team:0,dir:1,bob:0,name:'',aim:0},{x:104,y:28,team:1,dir:-1,bob:1,name:'',aim:0}];for(const w of fake){w.dead=false;w.shp=0;drawWormBare(w)}cx=save;K=oK;OX=oOX;OY=oOY;
  function drawWormBare(w){const st=state;state='logo';const cw=curW;curW=null;drawWorm({...w,dead:true},.5);curW=cw;state=st}})();
 rs();requestAnimationFrame(loop);
+
+(function(){const DEF=TEAMS.map(t=>({name:t.name,names:t.names.slice()}));let sv=null;try{sv=JSON.parse(localStorage.getItem('dkWorms')||'null')}catch(e){}
+ if(sv)for(let t=0;t<2;t++)if(sv[t]){if(sv[t].name)TEAMS[t].name=sv[t].name;for(let i=0;i<3;i++)if(sv[t].names&&sv[t].names[i])TEAMS[t].names[i]=sv[t].names[i]}
+ const box=$('nmb');box.innerHTML=[0,1].map(t=>'<div><input class="tn" data-t="'+t+'" data-i="-1" maxlength="12" value="'+TEAMS[t].name+'" aria-label="Όνομα ομάδας" style="background:'+TEAMS[t].c+'33">'+[0,1,2].map(i=>'<input data-t="'+t+'" data-i="'+i+'" maxlength="12" value="'+TEAMS[t].names[i]+'" aria-label="Όνομα παίκτη">').join('')+'</div>').join('');
+ box.addEventListener('input',e=>{const el=e.target,t=+el.dataset.t,i=+el.dataset.i;const v=el.value.trim().slice(0,12);if(i<0)TEAMS[t].name=v||DEF[t].name;else TEAMS[t].names[i]=v||DEF[t].names[i];
+  try{localStorage.setItem('dkWorms',JSON.stringify(TEAMS.map(x=>({name:x.name,names:x.names}))))}catch(_){}});
+ addEventListener('keydown',e=>{if(e.target&&e.target.tagName=='INPUT')e.stopPropagation()},true)})();
 </script></body></html>
