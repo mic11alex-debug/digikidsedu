@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ζευγάρια πλακιδίων</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>:root{--line:#334155;--g:#22c55e;--g2:#bbf7d0;--sun:#fbbf24;--tx:#1e293b;--mu:#64748b;--paper:#f0f9ff;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{max-width:100%;overflow-x:hidden}body{margin:0;font-family:Fredoka,system-ui,sans-serif;background:var(--paper);color:var(--tx);font-size:19px;min-height:100vh}
+header{background:linear-gradient(135deg,#16a34a,#0ea5e9);color:#fff;padding:14px 16px;text-align:center}header h1{margin:0;font-size:clamp(26px,5vw,36px)}header p{margin:2px 0 0;opacity:.95;font-size:15px}
+main{max-width:680px;margin:0 auto;padding:10px 12px 34px}.hint{color:var(--mu);font-size:15px;margin:8px 4px;line-height:1.4}
+</style></head><body>
+<header><h1>🀄 Ζευγάρια πλακιδίων</h1><p>Βρες δύο ίδια πλακίδια που ενώνονται με γραμμή και αφαίρεσέ τα!</p></header>
+<main>
+<style>.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0}.b{border:3px solid var(--line);background:#fff;font:700 17px Fredoka;border-radius:99px;padding:8px 16px;cursor:pointer;color:var(--tx)}.b.on{background:var(--sun)}.msg{text-align:center;font-weight:700;min-height:32px;font-size:20px;margin:8px}.hint{text-align:center}</style>
+<style>#bd{display:grid;gap:4px;width:min(440px,96%);margin:12px auto}#bd button{aspect-ratio:1;border-radius:10px;border:3px solid var(--line);background:#fff;font-size:clamp(20px,7vw,34px);padding:0;cursor:pointer}#bd button.e{visibility:hidden}#bd button.s{background:var(--sun);transform:scale(1.08)}#bd button.h{background:#bbf7d0}</style>
+<div class="row" id="lv"></div><div class="msg" id="m"></div><div id="bd"></div><div class="row"><button class="b" id="hn">💡 Βοήθεια</button><button class="b" id="sh">🔀 Ανακάτεψε</button><button class="b" id="nw">🔄 Νέο</button></div>
+<p class="hint">Δύο ίδια πλακίδια φεύγουν αν ενώνονται με διαδρομή που έχει το πολύ 2 στροφές και δεν περνά από άλλα πλακίδια. Μπορεί να περνά και έξω από το ταμπλό!</p>
+</main>
+<script>
+
+const $=i=>document.getElementById(i);const E=['🍎','🍌','🍇','🍓','🐶','🐱','🐸','🐵','⚽','🚗','⭐','🌸','🍕','🎈','🐟','🦋','🍩','🌞'],LV=[[6,4],[8,5],[8,6]];let lvl=0,R,Cc,G,sel=-1,hint=[];
+const idx=(r,c)=>r*(Cc+2)+c;
+function init(){[Cc,R]=LV[lvl];const n=R*Cc,p=[];for(let i=0;i<n/2;i++)p.push(E[i%E.length],E[i%E.length]);G=new Array((R+2)*(Cc+2)).fill('');sh0(p);sel=-1;hint=[];draw()}
+function sh0(p){for(let i=p.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[p[i],p[j]]=[p[j],p[i]]}let k=0;for(let r=1;r<=R;r++)for(let c=1;c<=Cc;c++)G[idx(r,c)]=p[k++]}
+function conn(a,b){const W=Cc+2,H=R+2,ar=Math.floor(a/W),ac=a%W,br=Math.floor(b/W),bc=b%W;const D=[[0,1],[0,-1],[1,0],[-1,0]];const seen=new Set(),q=[];for(let d=0;d<4;d++)q.push([ar,ac,d,0]);
+while(q.length){const[r,c,d,t]=q.shift();const nr=r+D[d][0],nc=c+D[d][1];if(nr<0||nr>=H||nc<0||nc>=W)continue;if(nr==br&&nc==bc)return true;if(G[idx(nr,nc)])continue;
+for(let e=0;e<4;e++){const nt=t+(e!=d?1:0);if(nt>2||(e!=d&&D[e][0]+D[d][0]==0&&D[e][1]+D[d][1]==0))continue;const k=nr+','+nc+','+e+','+nt;if(!seen.has(k)){seen.add(k);q.push([nr,nc,e,nt])}}}return false}
+function pairs(){const l=[];for(let i=0;i<G.length;i++)if(G[i])l.push(i);for(let i=0;i<l.length;i++)for(let j=i+1;j<l.length;j++)if(G[l[i]]==G[l[j]]&&conn(l[i],l[j]))return[l[i],l[j]];return null}
+function left(){return G.filter(x=>x).length}
+function draw(){$('lv').innerHTML=LV.map((n,i)=>'<button class="b'+(i==lvl?' on':'')+'" data-i="'+i+'">'+['Εύκολο','Μέτριο','Δύσκολο'][i]+'</button>').join('');document.querySelectorAll('#lv .b').forEach(b=>b.onclick=()=>{lvl=+b.dataset.i;init()});
+$('bd').style.gridTemplateColumns='repeat('+Cc+',1fr)';let h='';for(let r=1;r<=R;r++)for(let c=1;c<=Cc;c++){const i=idx(r,c);h+='<button class="'+(G[i]?(i==sel?'s':hint.includes(i)?'h':''):'e')+'" data-i="'+i+'">'+G[i]+'</button>'}$('bd').innerHTML=h;
+document.querySelectorAll('#bd button').forEach(b=>b.onclick=()=>tap(+b.dataset.i));
+const l=left();$('m').textContent=!l?'🎉 Μπράβο! Τα καθάρισες όλα!':'Πλακίδια: '+l}
+function tap(i){hint=[];if(!G[i])return;if(sel<0||sel==i){sel=sel==i?-1:i;draw();return}
+if(G[sel]==G[i]&&conn(sel,i)){G[sel]=G[i]='';sel=-1;draw();if(left()&&!pairs()){$('m').textContent='Δεν υπάρχουν κινήσεις – ανακατεύω!';setTimeout(shuf,900)}}else{sel=i;draw()}}
+function shuf(){const p=[];for(let i=0;i<G.length;i++)if(G[i])p.push(G[i]);for(let i=p.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[p[i],p[j]]=[p[j],p[i]]}let k=0;for(let i=0;i<G.length;i++)if(G[i])G[i]=p[k++];sel=-1;if(left()&&!pairs()&&k>2)return shuf();draw()}
+$('hn').onclick=()=>{const p=pairs();hint=p||[];sel=-1;draw()};$('sh').onclick=shuf;$('nw').onclick=init;init();
+
+</script></body></html>

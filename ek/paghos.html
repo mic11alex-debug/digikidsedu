@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Γλίστρα στον πάγο</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>:root{--line:#334155;--g:#22c55e;--g2:#bbf7d0;--sun:#fbbf24;--tx:#1e293b;--mu:#64748b;--paper:#f0f9ff;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{max-width:100%;overflow-x:hidden}body{margin:0;font-family:Fredoka,system-ui,sans-serif;background:var(--paper);color:var(--tx);font-size:19px;min-height:100vh}
+header{background:linear-gradient(135deg,#38bdf8,#6366f1);color:#fff;padding:14px 16px;text-align:center}header h1{margin:0;font-size:clamp(26px,5vw,36px)}header p{margin:2px 0 0;opacity:.95;font-size:15px}
+main{max-width:680px;margin:0 auto;padding:10px 12px 34px}.hint{color:var(--mu);font-size:15px;margin:8px 4px;line-height:1.4}
+</style></head><body>
+<header><h1>🧊 Γλίστρα στον πάγο</h1><p>Η μπάλα γλιστρά μέχρι να σταματήσει. Οδήγησέ την στο αστέρι!</p></header>
+<main>
+<style>.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0}.b{border:3px solid var(--line);background:#fff;font:700 17px Fredoka;border-radius:99px;padding:8px 16px;cursor:pointer;color:var(--tx)}.b.on{background:var(--sun)}.msg{text-align:center;font-weight:700;min-height:32px;font-size:20px;margin:8px}.hint{text-align:center}</style>
+<style>#bd{display:grid;gap:2px;width:min(400px,94%);margin:12px auto;background:#0c4a6e;padding:4px;border-radius:12px;touch-action:none}#bd div{aspect-ratio:1;background:#bae6fd;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:clamp(18px,6vw,32px)}#bd div.w{background:#475569}.pad{display:grid;grid-template-columns:repeat(3,64px);gap:6px;justify-content:center;margin:8px auto}.pad button{height:56px;border-radius:14px;border:3px solid var(--line);background:#fff;font-size:26px;cursor:pointer}</style>
+<div class="row" id="lv"></div><div class="msg" id="m"></div><div id="bd"></div>
+<div class="pad"><span></span><button data-d="0">⬆️</button><span></span><button data-d="2">⬅️</button><button data-d="1">⬇️</button><button data-d="3">➡️</button></div><div class="row"><button class="b" id="rs">↩️ Ξανά αυτό</button><button class="b" id="nw">🔄 Νέο</button></div>
+<p class="hint">Πάτησε βελάκι (ή σύρε το δάχτυλο / χρησιμοποίησε το πληκτρολόγιο). Η μπάλα πρέπει να σταματήσει πάνω στο αστέρι.</p>
+</main>
+<script>
+
+const $=i=>document.getElementById(i);const LV=[[6,3],[7,5],[8,7]],DR=[[-1,0],[1,0],[0,-1],[0,1]];let lvl=0,N,W,S,Gl,P,mv,min;
+function slide(p,d,w){let r=Math.floor(p/N),c=p%N;for(;;){const a=r+DR[d][0],b=c+DR[d][1];if(a<0||a>=N||b<0||b>=N||w[a*N+b])break;r=a;c=b}return r*N+c}
+function bfs(w,s,g){const dist=new Map([[s,0]]),q=[s];while(q.length){const p=q.shift();for(let d=0;d<4;d++){const n=slide(p,d,w);if(!dist.has(n)){dist.set(n,dist.get(p)+1);q.push(n)}}}return dist.has(g)?dist.get(g):-1}
+function gen(){[N,min]=LV[lvl];for(let t=0;t<5000;t++){const w=new Array(N*N).fill(0);for(let i=0;i<N*N;i++)w[i]=Math.random()<.22?1:0;const s=Math.floor(Math.random()*N*N),g=Math.floor(Math.random()*N*N);if(w[s]||w[g]||s==g)continue;const d=bfs(w,s,g);if(d>=min&&d<=min+2){W=w;S=s;Gl=g;return}}W=new Array(N*N).fill(0);S=0;Gl=N*N-1}
+function init(){gen();P=S;mv=0;draw()}
+function draw(){$('lv').innerHTML=LV.map((n,i)=>'<button class="b'+(i==lvl?' on':'')+'" data-i="'+i+'">'+['Εύκολο','Μέτριο','Δύσκολο'][i]+'</button>').join('');document.querySelectorAll('#lv .b').forEach(b=>b.onclick=()=>{lvl=+b.dataset.i;init()});
+$('bd').style.gridTemplateColumns='repeat('+N+',1fr)';$('bd').innerHTML=W.map((w,i)=>'<div class="'+(w?'w':'')+'">'+(i==P?'⚽':i==Gl?'⭐':w?'🪨':'')+'</div>').join('');
+$('m').textContent=P==Gl?'🎉 Μπράβο! Σε '+mv+' κινήσεις!':'Κινήσεις: '+mv}
+function go(d){if(P==Gl)return;const n=slide(P,d,W);if(n!=P){P=n;mv++}draw()}
+document.querySelectorAll('.pad button').forEach(b=>b.onclick=()=>go(+b.dataset.d));
+document.addEventListener('keydown',e=>{const d={ArrowUp:0,ArrowDown:1,ArrowLeft:2,ArrowRight:3}[e.key];if(d!==undefined){e.preventDefault();go(d)}});
+let sx,sy;const bd=$('bd');bd.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY});bd.addEventListener('pointerup',e=>{const dx=e.clientX-sx,dy=e.clientY-sy;if(Math.max(Math.abs(dx),Math.abs(dy))<25)return;go(Math.abs(dx)>Math.abs(dy)?(dx>0?3:2):(dy>0?1:0))});
+$('rs').onclick=()=>{P=S;mv=0;draw()};$('nw').onclick=init;init();
+
+</script></body></html>
