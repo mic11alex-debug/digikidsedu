@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Μπίλιες</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>:root{--line:#334155;--g:#22c55e;--g2:#bbf7d0;--sun:#fbbf24;--tx:#1e293b;--mu:#64748b;--paper:#f0f9ff;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{max-width:100%;overflow-x:hidden}body{margin:0;font-family:Fredoka,system-ui,sans-serif;background:var(--paper);color:var(--tx);font-size:19px;min-height:100vh}
+header{background:linear-gradient(135deg,#7c3aed,#0ea5e9);color:#fff;padding:14px 16px;text-align:center}header h1{margin:0;font-size:clamp(26px,5vw,36px)}header p{margin:2px 0 0;opacity:.95;font-size:15px}
+main{max-width:680px;margin:0 auto;padding:10px 12px 34px}.hint{color:var(--mu);font-size:15px;margin:8px 4px;line-height:1.4}
+</style></head><body>
+<header><h1>🔮 Μπίλιες</h1><p>Σημάδεψε και ρίξε μπίλιες· φτιάξε ομάδες των 3 ίδιου χρώματος!</p></header>
+<main>
+<style>.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0}.b{border:3px solid var(--line);background:#fff;font:700 17px Fredoka;border-radius:99px;padding:8px 16px;cursor:pointer;color:var(--tx)}.b.on{background:var(--sun)}.msg{text-align:center;font-weight:700;min-height:32px;font-size:20px;margin:8px}.hint{text-align:center}canvas{display:block;margin:8px auto;border:4px solid var(--line);border-radius:14px;touch-action:none;width:min(360px,96%)}</style>
+<canvas id="c" width="360" height="520" style="background:#1e1b4b"></canvas><div class="msg" id="m"></div><div class="row"><button class="b" id="nw">🔄 Νέο παιχνίδι</button></div>
+<p class="hint">Κινήσου με το δάχτυλο/ποντίκι για να σημαδέψεις και άφησε για να ρίξεις. Όταν 3 ή περισσότερες ίδιες μπίλιες είναι δίπλα-δίπλα, σκάνε! Μην αφήσεις την αλυσίδα να φτάσει στο τέλος του δρόμου!</p>
+</main>
+<script>
+
+const $=i=>document.getElementById(i),cv=$('c'),x=cv.getContext('2d');const CO=['#ef4444','#3b82f6','#22c55e','#facc15'],RD=13,D=27;
+const pts=[];(function(){const add=(a,b)=>pts.push([a,b]);for(let X=-40;X<=310;X+=4)add(X,60);for(let a=-90;a<=90;a+=4)add(310+50*Math.cos(a*Math.PI/180),110+50*Math.sin(a*Math.PI/180));for(let X=310;X>=50;X-=4)add(X,160);for(let a=-90;a>=-270;a-=4)add(50+50*Math.cos(a*Math.PI/180),210+50*Math.sin(a*Math.PI/180));for(let X=50;X<=310;X+=4)add(X,260);for(let a=-90;a<=90;a+=4)add(310+50*Math.cos(a*Math.PI/180),310+50*Math.sin(a*Math.PI/180));for(let X=310;X>=50;X-=4)add(X,360)})();
+const cum=[0];for(let i=1;i<pts.length;i++)cum.push(cum[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));const TOT=cum[cum.length-1];
+function at(d){if(d<=0)return[pts[0][0]+d,pts[0][1]];if(d>=TOT)return pts[pts.length-1];let i=1;while(i<cum.length-1&&cum[i]<d)i++;const t=(d-cum[i-1])/(cum[i]-cum[i-1]);return[pts[i-1][0]+(pts[i][0]-pts[i-1][0])*t,pts[i-1][1]+(pts[i][1]-pts[i-1][1])*t]}
+let M,head,pr,ammo,nextC,over,won,sc,aim={x:180,y:300},sp,cool;
+function init(){const n=36;M=[];for(let i=0;i<n;i++)M.push({c:Math.floor(Math.random()*4),d:-i*D-20});head=0;pr=null;ammo=Math.floor(Math.random()*4);nextC=Math.floor(Math.random()*4);over=false;won=false;sc=0;sp=.35;cool=0}
+function tgt(i){return head-i*D}
+function clean(i){const c=M[i].c;let a=i,b=i;while(a>0&&M[a-1].c==c)a--;while(b<M.length-1&&M[b+1].c==c)b++;if(b-a+1>=3){if(a==0)head-=(b-a+1)*D;M.splice(a,b-a+1);sc+=(b-a+1)*10;
+if(a>0&&a<M.length&&M[a-1].c==M[a].c)clean(a)}}
+function step(){if(over||won)return;head+=sp;if(M.length&&M[0].d<TOT-300)sp=.35+Math.min(.5,sc/2000);
+for(let i=0;i<M.length;i++){const t=tgt(i);M[i].d+=Math.max(-8,Math.min(8,(t-M[i].d)*.25))}
+if(cool>0)cool--;
+if(pr){pr.x+=pr.vx;pr.y+=pr.vy;if(pr.x<-20||pr.x>380||pr.y<-20||pr.y>540)pr=null;else{for(let i=0;i<M.length;i++){const p=at(M[i].d);if(Math.hypot(p[0]-pr.x,p[1]-pr.y)<RD*1.9){const p2=at(M[i].d+4),tx=p2[0]-p[0],ty=p2[1]-p[1];const side=(pr.x-p[0])*tx+(pr.y-p[1])*ty>0;const idx=side?i:i+1;
+const nm={c:pr.c,d:M[i].d+(side?D:-D)*.5};M.splice(idx,0,nm);head+=D;clean(idx);pr=null;break}}}}
+if(M.length&&M[0].d>=TOT-10){over=true}if(!M.length){won=true}
+$('m').textContent=(won?'🏆 Μπράβο! Έσκασες όλες τις μπίλιες! ':over?'Τέλος! ':'')+'Πόντοι: '+sc}
+function draw(){x.clearRect(0,0,360,520);x.strokeStyle='#4338ca';x.lineWidth=RD*2+6;x.lineCap='round';x.lineJoin='round';x.beginPath();pts.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.stroke();
+x.fillStyle='#000';x.beginPath();x.arc(50,360,18,0,7);x.fill();
+for(const m of M){const p=at(m.d);x.fillStyle=CO[m.c];x.beginPath();x.arc(p[0],p[1],RD,0,7);x.fill();x.fillStyle='rgba(255,255,255,.45)';x.beginPath();x.arc(p[0]-4,p[1]-4,4,0,7);x.fill()}
+const a=Math.atan2(aim.y-450,aim.x-180);x.save();x.translate(180,450);x.rotate(a+Math.PI/2);x.fillStyle='#e2e8f0';x.fillRect(-10,-28,20,50);x.fillStyle=CO[ammo];x.beginPath();x.arc(0,-28,RD,0,7);x.fill();x.restore();x.fillStyle=CO[nextC];x.beginPath();x.arc(180,478,9,0,7);x.fill();x.strokeStyle='#fff';x.lineWidth=2;x.stroke();
+if(pr){x.fillStyle=CO[pr.c];x.beginPath();x.arc(pr.x,pr.y,RD,0,7);x.fill()}
+if(over||won){x.fillStyle='rgba(0,0,0,.5)';x.fillRect(0,0,360,520);x.fillStyle='#fff';x.font='700 34px sans-serif';x.textAlign='center';x.fillText(won?'Μπράβο!':'Τέλος!',180,250)}}
+function loop(){step();draw();requestAnimationFrame(loop)}
+function pos(e){const r=cv.getBoundingClientRect();aim={x:(e.clientX-r.left)*360/r.width,y:(e.clientY-r.top)*520/r.height}}
+cv.addEventListener('pointermove',pos);cv.addEventListener('pointerdown',pos);cv.addEventListener('pointerup',e=>{pos(e);if(pr||over||won||cool)return;const a=Math.atan2(aim.y-450,aim.x-180);pr={x:180,y:450,vx:Math.cos(a)*9,vy:Math.sin(a)*9,c:ammo};ammo=nextC;nextC=Math.floor(Math.random()*4);cool=8});
+$('nw').onclick=init;init();loop();
+
+</script></body></html>

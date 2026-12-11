@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Πασιέντσα</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>:root{--line:#334155;--g:#22c55e;--g2:#bbf7d0;--sun:#fbbf24;--tx:#1e293b;--mu:#64748b;--paper:#f0f9ff;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{max-width:100%;overflow-x:hidden}body{margin:0;font-family:Fredoka,system-ui,sans-serif;background:var(--paper);color:var(--tx);font-size:19px;min-height:100vh}
+header{background:linear-gradient(135deg,#166534,#0f766e);color:#fff;padding:14px 16px;text-align:center}header h1{margin:0;font-size:clamp(26px,5vw,36px)}header p{margin:2px 0 0;opacity:.95;font-size:15px}
+main{max-width:680px;margin:0 auto;padding:10px 12px 34px}.hint{color:var(--mu);font-size:15px;margin:8px 4px;line-height:1.4}
+</style></head><body>
+<header><h1>🃏 Πασιέντσα</h1><p>Βάλε όλα τα χαρτιά στις 4 βάσεις, από το Άσσο ως τον Ρήγα!</p></header>
+<main>
+<style>.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0}.b{border:3px solid var(--line);background:#fff;font:700 17px Fredoka;border-radius:99px;padding:8px 16px;cursor:pointer;color:var(--tx)}.msg{text-align:center;font-weight:700;min-height:32px;font-size:20px;margin:8px}.hint{text-align:center}</style>
+<style>#bd{max-width:480px;margin:0 auto;background:#15803d;border-radius:14px;padding:8px;border:4px solid #14532d}.top,.tab{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.tab{margin-top:12px}.top .pl{aspect-ratio:5/7}.pl{position:relative}.pl .c{position:absolute;left:0;width:100%;aspect-ratio:5/7;border-radius:6px;background:#fff;border:2px solid #334155;font:700 clamp(12px,3.8vw,18px) Fredoka;line-height:1;padding:2px 0 0 3px;cursor:pointer;user-select:none;box-sizing:border-box}.c.r{color:#dc2626}.c.d{background:repeating-linear-gradient(45deg,#1d4ed8,#1d4ed8 4px,#3b82f6 4px,#3b82f6 8px);color:transparent}.c.s{outline:3px solid #facc15;z-index:50}.slot{position:absolute;left:0;top:0;width:100%;aspect-ratio:5/7;border-radius:6px;border:2px dashed rgba(255,255,255,.5);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.6);font-size:22px;box-sizing:border-box}.c big{display:block;text-align:center;font-size:1.5em;margin-top:2px}</style>
+<div class="msg" id="m"></div><div id="bd"><div class="top" id="tp"></div><div class="tab" id="tb"></div></div><div class="row"><button class="b" id="un">↩️ Πίσω</button><button class="b" id="nw">🔄 Νέο παιχνίδι</button></div>
+<p class="hint">Πάτα ένα χαρτί και μετά τον προορισμό του. Στο τραπέζι μπαίνουν χαρτιά σε φθίνουσα σειρά και εναλλάξ χρώμα (κόκκινο–μαύρο). Πάτα ξανά το επιλεγμένο χαρτί για να πάει αυτόματα στη βάση. Η στοίβα πάνω αριστερά μοιράζει χαρτιά.</p>
+</main>
+<script>
+
+const $=i=>document.getElementById(i);const SU=['♠','♥','♦','♣'],RK=['','A','2','3','4','5','6','7','8','9','10','J','Q','K'];let st,wa,fo,tb,sel,H=[],won=false;
+const red=c=>c.s==1||c.s==2;
+function init(){const d=[];for(let s=0;s<4;s++)for(let r=1;r<=13;r++)d.push({s,r,up:false});for(let i=d.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[d[i],d[j]]=[d[j],d[i]]}
+tb=[];for(let c=0;c<7;c++){const p=[];for(let k=0;k<=c;k++){const x=d.pop();x.up=k==c;p.push(x)}tb.push(p)}st=d;wa=[];fo=[[],[],[],[]];sel=null;H=[];won=false;draw()}
+const snap=()=>JSON.stringify({st,wa,fo,tb});function save(){H.push(snap());if(H.length>200)H.shift()}
+function get(s){if(s.t=='w')return[wa[wa.length-1]];if(s.t=='t')return tb[s.c].slice(s.i);if(s.t=='f')return[fo[s.k][fo[s.k].length-1]]}
+function take(s){if(s.t=='w')wa.pop();else if(s.t=='t'){tb[s.c].splice(s.i);const p=tb[s.c];if(p.length&&!p[p.length-1].up)p[p.length-1].up=true}else fo[s.k].pop()}
+function canTab(cs,c){const p=tb[c],f=cs[0];if(!p.length)return f.r==13;const t=p[p.length-1];return t.up&&red(t)!=red(f)&&t.r==f.r+1}
+function canFo(cs,k){if(cs.length!=1)return false;const f=cs[0],p=fo[k];if(!p.length)return f.r==1&&!fo.some((q,j)=>q.length&&q[0].s==f.s);return p[p.length-1].s==f.s&&p[p.length-1].r+1==f.r}
+function tryMove(dst){const cs=get(sel);if(!cs||!cs[0])return false;let ok=false;if(dst.t=='t'&&!(sel.t=='t'&&sel.c==dst.c))ok=canTab(cs,dst.c);if(dst.t=='f'&&!(sel.t=='f'))ok=canFo(cs,dst.k);if(!ok)return false;save();take(sel);if(dst.t=='t')tb[dst.c].push(...cs);else fo[dst.k].push(cs[0]);sel=null;return true}
+function autoFo(){const cs=get(sel);for(let k=0;k<4;k++)if(canFo(cs,k)){return tryMove({t:'f',k})}return false}
+function draw(){let h='<div class="pl"><div class="slot">'+(st.length?'':'↻')+'</div>'+(st.length?'<div class="c d" data-a="st" style="top:0"></div>':'<div class="c" data-a="st" style="top:0;background:none;border:0"></div>')+'</div>';
+h+='<div class="pl"><div class="slot"></div>'+(wa.length?cardH(wa[wa.length-1],'data-a="w"',0,sel&&sel.t=='w'):'')+'</div><div></div>';
+for(let k=0;k<4;k++){const p=fo[k];h+='<div class="pl"><div class="slot" data-a="f" data-k="'+k+'">'+(p.length?'':SU[k])+'</div>'+(p.length?cardH(p[p.length-1],'data-a="f" data-k="'+k+'"',0,sel&&sel.t=='f'&&sel.k==k):'')+'</div>'}
+$('tp').innerHTML=h;
+const cw=($('bd').clientWidth-16-24)/7;let t='';for(let c=0;c<7;c++){const p=tb[c];let y=0,cs='';p.forEach((x,i)=>{const s=sel&&sel.t=='t'&&sel.c==c&&i>=sel.i;cs+=cardH(x,'data-a="t" data-c="'+c+'" data-i="'+i+'"',y,s);y+=x.up?cw*.38:cw*.16});t+='<div class="pl" data-a="t" data-c="'+c+'" style="height:'+(y+cw*1.4)+'px"><div class="slot">'+(p.length?'':'K')+'</div>'+cs+'</div>'}
+$('tb').innerHTML=t;
+document.querySelectorAll('[data-a]').forEach(e=>e.onclick=ev=>{ev.stopPropagation();act(e)});
+const w=fo.every(p=>p.length==13);won=w;$('m').textContent=w?'🎉 Μπράβο! Τα έβαλες όλα!':'Στοίβα: '+st.length+' · Βάσεις: '+fo.reduce((a,p)=>a+p.length,0)+' / 52'}
+function cardH(c,at,y,s){return '<div class="c '+(c.up?(red(c)?'r':''):'d')+(s?' s':'')+'" '+at+' style="top:'+y+'px">'+(c.up?RK[c.r]+SU[c.s]+'<big>'+SU[c.s]+'</big>':'')+'</div>'}
+function act(e){if(won)return;const a=e.dataset.a;
+if(a=='st'){save();if(st.length){const c=st.pop();c.up=true;wa.push(c)}else{while(wa.length){const c=wa.pop();c.up=false;st.push(c)}}sel=null;draw();return}
+let tgt=null,src=null;if(a=='w'){src={t:'w'}}else if(a=='f'){const k=+e.dataset.k;tgt={t:'f',k};if(fo[k].length)src={t:'f',k}}else if(a=='t'){const c=+e.dataset.c;tgt={t:'t',c};const i=e.dataset.i;if(i!==undefined&&tb[c][+i].up)src={t:'t',c,i:+i}}
+if(sel){if(src&&sel.t==src.t&&sel.c==src.c&&sel.i==src.i&&sel.k==src.k){if(!autoFo())sel=null;draw();return}
+if(tgt&&tryMove(tgt)){draw();return}}
+sel=src;draw()}
+$('un').onclick=()=>{if(H.length){const s=JSON.parse(H.pop());st=s.st;wa=s.wa;fo=s.fo;tb=s.tb;sel=null;draw()}};$('nw').onclick=init;init();
+
+</script></body></html>

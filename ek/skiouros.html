@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ο σκίουρος και τα καρύδια</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>:root{--line:#334155;--g:#22c55e;--g2:#bbf7d0;--sun:#fbbf24;--tx:#1e293b;--mu:#64748b;--paper:#f0f9ff;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{max-width:100%;overflow-x:hidden}body{margin:0;font-family:Fredoka,system-ui,sans-serif;background:var(--paper);color:var(--tx);font-size:19px;min-height:100vh}
+header{background:linear-gradient(135deg,#92400e,#16a34a);color:#fff;padding:14px 16px;text-align:center}header h1{margin:0;font-size:clamp(26px,5vw,36px)}header p{margin:2px 0 0;opacity:.95;font-size:15px}
+main{max-width:680px;margin:0 auto;padding:10px 12px 34px}.hint{color:var(--mu);font-size:15px;margin:8px 4px;line-height:1.4}
+</style></head><body>
+<header><h1>🐿️ Ο σκίουρος και τα καρύδια</h1><p>Μάζεψε τα καρύδια που πέφτουν και απόφυγε τα βράχια!</p></header>
+<main>
+<style>.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0}.b{border:3px solid var(--line);background:#fff;font:700 17px Fredoka;border-radius:99px;padding:8px 16px;cursor:pointer;color:var(--tx)}.b.on{background:var(--sun)}.msg{text-align:center;font-weight:700;min-height:32px;font-size:20px;margin:8px}.hint{text-align:center}canvas{display:block;margin:8px auto;border:4px solid var(--line);border-radius:14px;touch-action:none;width:min(360px,96%)}</style>
+<canvas id="c" width="360" height="520" style="background:linear-gradient(#bae6fd,#bbf7d0)"></canvas><div class="msg" id="m"></div><div class="row"><button class="b" id="nw">🔄 Νέο παιχνίδι</button></div>
+<p class="hint">Σύρε το δάχτυλο ή το ποντίκι (ή χρησιμοποίησε τα βελάκια) για να κινήσεις τον σκίουρο. 🌰 = 1 πόντος, 🍎 = 3 πόντοι, 🪨 = χάνεις μια ζωή. Αν χάσεις ένα καρύδι, χάνεις ζωή!</p>
+</main>
+<script>
+
+const $=i=>document.getElementById(i),cv=$('c'),x=cv.getContext('2d');let sq,it,sc,lives,over,fr,best=+(localStorage.dkNuts||0),tx=180;
+function init(){sq=180;tx=180;it=[];sc=0;lives=3;over=false;fr=0}
+function step(){if(over)return;fr++;sq+=(tx-sq)*.25;if(fr%Math.max(18,50-Math.floor(fr/200)*3)==0){const r=Math.random();it.push({x:Math.random()*320+20,y:-20,v:1.8+Math.min(3,fr/900)+Math.random()*.8,t:r<.2?'🪨':r<.3?'🍎':'🌰'})}
+for(const o of it){o.y+=o.v;if(o.y>455&&o.y<500&&Math.abs(o.x-sq)<34&&!o.d){o.d=1;if(o.t=='🪨')lives--;else sc+=o.t=='🍎'?3:1}else if(o.y>=520&&!o.d){o.d=1;if(o.t!='🪨')lives--}}
+it=it.filter(o=>!o.d&&o.y<520);if(lives<=0){over=true;if(sc>best){best=sc;try{localStorage.dkNuts=best}catch(e){}}}
+$('m').textContent=(over?'Τέλος! ':'')+'🌰 '+sc+' · ❤️ '+Math.max(0,lives)+' · Ρεκόρ '+best}
+function draw(){x.clearRect(0,0,360,520);x.textAlign='center';x.textBaseline='middle';x.font='32px serif';for(const o of it)x.fillText(o.t,o.x,o.y);x.font='54px serif';x.fillText('🐿️',sq,478);x.fillStyle='#16a34a';x.fillRect(0,505,360,15);
+if(over){x.fillStyle='rgba(0,0,0,.5)';x.fillRect(0,0,360,520);x.fillStyle='#fff';x.font='700 34px sans-serif';x.fillText('Τέλος! 🌰 '+sc,180,250)}}
+function loop(){step();draw();requestAnimationFrame(loop)}
+function pos(e){const r=cv.getBoundingClientRect();tx=(e.clientX-r.left)*360/r.width}
+cv.addEventListener('pointerdown',pos);cv.addEventListener('pointermove',e=>{if(e.buttons||e.pointerType=='touch')pos(e)});document.addEventListener('keydown',e=>{if(e.key=='ArrowLeft'){tx-=40;e.preventDefault()}if(e.key=='ArrowRight'){tx+=40;e.preventDefault()}tx=Math.max(20,Math.min(340,tx))});
+$('nw').onclick=init;init();loop();
+
+</script></body></html>

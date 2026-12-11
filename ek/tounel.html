@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Τούνελ</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>:root{--line:#334155;--g:#22c55e;--g2:#bbf7d0;--sun:#fbbf24;--tx:#1e293b;--mu:#64748b;--paper:#f0f9ff;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{max-width:100%;overflow-x:hidden}body{margin:0;font-family:Fredoka,system-ui,sans-serif;background:var(--paper);color:var(--tx);font-size:19px;min-height:100vh}
+header{background:linear-gradient(135deg,#6366f1,#06b6d4);color:#fff;padding:14px 16px;text-align:center}header h1{margin:0;font-size:clamp(26px,5vw,36px)}header p{margin:2px 0 0;opacity:.95;font-size:15px}
+main{max-width:680px;margin:0 auto;padding:10px 12px 34px}.hint{color:var(--mu);font-size:15px;margin:8px 4px;line-height:1.4}
+</style></head><body>
+<header><h1>🌀 Τούνελ</h1><p>Στρίψε μέσα στο τούνελ και απόφυγε τους φράχτες!</p></header>
+<main>
+<style>.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0}.b{border:3px solid var(--line);background:#fff;font:700 17px Fredoka;border-radius:99px;padding:8px 16px;cursor:pointer;color:var(--tx)}.b.on{background:var(--sun)}.msg{text-align:center;font-weight:700;min-height:32px;font-size:20px;margin:8px}.hint{text-align:center}canvas{display:block;margin:8px auto;border:4px solid var(--line);border-radius:14px;touch-action:none;width:min(360px,96%)}</style>
+<canvas id="c" width="360" height="460" style="background:#020617"></canvas><div class="msg" id="m"></div>
+<div class="row"><button class="b" id="lf" style="width:110px;font-size:26px">⬅️</button><button class="b" id="rt" style="width:110px;font-size:26px">➡️</button></div><div class="row"><button class="b" id="nw">🔄 Νέο παιχνίδι</button></div><p class="hint">Στρίψε αριστερά ή δεξιά με τα κουμπιά, με τα βελάκια του πληκτρολογίου, ή πατώντας αριστερά/δεξιά στην οθόνη. Απόφυγε τα κόκκινα τμήματα!</p>
+</main>
+<script>
+
+const $=i=>document.getElementById(i),cv=$('c'),x=cv.getContext('2d'),NS=8,Z=14;let P,ob,score,over,spd,tm,best=+(localStorage.dkTun||0);
+function init(){P=0;ob=[];score=0;over=false;spd=.05;tm=0;$('m').textContent=''}
+function proj(z,a,r){const s=1/(1+z*.55),R=r*s*190;return[180+Math.cos(a)*R,230+Math.sin(a)*R]}
+function step(){if(over)return;tm++;spd=Math.min(.16,.05+score*.002);for(const o of ob)o.z-=spd;
+if(!ob.length||ob[ob.length-1].z<Z-2.6){const n=1+(Math.random()<Math.min(.6,score*.02)?1:0);const s=Math.floor(Math.random()*NS);const set=new Set([s]);if(n>1)set.add((s+1+Math.floor(Math.random()*3))%NS);for(const k of set)ob.push({z:Z,k})}
+for(const o of ob)if(!o.h&&o.z<.35&&o.z>-.4&&o.k==P){over=true;if(score>best){best=score;try{localStorage.dkTun=best}catch(e){}}}
+for(const o of ob)if(!o.s&&o.z<-.4){o.s=1;score+=.5}
+ob=ob.filter(o=>o.z>-.5);$('m').textContent=over?'Τέλος! Πόντοι: '+Math.floor(score)+' · Ρεκόρ: '+Math.floor(best):'Πόντοι: '+Math.floor(score)+' · Ρεκόρ: '+Math.floor(best)}
+function wedge(z1,z2,k,col){const a0=(k-.5)/NS*Math.PI*2+Math.PI/2,a1=(k+.5)/NS*Math.PI*2+Math.PI/2;const p=[proj(z1,a0,1),proj(z1,a1,1),proj(z2,a1,1),proj(z2,a0,1)];x.fillStyle=col;x.beginPath();x.moveTo(...p[0]);p.slice(1).forEach(q=>x.lineTo(...q));x.closePath();x.fill()}
+function draw(){x.clearRect(0,0,360,460);
+for(let k=0;k<NS;k++)for(let z=0;z<Z;z++){wedge(z+(tm*spd*2)%1,z+1+(tm*spd*2)%1,k,((k+z+Math.floor(tm*spd*2))%2)?'#1e1b4b':'#312e81')}
+for(const o of ob.slice().sort((a,b)=>b.z-a.z)){const z=Math.max(0,o.z);wedge(z,z+.7,o.k,'#ef4444');}
+wedge(0,.35,P,'#22d3ee');x.strokeStyle='#fff';x.lineWidth=3;const a=P/NS*Math.PI*2+Math.PI/2,c=proj(.15,a,.88);x.fillStyle='#fde047';x.beginPath();x.arc(c[0],c[1],12,0,7);x.fill();x.stroke();
+if(over){x.fillStyle='rgba(0,0,0,.5)';x.fillRect(0,0,360,460);x.fillStyle='#fff';x.font='700 36px sans-serif';x.textAlign='center';x.fillText('Τέλος!',180,230)}}
+function loop(){step();draw();requestAnimationFrame(loop)}
+const mv=d=>{if(!over)P=(P+d+NS)%NS};$('lf').onclick=()=>mv(-1);$('rt').onclick=()=>mv(1);
+document.addEventListener('keydown',e=>{if(e.key=='ArrowLeft'){e.preventDefault();mv(-1)}if(e.key=='ArrowRight'){e.preventDefault();mv(1)}});
+cv.addEventListener('pointerdown',e=>{e.preventDefault();const r=cv.getBoundingClientRect();mv(e.clientX<r.left+r.width/2?-1:1)});$('nw').onclick=init;init();loop();
+
+</script></body></html>
