@@ -102,6 +102,7 @@ function start(m,keep){MODE=m;winTeam=-2;if(keep===2)restoreCus();else if(!keep)
  turnTeam=Math.random()<.5?0:1;turnIdx=[0,0];$('menu').classList.add('h');$('over').classList.add('h');$('mb').style.display='block';newTurn(true);ac()}
 function toMenu(){winTeam=-2;$('dtool').style.display='none';state='menu';$('menu').classList.remove('h');$('over').classList.add('h');$('ctl').style.display='none';$('mb').style.display='none'}
 function alive(t){return worms.filter(w=>!w.dead&&w.team==t)}
+var retreat=0,lastSt='';
 function newTurn(first){if(!first)turnTeam=1-turnTeam;const A=alive(turnTeam);if(!A.length)return;const L=worms.filter(w=>w.team==turnTeam);let i=turnIdx[turnTeam];for(let k=0;k<L.length;k++){const w=L[(i+k)%L.length];if(!w.dead){curW=w;turnIdx[turnTeam]=(i+k+1)%L.length;break}}
  for(const w of worms)w.mode=null;wind=Math.round(rnd(-10,10))/10;timer=45;state='aim';weapon=0;charge=0;charging=false;aimDrag=null;ai=null;
  const human=MODE==2||(MODE==1&&turnTeam==0);$('ctl').style.display=human?'flex':'none';drawWeapBtns();
@@ -114,13 +115,14 @@ addEventListener('keydown',e=>{if(state=='menu'||state=='draw')return;if(e.key==
 addEventListener('keyup',e=>{keys[e.key]=0;if(e.key==' '&&charging){fire()}});
 const held={};document.querySelectorAll('#ctl .cb[data-k]').forEach(b=>{const k=b.dataset.k;const on=e=>{e.preventDefault();held[k]=1;b.classList.add('on');if(k=='J')jump();if(k=='T')swapWorm();if(k=='F'&&canAct()){charging=true;charge=0}};const off=e=>{if(!held[k])return;held[k]=0;b.classList.remove('on');if(k=='F'&&charging)fire()};b.addEventListener('pointerdown',on);b.addEventListener('pointerup',off);b.addEventListener('pointerleave',off);b.addEventListener('pointercancel',off)});
 function swapWorm(d){d=d||1;if(!canAct()||charging||(curW.mode&&curW.mode!='bung'))return;const L=worms.filter(w=>w.team==turnTeam&&!w.dead);if(L.length<2)return;const nx=L[(L.indexOf(curW)+d+L.length)%L.length];curW=nx;const T=worms.filter(w=>w.team==turnTeam);turnIdx[turnTeam]=(T.indexOf(nx)+1)%T.length;tone(700,.08,'triangle',.07,900);tip('Παίζεις με: '+nx.name+' ('+TEAMS[turnTeam].name+')')}
+function canRetreat(){return retreat>0&&curW&&!curW.dead&&(state=='fly'||state=='settle')}
 function canAct(){return state=='aim'&&curW&&!curW.dead&&(MODE==2||(MODE==1&&turnTeam==0))}
 const toW=e=>({x:(e.clientX-OX)/K,y:(e.clientY-OY)/K});
 cv.addEventListener('pointerdown',e=>{if(!canAct())return;ac();const p=toW(e);aimDrag=p;setAimTo(p);cv.setPointerCapture(e.pointerId)});
 cv.addEventListener('pointermove',e=>{if(aimDrag){const p=toW(e);aimDrag=p;setAimTo(p)}});
 cv.addEventListener('pointerup',e=>{if(!aimDrag)return;const p=toW(e);const d=Math.hypot(p.x-curW.x,p.y-curW.y);aimDrag=null;if(d>30){charge=Math.min(1,d/(260*SC));fire(true)}});
 function setAimTo(p){const dx=p.x-curW.x,dy=p.y-curW.y;if(Math.abs(dx)>4)curW.dir=dx>0?1:-1;let a=Math.atan2(dy,Math.abs(dx));curW.aim=Math.max(-1.5,Math.min(1.4,a));charge=Math.min(1,Math.hypot(dx,dy)/(260*SC))}
-function jump(){if(canAct()&&curW.mode=='rope'){endMode();return}if(!canAct()||curW.mode=='jet'||!curW.ground)return;curW.vy=-210;curW.vx=curW.dir*110;curW.ground=false;tone(400,.12,'sine',.08,700)}
+function jump(){if(canRetreat()&&curW.ground&&!curW.mode){curW.vy=-210;curW.vx=curW.dir*110;curW.ground=false;tone(400,.12,'sine',.08,700);return}if(canAct()&&curW.mode=='rope'){endMode();return}if(!canAct()||curW.mode=='jet'||!curW.ground)return;curW.vy=-210;curW.vx=curW.dir*110;curW.ground=false;tone(400,.12,'sine',.08,700)}
 
 // ---------- επίπεδο υπολογιστή & σχεδίαση τερέν ----------
 
@@ -204,6 +206,10 @@ function update(dt){gT+=dt;
   if(Math.random()<dt*40)parts.push({x:rnd(0,TW),y:-10,vx:rnd(-40,40),vy:rnd(60,140),r:rnd(3,6),c:['#ffd23f','#ff4d5e','#3fa6ff','#7ef0a8','#fff'][Math.random()*5|0],t:0,l:5});
   for(const p of parts){p.t+=dt;if(p.vx!=null){p.x+=p.vx*dt;p.y+=p.vy*dt}}parts=parts.filter(p=>p.t<p.l);return}
  if(state=='menu'||state=='over'||state=='draw'){for(const p of parts)p.t+=dt;return}
+ {const hum=curW&&MODE==2||(MODE==1&&turnTeam==0);
+  if(state=='fly'&&lastSt=='aim'&&hum&&curW&&!curW.dead&&!(curW.mode&&curW.mode!='bung')){retreat=2;$('ctl').style.display='flex';tip('Απομακρύνσου! 🏃 (2 δευτερόλεπτα)')}
+  if(retreat>0){if(state=='fly'||state=='settle'){retreat-=dt;if(curW&&!curW.dead&&curW.ground&&!curW.mode){const L=keys.ArrowLeft||held.L,R=keys.ArrowRight||held.R;if(L&&!R)walk(curW,-1,dt);if(R&&!L)walk(curW,1,dt)}}else retreat=0;if(retreat<=0){retreat=0;if(state!='aim')$('ctl').style.display='none'}}
+  lastSt=state}
  for(const w of worms){if(w.mode=='rope'){ropePhys(w,dt);continue}if(w.mode=='bung')bungPhys(w,dt);wormPhys(w,dt)}
  for(const w of worms){if(!w.dead){if(w.shp>w.hp)w.shp=Math.max(w.hp,w.shp-dt*60);w.hurt=Math.max(0,(w.hurt||0)-dt*2)}}
  if(state=='aim'){timer-=dt;const human=canAct();
@@ -219,7 +225,7 @@ function update(dt){gT+=dt;
    if(p.x<-200||p.x>TW+200)p.done=1}}
  proj=proj.filter(p=>!p.done);
  if(state=='fly'){firedT+=dt;if(!proj.length){state='settle';waitT=0}}
- if(state=='settle'||state=='endsoon'){waitT+=dt;const still=worms.every(w=>w.dead||w.ground)&&!proj.length;if(still&&waitT>.9){
+ if(state=='settle'||state=='endsoon'){waitT+=dt;const still=worms.every(w=>w.dead||w.ground)&&!proj.length;if(still&&waitT>.9&&retreat<=0){
    const dying=worms.filter(w=>!w.dead&&w.hp<=0);if(dying.length){for(const w of dying){w.dead=true;graves.push({x:w.x,y:w.y,vy:0,team:w.team});texts.push({x:w.x,y:w.y-30,s:'Αντίο! 👋',t:0,c:'#fff'});explode(w.x,w.y,22,15)}waitT=0;return}
    const a0=alive(0).length,a1=alive(1).length;if(!a0||!a1){gameOver(a0?0:a1?1:-1);return}newTurn()}}
  for(const g of graves){if(!solid(g.x,g.y+12)&&g.y<WATER){g.vy+=G*dt;g.y+=g.vy*dt}else g.vy=0}
