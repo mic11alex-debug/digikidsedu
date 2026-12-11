@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Θυμήσου το σχέδιο</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>:root{--line:#334155;--g:#22c55e;--g2:#bbf7d0;--sun:#fbbf24;--tx:#1e293b;--mu:#64748b;--paper:#f0f9ff;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{max-width:100%;overflow-x:hidden}body{margin:0;font-family:Fredoka,system-ui,sans-serif;background:var(--paper);color:var(--tx);font-size:19px;min-height:100vh}
+header{background:linear-gradient(135deg,#06b6d4,#8b5cf6);color:#fff;padding:14px 16px;text-align:center}header h1{margin:0;font-size:clamp(26px,5vw,36px)}header p{margin:2px 0 0;opacity:.95;font-size:15px}
+main{max-width:680px;margin:0 auto;padding:10px 12px 34px}.hint{color:var(--mu);font-size:15px;margin:8px 4px;line-height:1.4}
+</style></head><body>
+<header><h1>🧠 Θυμήσου το σχέδιο</h1><p>Δες ποια κουτάκια φωτίζονται και πάτησέ τα με τη σωστή σειρά ή όλα μαζί!</p></header>
+<main>
+<style>.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0}.b{border:3px solid var(--line);background:#fff;font:700 17px Fredoka;border-radius:99px;padding:8px 16px;cursor:pointer;color:var(--tx)}.b.on{background:var(--sun)}.msg{text-align:center;font-weight:700;min-height:32px;font-size:20px;margin:8px}.hint{text-align:center}</style>
+<style>#bd{display:grid;gap:8px;width:min(380px,92%);margin:14px auto}#bd button{aspect-ratio:1;border-radius:16px;border:3px solid var(--line);background:#e0e7ff;cursor:pointer;font-size:0;transition:background .15s}#bd button.l{background:#fde047;box-shadow:0 0 16px #facc15}#bd button.ok{background:#86efac}#bd button.no{background:#fca5a5}.st{text-align:center;font-size:21px;font-weight:700}</style>
+<div class="st" id="st"></div><div class="msg" id="m"></div><div id="bd"></div><div class="row"><button class="b" id="nw">🔄 Από την αρχή</button></div>
+<p class="hint">Κοίτα προσεκτικά ποια κουτάκια ανάβουν. Όταν σβήσουν, πάτησε αυτά που θυμάσαι. Έχεις 3 ζωές. Κάθε γύρος δυσκολεύει λίγο!</p>
+</main>
+<script>
+
+const $=i=>document.getElementById(i);let L,lives,N,T,found,wrong,busy,best=+(localStorage.dkThimisou||0),tm=[];
+function sz(){return L<4?3:L<9?4:5}
+function start(){tm.forEach(clearTimeout);tm=[];N=sz();const k=Math.min(N*N-2,L+2);T=new Set();while(T.size<k)T.add(Math.floor(Math.random()*N*N));found=new Set();wrong=new Set();busy=true;render();$('m').textContent='Κοίτα καλά… 👀';
+tm.push(setTimeout(()=>{show(true)},500));tm.push(setTimeout(()=>{show(false);busy=false;$('m').textContent='Τώρα εσύ! Πάτησε '+T.size+' κουτάκια'},500+1000+T.size*250))}
+function render(){$('bd').style.gridTemplateColumns='repeat('+N+',1fr)';$('bd').innerHTML=Array.from({length:N*N},(_,i)=>'<button data-i="'+i+'">.</button>').join('');document.querySelectorAll('#bd button').forEach(b=>b.onclick=()=>tap(+b.dataset.i));$('st').textContent='Γύρος '+L+' · Ζωές: '+'❤️'.repeat(lives)+' · Ρεκόρ: '+best}
+function show(on){document.querySelectorAll('#bd button').forEach((b,i)=>b.classList.toggle('l',on&&T.has(i)))}
+function tap(i){if(busy||found.has(i)||wrong.has(i))return;const b=document.querySelectorAll('#bd button')[i];
+if(T.has(i)){found.add(i);b.classList.add('ok');if(found.size==T.size){busy=true;L++;if(L-1>best){best=L-1;try{localStorage.dkThimisou=best}catch(e){}}$('m').textContent='🎉 Μπράβο!';tm.push(setTimeout(start,1100))}}
+else{wrong.add(i);b.classList.add('no');lives--;busy=true;$('st').textContent='Γύρος '+L+' · Ζωές: '+'❤️'.repeat(lives)+' · Ρεκόρ: '+best;
+if(lives<=0){$('m').textContent='Τέλος! Έφτασες στον γύρο '+L+'. Πάτα «Από την αρχή».';show(true)}else{$('m').textContent='Ωχ! Ξαναδές το…';tm.push(setTimeout(start,1300))}}}
+function init(){L=1;lives=3;start()}$('nw').onclick=init;init();
+
+</script></body></html>
