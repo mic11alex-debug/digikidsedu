@@ -44,7 +44,8 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
  <canvas id="logo" width="400" height="130" style="position:static;width:300px;height:98px;margin:0 auto"></canvas>
  <h1>Σκουληκομαχίες</h1>
  <p>Δύο ομάδες σκουληκάκια σε ένα νησί! Σημάδεψε, πρόσεξε τον <b>αέρα</b> 🌬️ και ρίξε. Με το <b>Tab</b> διαλέγεις ποιο σκουλήκι θα παίξει. Νικάει η ομάδα που θα μείνει τελευταία.</p>
- <div class="grid2"><button class="bt b1" onclick="start(1)">🤖 Με τον υπολογιστή<small>εσύ: Κόκκινοι</small></button><button class="bt b2" onclick="start(2)">👫 Δύο παίκτες<small>στον ίδιο υπολογιστή</small></button></div>
+ <div class="grid2"><button class="bt b1" onclick="start(1)">🤖 Με τον υπολογιστή<small>εσύ: Κόκκινοι</small></button><button class="bt b2" onclick="start(2)">👫 Παίκτες μαζί<small>στον ίδιο υπολογιστή</small></button></div>
+ <div class="dif">Πόσοι παίκτες (μαζί): <button id="np2" onclick="setNP(2)">2</button><button id="np3" onclick="setNP(3)">3</button><button id="np4" onclick="setNP(4)">4</button><button id="np5" onclick="setNP(5)">5</button></div>
  <div class="dif">Στάδιο: <span id="stg"></span></div>
  <details id="nm"><summary>✏️ Ονόματα ομάδων και παικτών</summary><div id="nmb"></div></details>
  <div class="dif">Υπολογιστής: <button id="df0" onclick="setDiff(0)">😊 Εύκολος</button><button id="df1" onclick="setDiff(1)">🙂 Μέτριος</button><button id="df2" onclick="setDiff(2)">😈 Δύσκολος</button></div>
@@ -93,19 +94,20 @@ let AC=null;function ac(){if(!AC)try{AC=new (window.AudioContext||window.webkitA
 function tone(f,d,type='sine',vol=.15,f2){const a=ac();if(!a)return;const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,a.currentTime);if(f2)o.frequency.exponentialRampToValueAtTime(f2,a.currentTime+d);g.gain.setValueAtTime(vol,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+d);o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+d)}
 function noise(d,f0,f1,vol){const a=ac();if(!a)return;const n=a.createBufferSource(),b=a.createBuffer(1,a.sampleRate*d,a.sampleRate),dt=b.getChannelData(0);for(let i=0;i<dt.length;i++)dt[i]=Math.random()*2-1;n.buffer=b;const fl=a.createBiquadFilter();fl.type='lowpass';fl.frequency.setValueAtTime(f0,a.currentTime);fl.frequency.exponentialRampToValueAtTime(f1,a.currentTime+d);const g=a.createGain();g.gain.setValueAtTime(vol,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+d);n.connect(fl);fl.connect(g);g.connect(a.destination);n.start()}
 // ---------- game state ----------
-const TEAMS=[{name:'Κόκκινοι',c:'#ff4d5e',c2:'#b3122a',names:['Ζουζούνης','Λουλού','Μπόμπος']},{name:'Μπλε',c:'#3fa6ff',c2:'#1654b8',names:['Τζίτζι','Φλούφης','Κουκί']}];
+const TEAMS=[{name:'Κόκκινοι',c:'#ff4d5e',c2:'#b3122a',names:['Ζουζούνης','Λουλού','Μπόμπος']},{name:'Μπλε',c:'#3fa6ff',c2:'#1654b8',names:['Τζίτζι','Φλούφης','Κουκί']},{name:'Πράσινοι',c:'#4ccf6a',c2:'#1d7a36',names:['Φυλλαράκι','Βατραχάκι','Μέντα']},{name:'Κίτρινοι',c:'#ffd23f',c2:'#b8860b',names:['Μελένια','Λεμονάκι','Ηλιαχτίδα']},{name:'Μωβ',c:'#b36bff',c2:'#6a2fb8',names:['Μουρούλα','Ίριδα','Λιλά']}];
+let NT=2,NP=2;
 const WEAP=[{id:'baz',ic:'🚀',n:'Μπαζούκα',r:46,dmg:45,wind:1},{id:'gren',ic:'💣',n:'Χειροβομβίδα',r:52,dmg:50,wind:0,fuse:3},{id:'clus',ic:'🍉',n:'Καρπουζοβόμβα',r:38,dmg:30,wind:0,fuse:2.4,limit:1},{id:'shot',ic:'🔫',n:'Καραμπίνα',r:20,dmg:24,limit:6},{id:'dyn',ic:'🧨',n:'Δυναμίτης',r:95,dmg:75,wind:0,fuse:4,limit:2},{id:'holy',ic:'✝️',n:'Ιερή Χειροβομβίδα',r:110,dmg:100,wind:0,fuse:3,limit:1},{id:'tele',ic:'🌀',n:'Τηλεμεταφορά',limit:2},{id:'arma',ic:'☄️',n:'Αρμαγεδδών',r:42,dmg:32,limit:1},{id:'sheep',ic:'🐑',n:'Εκρηκτικό Πρόβατο',r:80,dmg:75,limit:2},{id:'rope',ic:'🪢',n:'Ninja Rope (◀▶ αιώρηση, ▲▼ μήκος, ⤒ ή 🔥 αφήνεις)'},{id:'jet',ic:'🎒',n:'Jet Pack (▲ ώθηση, ◀▶ κίνηση)',limit:2},{id:'bung',ic:'🪀',n:'Bungee (πήδα από γκρεμό· 🔥 για να το αφήσεις)',limit:2}];
 const AM0=()=>WEAP.map(w=>w.limit||9);
-let MODE=1,worms=[],turnTeam=0,turnIdx=[0,0],curW=null,state='menu',timer=45,wind=0,proj=[],parts=[],texts=[],weapon=0,ammo=[AM0(),AM0()],charge=0,charging=false,keys={},shake=0,ai=null,aimDrag=null,waitT=0,firedT=0,clouds=[],gT=0,graves=[];
-function start(m,keep){MODE=m;winTeam=-2;if(keep===2)restoreCus();else if(!keep){CUS=null;genTerrain()}worms=[];proj=[];parts=[];texts=[];graves=[];ammo=[AM0(),AM0()];
- const slots=[];for(let i=0;i<6;i++)slots.push(150+i*(TW-300)/5+rnd(-60,60));slots.sort(()=>Math.random()-.5);
+let MODE=1,worms=[],turnTeam=0,turnIdx=[0,0,0,0,0],curW=null,state='menu',timer=45,wind=0,proj=[],parts=[],texts=[],weapon=0,ammo=[0,1,2,3,4].map(AM0),charge=0,charging=false,keys={},shake=0,ai=null,aimDrag=null,waitT=0,firedT=0,clouds=[],gT=0,graves=[];
+function start(m,keep){MODE=m;winTeam=-2;if(keep===2)restoreCus();else if(!keep){CUS=null;genTerrain()}worms=[];proj=[];parts=[];texts=[];graves=[];ammo=[0,1,2,3,4].map(AM0);NT=m==2?NP:2;const PER=NT>3?2:3,NW=NT*PER;
+ const slots=[];for(let i=0;i<NW;i++)slots.push(150+i*(TW-300)/(NW-1)+rnd(-40,40));slots.sort(()=>Math.random()-.5);
  const top=x=>{let y=0;while(y<WATER-30&&!solid(x,y+WR))y++;return y<WATER-30?y:-1};const place=x0=>{for(let o=0;o<1000;o+=14)for(const sg of[1,-1]){const x=Math.max(30,Math.min(TW-30,x0+o*sg)),y=top(x);if(y>=0&&!worms.some(w=>Math.abs(w.x-x)<50))return{x,y}}return{x:x0,y:WATER-40}};
- for(let t=0;t<2;t++)for(let i=0;i<3;i++){const pp=place(slots[t*3+i]),x=pp.x,y=pp.y;worms.push({x,y:Math.min(y,WATER-40),vx:0,vy:0,hp:100,shp:100,team:t,name:TEAMS[t].names[i],dir:x<TW/2?1:-1,ground:false,aim:-.5,dead:false,bob:rnd(0,6)})}
- turnTeam=Math.random()<.5?0:1;turnIdx=[0,0];$('menu').classList.add('h');$('over').classList.add('h');$('mb').style.display='block';newTurn(true);ac()}
+ for(let t=0;t<NT;t++)for(let i=0;i<PER;i++){const pp=place(slots[t*PER+i]),x=pp.x,y=pp.y;worms.push({x,y:Math.min(y,WATER-40),vx:0,vy:0,hp:100,shp:100,team:t,name:TEAMS[t].names[i],dir:x<TW/2?1:-1,ground:false,aim:-.5,dead:false,bob:rnd(0,6)})}
+ turnTeam=Math.floor(Math.random()*NT);turnIdx=[0,0,0,0,0];$('menu').classList.add('h');$('over').classList.add('h');$('mb').style.display='block';newTurn(true);ac()}
 function toMenu(){winTeam=-2;$('dtool').style.display='none';state='menu';$('menu').classList.remove('h');$('over').classList.add('h');$('ctl').style.display='none';$('mb').style.display='none'}
 function alive(t){return worms.filter(w=>!w.dead&&w.team==t)}
 var retreat=0,lastSt='';
-function newTurn(first){if(!first)turnTeam=1-turnTeam;const A=alive(turnTeam);if(!A.length)return;const L=worms.filter(w=>w.team==turnTeam);let i=turnIdx[turnTeam];for(let k=0;k<L.length;k++){const w=L[(i+k)%L.length];if(!w.dead){curW=w;turnIdx[turnTeam]=(i+k+1)%L.length;break}}
+function newTurn(first){if(!first){let g=0;do{turnTeam=(turnTeam+1)%NT}while(!alive(turnTeam).length&&g++<8)}const A=alive(turnTeam);if(!A.length)return;const L=worms.filter(w=>w.team==turnTeam);let i=turnIdx[turnTeam];for(let k=0;k<L.length;k++){const w=L[(i+k)%L.length];if(!w.dead){curW=w;turnIdx[turnTeam]=(i+k+1)%L.length;break}}
  for(const w of worms)w.mode=null;wind=Math.round(rnd(-10,10))/10;timer=45;state='aim';weapon=0;charge=0;charging=false;aimDrag=null;ai=null;
  const human=MODE==2||(MODE==1&&turnTeam==0);$('ctl').style.display=human?'flex':'none';drawWeapBtns();
  tip((first?TM.ic+' '+TM.n+' · ':'')+`Σειρά: ${curW.name} (${TEAMS[turnTeam].name})`+(human?'':' 🤖'));if(!human)ai={t:0,phase:0}}
@@ -131,6 +133,7 @@ function jump(){if(canRetreat()&&curW.ground&&!curW.mode){curW.vy=-210;curW.vx=c
 function setStage(i){STAGE=i;TM=STG[i];G=TM.g;try{localStorage.setItem('skoul.stage',i)}catch(e){}const e=$('stg');if(e)e.innerHTML=STG.map((s,k)=>'<button class="'+(k==i?'on':'')+'" onclick="setStage('+k+')">'+s.ic+' '+s.n+'</button>').join('')}
 function nextStage(){setStage(Math.min(STG.length-1,STAGE+1));CUS=null;start(MODE)}
 function dTheme(){setStage((STAGE+1)%STG.length);paintTerrain();tip(TM.ic+' '+TM.n)}
+function setNP(n){NP=n;try{localStorage.setItem('skoul.np',n)}catch(e){}for(let i=2;i<=5;i++){const b=$('np'+i);if(b)b.classList.toggle('on',i==n)}document.querySelectorAll('#nmb>div').forEach((d,t)=>d.style.display=t<Math.max(2,NP)?'':'none')}
 function setDiff(d){DIFF=d;try{localStorage.setItem('skoul.diff',d)}catch(e){}for(let i=0;i<3;i++)$('df'+i).classList.toggle('on',i==d)}
 setDiff(DIFF);setStage(STAGE);
 function again(){if(CUS)start(MODE,2);else start(MODE)}
@@ -229,7 +232,7 @@ function update(dt){gT+=dt;
  if(state=='fly'){firedT+=dt;if(!proj.length){state='settle';waitT=0}}
  if(state=='settle'||state=='endsoon'){waitT+=dt;const still=worms.every(w=>w.dead||w.ground)&&!proj.length;if(still&&waitT>.9&&retreat<=0){
    const dying=worms.filter(w=>!w.dead&&w.hp<=0);if(dying.length){for(const w of dying){w.dead=true;graves.push({x:w.x,y:w.y,vy:0,team:w.team});texts.push({x:w.x,y:w.y-30,s:'Αντίο! 👋',t:0,c:'#fff'});explode(w.x,w.y,22,15)}waitT=0;return}
-   const a0=alive(0).length,a1=alive(1).length;if(!a0||!a1){gameOver(a0?0:a1?1:-1);return}newTurn()}}
+   const ats=[];for(let t=0;t<NT;t++)if(alive(t).length)ats.push(t);if(ats.length<2){gameOver(ats.length?ats[0]:-1);return}newTurn()}}
  for(const g of graves){if(!solid(g.x,g.y+12)&&g.y<WATER){g.vy+=G*dt;g.y+=g.vy*dt}else g.vy=0}
  for(const p of parts){p.t+=dt;if(p.vx!=null){p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.g)p.vy+=G*dt;if(p.smoke){p.vx*=.98}}}parts=parts.filter(p=>p.t<p.l);
  for(const t of texts)t.t+=dt;texts=texts.filter(t=>t.t<1.6)}
@@ -286,7 +289,7 @@ function drawProj(p,t){if(p.sheep)return;const X=W2(p.x),Y=H2(p.y),s=K;cx.save()
  else{cx.fillStyle='#ff4d5e';cx.strokeStyle='#5a0010';cx.lineWidth=1.2;cx.beginPath();cx.arc(0,0,4.5*s,0,7);cx.fill();cx.stroke();cx.fillStyle='#111';cx.beginPath();cx.ellipse(1*s,0,1*s,1.6*s,0,0,7);cx.fill()}
  cx.restore()}
 function drawHUD(){if(state=='menu'||state=='draw')return;const pad=10,bw=Math.min(220,W*.28),bh=16;cx.font=`800 ${Math.max(13,Math.min(18,W*.022))}px Anek Greek`;cx.textBaseline='middle';
- for(let t=0;t<2;t++){const tot=worms.filter(w=>w.team==t).reduce((s,w)=>s+Math.max(0,w.dead?0:w.shp),0);const x=t?W-pad-bw-50:pad,y=pad+8;cx.fillStyle='rgba(20,15,50,.6)';rrp(x,y-12,bw,bh+18,10);cx.fill();cx.fillStyle=TEAMS[t].c;rrp(x+4,y-8,Math.max(0,(bw-8)*tot/300),bh+10,8);cx.fill();cx.fillStyle='#fff';cx.textAlign='left';cx.fillText(`${TEAMS[t].name} ${Math.round(tot)}`,x+10,y+5);if(turnTeam==t&&state=='aim'){cx.strokeStyle='#ffe14d';cx.lineWidth=3;rrp(x,y-12,bw,bh+18,10);cx.stroke()}}
+ for(let t=0;t<NT;t++){const tot=worms.filter(w=>w.team==t).reduce((s,w)=>s+Math.max(0,w.dead?0:w.shp),0);const per=NT>3?2:3,bw2=NT>2?Math.min(bw,W*.3):bw,x=NT>2?pad:(t?W-pad-bw-50:pad),y=pad+8+(NT>2?36+t*(bh+26):0);cx.fillStyle='rgba(20,15,50,.6)';rrp(x,y-12,bw2,bh+18,10);cx.fill();cx.fillStyle=TEAMS[t].c;rrp(x+4,y-8,Math.max(0,(bw2-8)*tot/(per*100)),bh+10,8);cx.fill();cx.fillStyle='#fff';cx.textAlign='left';cx.fillText(`${TEAMS[t].name} ${Math.round(tot)}`,x+10,y+5);if(turnTeam==t&&state=='aim'){cx.strokeStyle='#ffe14d';cx.lineWidth=3;rrp(x,y-12,bw2,bh+18,10);cx.stroke()}}
  // wind & timer
  const cxm=W/2,y=pad+10;cx.fillStyle='rgba(20,15,50,.6)';rrp(cxm-110,y-14,220,30,12);cx.fill();cx.fillStyle='#fff';cx.textAlign='center';cx.fillText('🌬️',cxm-90,y+1);
  cx.fillStyle='rgba(255,255,255,.2)';cx.fillRect(cxm-70,y-4,120,10);cx.fillStyle=wind<0?'#7fd3ff':'#ffb36b';const ww=wind*60;cx.fillRect(Math.min(cxm-10,cxm-10+ww),y-4,Math.abs(ww),10);cx.fillStyle='#fff';cx.fillRect(cxm-11,y-7,2,16);
@@ -315,9 +318,10 @@ function loop(now){requestAnimationFrame(loop);const dt=Math.min(.033,(now-last)
 rs();requestAnimationFrame(loop);
 
 (function(){const DEF=TEAMS.map(t=>({name:t.name,names:t.names.slice()}));let sv=null;try{sv=JSON.parse(localStorage.getItem('dkWorms')||'null')}catch(e){}
- if(sv)for(let t=0;t<2;t++)if(sv[t]){if(sv[t].name)TEAMS[t].name=sv[t].name;for(let i=0;i<3;i++)if(sv[t].names&&sv[t].names[i])TEAMS[t].names[i]=sv[t].names[i]}
- const box=$('nmb');box.innerHTML=[0,1].map(t=>'<div><input class="tn" data-t="'+t+'" data-i="-1" maxlength="12" value="'+TEAMS[t].name+'" aria-label="Όνομα ομάδας" style="background:'+TEAMS[t].c+'33">'+[0,1,2].map(i=>'<input data-t="'+t+'" data-i="'+i+'" maxlength="12" value="'+TEAMS[t].names[i]+'" aria-label="Όνομα παίκτη">').join('')+'</div>').join('');
+ if(sv)for(let t=0;t<TEAMS.length;t++)if(sv[t]){if(sv[t].name)TEAMS[t].name=sv[t].name;for(let i=0;i<3;i++)if(sv[t].names&&sv[t].names[i])TEAMS[t].names[i]=sv[t].names[i]}
+ const box=$('nmb');box.innerHTML=[0,1,2,3,4].map(t=>'<div><input class="tn" data-t="'+t+'" data-i="-1" maxlength="12" value="'+TEAMS[t].name+'" aria-label="Όνομα ομάδας" style="background:'+TEAMS[t].c+'33">'+[0,1,2].map(i=>'<input data-t="'+t+'" data-i="'+i+'" maxlength="12" value="'+TEAMS[t].names[i]+'" aria-label="Όνομα παίκτη">').join('')+'</div>').join('');
  box.addEventListener('input',e=>{const el=e.target,t=+el.dataset.t,i=+el.dataset.i;const v=el.value.trim().slice(0,12);if(i<0)TEAMS[t].name=v||DEF[t].name;else TEAMS[t].names[i]=v||DEF[t].names[i];
   try{localStorage.setItem('dkWorms',JSON.stringify(TEAMS.map(x=>({name:x.name,names:x.names}))))}catch(_){}});
  addEventListener('keydown',e=>{if(e.target&&e.target.tagName=='INPUT')e.stopPropagation()},true)})();
+try{const n=+localStorage.getItem('skoul.np');if(n>=2&&n<=5)NP=n}catch(e){}setNP(NP);
 </script></body></html>
