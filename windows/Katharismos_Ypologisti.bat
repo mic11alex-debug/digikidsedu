@@ -30,7 +30,7 @@ if ($env:AKIDA_ANSWERS) { foreach ($x in ($env:AKIDA_ANSWERS -split '\|')) { $an
 function RH([string]$p) { if ($ans.Count -gt 0) { $v = [string]$ans.Dequeue(); Write-Host "$p : $v"; return $v }; return (Read-Host $p) }
 
 $log   = New-Object System.Collections.ArrayList
-$stats = @{ procs = 0; reg = 0; files = 0; tasks = 0 }
+$stats = @{ procs = 0; reg = 0; files = 0; tasks = 0; miner = 0; reboot = 0 }
 
 function Log([string]$t, [string]$c = 'Gray') {
     Write-Host $t -ForegroundColor $c
@@ -71,7 +71,7 @@ $stamp = Get-Date -Format 'yyyy-MM-dd_HH-mm-ss'
 $q = Join-Path $env:SystemDrive "Karantina_PC\$stamp"
 New-Item -ItemType Directory -Path $q -Force | Out-Null
 
-$pat = '(?i)\b(wscript|cscript|mshta)(\.exe)?\b|\.(vbs|vbe|js|jse|wsf|wsh|hta)\b'
+$pat = '(?i)\b(wscript|cscript|mshta)(\.exe)?\b|\.(vbs|vbe|js|jse|wsf|wsh|hta)\b|svctrl64|svcinsty64|console_zero|\\[ux]\d{4,}\.(dll|exe|dat)'
 $scriptExt = '\.(vbs|vbe|js|jse|wsf|wsh|hta)$'
 
 function Quarantine($item, [string]$why) {
@@ -111,6 +111,123 @@ foreach ($pr in @(Get-Process -Name wscript, cscript, mshta)) {
     $stats.procs++
 }
 if ($stats.procs -eq 0) { Log '   Δεν βρέθηκαν ενεργά scripts.' Green }
+
+# ---------- 1β. Ιός-εξορύκτης (CoinMiner: υπηρεσία u######, sysvolume) ----------
+Log ''
+Log '[1β] Έλεγχος για τον ιό-εξορύκτη (υπηρεσία u######, svctrl64, sysvolume)...' Cyan
+Add-Type -Namespace AKIDA -Name K32 -MemberDefinition '[DllImport("kernel32.dll", SetLastError=true, CharSet=CharSet.Unicode)] public static extern bool MoveFileEx(string a, string b, int f);'
+function QFile([string]$p, [string]$why) {
+    $plain = $p -replace '^\\\\\?\\', ''
+    $src = '\\?\' + $plain
+    $dest = Join-Path $q (($plain -replace '[\\/: ]', '_') + '.karantina')
+    try {
+        [IO.File]::SetAttributes($src, [IO.FileAttributes]::Normal)
+        [IO.File]::Move($src, '\\?\' + $dest)
+        $stats.files++
+        Log "   [καραντίνα] $plain  ($why)" Magenta
+    } catch {
+        if ([AKIDA.K32]::MoveFileEx($src, $null, 4)) {
+            $stats.reboot++
+            Log "   [μετά την επανεκκίνηση] $($plain): είναι κλειδωμένο, θα διαγραφεί στην επανεκκίνηση" Yellow
+        } else { Log "   [σφάλμα] Δεν αφαιρέθηκε: $plain" Red }
+    }
+}
+$sys32  = Join-Path $env:SystemRoot 'System32'
+$svcRe  = '^[uxUX]\d{4,}$'
+$found2 = New-Object System.Collections.ArrayList
+$svcs = @(Get-ChildItem 'HKLM:\SYSTEM\CurrentControlSet\Services' | Where-Object { $_.PSChildName -match $svcRe })
+foreach ($s in $svcs) {
+    $img = (Get-ItemProperty $s.PSPath).ImagePath
+    $dll = (Get-ItemProperty (Join-Path $s.PSPath 'Parameters')).ServiceDll
+    [void]$found2.Add("Υπηρεσία: $($s.PSChildName)   $img   $dll")
+}
+$hostKey = 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Svchost'
+$groups = @((Get-ItemProperty $hostKey).PSObject.Properties | Where-Object { $_.Name -notlike 'PS*' -and $_.Value -is [array] -and @($_.Value | Where-Object { $_ -match $svcRe }).Count -gt 0 })
+foreach ($g in $groups) { [void]$found2.Add("Ομάδα svchost «$($g.Name)»: " + (@($g.Value | Where-Object { $_ -match $svcRe }) -join ', ')) }
+$minerNames = '^(svctrl64\.exe|svcinsty64\.exe|svcldr64\.dat|console_zero\.exe|crypti\.exe|[uxUX]\d{4,}\.(dll|dat|exe|vbs|bat|bin))$'
+$minerFiles = @(Get-ChildItem -LiteralPath $sys32 -Force -File | Where-Object { $_.Name -match $minerNames })
+$minerDirs  = @('wsvcz', 'Winsvcf' | ForEach-Object { Join-Path $sys32 $_ } | Where-Object { Test-Path -LiteralPath $_ })
+foreach ($x in $minerFiles) { [void]$found2.Add("Αρχείο: $($x.FullName)") }
+foreach ($x in $minerDirs)  { [void]$found2.Add("Φάκελος: $x") }
+$fakeWin = '\\?\' + $env:SystemRoot + ' '
+$hasFakeWin = [IO.Directory]::Exists($fakeWin)
+if ($hasFakeWin) { [void]$found2.Add("Ψεύτικος φάκελος «$($env:SystemRoot) » (με κενό στο τέλος του ονόματος)") }
+$mtRe = '(?i)svctrl64|svcinsty64|console_zero|\\[ux]\d{4,}\.(dll|exe|vbs|dat|bat)|sysvolume'
+$minerTasks = @(Get-ScheduledTask | Where-Object { $_.TaskName -match '^(console_zero|svctrl64|svcinsty64)$' -or @($_.Actions | Where-Object { "$($_.Execute) $($_.Arguments)" -match $mtRe }).Count -gt 0 })
+foreach ($t in $minerTasks) { [void]$found2.Add("Εργασία: $($t.TaskPath)$($t.TaskName)") }
+$minerProcs = @(Get-CimInstance Win32_Process | Where-Object {
+    $_.Name -match '^(svctrl64|svcinsty64|console_zero|crypti|xmrig|[ux]\d{4,})\.exe$' -or
+    ($_.Name -match '^(rundll32|printui|wscript|cscript)\.exe$' -and "$($_.CommandLine) $($_.ExecutablePath)" -match '(?i)\\[ux]\d{4,}\.(dll|vbs)|Windows \\|sysvolume')
+})
+foreach ($p in $minerProcs) { [void]$found2.Add("Διεργασία: $($p.Name) (PID $($p.ProcessId))") }
+
+if ($found2.Count -eq 0) { Log '   Δεν βρέθηκαν ίχνη του ιού-εξορύκτη.' Green }
+else {
+    Log '   ΒΡΕΘΗΚΑΝ ΙΧΝΗ ΤΟΥ ΙΟΥ-ΕΞΟΡΥΚΤΗ (CoinMiner):' Red
+    foreach ($x in $found2) { Log "   - $x" Yellow }
+    # Βιβλιοθήκες που αφήνει ο ιός στο System32 (δεν είναι αρχεία των Windows)
+    $libNames = 'libcrypto-3-x64.dll', 'libcurl.dll', 'libiconv-2.dll', 'libintl-9.dll', 'libpq.dll', 'libssl-3-x64.dll', 'libwinpthread-1.dll', 'zlib1.dll', 'ucrtbased.dll', 'vcruntime140d.dll'
+    $libFiles = @($libNames | ForEach-Object { Join-Path $sys32 $_ } | Where-Object { Test-Path -LiteralPath $_ })
+    foreach ($x in $libFiles) { Log "   - Βιβλιοθήκη του ιού: $x" Yellow }
+    if (Ask '   Να καθαριστεί ο ιός-εξορύκτης; (κρατιούνται αντίγραφα)') {
+        $stats.miner = 1
+        foreach ($p in $minerProcs) { Stop-Process -Id $p.ProcessId -Force; $stats.procs++; Log "   [τερματισμός] $($p.Name)" Magenta }
+        foreach ($t in $minerTasks) {
+            $safe = ($t.TaskName -replace '[^\w\-]', '_')
+            Export-ScheduledTask -TaskName $t.TaskName -TaskPath $t.TaskPath | Set-Content (Join-Path $q "task_$safe.xml") -Encoding Unicode
+            Unregister-ScheduledTask -TaskName $t.TaskName -TaskPath $t.TaskPath -Confirm:$false
+            $stats.tasks++; Log "   [εργασία διαγράφηκε] $($t.TaskName)" Magenta
+        }
+        if ($groups.Count -gt 0) {
+            reg export 'HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Svchost' (Join-Path $q 'svchost_groups.reg') /y 2>$null | Out-Null
+            foreach ($g in $groups) {
+                $keep = [string[]]@($g.Value | Where-Object { $_ -notmatch $svcRe })
+                New-ItemProperty -Path $hostKey -Name $g.Name -Value $keep -PropertyType MultiString -Force | Out-Null
+                $stats.reg++; Log "   [αφαιρέθηκε από την ομάδα svchost] $($g.Name)" Magenta
+            }
+        }
+        foreach ($s in $svcs) {
+            $n = $s.PSChildName
+            reg export "HKLM\SYSTEM\CurrentControlSet\Services\$n" (Join-Path $q "service_$n.reg") /y 2>$null | Out-Null
+            Stop-Service -Name $n -Force
+            sc.exe delete $n 2>$null | Out-Null
+            if (Test-Path $s.PSPath) { Remove-Item -Path $s.PSPath -Recurse -Force }
+            $stats.reg++; Log "   [υπηρεσία διαγράφηκε] $n" Magenta
+        }
+        foreach ($x in $minerFiles) { QFile $x.FullName 'αρχείο του ιού' }
+        foreach ($x in $libFiles)   { QFile $x 'βιβλιοθήκη του ιού' }
+        foreach ($d in $minerDirs) {
+            foreach ($x in @(Get-ChildItem -LiteralPath $d -Recurse -Force -File)) { QFile $x.FullName 'φάκελος του ιού' }
+            Remove-Item -LiteralPath $d -Recurse -Force
+        }
+        if ($hasFakeWin) {
+            foreach ($x in @([IO.Directory]::GetFiles($fakeWin, '*', 'AllDirectories'))) { QFile $x 'ψεύτικος φάκελος Windows' }
+            try { [IO.Directory]::Delete($fakeWin, $true) } catch { [void][AKIDA.K32]::MoveFileEx($fakeWin, $null, 4) }
+        }
+    }
+}
+
+# ---------- 1γ. Εξαιρέσεις του Windows Defender ----------
+Log ''
+Log '[1γ] Έλεγχος εξαιρέσεων του Windows Defender...' Cyan
+$pref = Get-MpPreference
+$exPaths = @($pref.ExclusionPath | Where-Object { $_ })
+$badEx = @($exPaths | Where-Object {
+    $_ -match '^[A-Za-z]:\\?$' -or
+    $_ -match '(?i)^[A-Za-z]:\\Windows ?(\\(System32|SysWOW64))?\\?$' -or
+    $_ -match '(?i)sysvolume|wsvcz|Winsvcf|Windows \\|\\[ux]\d{4,}'
+})
+$badExProc = @($pref.ExclusionProcess | Where-Object { $_ -match '(?i)svctrl64|svcinsty64|console_zero|rundll32|svchost|printui|wscript|\\[ux]\d{4,}' })
+foreach ($e in $exPaths) { if ($badEx -notcontains $e) { Log "   Εξαίρεση (φαίνεται κανονική, μένει): $e" Gray } }
+if (($badEx.Count + $badExProc.Count) -eq 0) { Log '   Δεν βρέθηκαν επικίνδυνες εξαιρέσεις.' Green }
+else {
+    foreach ($e in $badEx + $badExProc) { Log "   ΕΠΙΚΙΝΔΥΝΗ εξαίρεση: $e  (το Defender δεν ελέγχει εκεί)" Red }
+    if (Ask '   Να αφαιρεθούν αυτές οι εξαιρέσεις;') {
+        ($exPaths + @($pref.ExclusionProcess)) -join "`r`n" | Set-Content (Join-Path $q 'defender_exclusions.txt') -Encoding UTF8
+        foreach ($e in $badEx) { Remove-MpPreference -ExclusionPath $e; Log "   [αφαιρέθηκε] $e" Magenta; $stats.reg++ }
+        foreach ($e in $badExProc) { Remove-MpPreference -ExclusionProcess $e; Log "   [αφαιρέθηκε] $e" Magenta; $stats.reg++ }
+    }
+}
 
 # ---------- 2. Registry ----------
 Log ''
@@ -269,8 +386,10 @@ Log "   Scripts που τερματίστηκαν         : $($stats.procs)" Whi
 Log "   Καταχωρήσεις Registry             : $($stats.reg)" White
 Log "   Αρχεία σε καραντίνα               : $($stats.files)" White
 Log "   Προγραμματισμένες εργασίες        : $($stats.tasks)" White
+if ($stats.miner) { Log '   Ιός-εξορύκτης (CoinMiner)         : ΚΑΘΑΡΙΣΤΗΚΕ' Green }
 Log "   Καραντίνα και αντίγραφα: $q" White
 Log '==========================================================' Cyan
 Log ''
 Log 'Κάντε ΕΠΑΝΕΚΚΙΝΗΣΗ και μετά καθαρίστε τα USB με το «Katharismos_USB.bat».' Yellow
+if ($stats.miner -or $stats.reboot) { Log 'ΣΗΜΑΝΤΙΚΟ: Μετά την επανεκκίνηση ΤΡΕΞΤΕ ΞΑΝΑ αυτό το εργαλείο, για να βεβαιωθείτε ότι ο ιός δεν επανήλθε.' Red }
 $log | Set-Content -LiteralPath (Join-Path $q 'anafora.txt') -Encoding UTF8

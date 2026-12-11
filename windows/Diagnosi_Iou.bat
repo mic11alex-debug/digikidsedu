@@ -33,6 +33,22 @@ W "ΑΝΑΦΟΡΑ ΔΙΑΓΝΩΣΗΣ ΙΟΥ  $(Get-Date -Format 'yyyy-MM-dd HH:m
 $os = Get-CimInstance Win32_OperatingSystem
 W "Υπολογιστής: $env:COMPUTERNAME   Windows: $($os.Caption) $($os.Version)   Χρήστης: $env:USERNAME"
 
+Sec '0. ΓΝΩΣΤΟΣ ΙΟΣ-ΕΞΟΡΥΚΤΗΣ (CoinMiner: υπηρεσία u######, svctrl64, sysvolume)'
+$sys32 = Join-Path $env:SystemRoot 'System32'
+$hits = 0
+foreach ($sv in @(Get-ChildItem 'HKLM:\SYSTEM\CurrentControlSet\Services' | Where-Object { $_.PSChildName -match '^[uxUX]\d{4,}$' })) {
+    W "ΥΠΗΡΕΣΙΑ: $($sv.PSChildName)  $((Get-ItemProperty $sv.PSPath).ImagePath)  $((Get-ItemProperty (Join-Path $sv.PSPath 'Parameters')).ServiceDll)"; $hits++
+}
+$hk = Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Svchost'
+foreach ($g in @($hk.PSObject.Properties | Where-Object { $_.Name -notlike 'PS*' -and $_.Value -is [array] })) {
+    $m = @($g.Value | Where-Object { $_ -match '^[uxUX]\d{4,}$' }); if ($m.Count) { W "ΟΜΑΔΑ svchost $($g.Name): $($m -join ', ')"; $hits++ }
+}
+foreach ($x in @(Get-ChildItem -LiteralPath $sys32 -Force | Where-Object { $_.Name -match '^(svctrl64\.exe|svcinsty64\.exe|svcldr64\.dat|console_zero\.exe|crypti\.exe|wsvcz|Winsvcf|[uxUX]\d{4,}\.(dll|dat|exe|vbs|bat|bin)|libcurl\.dll|libpq\.dll|libcrypto-3-x64\.dll|libssl-3-x64\.dll|ucrtbased\.dll|vcruntime140d\.dll)$' })) {
+    W "ΑΡΧΕΙΟ: $($x.FullName)  [$($x.LastWriteTime)]"; $hits++
+}
+if ([IO.Directory]::Exists('\\?\' + $env:SystemRoot + ' ')) { W "ΨΕΥΤΙΚΟΣ ΦΑΚΕΛΟΣ: «$($env:SystemRoot) » (με κενό)"; $hits++ }
+if ($hits -eq 0) { W 'Δεν βρέθηκαν ίχνη.' } else { W "ΣΥΜΠΕΡΑΣΜΑ: υπάρχουν $hits ίχνη του ιού-εξορύκτη." }
+
 Sec '1. ANTIVIRUS'
 $av = Get-CimInstance -Namespace root\SecurityCenter2 -ClassName AntiVirusProduct
 foreach ($a in $av) { W "Εγκατεστημένο antivirus: $($a.displayName)" }
