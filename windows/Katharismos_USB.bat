@@ -148,20 +148,29 @@ Log "   Εμφανίστηκαν: $($stats.unhidden) αρχεία/φάκελοι
 # ---------- 2. Συντομεύσεις ----------
 Log ''
 Log '[2/5] Αφαίρεση ψεύτικων συντομεύσεων (.lnk)...' Cyan
-foreach ($l in @(Get-ChildItem -LiteralPath $root -Force -Filter '*.lnk' -File)) { Quarantine $l 'συντόμευση στη ρίζα' }
+$lnkBases = @()
+foreach ($l in @(Get-ChildItem -LiteralPath $root -Force -Filter '*.lnk' -File)) { $lnkBases += $l.BaseName; Quarantine $l 'συντόμευση στη ρίζα' }
 foreach ($l in @(Get-All | Where-Object { -not $_.PSIsContainer -and $_.Extension -eq '.lnk' })) {
     if (LnkBad $l.FullName) { Quarantine $l 'ύποπτη συντόμευση' }
 }
 
 # ---------- 3. Αρχεία του ιού ----------
 Log ''
-Log '[3/5] Αναζήτηση αρχείων του ιού (.vbs, .js, .exe κ.λπ.)...' Cyan
+Log '[3/5] Αναζήτηση αρχείων του ιού (.vbs, .js, .exe, sysvolume κ.λπ.)...' Cyan
 foreach ($it in @(Get-ChildItem -LiteralPath $root -Force -File)) {
     if ($it.Name -match $rootBad) { Quarantine $it 'εκτελέσιμο/script στη ρίζα' }
     elseif ($it.Name -ieq 'autorun.inf') { Quarantine $it 'autorun.inf' }
 }
 foreach ($it in @(Get-All | Where-Object { -not $_.PSIsContainer -and $_.Name -match $deepBad })) {
     Quarantine $it 'script'
+}
+# Φάκελος «sysvolume» του ιού-εξορύκτη (CoinMiner)
+$foundSysvol = $false
+foreach ($sv in @(Get-ChildItem -LiteralPath $root -Force -Directory | Where-Object { $_.Name -match '^(sysvolume|sysvolume\.x86|systemvolume)$' })) {
+    $foundSysvol = $true
+    Log "   Βρέθηκε ο φάκελος του ιού-εξορύκτη: $($sv.Name)" Yellow
+    foreach ($it in @(Get-ChildItem -LiteralPath $sv.FullName -Recurse -Force -File)) { Quarantine $it "φάκελος $($sv.Name)" }
+    Remove-Item -LiteralPath $sv.FullName -Recurse -Force
 }
 # Γνωστός φάκελος του ιού Houdini/Jenxcus
 $ws = Join-Path $root 'WindowsServices'
@@ -172,9 +181,16 @@ if (Test-Path -LiteralPath $ws) {
 
 # ---------- 4. Ανάκτηση από τον κρυφό φάκελο ----------
 Log ''
-Log '[4/5] Επαναφορά των αρχείων από τον φάκελο "χωρίς όνομα"...' Cyan
+Log '[4/5] Επαναφορά των αρχείων από τον κρυφό φάκελο του ιού...' Cyan
 $blank = @($renamed | ForEach-Object { Get-Item -LiteralPath (Join-Path $root $_) -Force })
 $blank += @(Get-ChildItem -LiteralPath $root -Force -Directory | Where-Object { $_.Name -match '^_+$' })
+# Ο ιός-εξορύκτης βάζει όλα τα αρχεία σε κρυφό φάκελο με το όνομα του USB (π.χ. «USB Drive»)
+$vlabel = (Get-CimInstance Win32_LogicalDisk -Filter "DeviceID='$($letter):'").VolumeName
+$blank += @(Get-ChildItem -LiteralPath $root -Force -Directory | Where-Object {
+    ($renamed -notcontains $_.Name) -and (
+        $_.Name -ieq 'USB Drive' -or ($vlabel -and $_.Name -ieq $vlabel) -or ($foundSysvol -and $lnkBases -contains $_.Name)
+    )
+})
 if ($blank.Count -eq 0) { Log '   Δεν βρέθηκε τέτοιος φάκελος.' Gray }
 foreach ($b in $blank) {
     $kids = @(Get-ChildItem -LiteralPath $b.FullName -Force)

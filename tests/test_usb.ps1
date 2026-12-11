@@ -45,7 +45,7 @@ function Show($p) { foreach ($e in [IO.Directory]::EnumerateFileSystemEntries('\
 Write-Host '--- Αρχικό USB ---'; Show 'T:\'
 
 # ---------- Εκτέλεση του εργαλείου ----------
-$env:AKIDA_ANSWERS = 'τ||'   # γραμμένο με ελληνικό πληκτρολόγιο
+$env:AKIDA_ANSWERS = 'τ||||||'   # γραμμένο με ελληνικό πληκτρολόγιο
 cmd /c "windows\Katharismos_USB.bat < nul"
 $env:AKIDA_ANSWERS = ''
 

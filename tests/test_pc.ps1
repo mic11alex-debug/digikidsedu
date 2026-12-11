@@ -33,9 +33,7 @@ $mp = Get-MpComputerStatus -ErrorAction SilentlyContinue
 $defOn = [bool]($mp -and $mp.AntivirusEnabled)
 Write-Host "Defender ενεργό: $defOn"
 # Απαντήσεις: μενού 1 | registry ναι | tasks ναι | [σάρωση 0] | επεκτάσεις ναι | USB exec ναι | WSH ναι
-$a = @('1', '', '')
-if ($defOn) { $a += '0' }
-$a += @('', '', '')
+$a = @('1') + @('') * 15
 $env:AKIDA_ANSWERS = $a -join '|'
 cmd /c "windows\Katharismos_Ypologisti.bat < nul"
 

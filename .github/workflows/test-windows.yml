@@ -3,10 +3,14 @@ on:
   push:
     branches: [test-usb-tools]
 jobs:
-  diag:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        t: [test_usb, test_pc, test_miner_pc, test_miner_usb, test_diag]
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Test Diagnosi
+      - name: Run
         shell: cmd
-        run: powershell -NoProfile -ExecutionPolicy Bypass -File tests\test_diag.ps1
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File tests\${{ matrix.t }}.ps1
