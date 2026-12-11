@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Σκάσε τα μπαλόνια</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>:root{--line:#334155;--g:#22c55e;--g2:#bbf7d0;--sun:#fbbf24;--tx:#1e293b;--mu:#64748b;--paper:#f0f9ff;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{max-width:100%;overflow-x:hidden}body{margin:0;font-family:Fredoka,system-ui,sans-serif;background:var(--paper);color:var(--tx);font-size:19px;min-height:100vh}
+header{background:linear-gradient(135deg,#0ea5e9,#ec4899);color:#fff;padding:14px 16px;text-align:center}header h1{margin:0;font-size:clamp(26px,5vw,36px)}header p{margin:2px 0 0;opacity:.95;font-size:15px}
+main{max-width:680px;margin:0 auto;padding:10px 12px 34px}.hint{color:var(--mu);font-size:15px;margin:8px 4px;line-height:1.4}
+</style></head><body>
+<header><h1>🎈 Σκάσε τα μπαλόνια</h1><p>Σκάσε όσα περισσότερα μπορείς σε 40 δευτερόλεπτα!</p></header>
+<main>
+<style>
+.bg{margin:14px 0;text-align:center}.bg button{font:inherit;font-weight:800;font-size:16px;background:#fff;color:var(--tx);border:3px solid var(--line);border-radius:12px;padding:7px 12px;cursor:pointer;box-shadow:0 3px 0 var(--line)}
+.bg button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}.bg button.on{background:var(--sun)}
+.bg .bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin:8px 0}.bg .bar b{font-weight:800}
+.bg .msg{font-weight:800;font-size:clamp(18px,3.6vw,24px);min-height:34px;margin:8px 0}.bg .msg.good{color:#1f7a2f}.bg .msg.bad{color:#c92a2a}
+.bg .bsc{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:6px 0;font-weight:800}.bg .bsc span{background:#fff;border:3px solid var(--line);border-radius:12px;padding:3px 12px}.bg .bsc span.turn{background:var(--sun)}
+.bg .board{margin:10px auto;max-width:100%}
+</style>
+<style>.cvw{width:min(560px,100%);margin:10px auto;background:linear-gradient(#5db8f5,#c9ecff);border:4px solid var(--line);border-radius:16px;box-shadow:0 6px 0 var(--line);overflow:hidden;line-height:0;touch-action:none;cursor:pointer}.cvw canvas{width:100%;height:auto;display:block;touch-action:none}</style>
+<div class="bg"><div class="bsc" id="sc"></div><div class="msg" id="msg">Πάτα «Ξεκίνα» και σκάσε όσα περισσότερα μπαλόνια μπορείς!</div><div class="cvw"><canvas id="cv" width="560" height="420"></canvas></div><div class="bar"><button id="nw" class="on">▶️ Ξεκίνα</button></div>
+<p class="hint">Σκάσε τα μπαλόνια πριν φύγουν! Τα μικρά δίνουν περισσότερους πόντους, το χρυσό ⭐ δίνει 5. Πρόσεχε τις 💣 – αν τις σκάσεις χάνεις πόντους! Έχεις 40 δευτερόλεπτα.</p></div>
+</main>
+<script>
+var $=function(i){return document.getElementById(i)};var cv=$('cv'),cx=cv.getContext('2d');
+var best=0;try{best=+localStorage.getItem('dkBal')||0}catch(e){}
+var bs=[],pf=[],score,tl,run,spawnT,missed,last=0;var COLS=['#e53935','#1e88e5','#43a047','#fdd835','#8e24aa','#fb8c00','#ec407a'];
+function rnd(n){return Math.floor(Math.random()*n)}function say(t,c){$('msg').textContent=t;$('msg').className='msg '+(c||'')}
+function info(){$('sc').innerHTML='<span>🎈 '+score+'</span><span>⏱️ '+Math.ceil(tl)+'</span><span>🏅 '+best+'</span>'}
+function start(){bs=[];pf=[];score=0;tl=40;run=true;spawnT=0;missed=0;say('Πάτα πάνω στα μπαλόνια!');info();$('nw').textContent='🔄 Από την αρχή'}
+function spawn(){var k=Math.random(),r=k<.1?20:k<.55?30:38,t=Math.random()<.08?'bomb':Math.random()<.08?'gold':'n';bs.push({x:r+Math.random()*(560-2*r),y:440+r,r:r,vy:-(50+Math.random()*60)-(40-tl)*1.3,sw:Math.random()*6,c:COLS[rnd(COLS.length)],t:t})}
+function pop(b,x,y){var v=b.t=='bomb'?-3:b.t=='gold'?5:(b.r<24?3:b.r<34?2:1);score=Math.max(0,score+v);for(var i=0;i<10;i++)pf.push({x:b.x,y:b.y,vx:(Math.random()-.5)*240,vy:(Math.random()-.5)*240,l:.5,c:b.t=='bomb'?'#333':b.c});pf.push({x:b.x,y:b.y,txt:(v>0?'+':'')+v,l:.8,c:v>0?'#1f7a2f':'#c92a2a'});info()}
+function hit(e){if(!run)return;var r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*560/r.width,y=(e.clientY-r.top)*420/r.height;for(var i=bs.length-1;i>=0;i--){var b=bs[i];if(Math.hypot(b.x-x,(b.y-y)*.88)<b.r+6){bs.splice(i,1);pop(b);return}}}
+cv.addEventListener('pointerdown',function(e){e.preventDefault();hit(e)});
+function update(dt){if(!run)return;tl-=dt;spawnT-=dt;if(spawnT<=0){spawn();spawnT=Math.max(.25,.8-(40-tl)*.012)}bs.forEach(function(b){b.y+=b.vy*dt;b.sw+=dt*2;b.x+=Math.sin(b.sw)*20*dt});bs=bs.filter(function(b){return b.y>-b.r*2});pf.forEach(function(p){p.l-=dt;if(p.txt)p.y-=40*dt;else{p.x+=p.vx*dt;p.y+=p.vy*dt}});pf=pf.filter(function(p){return p.l>0});info();
+ if(tl<=0){run=false;tl=0;info();if(score>best){best=score;try{localStorage.setItem('dkBal',best)}catch(e){}}say('⏱️ Τέλος! Έσκασες πόντους: '+score+(score>=best&&score>0?' 🏅 Νέο ρεκόρ!':''),'good');$('nw').textContent='▶️ Ξανά'}}
+function draw(){cx.clearRect(0,0,560,420);bs.forEach(function(b){cx.strokeStyle='rgba(0,0,0,.35)';cx.lineWidth=1.5;cx.beginPath();cx.moveTo(b.x,b.y+b.r*1.1);cx.quadraticCurveTo(b.x+6,b.y+b.r*1.7,b.x,b.y+b.r*2.2);cx.stroke();
+  cx.fillStyle=b.t=='bomb'?'#2a2a2a':b.t=='gold'?'#ffc400':b.c;cx.beginPath();cx.ellipse(b.x,b.y,b.r*.82,b.r*1.05,0,0,7);cx.fill();cx.strokeStyle='rgba(0,0,0,.3)';cx.lineWidth=2;cx.stroke();cx.fillStyle='rgba(255,255,255,.4)';cx.beginPath();cx.ellipse(b.x-b.r*.28,b.y-b.r*.35,b.r*.18,b.r*.3,.5,0,7);cx.fill();if(b.t!='n'){cx.font=Math.round(b.r*.9)+'px system-ui';cx.textAlign='center';cx.textBaseline='middle';cx.fillText(b.t=='bomb'?'💣':'⭐',b.x,b.y)}});
+ pf.forEach(function(p){if(p.txt){cx.fillStyle=p.c;cx.font='800 28px system-ui';cx.textAlign='center';cx.fillText(p.txt,p.x,p.y)}else{cx.globalAlpha=Math.max(0,p.l*2);cx.fillStyle=p.c;cx.beginPath();cx.arc(p.x,p.y,4,0,7);cx.fill();cx.globalAlpha=1}})}
+function loop(t){var dt=Math.min(.05,(t-last)/1000);last=t;update(dt);draw();requestAnimationFrame(loop)}
+$('nw').onclick=start;score=0;tl=40;run=false;info();requestAnimationFrame(loop);
+
+</script></body></html>

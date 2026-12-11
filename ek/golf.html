@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Μίνι γκολφ</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>:root{--line:#334155;--g:#22c55e;--g2:#bbf7d0;--sun:#fbbf24;--tx:#1e293b;--mu:#64748b;--paper:#f0f9ff;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{max-width:100%;overflow-x:hidden}body{margin:0;font-family:Fredoka,system-ui,sans-serif;background:var(--paper);color:var(--tx);font-size:19px;min-height:100vh}
+header{background:linear-gradient(135deg,#16a34a,#65a30d);color:#fff;padding:14px 16px;text-align:center}header h1{margin:0;font-size:clamp(26px,5vw,36px)}header p{margin:2px 0 0;opacity:.95;font-size:15px}
+main{max-width:680px;margin:0 auto;padding:10px 12px 34px}.hint{color:var(--mu);font-size:15px;margin:8px 4px;line-height:1.4}
+</style></head><body>
+<header><h1>⛳ Μίνι γκολφ</h1><p>Βάλε τη μπάλα στην τρύπα!</p></header>
+<main>
+<style>
+.bg{margin:14px 0;text-align:center}.bg button{font:inherit;font-weight:800;font-size:16px;background:#fff;color:var(--tx);border:3px solid var(--line);border-radius:12px;padding:7px 12px;cursor:pointer;box-shadow:0 3px 0 var(--line)}
+.bg button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}.bg button.on{background:var(--sun)}
+.bg .bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin:8px 0}.bg .bar b{font-weight:800}
+.bg .msg{font-weight:800;font-size:clamp(18px,3.6vw,24px);min-height:34px;margin:8px 0}.bg .msg.good{color:#1f7a2f}.bg .msg.bad{color:#c92a2a}
+.bg .bsc{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:6px 0;font-weight:800}.bg .bsc span{background:#fff;border:3px solid var(--line);border-radius:12px;padding:3px 12px}.bg .bsc span.turn{background:var(--sun)}
+.bg .board{margin:10px auto;max-width:100%}
+</style>
+<style>.cvw{width:min(640px,100%);margin:10px auto;background:#fff;border:4px solid var(--line);border-radius:16px;box-shadow:0 6px 0 var(--line);overflow:hidden;line-height:0;touch-action:none}.cvw canvas{width:100%;height:auto;display:block;touch-action:none}</style>
+<div class="bg"><div class="bsc" id="sc"></div><div class="msg" id="msg">Σύρε προς τα πίσω από την μπάλα και άφησε για να χτυπήσεις!</div><div class="cvw"><canvas id="cv" width="600" height="400"></canvas></div><div class="bar"><button id="rs">🔁 Ξανά από την αρχή</button></div>
+<p class="hint">Βάλε τη μπάλα στην τρύπα με όσο λιγότερες βολές μπορείς. Προσοχή: η άμμος 🟨 την επιβραδύνει!</p></div>
+</main>
+<script>
+var $=function(i){return document.getElementById(i)};var cv=$('cv'),cx=cv.getContext('2d');
+var LV=[{t:[80,200],h:[520,200],w:[],s:[],par:2},{t:[60,340],h:[540,60],w:[[250,100,24,300]],s:[],par:3},{t:[60,60],h:[540,340],w:[[200,0,24,260],[380,140,24,260]],s:[],par:3},{t:[60,200],h:[540,200],w:[[260,120,80,160]],s:[[400,150,90,100]],par:3},{t:[60,340],h:[60,50],w:[[0,230,480,22],[120,110,480,22]],s:[],par:4},{t:[60,200],h:[540,200],w:[[200,0,22,160],[200,240,22,160],[380,100,22,200]],s:[[430,140,80,40]],par:4}];
+var lv=0,strokes=0,tot=[],b={x:0,y:0,vx:0,vy:0},mv=false,drag=null,done=false,R=10,HR=15,sink=0;
+function load(i){lv=i;var L=LV[i];b={x:L.t[0],y:L.t[1],vx:0,vy:0};mv=false;strokes=0;sink=0;info()}
+function info(){var par=LV.reduce(function(s,l){return s+l.par},0),t=tot.reduce(function(s,x){return s+x},0);$('sc').innerHTML='<span>🏌️ Τρύπα '+(lv+1)+'/'+LV.length+'</span><span>Par '+LV[lv].par+'</span><span>Βολές: '+strokes+'</span><span>Σύνολο: '+t+'</span>'}
+function say(t,c){$('msg').textContent=t;$('msg').className='msg '+(c||'')}
+function pos(e){var r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)*600/r.width,y:(e.clientY-r.top)*400/r.height}}
+cv.addEventListener('pointerdown',function(e){if(mv||done||sink)return;var p=pos(e);if(Math.hypot(p.x-b.x,p.y-b.y)<60){drag=p;cv.setPointerCapture(e.pointerId);e.preventDefault()}});
+cv.addEventListener('pointermove',function(e){if(drag)drag=pos(e)});
+cv.addEventListener('pointerup',function(e){if(!drag)return;var p=pos(e),dx=b.x-p.x,dy=b.y-p.y,d=Math.min(130,Math.hypot(dx,dy));drag=null;if(d<8)return;b.vx=dx/Math.hypot(dx,dy)*d*.05;b.vy=dy/Math.hypot(dx,dy)*d*.05;mv=true;strokes++;info();say('')});
+function hitRect(r){var cxr=Math.max(r[0],Math.min(b.x,r[0]+r[2])),cyr=Math.max(r[1],Math.min(b.y,r[1]+r[3])),dx=b.x-cxr,dy=b.y-cyr,d=Math.hypot(dx,dy);if(d<R){if(d==0){b.y-=1;return}var nx=dx/d,ny=dy/d;b.x=cxr+nx*R;b.y=cyr+ny*R;var vn=b.vx*nx+b.vy*ny;if(vn<0){b.vx-=1.8*vn*nx;b.vy-=1.8*vn*ny}}}
+function step(){if(sink){sink++;if(sink>40)next();return}if(!mv)return;var L=LV[lv],sand=L.s.some(function(s){return b.x>s[0]&&b.x<s[0]+s[2]&&b.y>s[1]&&b.y<s[1]+s[3]}),f=sand?.93:.985;
+ b.x+=b.vx;b.y+=b.vy;b.vx*=f;b.vy*=f;if(b.x<R){b.x=R;b.vx*=-.85}if(b.x>600-R){b.x=600-R;b.vx*=-.85}if(b.y<R){b.y=R;b.vy*=-.85}if(b.y>400-R){b.y=400-R;b.vy*=-.85}L.w.forEach(hitRect);
+ var hd=Math.hypot(b.x-L.h[0],b.y-L.h[1]),sp=Math.hypot(b.vx,b.vy);if(hd<HR-2&&sp<5.5){sink=1;mv=false;b.x=L.h[0];b.y=L.h[1];b.vx=b.vy=0;return}else if(hd<HR+14&&sp<5.5&&hd>1){var k=.35*(1-hd/(HR+14));b.vx+=(L.h[0]-b.x)/hd*k;b.vy+=(L.h[1]-b.y)/hd*k}
+ if(sp<.25){b.vx=b.vy=0;mv=false}}
+function next(){sink=0;tot.push(strokes);var par=LV[lv].par,d=strokes-par;say(strokes==1?'🎯 Τρύπα με μία!':(d<=-1?'🎉 Μπράβο! '+Math.abs(d)+' κάτω από το par!':d==0?'👍 Par!':'+'+d+' πάνω από το par'),d<=0?'good':'');if(lv+1<LV.length){setTimeout(function(){load(lv+1)},50)}else{done=true;var t=tot.reduce(function(s,x){return s+x},0),par=LV.reduce(function(s,l){return s+l.par},0);say('🏆 Τέλος! '+t+' βολές (par '+par+')'+(t<=par?' – εξαιρετικά!':'')+' – πάτα «Ξανά».','good');try{var bs=+localStorage.getItem('dkGolf')||999;if(t<bs)localStorage.setItem('dkGolf',t)}catch(e){}}info()}
+function draw(){var L=LV[lv];cx.fillStyle='#4cae4c';cx.fillRect(0,0,600,400);cx.fillStyle='#57bd57';for(var i=0;i<600;i+=40)cx.fillRect(i,0,20,400);
+ L.s.forEach(function(s){cx.fillStyle='#e8d28a';cx.fillRect(s[0],s[1],s[2],s[3])});cx.fillStyle='#0f2a12';cx.beginPath();cx.arc(L.h[0],L.h[1],HR,0,7);cx.fill();cx.strokeStyle='#fff';cx.lineWidth=2;cx.beginPath();cx.moveTo(L.h[0]+2,L.h[1]);cx.lineTo(L.h[0]+2,L.h[1]-44);cx.stroke();cx.fillStyle='#e53935';cx.beginPath();cx.moveTo(L.h[0]+2,L.h[1]-44);cx.lineTo(L.h[0]+24,L.h[1]-36);cx.lineTo(L.h[0]+2,L.h[1]-28);cx.fill();
+ cx.fillStyle='#8a5a2b';L.w.forEach(function(w){cx.fillRect(w[0],w[1],w[2],w[3]);cx.strokeStyle='#4a2c10';cx.lineWidth=3;cx.strokeRect(w[0],w[1],w[2],w[3])});cx.strokeStyle='#4a2c10';cx.lineWidth=6;cx.strokeRect(0,0,600,400);
+ if(!sink){cx.fillStyle='rgba(0,0,0,.25)';cx.beginPath();cx.ellipse(b.x+2,b.y+4,R,R*.7,0,0,7);cx.fill();cx.font='26px system-ui';cx.textAlign='center';cx.textBaseline='middle';cx.fillText('⚽',b.x,b.y+1)}
+ if(drag&&!mv){var dx=b.x-drag.x,dy=b.y-drag.y,d=Math.min(130,Math.hypot(dx,dy)),a=Math.atan2(dy,dx);cx.strokeStyle='rgba(255,255,255,.9)';cx.lineWidth=4;cx.setLineDash([8,8]);cx.beginPath();cx.moveTo(b.x,b.y);cx.lineTo(b.x+Math.cos(a)*d*1.2,b.y+Math.sin(a)*d*1.2);cx.stroke();cx.setLineDash([]);cx.strokeStyle='rgba(255,210,63,.9)';cx.beginPath();cx.moveTo(b.x,b.y);cx.lineTo(b.x-Math.cos(a)*d,b.y-Math.sin(a)*d);cx.stroke()}}
+var acc=0,last=performance.now();function loop(t){acc+=Math.min(50,t-last);last=t;while(acc>16.7){step();acc-=16.7}draw();requestAnimationFrame(loop)}
+function restart(){tot=[];done=false;load(0);say('Σύρε προς τα πίσω από την μπάλα και άφησε για να χτυπήσεις!')}
+$('rs').onclick=restart;restart();requestAnimationFrame(loop);
+
+</script></body></html>

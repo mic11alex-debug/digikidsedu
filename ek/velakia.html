@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Βελάκια</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>:root{--line:#334155;--g:#22c55e;--g2:#bbf7d0;--sun:#fbbf24;--tx:#1e293b;--mu:#64748b;--paper:#f0f9ff;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{max-width:100%;overflow-x:hidden}body{margin:0;font-family:Fredoka,system-ui,sans-serif;background:var(--paper);color:var(--tx);font-size:19px;min-height:100vh}
+header{background:linear-gradient(135deg,#1e3a8a,#7c3aed);color:#fff;padding:14px 16px;text-align:center}header h1{margin:0;font-size:clamp(26px,5vw,36px)}header p{margin:2px 0 0;opacity:.95;font-size:15px}
+main{max-width:680px;margin:0 auto;padding:10px 12px 34px}.hint{color:var(--mu);font-size:15px;margin:8px 4px;line-height:1.4}
+</style></head><body>
+<header><h1>🎯 Βελάκια</h1><p>Φτάσε στο ακριβώς 0!</p></header>
+<main>
+<style>
+.bg{margin:14px 0;text-align:center}.bg button{font:inherit;font-weight:800;font-size:16px;background:#fff;color:var(--tx);border:3px solid var(--line);border-radius:12px;padding:7px 12px;cursor:pointer;box-shadow:0 3px 0 var(--line)}
+.bg button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}.bg button.on{background:var(--sun)}
+.bg .bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin:8px 0}.bg .bar b{font-weight:800}
+.bg .msg{font-weight:800;font-size:clamp(18px,3.6vw,24px);min-height:34px;margin:8px 0}.bg .msg.good{color:#1f7a2f}.bg .msg.bad{color:#c92a2a}
+.bg .bsc{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:6px 0;font-weight:800}.bg .bsc span{background:#fff;border:3px solid var(--line);border-radius:12px;padding:3px 12px}.bg .bsc span.turn{background:var(--sun)}
+.bg .board{margin:10px auto;max-width:100%}
+</style>
+<style>.cvw{width:min(520px,100%);margin:10px auto;background:#1a1446;border:4px solid var(--line);border-radius:16px;box-shadow:0 6px 0 var(--line);overflow:hidden;line-height:0;touch-action:none;cursor:crosshair}.cvw canvas{width:100%;height:auto;display:block;touch-action:none}</style>
+<div class="bg"><div class="bar" id="pbar"><b>Παίκτες:</b><button data-n="1">1</button><button data-n="2">2</button></div><div class="bsc" id="sc"></div><div class="msg" id="msg"></div><div class="cvw"><canvas id="cv" width="480" height="480"></canvas></div><div class="bar"><button id="nw">🔄 Νέο παιχνίδι</button></div>
+<p class="hint">Ξεκινάς με 301 πόντους. Το σημάδι κινείται – πάτα στο σωστό σημείο για να ρίξεις το βελάκι! Έχεις 3 βελάκια σε κάθε σειρά. Φτάσε στο <b>ακριβώς 0</b>. Αν περάσεις το 0, χάνεται η σειρά! (Στόχος στη μέση = 50, ο πράσινος δακτύλιος διπλασιάζει, ο εξωτερικός τριπλασιάζει.)</p></div>
+</main>
+<script>
+var $=function(i){return document.getElementById(i)};var cv=$('cv'),cx=cv.getContext('2d');var np=1;try{np=+localStorage.getItem('dkDart')||1}catch(e){}
+var SEG=[20,1,18,4,13,6,10,15,2,17,3,19,7,16,8,11,14,9,12,5],RB=240,Rr={bull:10,out:22,t0:122,t1:136,d0:208,d1:222};
+var left,cur,darts,turnSc,hits,over,t0=0,fl=[],cd=0;
+function setBars(){document.querySelectorAll('#pbar button').forEach(function(b){b.classList.toggle('on',+b.dataset.n==np)})}
+$('pbar').onclick=function(e){var b=e.target.closest('button');if(!b)return;np=+b.dataset.n;try{localStorage.setItem('dkDart',np)}catch(x){}setBars();newGame()};
+function score(x,y){var dx=x-240,dy=y-240,d=Math.hypot(dx,dy);if(d<=Rr.bull)return{v:50,t:'🎯 Κέντρο! 50'};if(d<=Rr.out)return{v:25,t:'25'};if(d>Rr.d1)return{v:0,t:'Εκτός στόχου…'};var a=(Math.atan2(dx,-dy)*180/Math.PI+360+9)%360,n=SEG[Math.floor(a/18)%20];if(d>=Rr.t0&&d<=Rr.t1)return{v:n*3,t:'Τριπλό '+n+' = '+n*3};if(d>=Rr.d0)return{v:n*2,t:'Διπλό '+n+' = '+n*2};return{v:n,t:''+n}}
+function say(t,c){$('msg').textContent=t;$('msg').className='msg '+(c||'')}
+function nm(p){return np==1?'Εσύ':'Παίκτης '+(p+1)}
+function info(){$('sc').innerHTML=left.slice(0,np).map(function(v,p){return '<span class="'+(p==cur&&!over?'turn':'')+'">'+nm(p)+': '+v+'</span>'}).join('')+'<span>🎯 Βελάκια: '+(3-darts)+'</span>'}
+function newGame(){left=[301,301];cur=0;darts=0;turnSc=0;hits=[];fl=[];over=false;cd=0;info();say('Πάτα στον στόχο για να ρίξεις!')}
+function aim(t){var T=t/1000,r=60+30*Math.sin(T*.7);return{x:240+Math.sin(T*1.9)*r*1.9+Math.sin(T*3.1)*20,y:240+Math.cos(T*1.3)*r*1.6+Math.cos(T*2.7)*18}}
+function throwD(){if(over||cd>performance.now())return;var a=aim(performance.now()),s=score(a.x,a.y);hits.push({x:a.x,y:a.y,p:cur});fl.push({t:performance.now(),x:a.x,y:a.y,s:s.t});darts++;turnSc+=s.v;var nl=left[cur]-s.v;
+ if(nl<0||nl==0&&false){say('💥 Πέρασες το 0! Χάνεις αυτή τη σειρά.','bad');left[cur]=left[cur]+turnSc-s.v;turnSc=0;darts=3;left[cur]=left[cur]}
+ else{left[cur]=nl;if(nl==0){over=true;info();say('🏆 '+nm(cur)+(np==1?' – έφτασες στο 0! Μπράβο! 🎉':' κέρδισε! 🎉'),'good');return}say(s.t+' (σύνολο σειράς '+turnSc+')')}
+ info();cd=performance.now()+250;if(darts>=3){cd=performance.now()+1400;setTimeout(function(){if(over)return;cur=(cur+1)%np;darts=0;turnSc=0;hits=hits.filter(function(h){return false});say('Σειρά: '+nm(cur));info()},1300)}}
+cv.addEventListener('pointerdown',function(e){e.preventDefault();throwD()});
+function draw(t){cx.clearRect(0,0,480,480);cx.fillStyle='#1a1446';cx.fillRect(0,0,480,480);cx.save();cx.translate(240,240);
+ var bg=['#111','#f2e6c0'];for(var i=0;i<20;i++){var a0=(i*18-9-90)*Math.PI/180,a1=a0+Math.PI/10,dark=i%2==0;[[Rr.out,Rr.t0,dark?'#111':'#f2e6c0'],[Rr.t0,Rr.t1,dark?'#d62b2b':'#2e9e3e'],[Rr.t1,Rr.d0,dark?'#111':'#f2e6c0'],[Rr.d0,Rr.d1,dark?'#d62b2b':'#2e9e3e']].forEach(function(q){cx.fillStyle=q[2];cx.beginPath();cx.arc(0,0,q[1],a0,a1);cx.arc(0,0,q[0],a1,a0,true);cx.closePath();cx.fill()});
+  var am=(i*18-90)*Math.PI/180;cx.fillStyle='#fff';cx.font='800 22px system-ui';cx.textAlign='center';cx.textBaseline='middle';cx.fillText(SEG[i],Math.cos(am)*236,Math.sin(am)*236)}
+ cx.fillStyle='#2e9e3e';cx.beginPath();cx.arc(0,0,Rr.out,0,7);cx.fill();cx.fillStyle='#d62b2b';cx.beginPath();cx.arc(0,0,Rr.bull,0,7);cx.fill();cx.restore();
+ hits.forEach(function(h){cx.font='26px system-ui';cx.textAlign='center';cx.textBaseline='middle';cx.fillText('🎯',h.x,h.y)});fl=fl.filter(function(f){return t-f.t<900});fl.forEach(function(f){cx.globalAlpha=1-(t-f.t)/900;cx.fillStyle='#fff';cx.strokeStyle='#14301a';cx.lineWidth=4;cx.font='800 24px system-ui';cx.strokeText(f.s,f.x,f.y-30-(t-f.t)/20);cx.fillText(f.s,f.x,f.y-30-(t-f.t)/20);cx.globalAlpha=1});
+ if(!over&&cd<t){var a=aim(t);cx.strokeStyle='#ffd23f';cx.lineWidth=4;cx.beginPath();cx.arc(a.x,a.y,18,0,7);cx.moveTo(a.x-28,a.y);cx.lineTo(a.x+28,a.y);cx.moveTo(a.x,a.y-28);cx.lineTo(a.x,a.y+28);cx.stroke()}}
+function loop(t){draw(t);requestAnimationFrame(loop)}
+$('nw').onclick=newGame;setBars();newGame();requestAnimationFrame(loop);
+
+</script></body></html>

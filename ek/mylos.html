@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Μύλος</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>:root{--line:#334155;--g:#22c55e;--g2:#bbf7d0;--sun:#fbbf24;--tx:#1e293b;--mu:#64748b;--paper:#f0f9ff;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{max-width:100%;overflow-x:hidden}body{margin:0;font-family:Fredoka,system-ui,sans-serif;background:var(--paper);color:var(--tx);font-size:19px;min-height:100vh}
+header{background:linear-gradient(135deg,#92400e,#d97706);color:#fff;padding:14px 16px;text-align:center}header h1{margin:0;font-size:clamp(26px,5vw,36px)}header p{margin:2px 0 0;opacity:.95;font-size:15px}
+main{max-width:680px;margin:0 auto;padding:10px 12px 34px}.hint{color:var(--mu);font-size:15px;margin:8px 4px;line-height:1.4}
+</style></head><body>
+<header><h1>🔴 Μύλος</h1><p>Φτιάξε τρία στη σειρά και αφαίρεσε πούλια!</p></header>
+<main>
+<style>
+.bg{margin:14px 0;text-align:center}.bg button{font:inherit;font-weight:800;font-size:16px;background:#fff;color:var(--tx);border:3px solid var(--line);border-radius:12px;padding:7px 12px;cursor:pointer;box-shadow:0 3px 0 var(--line)}
+.bg button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}.bg button.on{background:var(--sun)}
+.bg .bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin:8px 0}.bg .bar b{font-weight:800}
+.bg .msg{font-weight:800;font-size:clamp(18px,3.6vw,24px);min-height:34px;margin:8px 0}.bg .msg.good{color:#1f7a2f}.bg .msg.bad{color:#c92a2a}
+.bg .bsc{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:6px 0;font-weight:800}.bg .bsc span{background:#fff;border:3px solid var(--line);border-radius:12px;padding:3px 12px}.bg .bsc span.turn{background:var(--sun)}
+.bg .board{margin:10px auto;max-width:100%}
+</style>
+<style>.mm{width:min(480px,96%);margin:10px auto;background:#f1e2b8;border:4px solid var(--line);border-radius:16px;box-shadow:0 6px 0 var(--line);padding:4px}.mm svg{display:block;width:100%;height:auto}.mm .ln{stroke:#6b4a1f;stroke-width:5;stroke-linecap:round}.mm .pt{fill:#6b4a1f}.mm .pc0{fill:#e53935;stroke:#7d0f0f;stroke-width:3}.mm .pc1{fill:#1e6fe0;stroke:#0b2f66;stroke-width:3}.mm .hit{fill:transparent;cursor:pointer}.mm .sel{stroke:#ffd23f;stroke-width:7}.mm .tg{fill:rgba(63,155,58,.55)}.mm .rm{stroke:#ffd23f;stroke-width:6;stroke-dasharray:6 4}</style>
+<div class="bg"><div class="bar" id="mbar"><button data-m="cpu">🤖 Με τον υπολογιστή</button><button data-m="two">👫 Δύο παίκτες</button></div><div class="bar" id="lbar"><b>Δυσκολία:</b><button data-l="0">😊 Εύκολο</button><button data-l="1">🙂 Μέτριο</button><button data-l="2">😈 Δύσκολο</button></div><div class="bsc" id="sc"></div><div class="msg" id="msg"></div><div class="mm" id="mm"></div><div class="bar"><button id="nw">🔄 Νέο παιχνίδι</button></div>
+<p class="hint">Πρώτα βάζεις τα 9 πούλια σου στα σημεία. Μετά τα μετακινείς σε διπλανό ελεύθερο σημείο. Όταν φτιάξεις <b>τρία στη σειρά</b> (ένας «μύλος»), αφαιρείς ένα πούλι του αντιπάλου! Όταν μείνεις με 3 πούλια, «πετάς» όπου θες. Χάνει όποιος μείνει με 2 ή δεν μπορεί να κινηθεί.</p></div>
+</main>
+<script>
+var $=function(i){return document.getElementById(i)};var KEY='dkMM';var mode='cpu',lvl=1;
+try{var sv=JSON.parse(localStorage.getItem(KEY)||'null');if(sv){mode=sv.m||mode;lvl=sv.l==null?lvl:sv.l}}catch(e){}
+function saveSet(){try{localStorage.setItem(KEY,JSON.stringify({m:mode,l:lvl}))}catch(e){}}
+function setBars(){document.querySelectorAll('#mbar button').forEach(function(b){b.classList.toggle('on',b.dataset.m==mode)});document.querySelectorAll('#lbar button').forEach(function(b){b.classList.toggle('on',+b.dataset.l==lvl)});$('lbar').style.display=mode=='cpu'?'':'none'}
+$('mbar').onclick=function(e){var b=e.target.closest('button');if(!b)return;mode=b.dataset.m;saveSet();setBars();newGame()};
+$('lbar').onclick=function(e){var b=e.target.closest('button');if(!b)return;lvl=+b.dataset.l;saveSet();setBars();newGame()};
+function rnd(n){return Math.floor(Math.random()*n)}
+
+var NM=['🔴 Κόκκινοι','🔵 Μπλε'],XY=[],ADJ=[],MILLS=[],S,turn,over,start=1,busy=false,sel=-1,rem=false,last=-1;
+for(var k=0;k<3;k++){var o=k;[[o,o],[3,o],[6-o,o],[6-o,3],[6-o,6-o],[3,6-o],[o,6-o],[o,3]].forEach(function(q){XY.push(q)})}
+for(var i=0;i<24;i++)ADJ.push([]);
+for(var k=0;k<3;k++)for(var j=0;j<8;j++){var i=k*8+j;ADJ[i].push(k*8+(j+1)%8);ADJ[i].push(k*8+(j+7)%8);if(j%2==1){if(k<2)ADJ[i].push((k+1)*8+j);if(k>0)ADJ[i].push((k-1)*8+j)}}
+for(var k=0;k<3;k++)for(var j=0;j<8;j+=2)MILLS.push([k*8+j,k*8+(j+1)%8,k*8+(j+2)%8]);
+for(var j=1;j<8;j+=2)MILLS.push([j,8+j,16+j]);
+function inMill(b,i,p){return MILLS.some(function(m){return m.indexOf(i)>=0&&m.every(function(x){return b[x]==p})})}
+function mk(){return{b:new Array(24).fill(null),tp:[9,9]}}
+function cntP(s,p){var n=0;s.b.forEach(function(x){if(x==p)n++});return n}
+function gen(s,p){var out=[],b=s.b;function add(from,to){var nb=b.slice();if(from>=0)nb[from]=null;nb[to]=p;var mill=inMill(nb,to,p),rm=[];if(mill){var all=[];for(var i=0;i<24;i++)if(nb[i]==1-p)all.push(i);rm=all.filter(function(i){return !inMill(nb,i,1-p)});if(!rm.length)rm=all}
+ if(mill&&rm.length)rm.forEach(function(r){out.push({from:from,to:to,rem:r})});else out.push({from:from,to:to,rem:-1})}
+ if(s.tp[p]>0){for(var i=0;i<24;i++)if(b[i]==null)add(-1,i)}else{var fly=cntP(s,p)==3;for(var i=0;i<24;i++)if(b[i]==p){if(fly){for(var j=0;j<24;j++)if(b[j]==null)add(i,j)}else ADJ[i].forEach(function(j){if(b[j]==null)add(i,j)})}}return out}
+function ap(s,m,p){var b=s.b.slice(),tp=s.tp.slice();if(m.from>=0)b[m.from]=null;else tp[p]--;b[m.to]=p;if(m.rem>=0)b[m.rem]=null;return{b:b,tp:tp}}
+function lost(s,p){if(s.tp[p]==0&&cntP(s,p)<3)return true;return false}
+function ev(s,me){var o=1-me,v=(cntP(s,me)+s.tp[me]-cntP(s,o)-s.tp[o])*10;var mm=gen(s,me).length,om=gen(s,o).length;return v+(mm-om)*.3}
+function ab(s,d,al,be,p,me){if(lost(s,me))return -1000-d;if(lost(s,1-me))return 1000+d;var ms=gen(s,p);if(!ms.length)return p==me?-1000-d:1000+d;if(d==0)return ev(s,me);
+ if(p==me){var v=-1e9;for(var i=0;i<ms.length;i++){v=Math.max(v,ab(ap(s,ms[i],p),d-1,al,be,1-p,me));al=Math.max(al,v);if(al>=be)break}return v}else{var v=1e9;for(var i=0;i<ms.length;i++){v=Math.min(v,ab(ap(s,ms[i],p),d-1,al,be,1-p,me));be=Math.min(be,v);if(al>=be)break}return v}}
+function pick(){var ms=gen(S,1);if(lvl==0)return ms[rnd(ms.length)];if(lvl==1){var g=ms.filter(function(m){return m.rem>=0});if(g.length)return g[rnd(g.length)];return ms[rnd(ms.length)]}
+ var bs=-1e9,bm=[];ms.forEach(function(m){var v=ab(ap(S,m,1),2,-1e9,1e9,0,1);if(v>bs){bs=v;bm=[m]}else if(v==bs)bm.push(m)});return bm[rnd(bm.length)]}
+function say(t,c){$('msg').textContent=t;$('msg').className='msg '+(c||'')}
+var pend=null;
+function draw(){var u=40,P=30,W=6*u+2*P,h='<svg viewBox="0 0 '+W+' '+W+'" aria-label="Μύλος">';function X(i){return P+XY[i][0]*u}function Y(i){return P+XY[i][1]*u}
+ for(var k=0;k<3;k++){var a=k*8;h+='<polygon class="ln" fill="none" points="'+[0,2,4,6].map(function(j){return X(a+j)+','+Y(a+j)}).join(' ')+'"/>'}
+ for(var j=1;j<8;j+=2)h+='<line class="ln" x1="'+X(j)+'" y1="'+Y(j)+'" x2="'+X(16+j)+'" y2="'+Y(16+j)+'"/>';
+ var tg={};if(!rem&&!over&&!(mode=='cpu'&&turn==1)&&!busy){if(S.tp[turn]>0){for(var i=0;i<24;i++)if(S.b[i]==null)tg[i]=1}else if(sel>=0){var fly=cntP(S,turn)==3;for(var i=0;i<24;i++)if(S.b[i]==null&&(fly||ADJ[sel].indexOf(i)>=0))tg[i]=1}}
+ var rm={};if(rem){for(var i=0;i<24;i++)if(S.b[i]==1-turn)rm[i]=1}
+ for(var i=0;i<24;i++){h+='<circle class="pt" cx="'+X(i)+'" cy="'+Y(i)+'" r="6"/>';if(tg[i])h+='<circle class="tg" cx="'+X(i)+'" cy="'+Y(i)+'" r="15"/>';if(S.b[i]!=null)h+='<circle class="pc'+S.b[i]+(i==sel?' sel':'')+(rm[i]?' rm':'')+'" cx="'+X(i)+'" cy="'+Y(i)+'" r="15"/>';if(i==last)h+='<circle cx="'+X(i)+'" cy="'+Y(i)+'" r="5" fill="#fff"/>';h+='<circle class="hit" data-i="'+i+'" cx="'+X(i)+'" cy="'+Y(i)+'" r="20"/>'}
+ $('mm').innerHTML=h+'</svg>';$('sc').innerHTML=[0,1].map(function(p){return '<span class="'+(turn==p&&!over?'turn':'')+'">'+NM[p]+': '+cntP(S,p)+' στο ταμπλό + '+S.tp[p]+' να βάλει</span>'}).join('')}
+function end(w){over=true;draw();say(mode=='cpu'?(w==0?'🎉 Νίκησες!':'Νίκησε ο υπολογιστής. Ξαναπροσπάθησε!'):'🎉 Νίκησαν οι '+NM[w]+'!',mode=='two'||w==0?'good':'bad')}
+function nextTurn(){sel=-1;rem=false;if(lost(S,0))return end(1);if(lost(S,1))return end(0);if(!gen(S,turn).length)return end(1-turn);draw();
+ if(mode=='cpu'&&turn==1){say('Σκέφτεται ο υπολογιστής… 🔵');busy=true;setTimeout(function(){busy=false;if(over)return;var m=pick();S=ap(S,m,1);last=m.to;turn=0;nextTurn()},700)}else say((mode=='cpu'?'Παίζεις εσύ 🔴':'Σειρά: '+NM[turn])+(S.tp[turn]>0?' – βάλε ένα πούλι':' – διάλεξε πούλι και μετά θέση'))}
+$('mm').onclick=function(e){var t=e.target;if(!t.dataset||t.dataset.i==null||over||busy)return;if(mode=='cpu'&&turn!=0)return;var i=+t.dataset.i,b=S.b;
+ if(rem){if(b[i]==1-turn){var all=[];for(var k=0;k<24;k++)if(b[k]==1-turn)all.push(k);var ok=!inMill(b,i,1-turn)||all.every(function(k){return inMill(b,k,1-turn)});if(!ok){say('Αυτό το πούλι είναι σε μύλο! Διάλεξε άλλο.','bad');return}b[i]=null;turn=1-turn;nextTurn()}return}
+ var fin=function(from,to){var nb=b.slice();if(from>=0){nb[from]=null}else S.tp[turn]--;nb[to]=turn;S.b=nb;last=to;if(inMill(nb,to,turn)&&S.b.some(function(x){return x==1-turn})){rem=true;draw();say('🎉 Μύλος! Πάτα ένα πούλι του αντιπάλου για να το αφαιρέσεις.','good');return}turn=1-turn;nextTurn()};
+ if(S.tp[turn]>0){if(b[i]==null)fin(-1,i);return}
+ if(b[i]==turn){sel=i;draw();return}
+ if(sel>=0&&b[i]==null){var fly=cntP(S,turn)==3;if(fly||ADJ[sel].indexOf(i)>=0)fin(sel,i)}};
+function newGame(){S=mk();over=false;busy=false;sel=-1;rem=false;last=-1;start=1-start;turn=mode=='cpu'?0:start;nextTurn()}
+$('nw').onclick=newGame;setBars();newGame();
+
+</script></body></html>

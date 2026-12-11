@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ντόμινο</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>:root{--line:#334155;--g:#22c55e;--g2:#bbf7d0;--sun:#fbbf24;--tx:#1e293b;--mu:#64748b;--paper:#f0f9ff;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{max-width:100%;overflow-x:hidden}body{margin:0;font-family:Fredoka,system-ui,sans-serif;background:var(--paper);color:var(--tx);font-size:19px;min-height:100vh}
+header{background:linear-gradient(135deg,#15803d,#22c55e);color:#fff;padding:14px 16px;text-align:center}header h1{margin:0;font-size:clamp(26px,5vw,36px)}header p{margin:2px 0 0;opacity:.95;font-size:15px}
+main{max-width:680px;margin:0 auto;padding:10px 12px 34px}.hint{color:var(--mu);font-size:15px;margin:8px 4px;line-height:1.4}
+</style></head><body>
+<header><h1>🁣 Ντόμινο</h1><p>Ταίριαξε τις τελίτσες!</p></header>
+<main>
+<style>
+.bg{margin:14px 0;text-align:center}.bg button{font:inherit;font-weight:800;font-size:16px;background:#fff;color:var(--tx);border:3px solid var(--line);border-radius:12px;padding:7px 12px;cursor:pointer;box-shadow:0 3px 0 var(--line)}
+.bg button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}.bg button.on{background:var(--sun)}
+.bg .bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin:8px 0}.bg .bar b{font-weight:800}
+.bg .msg{font-weight:800;font-size:clamp(18px,3.6vw,24px);min-height:34px;margin:8px 0}.bg .msg.good{color:#1f7a2f}.bg .msg.bad{color:#c92a2a}
+.bg .bsc{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:6px 0;font-weight:800}.bg .bsc span{background:#fff;border:3px solid var(--line);border-radius:12px;padding:3px 12px}.bg .bsc span.turn{background:var(--sun)}
+.bg .board{margin:10px auto;max-width:100%}
+</style>
+<style>.dmb{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;margin:10px auto;max-width:640px;min-height:80px;background:#2f7d32;border:4px solid var(--line);border-radius:16px;padding:10px;box-shadow:0 6px 0 var(--line)}.dm{display:inline-flex;background:#fffdf0;border:3px solid #14301a;border-radius:8px;overflow:hidden;font-size:0}.dm span{font-size:clamp(24px,6.5vw,34px);line-height:1;width:1.35em;height:1.35em;display:grid;place-items:center;color:#14301a}.dm span+span{border-left:3px solid #14301a}.hand{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0}.hand button{padding:2px;border-radius:10px;line-height:0;background:#fff}.hand button.ok{background:var(--sun);outline:3px solid #14301a}.hand button:disabled{opacity:.45;cursor:default}.opp{font-weight:800}</style>
+<div class="bg"><div class="bar" id="lbar"><b>Δυσκολία:</b><button data-l="0">😊 Εύκολο</button><button data-l="1">🙂 Μέτριο</button><button data-l="2">😈 Δύσκολο</button></div>
+<div class="bsc" id="sc"></div><div class="msg" id="msg"></div><div class="dmb" id="bd"></div><div class="bar" id="side" style="min-height:44px"></div><p class="hint" style="margin:2px 0">Τα πλακίδιά σου:</p><div class="hand" id="hand"></div><div class="bar"><button id="draw">📥 Τράβα από τη στοίβα</button><button id="pass">⏭️ Πάσο</button><button id="nw">🔄 Νέο παιχνίδι</button></div>
+<p class="hint">Βάλε ένα πλακίδιο δίπλα σε άκρο της σειράς με τον ίδιο αριθμό από τελίτσες. Όποιος αδειάσει πρώτος το χέρι του, κερδίζει!</p></div>
+</main>
+<script>
+var $=function(i){return document.getElementById(i)};var KEY='dkDM',lvl=1;try{var sv=JSON.parse(localStorage.getItem(KEY)||'null');if(sv&&sv.l!=null)lvl=sv.l}catch(e){}
+function rnd(n){return Math.floor(Math.random()*n)}
+function setBars(){document.querySelectorAll('#lbar button').forEach(function(b){b.classList.toggle('on',+b.dataset.l==lvl)})}
+$('lbar').onclick=function(e){var b=e.target.closest('button');if(!b)return;lvl=+b.dataset.l;try{localStorage.setItem(KEY,JSON.stringify({l:lvl}))}catch(x){}setBars();newGame()};
+var F=['','⚀','⚁','⚂','⚃','⚄','⚅'],H=[[],[]],Y,CH,turn,over,busy,passes,pendT=-1,start=1;
+function tileH(t,rev){var a=rev?t[1]:t[0],b=rev?t[0]:t[1];return '<span class="dm"><span>'+F[a]+'</span><span>'+F[b]+'</span></span>'}
+function ends(){return CH.length?[CH[0][0],CH[CH.length-1][1]]:null}
+function fits(t){var e=ends();if(!e)return[1,1];var r=[];r[0]=(t[0]==e[0]||t[1]==e[0])?1:0;r[1]=(t[0]==e[1]||t[1]==e[1])?1:0;return r}
+function playable(p){var o=[];H[p].forEach(function(t,i){var f=fits(t);if(f[0]||f[1])o.push(i)});return o}
+function put(p,i,side){var t=H[p].splice(i,1)[0];if(!CH.length){CH.push([t[0],t[1]]);return}var e=ends();if(side==0){CH.unshift(t[1]==e[0]?[t[0],t[1]]:[t[1],t[0]])}else{CH.push(t[0]==e[1]?[t[0],t[1]]:[t[1],t[0]])}}
+function pips(p){return H[p].reduce(function(s,t){return s+t[0]+t[1]},0)}
+function say(t,c){$('msg').textContent=t;$('msg').className='msg '+(c||'')}
+function draw(){$('bd').innerHTML=CH.length?CH.map(function(t){return tileH(t)}).join(''):'<span class="hint" style="color:#fff">Άδειο τραπέζι – βάλε το πρώτο πλακίδιο!</span>';
+ var pl=turn==0&&!over&&!busy?playable(0):[];$('hand').innerHTML=H[0].map(function(t,i){return '<button data-i="'+i+'" class="'+(pl.indexOf(i)>=0?'ok':'')+'"'+(pl.length&&pl.indexOf(i)<0?' disabled':'')+'>'+tileH(t)+'</button>'}).join('');
+ $('sc').innerHTML='<span>🤖 Υπολογιστής: '+H[1].length+' πλακίδια</span><span>📥 Στοίβα: '+Y.length+'</span>';
+ var can0=turn==0&&!over&&!busy&&CH.length&&!pl.length;$('draw').disabled=!(can0&&Y.length);$('pass').disabled=!(can0&&!Y.length);
+ $('side').innerHTML=pendT>=0?'<b>Από ποια πλευρά;</b><button data-s="0">◀ Αριστερά</button><button data-s="1">Δεξιά ▶</button>':''}
+function finish(w,block){over=true;draw();var a=pips(0),b=pips(1);if(w==-1){w=a<b?0:b<a?1:-1}if(w==-1)say('🤝 Ισοπαλία!');else say(w==0?'🎉 Νίκησες'+(block?' (κλειστό παιχνίδι)':'')+'!':'Νίκησε ο υπολογιστής'+(block?' (κλειστό)':'')+'. Ξαναπροσπάθησε!',w==0?'good':'bad')}
+function after(){if(!H[0].length)return finish(0);if(!H[1].length)return finish(1);if(passes>=2)return finish(-1,true);turn=1-turn;pendT=-1;draw();if(turn==1)cpu();else{var pl=playable(0);say(pl.length?'Παίζεις εσύ – διάλεξε πλακίδιο':(Y.length?'Δεν έχεις κίνηση – τράβα από τη στοίβα':'Δεν έχεις κίνηση – πάσο'))}}
+function cpu(){busy=true;say('Σκέφτεται ο υπολογιστής… 🤖');draw();setTimeout(function(){var go=function(){var pl=playable(1);if(!pl.length){if(Y.length){H[1].push(Y.pop());draw();return setTimeout(go,500)}passes++;busy=false;say('Ο υπολογιστής λέει πάσο.');return after()}
+ var i;if(lvl==0)i=pl[rnd(pl.length)];else{i=pl.sort(function(a,b){var ta=H[1][a],tb=H[1][b];return (tb[0]+tb[1]+(tb[0]==tb[1]?3:0))-(ta[0]+ta[1]+(ta[0]==ta[1]?3:0))})[0]}
+ var t=H[1][i],f=fits(t),side=!CH.length?1:f[0]&&f[1]?(lvl==2?(function(){var c={};H[1].forEach(function(x){c[x[0]]=(c[x[0]]||0)+1;c[x[1]]=(c[x[1]]||0)+1});var e=ends();var l=t[0]==e[0]?t[1]:t[0],r=t[0]==e[1]?t[1]:t[0];return (c[l]||0)>=(c[r]||0)?0:1})():rnd(2)):(f[0]?0:1);put(1,i,side);passes=0;busy=false;after()};go()},700)}
+$('hand').onclick=function(e){var b=e.target.closest('button');if(!b||b.disabled||turn!=0||over||busy)return;var i=+b.dataset.i,t=H[0][i];if(!CH.length){put(0,i,1);passes=0;return after()}var f=fits(t);if(!f[0]&&!f[1])return;if(f[0]&&f[1]){pendT=i;draw();return}put(0,i,f[0]?0:1);passes=0;after()};
+$('side').onclick=function(e){var b=e.target.closest('button');if(!b||pendT<0)return;var i=pendT;pendT=-1;put(0,i,+b.dataset.s);passes=0;after()};
+$('draw').onclick=function(){if(Y.length){H[0].push(Y.pop());draw();var pl=playable(0);say(pl.length?'Μπορείς να παίξεις!':(Y.length?'Τράβα ξανά':'Δεν έχεις κίνηση – πάσο'))}};
+$('pass').onclick=function(){passes++;say('Πάσο.');after()};
+function newGame(){var all=[];for(var a=0;a<=6;a++)for(var b=a;b<=6;b++)all.push([a,b]);for(var i=27;i>0;i--){var j=rnd(i+1),x=all[i];all[i]=all[j];all[j]=x}H=[all.slice(0,7),all.slice(7,14)];Y=all.slice(14);CH=[];over=false;busy=false;passes=0;pendT=-1;start=1-start;turn=start;draw();if(turn==1){cpu()}else say('Ξεκινάς εσύ – βάλε ένα πλακίδιο!')}
+$('nw').onclick=newGame;setBars();newGame();
+
+</script></body></html>

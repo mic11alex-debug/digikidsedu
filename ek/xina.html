@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Παιχνίδι της χήνας</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>:root{--line:#334155;--g:#22c55e;--g2:#bbf7d0;--sun:#fbbf24;--tx:#1e293b;--mu:#64748b;--paper:#f0f9ff;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{max-width:100%;overflow-x:hidden}body{margin:0;font-family:Fredoka,system-ui,sans-serif;background:var(--paper);color:var(--tx);font-size:19px;min-height:100vh}
+header{background:linear-gradient(135deg,#16a34a,#f59e0b);color:#fff;padding:14px 16px;text-align:center}header h1{margin:0;font-size:clamp(26px,5vw,36px)}header p{margin:2px 0 0;opacity:.95;font-size:15px}
+main{max-width:680px;margin:0 auto;padding:10px 12px 34px}.hint{color:var(--mu);font-size:15px;margin:8px 4px;line-height:1.4}
+</style></head><body>
+<header><h1>🦆 Παιχνίδι της χήνας</h1><p>Ρίξε το ζάρι και φτάσε στο 63!</p></header>
+<main>
+<style>
+.bg{margin:14px 0;text-align:center}.bg button{font:inherit;font-weight:800;font-size:16px;background:#fff;color:var(--tx);border:3px solid var(--line);border-radius:12px;padding:7px 12px;cursor:pointer;box-shadow:0 3px 0 var(--line)}
+.bg button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}.bg button.on{background:var(--sun)}
+.bg .bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin:8px 0}.bg .bar b{font-weight:800}
+.bg .msg{font-weight:800;font-size:clamp(18px,3.6vw,24px);min-height:34px;margin:8px 0}.bg .msg.good{color:#1f7a2f}.bg .msg.bad{color:#c92a2a}
+.bg .bsc{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:6px 0;font-weight:800}.bg .bsc span{background:#fff;border:3px solid var(--line);border-radius:12px;padding:3px 12px}.bg .bsc span.turn{background:var(--sun)}
+.bg .board{margin:10px auto;max-width:100%}
+</style>
+<style>.gs{position:relative;width:min(600px,96%);aspect-ratio:9/7;margin:10px auto;border:4px solid var(--line);border-radius:16px;box-shadow:0 6px 0 var(--line);overflow:hidden;background:#fff}.gs .g{display:grid;grid-template-columns:repeat(9,1fr);grid-template-rows:repeat(7,1fr);position:absolute;inset:0}.gs .g div{font-size:clamp(7px,2vw,12px);font-weight:800;padding:1px 3px;color:#14301a;border:1px solid rgba(27,58,23,.15);position:relative}.gs .g .a{background:#d9f0bf}.gs .g .b{background:#f4fbe8}.gs .g .sp{background:#ffe9a8}.gs .g .e{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(14px,4.2vw,26px);opacity:.9;padding-top:8%}
+.gs .tk{position:absolute;width:6%;height:7.7%;font-size:clamp(13px,4.2vw,26px);display:grid;place-items:center;transition:left .22s,top .22s;line-height:1;filter:drop-shadow(0 2px 1px rgba(0,0,0,.4));z-index:3}
+.dice{font-size:clamp(34px,9vw,54px);line-height:1;background:#fff;border:4px solid var(--line);border-radius:16px;padding:4px 14px;display:inline-block;box-shadow:0 4px 0 var(--line);min-width:2.2em}.dice.roll{animation:dr .3s infinite}@keyframes dr{50%{transform:rotate(20deg)}}.bg .bigb{font-size:20px;padding:10px 22px;background:var(--g);color:#fff}.bg .bigb:disabled{opacity:.5}.leg{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;font-size:14px;font-weight:700;margin:6px 0}</style>
+<div class="bg"><div class="bar" id="mbar"><button data-m="cpu">🤖 Με τον υπολογιστή</button><button data-m="two">👫 Όλοι μαζί</button></div>
+<div class="bar" id="pbar"><b>Παίκτες:</b><button data-n="2">2</button><button data-n="3">3</button><button data-n="4">4</button></div>
+<div class="bsc" id="sc"></div><div class="msg" id="msg"></div><div class="gs" id="gs"></div>
+<div class="bar"><span class="dice" id="dice">🎲</span><button class="bigb" id="roll">🎲 Ρίξε το ζάρι</button></div><div class="bar"><button id="nw">🔄 Νέο παιχνίδι</button></div>
+<div class="leg"><span>🦆 Πάπια: ξαναρίχνεις!</span><span>🌉 Γέφυρα: πας στο 12</span><span>🏨 Ξενοδοχείο: 1 γύρος ξεκούραση</span><span>🕳️ Πηγάδι: 2 γύροι</span><span>🌀 Λαβύρινθος: πίσω στο 30</span><span>🔒 Φυλακή: 2 γύροι</span><span>💀 Πίσω στην αρχή: πίσω στο 1</span></div>
+<p class="hint">Φτάσε πρώτος στο 63 (🏆) με ακριβή ζαριά – αν περάσεις, γυρνάς πίσω!</p></div>
+</main>
+<script>
+var $=function(i){return document.getElementById(i)};var KEY='dkGS',mode='cpu',np=2;
+try{var sv=JSON.parse(localStorage.getItem(KEY)||'null');if(sv){mode=sv.m||mode;np=sv.n||np}}catch(e){}
+function saveSet(){try{localStorage.setItem(KEY,JSON.stringify({m:mode,n:np}))}catch(e){}}
+function rnd(n){return Math.floor(Math.random()*n)}
+var GE=[5,9,14,18,23,27,32,36,41,45,50,54,59],SP={6:'🌉',19:'🏨',31:'🕳️',42:'🌀',52:'🔒',58:'🟥',63:'🏆'};GE.forEach(function(g){SP[g]='🦆'});
+var TK=['⚽','🏆','🧤','👟'],NMS=['Παίκτης 1','Παίκτης 2','Παίκτης 3','Παίκτης 4'],pos,skip,turn,over,busy;
+function xy(n){var i=n-1,r=Math.floor(i/9),c=i%9;if(r%2==1)c=8-c;return{x:c*(100/9)+100/18,y:(6-r)*(100/7)+100/14}}
+function nameOf(p){return mode=='cpu'?(p==0?'Εσύ':'Υπολογιστής'+(np>2?' '+p:'')):NMS[p]}
+function setBars(){document.querySelectorAll('#mbar button').forEach(function(b){b.classList.toggle('on',b.dataset.m==mode)});document.querySelectorAll('#pbar button').forEach(function(b){b.classList.toggle('on',+b.dataset.n==np)})}
+function build(){var g='<div class="g">';for(var r=0;r<7;r++)for(var c=0;c<9;c++){var row=6-r,n=row*9+(row%2==0?c:8-c)+1;g+='<div class="'+(SP[n]?'sp':(r+c)%2?'a':'b')+'">'+n+(SP[n]?'<span class="e">'+SP[n]+'</span>':'')+'</div>'}g+='</div><div id="tks"></div>';$('gs').innerHTML=g}
+function place(){var h='';for(var p=0;p<np;p++){var q=xy(Math.max(1,pos[p])),same=0;for(var k=0;k<p;k++)if(pos[k]==pos[p])same++;var ox=(same%2?2.5:-1)+(same>1?1.5:0),oy=(same>1?3:-1);h+='<span class="tk" style="left:'+(q.x-3+ox)+'%;top:'+(q.y-3.85+oy)+'%">'+TK[p]+'</span>'}$('tks').innerHTML=h;
+ $('sc').innerHTML=pos.slice(0,np).map(function(v,p){return '<span class="'+(p==turn&&!over?'turn':'')+'">'+TK[p]+' '+nameOf(p)+': '+(v||'εκκίνηση')+(skip[p]?' 💤':'')+'</span>'}).join('')}
+function say(t,c){$('msg').textContent=t;$('msg').className='msg '+(c||'')}
+function newGame(){pos=[0,0,0,0];skip=[0,0,0,0];turn=0;over=false;busy=false;build();place();$('dice').textContent='🎲';ask()}
+function isCpu(p){return mode=='cpu'&&p>0}
+function ask(){if(skip[turn]>0){skip[turn]--;say(TK[turn]+' '+nameOf(turn)+' ξεκουράζεται αυτόν τον γύρο… 💤');place();busy=true;return setTimeout(function(){busy=false;turn=(turn+1)%np;place();ask()},1100)}
+ $('roll').disabled=isCpu(turn)||over;say(isCpu(turn)?TK[turn]+' Παίζει ο υπολογιστής…':'Σειρά: '+TK[turn]+' '+nameOf(turn)+' – ρίξε το ζάρι!');if(isCpu(turn)&&!over)setTimeout(roll,700)}
+function roll(){if(busy||over)return;busy=true;$('roll').disabled=true;var d=$('dice');d.classList.add('roll');var k=0,iv=setInterval(function(){d.textContent=['⚀','⚁','⚂','⚃','⚄','⚅'][rnd(6)];if(++k>7){clearInterval(iv);d.classList.remove('roll');var v=1+rnd(6);d.textContent=['⚀','⚁','⚂','⚃','⚄','⚅'][v-1]+' '+v;move(v)}},70)}
+function move(v){var p=turn,t=pos[p]+v,back=false;if(t>63){t=63-(t-63);back=true}
+ var dir=back?-1:1,go=function(){if(pos[p]==t)return land();if(back&&pos[p]==63&&false){}pos[p]+=(pos[p]<t?1:-1);place();setTimeout(go,200)};
+ var seq=[];if(back){var c=pos[p];while(c<63){c++;seq.push(c)}var d=63;while(d>t){d--;seq.push(d)}}else{for(var c=pos[p]+1;c<=t;c++)seq.push(c)}
+ var si=0,step=function(){if(si<seq.length){pos[p]=seq[si++];place();setTimeout(step,200)}else land()};
+ var land=function(){var n=pos[p];if(n==63){return win()}
+  if(GE.indexOf(n)>=0){say('🦆 Πάπια! Προχωράς ξανά '+v+' θέσεις και ρίχνεις πάλι!','good');setTimeout(function(){var t2=n+v;if(t2>63)t2=63-(t2-63);pos[p]=t2;place();setTimeout(function(){if(pos[p]==63)return win();if(SP[pos[p]]&&GE.indexOf(pos[p])<0)return special(pos[p]);busy=false;ask2()},600)},700);return}
+  special(n)};
+ var ask2=function(){place();say(TK[p]+' '+nameOf(p)+' ξαναρίχνει!','good');$('roll').disabled=isCpu(turn);if(isCpu(turn))setTimeout(roll,700)};
+ var special=function(n){if(n==6){say('🌉 Γέφυρα! Πας στο 12.','good');pos[p]=12}else if(n==19){say('🏨 Ξενοδοχείο: ξεκουράζεσαι 1 γύρο.','bad');skip[p]=1}else if(n==31){say('🕳️ Πηγάδι: χάνεις 2 γύρους.','bad');skip[p]=2}else if(n==42){say('🌀 Λαβύρινθος: γυρνάς στο 30.','bad');pos[p]=30}else if(n==52){say('🔒 Φυλακή: χάνεις 2 γύρους.','bad');skip[p]=2}else if(n==58){say('💀 Πίσω στην αρχή! Πίσω στο 1…','bad');pos[p]=1}
+  setTimeout(function(){place();if(pos[p]==63)return win();setTimeout(function(){busy=false;turn=(turn+1)%np;place();ask()},900)},600)};
+ var win=function(){over=true;busy=false;place();say('🏆 '+TK[p]+' '+nameOf(p)+(mode=='cpu'&&p==0?' – Νίκησες! 🎉':(mode=='cpu'?' νίκησε! Ξαναπροσπάθησε!':' νίκησε! 🎉')),mode=='two'||p==0?'good':'bad');$('roll').disabled=true};
+ if(back)say('Πέρασες το 63! Γυρνάς πίσω…');step()}
+$('roll').onclick=roll;$('nw').onclick=newGame;
+$('mbar').onclick=function(e){var b=e.target.closest('button');if(!b)return;mode=b.dataset.m;saveSet();setBars();newGame()};
+$('pbar').onclick=function(e){var b=e.target.closest('button');if(!b)return;np=+b.dataset.n;saveSet();setBars();newGame()};
+setBars();newGame();
+
+</script></body></html>
