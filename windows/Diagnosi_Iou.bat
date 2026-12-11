@@ -21,7 +21,7 @@ $ErrorActionPreference = 'SilentlyContinue'
 try { [Console]::OutputEncoding = [Text.Encoding]::UTF8 } catch {}
 $out = New-Object System.Collections.ArrayList
 function W([string]$t) { [void]$out.Add($t) }
-function H([string]$t) { W ''; W ('=' * 70); W "  $t"; W ('=' * 70); Write-Host "  ... $t" -ForegroundColor Cyan }
+function Sec([string]$t) { W ''; W ('=' * 70); W "  $t"; W ('=' * 70); Write-Host "  ... $t" -ForegroundColor Cyan }
 $wsh = New-Object -ComObject WScript.Shell
 function LnkInfo([string]$p) {
     try { $s = $wsh.CreateShortcut($p); return "-> $($s.TargetPath) $($s.Arguments)" } catch { return '-> (δεν διαβάζεται)' }
@@ -33,7 +33,7 @@ W "ΑΝΑΦΟΡΑ ΔΙΑΓΝΩΣΗΣ ΙΟΥ  $(Get-Date -Format 'yyyy-MM-dd HH:m
 $os = Get-CimInstance Win32_OperatingSystem
 W "Υπολογιστής: $env:COMPUTERNAME   Windows: $($os.Caption) $($os.Version)   Χρήστης: $env:USERNAME"
 
-H '1. ANTIVIRUS'
+Sec '1. ANTIVIRUS'
 $av = Get-CimInstance -Namespace root\SecurityCenter2 -ClassName AntiVirusProduct
 foreach ($a in $av) { W "Εγκατεστημένο antivirus: $($a.displayName)" }
 $mp = Get-MpComputerStatus
@@ -50,7 +50,7 @@ if ($ex) { W "ΕΞΑΙΡΕΣΕΙΣ Defender (φάκελοι): $($ex -join '; ')"
 $exp = (Get-MpPreference).ExclusionProcess
 if ($exp) { W "ΕΞΑΙΡΕΣΕΙΣ Defender (διεργασίες): $($exp -join '; ')" }
 
-H '2. USB / ΑΦΑΙΡΟΥΜΕΝΟΙ ΔΙΣΚΟΙ (ρίζα)'
+Sec '2. USB / ΑΦΑΙΡΟΥΜΕΝΟΙ ΔΙΣΚΟΙ (ρίζα)'
 $drv = @(Get-CimInstance Win32_LogicalDisk -Filter 'DriveType=2')
 if ($drv.Count -eq 0) { W 'Δεν είναι συνδεδεμένο USB. (Βάλτε ένα μολυσμένο USB και ξανατρέξτε το για καλύτερη διάγνωση.)' }
 foreach ($d in $drv) {
@@ -68,7 +68,7 @@ foreach ($d in $drv) {
     }
 }
 
-H '3. ΑΥΤΟΜΑΤΗ ΕΚΚΙΝΗΣΗ (Registry Run) - ΟΛΕΣ οι καταχωρήσεις'
+Sec '3. ΑΥΤΟΜΑΤΗ ΕΚΚΙΝΗΣΗ (Registry Run) - ΟΛΕΣ οι καταχωρήσεις'
 New-PSDrive -Name HKU -PSProvider Registry -Root HKEY_USERS | Out-Null
 $profiles = @(Get-CimInstance Win32_UserProfile | Where-Object { -not $_.Special -and $_.LocalPath -and (Test-Path $_.LocalPath) })
 $hives = @(); $loaded = @()
@@ -102,7 +102,7 @@ W "Winlogon Shell = $($wl.Shell)    Userinit = $($wl.Userinit)"
 $ifeo = Get-ChildItem 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options' | Where-Object { (Get-ItemProperty $_.PSPath).Debugger }
 foreach ($i in $ifeo) { W "IFEO Debugger: $($i.PSChildName) -> $((Get-ItemProperty $i.PSPath).Debugger)" }
 
-H '4. ΦΑΚΕΛΟΙ ΕΚΚΙΝΗΣΗΣ (Startup)'
+Sec '4. ΦΑΚΕΛΟΙ ΕΚΚΙΝΗΣΗΣ (Startup)'
 $sd = @("$env:ProgramData\Microsoft\Windows\Start Menu\Programs\StartUp")
 foreach ($p in $profiles) { $sd += Join-Path $p.LocalPath 'AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup' }
 foreach ($d in $sd) {
@@ -111,13 +111,13 @@ foreach ($d in $sd) {
     }
 }
 
-H '5. ΠΡΟΓΡΑΜΜΑΤΙΣΜΕΝΕΣ ΕΡΓΑΣΙΕΣ (εκτός Microsoft)'
+Sec '5. ΠΡΟΓΡΑΜΜΑΤΙΣΜΕΝΕΣ ΕΡΓΑΣΙΕΣ (εκτός Microsoft)'
 foreach ($t in @(Get-ScheduledTask | Where-Object { $_.TaskPath -notlike '\Microsoft\*' })) {
     $a = ($t.Actions | ForEach-Object { "$($_.Execute) $($_.Arguments)" }) -join ' | '
     W "$($t.TaskPath)$($t.TaskName)  [$($t.State)]  ->  $a"
 }
 
-H '6. ΔΙΕΡΓΑΣΙΕΣ ΠΟΥ ΤΡΕΧΟΥΝ (εκτός φακέλων Windows / Program Files)'
+Sec '6. ΔΙΕΡΓΑΣΙΕΣ ΠΟΥ ΤΡΕΧΟΥΝ (εκτός φακέλων Windows / Program Files)'
 $sys = @($env:SystemRoot, $env:ProgramFiles, ${env:ProgramFiles(x86)}) | Where-Object { $_ }
 foreach ($pr in @(Get-CimInstance Win32_Process | Sort-Object Name)) {
     $path = $pr.ExecutablePath
@@ -126,7 +126,7 @@ foreach ($pr in @(Get-CimInstance Win32_Process | Sort-Object Name)) {
     if ($outside -or $suspHost) { W "$($pr.Name) (PID $($pr.ProcessId))  $($pr.CommandLine)" }
 }
 
-H '7. ΥΠΟΠΤΑ ΑΡΧΕΙΑ ΣΕ AppData / ProgramData / Temp (τελευταίοι 6 μήνες)'
+Sec '7. ΥΠΟΠΤΑ ΑΡΧΕΙΑ ΣΕ AppData / ProgramData / Temp (τελευταίοι 6 μήνες)'
 $since = (Get-Date).AddDays(-180)
 $dirs = @($env:ProgramData, "$env:SystemRoot\Temp", "$env:PUBLIC")
 foreach ($p in $profiles) { $dirs += @((Join-Path $p.LocalPath 'AppData\Roaming'), (Join-Path $p.LocalPath 'AppData\Local'), (Join-Path $p.LocalPath 'AppData\Local\Temp')) }
@@ -141,19 +141,19 @@ foreach ($d in $dirs) {
     }
 }
 
-H '8. WMI (κρυφή αυτόματη εκκίνηση)'
+Sec '8. WMI (κρυφή αυτόματη εκκίνηση)'
 foreach ($c in @('__EventFilter', 'CommandLineEventConsumer', 'ActiveScriptEventConsumer', '__FilterToConsumerBinding')) {
     foreach ($o in @(Get-CimInstance -Namespace root\subscription -ClassName $c)) {
         W "$c : $($o.Name) $($o.Query) $($o.CommandLineTemplate) $($o.ScriptFileName) $(if ($o.ScriptText) { $o.ScriptText.Substring(0, [math]::Min(200, $o.ScriptText.Length)) })"
     }
 }
 
-H '9. ΥΠΗΡΕΣΙΕΣ ΑΠΟ ΑΣΥΝΗΘΙΣΤΟΥΣ ΦΑΚΕΛΟΥΣ'
+Sec '9. ΥΠΗΡΕΣΙΕΣ ΑΠΟ ΑΣΥΝΗΘΙΣΤΟΥΣ ΦΑΚΕΛΟΥΣ'
 foreach ($s in @(Get-CimInstance Win32_Service | Where-Object { $_.PathName -match '(?i)AppData|ProgramData|\\Temp\\|\\Users\\|wscript|cscript|\.vbs' })) {
     W "$($s.Name) [$($s.State)]  $($s.PathName)"
 }
 
-H '10. ΡΥΘΜΙΣΕΙΣ'
+Sec '10. ΡΥΘΜΙΣΕΙΣ'
 $wshE = (Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows Script Host\Settings').Enabled
 $deny = (Get-ItemProperty 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\RemovableStorageDevices\{53f5630d-b6bf-11d0-94f2-00a0c91efb8b}').Deny_Execute
 W "Windows Script Host Enabled = $wshE    Απαγόρευση εκτέλεσης από USB = $deny"
