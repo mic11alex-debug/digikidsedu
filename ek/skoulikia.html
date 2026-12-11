@@ -47,7 +47,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
  <div class="grid2"><button class="bt b1" onclick="start(1)">🤖 Με τον υπολογιστή<small>εσύ: Κόκκινοι</small></button><button class="bt b2" onclick="start(2)">👫 Παίκτες μαζί<small>στον ίδιο υπολογιστή</small></button></div>
  <div class="dif">Πόσοι παίκτες (μαζί): <button id="np2" onclick="setNP(2)">2</button><button id="np3" onclick="setNP(3)">3</button><button id="np4" onclick="setNP(4)">4</button><button id="np5" onclick="setNP(5)">5</button></div>
  <div class="dif">Στάδιο: <span id="stg"></span></div>
- <details id="nm"><summary>✏️ Ονόματα ομάδων και παικτών</summary><div id="nmb"></div></details>
+ <details id="nm" open><summary>✏️ Γράψε τα ονόματα των παικτών σου</summary><div style="font-weight:600;font-size:12px;margin-top:2px">Πάτα πάνω σε ένα όνομα και γράψε το δικό σου</div><div id="nmb"></div></details>
  <div class="dif">Υπολογιστής: <button id="df0" onclick="setDiff(0)">😊 Εύκολος</button><button id="df1" onclick="setDiff(1)">🙂 Μέτριος</button><button id="df2" onclick="setDiff(2)">😈 Δύσκολος</button></div>
  <button class="bt b4" style="width:100%;margin-top:8px" onclick="startDraw()">🖌️ Σχεδίασε το δικό σου τερέν</button>
  <div class="keys">🖱️ Σύρε από το σκουληκάκι για να σημαδέψεις και άφησε για βολή<br><b>←</b><b>→</b> περπάτημα · <b>↑</b><b>↓</b> σημάδι · <b>Enter</b> άλμα · <b>Space</b> (κράτα) βολή · <b>1</b><b>2</b><b>3</b> όπλα</div>
@@ -320,7 +320,7 @@ rs();requestAnimationFrame(loop);
 (function(){const DEF=TEAMS.map(t=>({name:t.name,names:t.names.slice()}));let sv=null;try{sv=JSON.parse(localStorage.getItem('dkWorms')||'null')}catch(e){}
  if(sv)for(let t=0;t<TEAMS.length;t++)if(sv[t]){if(sv[t].name)TEAMS[t].name=sv[t].name;for(let i=0;i<3;i++)if(sv[t].names&&sv[t].names[i])TEAMS[t].names[i]=sv[t].names[i]}
  const box=$('nmb');box.innerHTML=[0,1,2,3,4].map(t=>'<div><input class="tn" data-t="'+t+'" data-i="-1" maxlength="12" value="'+TEAMS[t].name+'" aria-label="Όνομα ομάδας" style="background:'+TEAMS[t].c+'33">'+[0,1,2].map(i=>'<input data-t="'+t+'" data-i="'+i+'" maxlength="12" value="'+TEAMS[t].names[i]+'" aria-label="Όνομα παίκτη">').join('')+'</div>').join('');
- box.addEventListener('input',e=>{const el=e.target,t=+el.dataset.t,i=+el.dataset.i;const v=el.value.trim().slice(0,12);if(i<0)TEAMS[t].name=v||DEF[t].name;else TEAMS[t].names[i]=v||DEF[t].names[i];
+ box.addEventListener('focusin',e=>{if(e.target.select)e.target.select()});box.addEventListener('input',e=>{const el=e.target,t=+el.dataset.t,i=+el.dataset.i;const v=el.value.trim().slice(0,12);if(i<0)TEAMS[t].name=v||DEF[t].name;else TEAMS[t].names[i]=v||DEF[t].names[i];
   try{localStorage.setItem('dkWorms',JSON.stringify(TEAMS.map(x=>({name:x.name,names:x.names}))))}catch(_){}});
  addEventListener('keydown',e=>{if(e.target&&e.target.tagName=='INPUT')e.stopPropagation()},true)})();
 try{const n=+localStorage.getItem('skoul.np');if(n>=2&&n<=5)NP=n}catch(e){}setNP(NP);
