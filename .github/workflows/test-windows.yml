@@ -3,17 +3,10 @@ on:
   push:
     branches: [test-usb-tools]
 jobs:
-  usb:
+  diag:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Test Katharismos_USB
+      - name: Test Diagnosi
         shell: cmd
-        run: powershell -NoProfile -ExecutionPolicy Bypass -File tests\test_usb.ps1
-  pc:
-    runs-on: windows-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Test Katharismos_Ypologisti
-        shell: cmd
-        run: powershell -NoProfile -ExecutionPolicy Bypass -File tests\test_pc.ps1
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File tests\test_diag.ps1
