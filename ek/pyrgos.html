@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Χτίσε τον πύργο</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>:root{--line:#334155;--g:#22c55e;--g2:#bbf7d0;--sun:#fbbf24;--tx:#1e293b;--mu:#64748b;--paper:#f0f9ff;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{max-width:100%;overflow-x:hidden}body{margin:0;font-family:Fredoka,system-ui,sans-serif;background:var(--paper);color:var(--tx);font-size:19px;min-height:100vh}
+header{background:linear-gradient(135deg,#f59e0b,#ef4444);color:#fff;padding:14px 16px;text-align:center}header h1{margin:0;font-size:clamp(26px,5vw,36px)}header p{margin:2px 0 0;opacity:.95;font-size:15px}
+main{max-width:680px;margin:0 auto;padding:10px 12px 34px}.hint{color:var(--mu);font-size:15px;margin:8px 4px;line-height:1.4}
+</style></head><body>
+<header><h1>🏗️ Χτίσε τον πύργο</h1><p>Πάτα στη σωστή στιγμή και στοίβαξε τα μπλοκ όσο πιο ψηλά μπορείς!</p></header>
+<main>
+<style>.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0}.b{border:3px solid var(--line);background:#fff;font:700 17px Fredoka;border-radius:99px;padding:8px 16px;cursor:pointer;color:var(--tx)}.b.on{background:var(--sun)}.msg{text-align:center;font-weight:700;min-height:32px;font-size:20px;margin:8px}.hint{text-align:center}</style>
+<style>canvas{display:block;margin:10px auto;border:4px solid var(--line);border-radius:14px;background:linear-gradient(#bae6fd,#fef9c3);touch-action:manipulation;width:min(380px,96%);cursor:pointer}</style>
+<div class="msg" id="m">Πάτα (ή πάτα το πλήκτρο διαστήματος) για να ρίξεις το μπλοκ!</div><canvas id="c" width="380" height="520"></canvas>
+<div class="row"><button class="b" id="nw">🔄 Νέο παιχνίδι</button></div><p class="hint">Το μέρος του μπλοκ που βγαίνει έξω κόβεται. Αν πετύχεις ακριβώς πάνω στο προηγούμενο, δεν χάνεις τίποτα!</p>
+</main>
+<script>
+
+const $=i=>document.getElementById(i),cv=$('c'),x=cv.getContext('2d');let B,cur,dir,spd,score,over,cam;let best=+(localStorage.dkStack||0);
+function init(){B=[{x:100,w:180}];score=0;over=false;spd=2.2;cam=0;spawn();$('m').textContent='Πάτα για να ρίξεις το μπλοκ! Ρεκόρ: '+best}
+function spawn(){const t=B[B.length-1];cur={x:0,w:t.w};dir=1}
+function drop(){if(over)return;const t=B[B.length-1];let l=Math.max(cur.x,t.x),r=Math.min(cur.x+cur.w,t.x+t.w);
+if(r-l<=0){over=true;if(score>best){best=score;try{localStorage.dkStack=best}catch(e){}}$('m').textContent='Τέλος! Ύψος: '+score+' μπλοκ · Ρεκόρ: '+best;return}
+if(Math.abs(cur.x-t.x)<4){l=t.x;r=t.x+t.w}
+B.push({x:l,w:r-l});score++;spd=Math.min(6,2.2+score*.12);$('m').textContent='Ύψος: '+score+' · Ρεκόρ: '+best;spawn()}
+function draw(){x.clearRect(0,0,380,520);const bh=26,top=Math.max(0,B.length-12);cam+=(top*bh-cam)*.15;
+B.forEach((b,i)=>{x.fillStyle='hsl('+(i*28%360)+',70%,55%)';x.fillRect(b.x,500-(i+1)*bh+cam,b.w,bh-2)});
+if(!over){x.fillStyle='hsl('+(B.length*28%360)+',70%,60%)';x.fillRect(cur.x,500-(B.length+1)*bh+cam,cur.w,bh-2)}}
+function step(){if(!over){cur.x+=dir*spd;if(cur.x<0){cur.x=0;dir=1}if(cur.x+cur.w>380){cur.x=380-cur.w;dir=-1}}draw();requestAnimationFrame(step)}
+cv.addEventListener('pointerdown',e=>{e.preventDefault();drop()});document.addEventListener('keydown',e=>{if(e.code=='Space'){e.preventDefault();drop()}});$('nw').onclick=init;init();step();
+
+</script></body></html>

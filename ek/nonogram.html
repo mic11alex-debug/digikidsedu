@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ζωγραφική με αριθμούς</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>:root{--line:#334155;--g:#22c55e;--g2:#bbf7d0;--sun:#fbbf24;--tx:#1e293b;--mu:#64748b;--paper:#f0f9ff;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{max-width:100%;overflow-x:hidden}body{margin:0;font-family:Fredoka,system-ui,sans-serif;background:var(--paper);color:var(--tx);font-size:19px;min-height:100vh}
+header{background:linear-gradient(135deg,#f97316,#22c55e);color:#fff;padding:14px 16px;text-align:center}header h1{margin:0;font-size:clamp(26px,5vw,36px)}header p{margin:2px 0 0;opacity:.95;font-size:15px}
+main{max-width:680px;margin:0 auto;padding:10px 12px 34px}.hint{color:var(--mu);font-size:15px;margin:8px 4px;line-height:1.4}
+</style></head><body>
+<header><h1>🖼️ Ζωγραφική με αριθμούς</h1><p>Οι αριθμοί δείχνουν πόσα κουτάκια θα χρωματίσεις στη σειρά!</p></header>
+<main>
+<style>.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0}.b{border:3px solid var(--line);background:#fff;font:700 17px Fredoka;border-radius:99px;padding:8px 16px;cursor:pointer;color:var(--tx)}.b.on{background:var(--sun)}.b:disabled{opacity:.4}.msg{text-align:center;font-weight:700;min-height:32px;font-size:20px;margin:8px}.hint{text-align:center}</style>
+<style>#bd{border-collapse:collapse;margin:12px auto}#bd td{width:clamp(38px,12vw,58px);height:clamp(38px,12vw,58px);border:2px solid var(--line);text-align:center;cursor:pointer;background:#fff;font-size:24px;padding:0}#bd td.f{background:#1e3a8a}#bd td.cl{border:0;background:none;cursor:default;font:700 16px Fredoka;line-height:1.1;vertical-align:bottom;color:var(--tx)}#bd td.rc{text-align:right;padding-right:6px}</style>
+<div class="msg" id="m"></div><table id="bd"></table><div class="row"><button class="b on" id="m1">⬛ Γέμισμα</button><button class="b" id="m2">✖ Σημάδι</button></div><div class="row"><button class="b" id="cl">🧹 Καθάρισε</button><button class="b" id="nx">➡️ Άλλη εικόνα</button></div>
+<p class="hint">Π.χ. «2 1» σημαίνει: 2 συνεχόμενα γεμάτα κουτάκια, κενό, και μετά 1 γεμάτο.</p>
+</main>
+<script>
+
+const $=i=>document.getElementById(i);
+const PZ=[['Καρδιά',['.....','XX.XX','XXXXX','.XXX.','..X..']],['Σπίτι',['..X..','.XXX.','XXXXX','XX.XX','XX.XX']],['Χαμόγελο',['.....','X...X','.....','X...X','.XXX.']],['Δέντρο',['..X..','.XXX.','XXXXX','..X..','..X..']],['Αστέρι',['..X..','..X..','XXXXX','.XXX.','X...X']],['Ψαράκι',['.....','.XXXX','XXXXX','.XXXX','.....']]];
+let k=0,sol,G,mode=1,cr,cc;
+const runs=a=>{const r=[];let n=0;for(const v of a){if(v)n++;else if(n){r.push(n);n=0}}if(n)r.push(n);return r.length?r:[0]};
+function init(){sol=PZ[k][1].map(r=>[...r].map(c=>c=='X'?1:0));G=sol.map(r=>r.map(()=>0));cr=sol.map(runs);cc=[0,1,2,3,4].map(c=>runs(sol.map(r=>r[c])));draw()}
+function won(){return sol.every((r,i)=>r.every((v,j)=>v==(G[i][j]==1?1:0)))}
+function draw(){let h='<tr><td class="cl"></td>'+cc.map(c=>'<td class="cl">'+c.join('<br>')+'</td>').join('')+'</tr>';
+h+=G.map((r,i)=>'<tr><td class="cl rc">'+cr[i].join(' ')+'</td>'+r.map((v,j)=>'<td class="'+(v==1?'f':'')+'" data-i="'+i+'" data-j="'+j+'">'+(v==2?'✖':'')+'</td>').join('')+'</tr>').join('');$('bd').innerHTML=h;
+document.querySelectorAll('#bd td[data-i]').forEach(t=>t.onclick=()=>{if(won())return;const i=+t.dataset.i,j=+t.dataset.j,w=mode;G[i][j]=G[i][j]==w?0:w;draw()});
+$('m').textContent=won()?'🎉 Μπράβο! Εικόνα: '+PZ[k][0]+'!':''}
+$('m1').onclick=()=>{mode=1;$('m1').classList.add('on');$('m2').classList.remove('on')};$('m2').onclick=()=>{mode=2;$('m2').classList.add('on');$('m1').classList.remove('on')};
+$('cl').onclick=init;$('nx').onclick=()=>{k=(k+1)%PZ.length;init()};init();
+
+</script></body></html>

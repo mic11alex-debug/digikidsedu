@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Μαγικό τετράγωνο</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>:root{--line:#334155;--g:#22c55e;--g2:#bbf7d0;--sun:#fbbf24;--tx:#1e293b;--mu:#64748b;--paper:#f0f9ff;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{max-width:100%;overflow-x:hidden}body{margin:0;font-family:Fredoka,system-ui,sans-serif;background:var(--paper);color:var(--tx);font-size:19px;min-height:100vh}
+header{background:linear-gradient(135deg,#7c3aed,#06b6d4);color:#fff;padding:14px 16px;text-align:center}header h1{margin:0;font-size:clamp(26px,5vw,36px)}header p{margin:2px 0 0;opacity:.95;font-size:15px}
+main{max-width:680px;margin:0 auto;padding:10px 12px 34px}.hint{color:var(--mu);font-size:15px;margin:8px 4px;line-height:1.4}
+</style></head><body>
+<header><h1>✨ Μαγικό τετράγωνο</h1><p>Βάλε τα νούμερα 1–9 ώστε κάθε σειρά, στήλη και διαγώνιος να κάνει 15!</p></header>
+<main>
+<style>.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0}.b{border:3px solid var(--line);background:#fff;font:700 17px Fredoka;border-radius:99px;padding:8px 16px;cursor:pointer;color:var(--tx)}.b.on{background:var(--sun)}.b:disabled{opacity:.4}.msg{text-align:center;font-weight:700;min-height:32px;font-size:20px;margin:8px}.hint{text-align:center}</style>
+<style>#bd{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:min(330px,92%);margin:12px auto}#bd button{aspect-ratio:1;border-radius:14px;border:3px solid var(--line);background:#fff;font:700 clamp(28px,9vw,44px) Fredoka;cursor:pointer;color:var(--tx)}#bd button.g{background:#ddd6fe}#bd button.ok{background:#bbf7d0}#tr{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:12px 0}#tr button{width:48px;height:48px;border-radius:50%;border:3px solid var(--line);background:#fff;font:700 22px Fredoka;cursor:pointer}#tr button.s{background:var(--sun);transform:scale(1.15)}#tr button.u{opacity:.25}.sm{text-align:center;color:var(--mu);font-size:15px}</style>
+<div class="row" id="lv"></div><div class="msg" id="m"></div><div id="bd"></div><div id="tr"></div><div class="sm" id="sm"></div><div class="row"><button class="b" id="nw">🔄 Νέο</button></div>
+<p class="hint">Διάλεξε ένα νούμερο από κάτω και μετά ένα κουτάκι. Πάτα ξανά ένα κουτάκι για να το αδειάσεις. Τα μωβ νούμερα είναι δοσμένα.</p>
+</main>
+<script>
+
+const $=i=>document.getElementById(i);const BASE=[2,7,6,9,5,1,4,3,8],GV=[4,3,2];let lvl=0,A,F,sel=0;
+function tf(a){let r=a.slice();const t=Math.floor(Math.random()*4),f=Math.random()<.5;for(let k=0;k<t;k++)r=[6,3,0,7,4,1,8,5,2].map(i=>r[i]);if(f)r=[2,1,0,5,4,3,8,7,6].map(i=>r[i]);return r}
+function init(){const s=tf(BASE);A=new Array(9).fill(0);F=new Array(9).fill(0);const idx=[...Array(9).keys()].sort(()=>Math.random()-.5).slice(0,GV[lvl]);idx.forEach(i=>{A[i]=s[i];F[i]=1});sel=0;draw()}
+const L=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+function won(){return A.every(v=>v)&&L.every(l=>l.reduce((s,i)=>s+A[i],0)==15)}
+function draw(){$('lv').innerHTML=GV.map((n,i)=>'<button class="b'+(i==lvl?' on':'')+'" data-i="'+i+'">'+['Εύκολο','Μέτριο','Δύσκολο'][i]+'</button>').join('');document.querySelectorAll('#lv .b').forEach(b=>b.onclick=()=>{lvl=+b.dataset.i;init()});
+const w=won();$('bd').innerHTML=A.map((v,i)=>'<button class="'+(F[i]?'g':'')+(w?' ok':'')+'" data-i="'+i+'">'+(v||'')+'</button>').join('');
+$('tr').innerHTML=[1,2,3,4,5,6,7,8,9].map(n=>'<button class="'+(sel==n?'s':'')+(A.includes(n)?' u':'')+'" data-n="'+n+'">'+n+'</button>').join('');
+document.querySelectorAll('#bd button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(F[i]||w)return;if(A[i]){A[i]=0}else if(sel&&!A.includes(sel)){A[i]=sel;sel=0}draw()});
+document.querySelectorAll('#tr button').forEach(b=>b.onclick=()=>{sel=+b.dataset.n;draw()});
+$('sm').textContent='Αθροίσματα σειρών: '+[0,3,6].map(r=>A[r]+A[r+1]+A[r+2]).join(' · ')+' | στηλών: '+[0,1,2].map(c=>A[c]+A[c+3]+A[c+6]).join(' · ');
+$('m').textContent=w?'🎉 Μαγικό! Όλα κάνουν 15!':''}
+$('nw').onclick=init;init();
+
+</script></body></html>

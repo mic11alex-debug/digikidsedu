@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Πούλια που πηδούν</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>:root{--line:#334155;--g:#22c55e;--g2:#bbf7d0;--sun:#fbbf24;--tx:#1e293b;--mu:#64748b;--paper:#f0f9ff;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{max-width:100%;overflow-x:hidden}body{margin:0;font-family:Fredoka,system-ui,sans-serif;background:var(--paper);color:var(--tx);font-size:19px;min-height:100vh}
+header{background:linear-gradient(135deg,#92400e,#f59e0b);color:#fff;padding:14px 16px;text-align:center}header h1{margin:0;font-size:clamp(26px,5vw,36px)}header p{margin:2px 0 0;opacity:.95;font-size:15px}
+main{max-width:680px;margin:0 auto;padding:10px 12px 34px}.hint{color:var(--mu);font-size:15px;margin:8px 4px;line-height:1.4}
+</style></head><body>
+<header><h1>📍 Πούλια που πηδούν</h1><p>Πήδα πάνω από πούλια και άφησε μόνο ένα!</p></header>
+<main>
+<style>.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0}.b{border:3px solid var(--line);background:#fff;font:700 17px Fredoka;border-radius:99px;padding:8px 16px;cursor:pointer;color:var(--tx)}.b.on{background:var(--sun)}.b:disabled{opacity:.4}.msg{text-align:center;font-weight:700;min-height:32px;font-size:20px;margin:8px}.hint{text-align:center}</style>
+<style>#bd{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;width:min(420px,96%);margin:10px auto}#bd div{aspect-ratio:1;border-radius:50%;display:flex;align-items:center;justify-content:center}#bd .h{background:#d6b98c;border:3px solid #92400e}#bd .p{background:radial-gradient(circle at 35% 30%,#fca5a5,#dc2626);border:3px solid #7f1d1d;cursor:pointer}#bd .p.s{outline:4px solid var(--sun);background:radial-gradient(circle at 35% 30%,#fde68a,#f59e0b)}#bd .t{background:#bbf7d0;border:3px dashed #16a34a;cursor:pointer}#bd .n{visibility:hidden}</style>
+<div class="msg" id="m"></div><div id="bd"></div><div class="row"><button class="b" id="un">↩️ Πίσω</button><button class="b" id="nw">🔄 Από την αρχή</button></div>
+<p class="hint">Πάτησε ένα πούλι και μετά την άδεια θέση που θέλεις να πηδήξει, πάνω από ένα διπλανό πούλι. Το πούλι που πηδάς βγαίνει από το ταμπλό.</p>
+</main>
+<script>
+
+const $=i=>document.getElementById(i);let B,sel=-1,H=[];
+const ok=(r,c)=>r>=0&&r<7&&c>=0&&c<7&&((r>=2&&r<=4)||(c>=2&&c<=4));
+function init(){B=[];for(let r=0;r<7;r++)for(let c=0;c<7;c++)B.push(ok(r,c)?1:-1);B[24]=0;sel=-1;H=[];draw()}
+function targets(i){const r=Math.floor(i/7),c=i%7,o=[];for(const[dr,dc]of[[0,2],[0,-2],[2,0],[-2,0]]){const r2=r+dr,c2=c+dc;if(ok(r2,c2)&&B[r2*7+c2]==0&&B[(r+dr/2)*7+c+dc/2]==1)o.push(r2*7+c2)}return o}
+function moves(){let n=0;for(let i=0;i<49;i++)if(B[i]==1)n+=targets(i).length;return n}
+function draw(){const tg=sel>=0?targets(sel):[];$('bd').innerHTML=B.map((v,i)=>'<div class="'+(v<0?'n':tg.includes(i)?'t':v==1?'p'+(i==sel?' s':''):'h')+'" data-i="'+i+'"></div>').join('');
+document.querySelectorAll('#bd div').forEach(e=>e.onclick=()=>click(+e.dataset.i));
+const left=B.filter(v=>v==1).length;let m='Πούλια: '+left;if(!moves()){m=left==1?'🏆 Τέλειο! Έμεινε ένα!':left<=3?'👏 Πολύ καλά! Έμειναν '+left:'Δεν υπάρχουν άλλες κινήσεις. Έμειναν '+left+' – δοκίμασε ξανά!'}$('m').textContent=m}
+function click(i){if(B[i]==1){sel=sel==i?-1:i;draw();return}
+if(sel>=0&&targets(sel).includes(i)){H.push(B.slice());const r=Math.floor(sel/7),c=sel%7,r2=Math.floor(i/7),c2=i%7;B[sel]=0;B[((r+r2)/2)*7+(c+c2)/2]=0;B[i]=1;sel=-1;draw()}}
+$('un').onclick=()=>{if(H.length){B=H.pop();sel=-1;draw()}};$('nw').onclick=init;init();
+
+</script></body></html>

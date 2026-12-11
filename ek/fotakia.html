@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Σβήσε τα φώτα</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>:root{--line:#334155;--g:#22c55e;--g2:#bbf7d0;--sun:#fbbf24;--tx:#1e293b;--mu:#64748b;--paper:#f0f9ff;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{max-width:100%;overflow-x:hidden}body{margin:0;font-family:Fredoka,system-ui,sans-serif;background:var(--paper);color:var(--tx);font-size:19px;min-height:100vh}
+header{background:linear-gradient(135deg,#1e1b4b,#facc15);color:#fff;padding:14px 16px;text-align:center}header h1{margin:0;font-size:clamp(26px,5vw,36px)}header p{margin:2px 0 0;opacity:.95;font-size:15px}
+main{max-width:680px;margin:0 auto;padding:10px 12px 34px}.hint{color:var(--mu);font-size:15px;margin:8px 4px;line-height:1.4}
+</style></head><body>
+<header><h1>💡 Σβήσε τα φώτα</h1><p>Κάθε πάτημα αλλάζει και τα διπλανά φώτα. Σβήσε τα όλα!</p></header>
+<main>
+<style>.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0}.b{border:3px solid var(--line);background:#fff;font:700 17px Fredoka;border-radius:99px;padding:8px 16px;cursor:pointer;color:var(--tx)}.b.on{background:var(--sun)}.b:disabled{opacity:.4}.msg{text-align:center;font-weight:700;min-height:32px;font-size:20px;margin:8px}.hint{text-align:center}</style>
+<style>#bd{display:grid;gap:6px;width:min(400px,94%);margin:12px auto}#bd button{aspect-ratio:1;border-radius:14px;border:3px solid #1e1b4b;background:#312e81;cursor:pointer;font-size:0}#bd button.o{background:radial-gradient(circle,#fef9c3,#facc15);box-shadow:0 0 14px #facc15}</style>
+<div class="row" id="lv"></div><div class="msg" id="m"></div><div id="bd"></div><div class="row"><button class="b" id="nw">🔄 Νέο παιχνίδι</button></div>
+</main>
+<script>
+
+const $=i=>document.getElementById(i);const SZ=[3,4,5];let lvl=0,N,L,mv;
+function press(i){const r=Math.floor(i/N),c=i%N;for(const[dr,dc]of[[0,0],[1,0],[-1,0],[0,1],[0,-1]]){const a=r+dr,b=c+dc;if(a>=0&&a<N&&b>=0&&b<N)L[a*N+b]^=1}}
+function init(){N=SZ[lvl];L=new Array(N*N).fill(0);mv=0;do{for(let k=0;k<N*3;k++)press(Math.floor(Math.random()*N*N))}while(L.every(x=>!x));draw()}
+function draw(){$('lv').innerHTML=SZ.map((n,i)=>'<button class="b'+(i==lvl?' on':'')+'" data-i="'+i+'">'+n+'×'+n+'</button>').join('');document.querySelectorAll('#lv .b').forEach(b=>b.onclick=()=>{lvl=+b.dataset.i;init()});
+$('bd').style.gridTemplateColumns='repeat('+N+',1fr)';$('bd').innerHTML=L.map((v,i)=>'<button class="'+(v?'o':'')+'" data-i="'+i+'">.</button>').join('');
+document.querySelectorAll('#bd button').forEach(b=>b.onclick=()=>{if(L.every(x=>!x))return;press(+b.dataset.i);mv++;draw()});
+$('m').textContent=L.every(x=>!x)?'🎉 Έσβησαν όλα σε '+mv+' κινήσεις!':'Αναμμένα: '+L.filter(x=>x).length+' · Κινήσεις: '+mv}
+$('nw').onclick=init;init();
+
+</script></body></html>
