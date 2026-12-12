@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ο κύκλος του νερού</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>:root{--line:#334155;--g:#22c55e;--g2:#bbf7d0;--sun:#fbbf24;--tx:#1e293b;--mu:#64748b;--paper:#f0f9ff;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{max-width:100%;overflow-x:hidden}body{margin:0;font-family:Fredoka,system-ui,sans-serif;background:var(--paper);color:var(--tx);font-size:19px;min-height:100vh}
+header{background:linear-gradient(135deg,#0284c7,#0d9488);color:#fff;padding:14px 16px;text-align:center}header h1{margin:0;font-size:clamp(26px,5vw,36px)}header p{margin:2px 0 0;opacity:.95;font-size:15px}
+main{max-width:680px;margin:0 auto;padding:10px 12px 34px}.hint{color:var(--mu);font-size:15px;margin:8px 4px;line-height:1.4}
+</style></head><body>
+<header><h1>🌧️ Ο κύκλος του νερού</h1><p>Εξάτμιση, συμπύκνωση, υετός, απορροή, κατείσδυση</p></header>
+<main>
+<style>.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0}.b{border:3px solid var(--line);background:#fff;font:700 17px Fredoka;border-radius:99px;padding:8px 16px;cursor:pointer;color:var(--tx);min-height:44px}.b.on{background:var(--sun)}.b:disabled{opacity:.4;cursor:default}.msg{text-align:center;font-weight:700;min-height:32px;font-size:19px;margin:8px;line-height:1.35}.sc{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:8px 0}.tc{padding:5px 12px;border-radius:99px;border:3px solid transparent;font:700 16px Fredoka;color:#fff}.tc.cur{border-color:#1e293b;box-shadow:0 0 0 3px #fde68a}.card{background:#fff;border:3px solid var(--line);border-radius:16px;padding:12px;margin:10px 0}svg{max-width:100%;height:auto;display:block;margin:0 auto;touch-action:manipulation}.ok{color:#15803d}.no{color:#b91c1c}</style><style>.fl{stroke-dasharray:9 8;animation:fl 1s linear infinite}@keyframes fl{to{stroke-dashoffset:-34}}.dim{opacity:.18;transition:opacity .4s}.st{transition:opacity .4s}.hs{cursor:pointer}.hs circle{fill:rgba(250,204,21,.25);stroke:#f59e0b;stroke-width:4;stroke-dasharray:8 5}</style>
+<div class="row" id="md"></div><div id="vw"><div class="msg" id="cap" style="min-height:90px;background:#fff;border:3px solid var(--line);border-radius:14px;padding:8px 12px"></div><div class="row"><button class="b" id="pv">◀ Πίσω</button><button class="b on" id="pl">▶ Παίξε τον κύκλο</button><button class="b" id="nt">Μπροστά ▶</button></div></div>
+<div id="gm" style="display:none"><div class="row" id="tm"></div><div class="sc" id="sc"></div><div class="msg" id="q"></div><div class="row" id="ab"></div></div>
+<div id="scn"></div><div class="msg" id="m"></div>
+<p class="hint">Ο ήλιος ζεσταίνει τη θάλασσα και το νερό ξεκινά ένα ταξίδι που δεν σταματά ποτέ: ο κύκλος του νερού.</p>
+</main>
+<script>
+const $=i=>document.getElementById(i);
+const TC=['#f97316','#8b5cf6','#3b82f6','#16a34a','#ef4444','#ca8a04'];
+const T={n:0,cur:0,s:[0],
+ pick(list,cb){const h=$('tm');h.innerHTML=list.map(k=>'<button class="b'+(k==this.n?' on':'')+'" data-k="'+k+'">'+(k?k+' ομάδες':'Όλη η τάξη')+'</button>').join('');
+  h.querySelectorAll('.b').forEach(b=>b.onclick=()=>{this.set(+b.dataset.k);this.pick(list,cb);cb&&cb()})},
+ set(k){this.n=k;this.cur=0;this.s=Array(Math.max(k,1)).fill(0);this.draw()},
+ ok(p){this.s[this.cur]+=this.n?(p==null?10:p):1;this.draw()},
+ bad(p){if(this.n){this.s[this.cur]=Math.max(0,this.s[this.cur]-(p==null?5:p));this.draw()}},
+ next(){if(this.n>1)this.cur=(this.cur+1)%this.n;this.draw()},
+ who(){return this.n>0?'Ομάδα '+(this.cur+1):'Όλη η τάξη'},
+ draw(){const e=$('sc');if(!e)return;if(!this.n){e.innerHTML='<span class="tc" style="background:#475569">Σωστά: '+this.s[0]+'</span>';return}
+  e.innerHTML=this.s.map((v,i)=>'<span class="tc'+(i==this.cur&&this.n>1?' cur':'')+'" style="background:'+TC[i]+'">Ομάδα '+(i+1)+': '+v+'</span>').join('')},
+ final(){if(!this.n)return '🎉 Σωστές απαντήσεις: '+this.s[0];const m=Math.max(...this.s);const w=this.s.map((v,i)=>v==m?i+1:0).filter(x=>x);return '🏆 '+(w.length>1?'Ισοπαλία: ομάδες '+w.join(', '):'Νικήτρια η Ομάδα '+w[0])+' με '+m+' πόντους!'}};
+const shuf=a=>a.slice().sort(()=>Math.random()-.5);
+
+const ST=[['Εξάτμιση','Ο ήλιος ζεσταίνει τη θάλασσα. Το νερό γίνεται υδρατμός και ανεβαίνει ψηλά στον αέρα.','Ο ήλιος ζεσταίνει τη θάλασσα και το νερό γίνεται υδρατμός.',[150,200]],
+['Συμπύκνωση','Ψηλά κάνει κρύο. Οι υδρατμοί γίνονται μικροσκοπικές σταγόνες και σχηματίζουν σύννεφα.','Οι υδρατμοί ψηλά κρυώνουν και γίνονται σταγόνες: σχηματίζονται σύννεφα.',[420,70]],
+['Υετός (βροχή, χιόνι)','Όταν οι σταγόνες μεγαλώσουν και βαρύνουν, πέφτουν στη γη ως βροχή, χιόνι ή χαλάζι.','Οι σταγόνες των σύννεφων βαραίνουν και πέφτουν ως βροχή ή χιόνι.',[470,155]],
+['Απορροή','Το νερό κατεβαίνει από το βουνό στα ρυάκια και στα ποτάμια και φτάνει ξανά στη θάλασσα.','Το νερό τρέχει από το βουνό προς τα ποτάμια και τη θάλασσα.',[385,228]],
+['Κατείσδυση','Ένα μέρος του νερού μπαίνει μέσα στο χώμα και γίνεται υπόγειο νερό που τρέφει πηγές και πηγάδια.','Το νερό περνά μέσα από το χώμα και γίνεται υπόγειο νερό.',[540,290]]];
+function scene(hi,hot){const D=i=>hi==null||hi==i||hi=='all'?'st':'st dim';let s='<svg viewBox="0 0 640 380" role="img" aria-label="Ο κύκλος του νερού"><rect width="640" height="380" rx="16" fill="#dbeafe"/><circle cx="70" cy="55" r="30" fill="#fbbf24"/>';
+ for(let k=0;k<8;k++){const a=k*Math.PI/4;s+='<line x1="'+(70+38*Math.cos(a))+'" y1="'+(55+38*Math.sin(a))+'" x2="'+(70+52*Math.cos(a))+'" y2="'+(55+52*Math.sin(a))+'" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>'}
+ s+='<path d="M330,265 L470,105 L520,150 L555,115 L640,230 L640,380 L330,380Z" fill="#a8a29e"/><path d="M470,105 L440,140 L470,132 L492,150 L520,150Z" fill="#fff"/><path d="M330,262 Q420,245 640,262 L640,380 L330,380Z" fill="#86efac"/><rect x="330" y="318" width="310" height="62" fill="#d6b88a"/><ellipse cx="500" cy="352" rx="120" ry="14" fill="#7dd3fc"/><text x="500" y="357" text-anchor="middle" font-size="13" font-weight="700" fill="#0c4a6e">υπόγεια νερά</text>';
+ s+='<rect x="0" y="238" width="340" height="142" fill="#38bdf8"/><path d="M10,262 q20,-10 40,0 t40,0 t40,0 t40,0 t40,0 t40,0 t40,0" stroke="#e0f2fe" stroke-width="4" fill="none"/><path d="M10,300 q20,-10 40,0 t40,0 t40,0 t40,0 t40,0 t40,0 t40,0" stroke="#e0f2fe" stroke-width="4" fill="none"/><text x="120" y="345" font-size="17" font-weight="700" fill="#0c4a6e">Θάλασσα</text>';
+ s+='<g id="g0" class="'+D(0)+'"><path d="M110,230 q-14,-30 0,-60 M170,230 q-14,-30 0,-60 M230,230 q-14,-30 0,-60" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" class="fl"/><path d="M100,175 l10,-14 l10,14 M160,175 l10,-14 l10,14 M220,175 l10,-14 l10,14" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/></g>';
+ s+='<g id="g1" class="'+D(1)+'"><path d="M240,150 Q330,60 390,70" stroke="#fff" stroke-width="6" fill="none" class="fl"/><g fill="#fff" stroke="#94a3b8" stroke-width="3"><circle cx="410" cy="75" r="26"/><circle cx="445" cy="62" r="32"/><circle cx="485" cy="75" r="26"/><rect x="410" y="75" width="75" height="26" rx="2" stroke="none"/></g></g>';
+ s+='<g id="g2" class="'+D(2)+'"><path d="M425,115 l-8,25 M450,112 l-8,25 M475,115 l-8,25 M500,112 l-8,25" stroke="#2563eb" stroke-width="6" stroke-linecap="round" class="fl"/><text x="470" y="150" font-size="22">❄️</text></g>';
+ s+='<g id="g3" class="'+D(3)+'"><path d="M480,150 Q430,190 440,215 Q450,240 370,250 Q345,255 330,262" stroke="#2563eb" stroke-width="9" fill="none" stroke-linecap="round" class="fl"/></g>';
+ s+='<g id="g4" class="'+D(4)+'"><path d="M540,268 v40 M580,268 v40 M500,268 v40" stroke="#1d4ed8" stroke-width="7" stroke-linecap="round" class="fl"/></g>';
+ if(hot)ST.forEach((z,i)=>{s+='<g class="hs" data-i="'+i+'"><circle cx="'+z[3][0]+'" cy="'+z[3][1]+'" r="34"/><text x="'+z[3][0]+'" y="'+(z[3][1]+9)+'" text-anchor="middle" font-size="26" style="pointer-events:none">❓</text></g>'});
+ $('scn').innerHTML=s+'</svg>'}
+let mode='watch',si=0,auto=null,Q=[],qi=0,done=false,tries=0;
+function menu(){$('md').innerHTML=[['watch','👀 Παρακολούθησε'],['game','🎮 Παίξε']].map(a=>'<button class="b'+(mode==a[0]?' on':'')+'" data-m="'+a[0]+'">'+a[1]+'</button>').join('');$('md').querySelectorAll('.b').forEach(b=>b.onclick=()=>{mode=b.dataset.m;go()})}
+function showStep(){scene(si);$('cap').innerHTML='<span style="font-size:22px">'+(si+1)+'. '+ST[si][0]+'</span><br><span style="font-weight:600;font-size:17px">'+ST[si][1]+'</span>'}
+function go(){stop();menu();$('m').textContent='';$('vw').style.display=mode=='watch'?'':'none';$('gm').style.display=mode=='game'?'':'none';if(mode=='watch'){showStep()}else{T.set(T.n);T.pick([0,2,3,4],go);newQ()}}
+let playing=false;function stop(){clearInterval(auto);playing=false;$('pl').textContent='▶ Παίξε τον κύκλο'}
+$('pv').onclick=()=>{stop();si=(si+4)%5;showStep()};$('nt').onclick=()=>{stop();si=(si+1)%5;showStep()};
+$('pl').onclick=()=>{if(playing){stop();return}playing=true;si=0;showStep();$('pl').textContent='⏹ Στοπ';auto=setInterval(()=>{si=(si+1)%5;showStep()},3500)};
+function newQ(){Q=[];shuf([0,1,2,3,4]).forEach(i=>Q.push({t:'tap',i}));shuf([0,1,2,3,4]).forEach(i=>Q.push({t:'name',i}));qi=0;ask()}
+function ask(){done=false;tries=0;$('m').textContent='';if(qi>=Q.length){scene('all',false);$('q').textContent='Τέλος!';$('ab').innerHTML='';$('m').className='msg ok';$('m').innerHTML=T.final()+'<br><button class="b on" id="ag">🔄 Ξανά</button>';$('ag').onclick=go;return}
+ const q=Q[qi];const who=' <span style="color:#64748b;font-size:16px">('+T.who()+' · '+(qi+1)+'/'+Q.length+')</span>';
+ if(q.t=='tap'){$('q').innerHTML='Πάτησε στη σκηνή: <b>'+ST[q.i][0]+'</b><br><small>'+ST[q.i][2]+'</small>'+who;$('ab').innerHTML='';scene('all',true);bindHot()}
+ else{$('q').innerHTML='Πώς λέγεται αυτό που φωτίζεται στη σκηνή;'+who;scene(q.i,false);$('ab').innerHTML=ST.map((z,i)=>'<button class="b nb" data-i="'+i+'">'+z[0]+'</button>').join('');$('ab').querySelectorAll('.nb').forEach(b=>b.onclick=()=>ans(+b.dataset.i,b))}}
+function bindHot(){$('scn').querySelectorAll('.hs').forEach(g=>g.onclick=()=>ans(+g.dataset.i))}
+function ans(i,btn){if(done)return;const q=Q[qi];if(i==q.i){T.ok();done=true;$('m').className='msg ok';$('m').innerHTML='✅ Σωστά! '+ST[q.i][1]+'<br><button class="b on" id="nx">Επόμενη →</button>';$('nx').onclick=()=>{qi++;ask()}}
+ else{T.bad();tries++;if(btn){btn.disabled=true;btn.style.background='#fecaca'}const mx=T.n>1?T.n:2;if(tries>=mx){done=true;T.next();$('m').className='msg no';$('m').innerHTML='❌ Η σωστή απάντηση: '+ST[q.i][0]+'. '+ST[q.i][1]+'<br><button class="b on" id="nx">Επόμενη →</button>';$('nx').onclick=()=>{qi++;ask()}}else{T.next();$('m').className='msg no';$('m').textContent='❌ Όχι ακόμα. Δοκίμασε ξανά ('+T.who()+')'}
+  if(!btn&&!done){$('q').querySelector('span').textContent='('+T.who()+' · '+(qi+1)+'/'+Q.length+')'}}}
+go();
+
+</script></body></html>

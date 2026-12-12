@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Θυμόμαστε: Βορράς, Νότος, Ανατολή, Δύση</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>:root{--line:#334155;--g:#22c55e;--g2:#bbf7d0;--sun:#fbbf24;--tx:#1e293b;--mu:#64748b;--paper:#f0f9ff;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{max-width:100%;overflow-x:hidden}body{margin:0;font-family:Fredoka,system-ui,sans-serif;background:var(--paper);color:var(--tx);font-size:19px;min-height:100vh}
+header{background:linear-gradient(135deg,#f59e0b,#0d9488);color:#fff;padding:14px 16px;text-align:center}header h1{margin:0;font-size:clamp(26px,5vw,36px)}header p{margin:2px 0 0;opacity:.95;font-size:15px}
+main{max-width:680px;margin:0 auto;padding:10px 12px 34px}.hint{color:var(--mu);font-size:15px;margin:8px 4px;line-height:1.4}
+</style></head><body>
+<header><h1>🧭 Βορράς, Νότος, Ανατολή, Δύση</h1><p>Ο ήλιος μάς δείχνει τα σημεία του ορίζοντα</p></header>
+<main>
+<style>.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0}.b{border:3px solid var(--line);background:#fff;font:700 17px Fredoka;border-radius:99px;padding:8px 16px;cursor:pointer;color:var(--tx);min-height:44px}.b.on{background:var(--sun)}.b:disabled{opacity:.4;cursor:default}.msg{text-align:center;font-weight:700;min-height:32px;font-size:19px;margin:8px;line-height:1.35}.sc{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:8px 0}.tc{padding:5px 12px;border-radius:99px;border:3px solid transparent;font:700 16px Fredoka;color:#fff}.tc.cur{border-color:#1e293b;box-shadow:0 0 0 3px #fde68a}.card{background:#fff;border:3px solid var(--line);border-radius:16px;padding:12px;margin:10px 0}svg{max-width:100%;height:auto;display:block;margin:0 auto;touch-action:manipulation}.ok{color:#15803d}.no{color:#b91c1c}</style><style>.ch{min-width:56px;font-size:22px}.ch.used{opacity:.35}</style>
+<div class="row" id="md"></div>
+<div id="pa"><div class="msg" id="q" style="min-height:60px"></div><div id="sn"></div>
+<div class="card" style="padding:8px 14px"><div class="row" style="margin:2px 0"><span style="font-weight:700">🕘 Ώρα: <span id="tt">6:00</span></span><input type="range" id="tm2" min="6" max="18" step="0.25" value="6" style="width:min(300px,70%)" aria-label="ώρα"></div></div></div>
+<div id="pb" style="display:none"><div class="msg" id="q2"></div><div class="row" id="chs"></div><div id="mp"></div><div class="row"><button class="b on" id="chk">✔ Έλεγχος</button><button class="b" id="rs">🔄 Από την αρχή</button></div></div>
+<div class="msg" id="m"></div>
+<p class="hint">Ο ήλιος ανατέλλει στην <b>Ανατολή</b> και δύει στη <b>Δύση</b>. Το μεσημέρι, στην Κύπρο, η σκιά μας δείχνει προς τον <b>Βορρά</b>. Απέναντι από τον Βορρά βρίσκεται ο <b>Νότος</b>.</p>
+</main>
+<script>
+const $=i=>document.getElementById(i);
+const TC=['#f97316','#8b5cf6','#3b82f6','#16a34a','#ef4444','#ca8a04'];
+const T={n:0,cur:0,s:[0],
+ pick(list,cb){const h=$('tm');h.innerHTML=list.map(k=>'<button class="b'+(k==this.n?' on':'')+'" data-k="'+k+'">'+(k?k+' ομάδες':'Όλη η τάξη')+'</button>').join('');
+  h.querySelectorAll('.b').forEach(b=>b.onclick=()=>{this.set(+b.dataset.k);this.pick(list,cb);cb&&cb()})},
+ set(k){this.n=k;this.cur=0;this.s=Array(Math.max(k,1)).fill(0);this.draw()},
+ ok(p){this.s[this.cur]+=this.n?(p==null?10:p):1;this.draw()},
+ bad(p){if(this.n){this.s[this.cur]=Math.max(0,this.s[this.cur]-(p==null?5:p));this.draw()}},
+ next(){if(this.n>1)this.cur=(this.cur+1)%this.n;this.draw()},
+ who(){return this.n>0?'Ομάδα '+(this.cur+1):'Όλη η τάξη'},
+ draw(){const e=$('sc');if(!e)return;if(!this.n){e.innerHTML='<span class="tc" style="background:#475569">Σωστά: '+this.s[0]+'</span>';return}
+  e.innerHTML=this.s.map((v,i)=>'<span class="tc'+(i==this.cur&&this.n>1?' cur':'')+'" style="background:'+TC[i]+'">Ομάδα '+(i+1)+': '+v+'</span>').join('')},
+ final(){if(!this.n)return '🎉 Σωστές απαντήσεις: '+this.s[0];const m=Math.max(...this.s);const w=this.s.map((v,i)=>v==m?i+1:0).filter(x=>x);return '🏆 '+(w.length>1?'Ισοπαλία: ομάδες '+w.join(', '):'Νικήτρια η Ομάδα '+w[0])+' με '+m+' πόντους!'}};
+const shuf=a=>a.slice().sort(()=>Math.random()-.5);
+
+const ISL=[[32.27,35.09],[32.41,35.05],[32.6,35.14],[32.82,35.18],[32.9,35.3],[32.93,35.4],[33.1,35.36],[33.32,35.34],[33.6,35.37],[33.85,35.46],[34.05,35.56],[34.3,35.68],[34.57,35.69],[34.55,35.6],[34.35,35.5],[34.1,35.35],[33.97,35.2],[33.95,35.1],[34.05,35.01],[34.08,34.96],[33.85,34.97],[33.65,34.91],[33.62,34.82],[33.3,34.72],[33.03,34.66],[32.95,34.57],[32.75,34.65],[32.5,34.72],[32.4,34.77],[32.3,34.85],[32.27,34.97]];
+const MX=lo=>(lo-32.2)*330,MY=la=>(35.8-la)*400;const PTS=ISL.map(([a,b])=>MX(a).toFixed(1)+','+MY(b).toFixed(1)).join(' ');
+const NM={Β:'Βορράς',Ν:'Νότος',Α:'Ανατολή',Δ:'Δύση'};
+let mode='a',qi=0,placed={},selc=null,tv=6,busy=false,tmr=null;
+const QA=[{t:6,z:'r',a:'Α',q:'Είναι 6:00 το πρωί και ο ήλιος ανατέλλει. Πάτησε εκεί που βγαίνει ο ήλιος.'},{t:18,z:'l',a:'Δ',q:'Είναι 18:00 και ο ήλιος δύει. Πάτησε εκεί που δύει.'},{t:12,z:'t',a:'Β',q:'Μεσημέρι! Ο ήλιος είναι ψηλά στον νότο και η σκιά του παιδιού δείχνει προς τον Βορρά. Πάτησε εκεί που δείχνει η σκιά.'},{t:12,z:'b',a:'Ν',q:'Μένει ένα σημείο: το σημείο απέναντι από τον Βορρά. Πάτησε το.'}];
+const ZP={t:[200,60],r:[340,200],b:[200,340],l:[60,200]};
+function sceneA(){const th=(tv-6)/12*Math.PI,R=188,sx=200+R*Math.cos(th),sy=200+R*Math.sin(th),len=95-52*Math.sin(th),dx=-Math.cos(th),dy=-Math.sin(th);
+ let s='<svg viewBox="-40 -40 480 480" role="img" aria-label="Αυλή με παιδί και ήλιο"><rect x="-40" y="-40" width="480" height="480" rx="16" fill="#fed7aa"/><circle cx="200" cy="200" r="126" fill="#bbf7d0" stroke="#15803d" stroke-width="4" stroke-dasharray="10 7"/>';
+ s+='<line x1="200" y1="200" x2="'+(200+len*dx)+'" y2="'+(200+len*dy)+'" stroke="#475569" stroke-opacity=".55" stroke-width="22" stroke-linecap="round"/>';
+ s+='<text x="200" y="215" text-anchor="middle" font-size="42">🧒</text><text x="200" y="250" text-anchor="middle" font-size="11" font-weight="700" fill="#14532d">κοιτάζει Βορρά ⬆</text>';
+ const done=QA.slice(0,qi);
+ for(const k in ZP){const d=QA.find(z=>z.z==k),got=qi>=QA.indexOf(d)+1;const cur=!got&&QA[qi]&&true;s+='<g class="zn" data-z="'+k+'" style="cursor:pointer"><circle cx="'+ZP[k][0]+'" cy="'+ZP[k][1]+'" r="24" fill="'+(got?'#fde68a':'#fff')+'" stroke="'+(got?'#16a34a':'#f59e0b')+'" stroke-width="4"'+(got?'':' stroke-dasharray="7 5"')+'/><text x="'+ZP[k][0]+'" y="'+(ZP[k][1]+9)+'" text-anchor="middle" font-size="24" font-weight="700" fill="#7c2d12" style="pointer-events:none">'+(got?d.a:'?')+'</text></g>'}
+ s+='<g><circle cx="'+sx+'" cy="'+sy+'" r="20" fill="#fbbf24"/>';for(let k=0;k<8;k++){const a=k*Math.PI/4;s+='<line x1="'+(sx+25*Math.cos(a))+'" y1="'+(sy+25*Math.sin(a))+'" x2="'+(sx+34*Math.cos(a))+'" y2="'+(sy+34*Math.sin(a))+'" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>'}s+='</g></svg>';
+ $('sn').innerHTML=s;$('sn').querySelectorAll('.zn').forEach(g=>g.onclick=()=>tapZ(g.dataset.z));$('tt').textContent=Math.floor(tv)+':'+('0'+Math.round((tv%1)*60)).slice(-2)}
+function setT(v,cb){clearInterval(tmr);busy=true;const st=v>tv?.25:-.25;tmr=setInterval(()=>{if(Math.abs(v-tv)<.26){tv=v;clearInterval(tmr);busy=false;$('tm2').value=tv;sceneA();cb&&cb();return}tv+=st;$('tm2').value=tv;sceneA()},window.FAST?1:40)}
+function askA(){$('m').textContent='';if(qi>=QA.length){$('q').innerHTML='🎉 Τα βρήκες όλα: Ανατολή (Α), Δύση (Δ), Βορράς (Β), Νότος (Ν)!';sceneA();$('m').className='msg ok';$('m').innerHTML='Τώρα δοκίμασε το «Στον χάρτη της Κύπρου».';return}
+ $('q').textContent=QA[qi].q;setT(QA[qi].t)}
+function tapZ(z){if(busy||qi>=QA.length)return;const q=QA[qi];if(z==q.z){$('m').className='msg ok';$('m').textContent='✅ Σωστά! '+NM[q.a]+' ('+q.a+')';qi++;sceneA();setTimeout(askA,window.FAST?10:900)}else{$('m').className='msg no';$('m').textContent='❌ Όχι εκεί. Κοίτα πού είναι ο ήλιος και η σκιά!'}}
+$('tm2').oninput=e=>{clearInterval(tmr);busy=false;tv=+e.target.value;sceneA()};
+const ZB={t:[400,-8],b:[400,500],l:[-55,250],r:[855,250]},ZA={t:'Β',b:'Ν',l:'Δ',r:'Α'};
+function mapB(){let s='<svg viewBox="-110 -45 1020 580" role="img" aria-label="Χάρτης της Κύπρου"><rect x="-110" y="-45" width="1020" height="580" rx="18" fill="#bae6fd"/><polygon points="'+PTS+'" fill="#fde68a" stroke="#b45309" stroke-width="4" stroke-linejoin="round"/><text x="400" y="255" text-anchor="middle" font-size="40" font-weight="700" fill="#92400e" opacity=".7">ΚΥΠΡΟΣ</text>';
+ for(const k in ZB){const l=placed[k],g=l?(l==ZA[k]?'#bbf7d0':'#fecaca'):'#fff';s+='<g class="zb" data-z="'+k+'" style="cursor:pointer"><circle cx="'+ZB[k][0]+'" cy="'+ZB[k][1]+'" r="42" fill="'+(chk&&l?g:'#fff')+'" stroke="'+(sel_?'#f59e0b':'#64748b')+'" stroke-width="5" stroke-dasharray="'+(l?'0':'10 6')+'"/><text x="'+ZB[k][0]+'" y="'+(ZB[k][1]+14)+'" text-anchor="middle" font-size="40" font-weight="700" fill="#7c2d12" style="pointer-events:none">'+(l||'?')+'</text></g>'}
+ $('mp').innerHTML=s+'</svg>';$('mp').querySelectorAll('.zb').forEach(g=>g.onclick=()=>tapB(g.dataset.z))}
+let chk=false,sel_=false;
+function chips(){$('chs').innerHTML=['Β','Ν','Α','Δ'].map(k=>'<button class="b ch'+(selc==k?' on':'')+(Object.values(placed).includes(k)?' used':'')+'" data-k="'+k+'">'+k+'<small style="font-size:12px"> '+NM[k]+'</small></button>').join('');$('chs').querySelectorAll('.ch').forEach(b=>b.onclick=()=>{if(Object.values(placed).includes(b.dataset.k))return;selc=b.dataset.k;sel_=true;chips();mapB()})}
+function tapB(z){chk=false;$('m').textContent='';if(placed[z]){delete placed[z];selc=null;sel_=false}else if(selc){placed[z]=selc;selc=null;sel_=false}chips();mapB()}
+$('chk').onclick=()=>{if(Object.keys(placed).length<4){$('m').className='msg no';$('m').textContent='Βάλε και τα 4 γράμματα στον χάρτη.';return}chk=true;mapB();const ok=Object.keys(ZA).every(k=>placed[k]==ZA[k]);$('m').className='msg '+(ok?'ok':'no');$('m').textContent=ok?'🎉 Μπράβο! Β πάνω, Ν κάτω, Α δεξιά, Δ αριστερά!':'Κάποια γράμματα είναι λάθος (κόκκινα). Πάτησε ένα γράμμα για να το βγάλεις και ξαναδοκίμασε.'};
+$('rs').onclick=()=>{placed={};selc=null;sel_=false;chk=false;$('m').textContent='';q2();chips();mapB()};
+function q2(){$('q2').textContent='Διάλεξε ένα γράμμα και πάτησε στον χάρτη το σημείο όπου ανήκει (Βορράς πάνω στον χάρτη).'}
+function menu(){$('md').innerHTML=[['a','☀️ Ο ήλιος δείχνει τον δρόμο'],['b','🗺️ Στον χάρτη της Κύπρου']].map(a=>'<button class="b'+(mode==a[0]?' on':'')+'" data-m="'+a[0]+'">'+a[1]+'</button>').join('');$('md').querySelectorAll('.b').forEach(b=>b.onclick=()=>{mode=b.dataset.m;go()})}
+function go(){clearInterval(tmr);busy=false;menu();$('m').textContent='';$('pa').style.display=mode=='a'?'':'none';$('pb').style.display=mode=='b'?'':'none';if(mode=='a'){qi=0;tv=6;$('tm2').value=6;sceneA();askA()}else{placed={};selc=null;chk=false;sel_=false;q2();chips();mapB()}}
+go();
+
+</script></body></html>

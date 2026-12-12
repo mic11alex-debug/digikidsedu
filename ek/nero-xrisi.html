@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Μπλε ή πράσινος σωλήνας; — Πόσιμο νερό ή νερό για πότισμα</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>:root{--line:#334155;--g:#22c55e;--g2:#bbf7d0;--sun:#fbbf24;--tx:#1e293b;--mu:#64748b;--paper:#f0f9ff;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{max-width:100%;overflow-x:hidden}body{margin:0;font-family:Fredoka,system-ui,sans-serif;background:var(--paper);color:var(--tx);font-size:19px;min-height:100vh}
+header{background:linear-gradient(135deg,#2563eb,#16a34a);color:#fff;padding:14px 16px;text-align:center}header h1{margin:0;font-size:clamp(26px,5vw,36px)}header p{margin:2px 0 0;opacity:.95;font-size:15px}
+main{max-width:680px;margin:0 auto;padding:10px 12px 34px}.hint{color:var(--mu);font-size:15px;margin:8px 4px;line-height:1.4}
+</style></head><body>
+<header><h1>🚰 Μπλε ή πράσινος σωλήνας;</h1><p>Ύδρευση ή άρδευση; Σηκώστε τα χέρια ή αφήστε τα στο θρανίο!</p></header>
+<main>
+<style>.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0}.b{border:3px solid var(--line);background:#fff;font:700 17px Fredoka;border-radius:99px;padding:8px 16px;cursor:pointer;color:var(--tx);min-height:44px}.b.on{background:var(--sun)}.b:disabled{opacity:.4;cursor:default}.msg{text-align:center;font-weight:700;min-height:32px;font-size:19px;margin:8px;line-height:1.35}.sc{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:8px 0}.tc{padding:5px 12px;border-radius:99px;border:3px solid transparent;font:700 16px Fredoka;color:#fff}.tc.cur{border-color:#1e293b;box-shadow:0 0 0 3px #fde68a}.card{background:#fff;border:3px solid var(--line);border-radius:16px;padding:12px;margin:10px 0}svg{max-width:100%;height:auto;display:block;margin:0 auto;touch-action:manipulation}.ok{color:#15803d}.no{color:#b91c1c}</style><style>#hd{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}#hd div{border:3px solid;border-radius:14px;padding:8px 10px;font-weight:700;font-size:16px;line-height:1.25}#cd{min-height:260px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;transition:background .3s}#cd .e{font-size:84px;line-height:1.05}#cd .t{font-size:clamp(24px,6vw,34px);font-weight:700}#bar{height:14px;background:#e2e8f0;border-radius:9px;overflow:hidden;width:100%}#bar i{display:block;height:100%;background:linear-gradient(90deg,#fbbf24,#f97316);width:100%}</style>
+<div id="hd"><div style="border-color:#2563eb;background:#dbeafe;color:#1e3a8a">💧 ΥΔΡΕΥΣΗ<br><small>πόσιμο νερό → χέρια ψηλά!</small></div><div style="border-color:#16a34a;background:#dcfce7;color:#14532d">🌱 ΑΡΔΕΥΣΗ<br><small>πότισμα → χέρια στο θρανίο</small></div></div>
+<div class="card" id="cd"></div><div class="row" id="ct"></div><div class="msg" id="m"></div>
+</main>
+<script>
+const $=i=>document.getElementById(i);
+const TC=['#f97316','#8b5cf6','#3b82f6','#16a34a','#ef4444','#ca8a04'];
+const T={n:0,cur:0,s:[0],
+ pick(list,cb){const h=$('tm');h.innerHTML=list.map(k=>'<button class="b'+(k==this.n?' on':'')+'" data-k="'+k+'">'+(k?k+' ομάδες':'Όλη η τάξη')+'</button>').join('');
+  h.querySelectorAll('.b').forEach(b=>b.onclick=()=>{this.set(+b.dataset.k);this.pick(list,cb);cb&&cb()})},
+ set(k){this.n=k;this.cur=0;this.s=Array(Math.max(k,1)).fill(0);this.draw()},
+ ok(p){this.s[this.cur]+=this.n?(p==null?10:p):1;this.draw()},
+ bad(p){if(this.n){this.s[this.cur]=Math.max(0,this.s[this.cur]-(p==null?5:p));this.draw()}},
+ next(){if(this.n>1)this.cur=(this.cur+1)%this.n;this.draw()},
+ who(){return this.n>0?'Ομάδα '+(this.cur+1):'Όλη η τάξη'},
+ draw(){const e=$('sc');if(!e)return;if(!this.n){e.innerHTML='<span class="tc" style="background:#475569">Σωστά: '+this.s[0]+'</span>';return}
+  e.innerHTML=this.s.map((v,i)=>'<span class="tc'+(i==this.cur&&this.n>1?' cur':'')+'" style="background:'+TC[i]+'">Ομάδα '+(i+1)+': '+v+'</span>').join('')},
+ final(){if(!this.n)return '🎉 Σωστές απαντήσεις: '+this.s[0];const m=Math.max(...this.s);const w=this.s.map((v,i)=>v==m?i+1:0).filter(x=>x);return '🏆 '+(w.length>1?'Ισοπαλία: ομάδες '+w.join(', '):'Νικήτρια η Ομάδα '+w[0])+' με '+m+' πόντους!'}};
+const shuf=a=>a.slice().sort(()=>Math.random()-.5);
+
+const IT=[['Πλένουμε τα δόντια μας','🪥','w','Το νερό για το πλύσιμο των δοντιών πρέπει να είναι πόσιμο.'],['Πίνουμε ένα ποτήρι νερό','🥛','w','Πίνουμε μόνο πόσιμο νερό.'],['Μαγειρεύουμε μακαρόνια','🍝','w','Το φαγητό φτιάχνεται με πόσιμο νερό.'],['Κάνουμε ντους','🚿','w','Το νερό της βρύσης στο σπίτι είναι νερό ύδρευσης.'],['Πλένουμε τα χέρια πριν το φαγητό','🧼','w','Για την υγιεινή μας χρησιμοποιούμε πόσιμο νερό.'],['Φτιάχνουμε τσάι','🍵','w','Το τσάι το πίνουμε· πόσιμο νερό.'],['Πλένουμε τα φρούτα','🍎','w','Τα φρούτα τα τρώμε, άρα τα πλένουμε με πόσιμο νερό.'],['Γεμίζουμε το παγούρι μας','🧴','w','Στο παγούρι βάζουμε νερό για να πιούμε.'],['Πλένουμε τα πιάτα','🍽️','w','Στα πιάτα τρώμε· χρειάζεται νερό ύδρευσης.'],['Βάζουμε πλυντήριο ρούχων','👕','w','Στα σπίτια το νερό των συσκευών έρχεται από το δίκτυο ύδρευσης.'],['Ζυμώνουμε ψωμί','🍞','w','Η ζύμη είναι τρόφιμο· πόσιμο νερό.'],['Τραβάμε το καζανάκι','🚽','w','Μέσα στο σπίτι έρχεται νερό από το δίκτυο ύδρευσης.'],
+['Ποτίζουμε το χωράφι με πατάτες','🥔','g','Οι καλλιέργειες ποτίζονται με νερό άρδευσης.'],['Ποτίζουμε τα αμπέλια','🍇','g','Τα αμπέλια χρειάζονται νερό άρδευσης.'],['Ποτίζουμε τις πορτοκαλιές','🍊','g','Τα οπωροφόρα δέντρα ποτίζονται με νερό άρδευσης.'],['Ποτίζουμε τις ντομάτες στο θερμοκήπιο','🍅','g','Στο θερμοκήπιο ποτίζουμε με σταγόνα-σταγόνα, νερό άρδευσης.'],['Ποτίζουμε το γήπεδο με γρασίδι','⚽','g','Τα γήπεδα και οι κήποι ποτίζονται με νερό άρδευσης.'],['Ποτίζουμε το πάρκο της γειτονιάς','🌳','g','Τα πάρκα ποτίζονται συχνά με ανακυκλωμένο νερό άρδευσης.'],['Ποτίζουμε τον κήπο του σχολείου','🌻','g','Τα φυτά του κήπου ποτίζονται με νερό άρδευσης.'],['Ποτίζουμε τις ελιές σταγόνα-σταγόνα','🫒','g','Το πότισμα φυτών είναι άρδευση.'],['Ποτίζουμε το χωράφι με σιτάρι','🌾','g','Τα χωράφια ποτίζονται με νερό άρδευσης.'],['Ποτίζουμε τα λαχανικά στο μποστάνι','🥕','g','Το μποστάνι ποτίζεται με νερό άρδευσης.'],['Ποτίζουμε τις μπανανιές','🍌','g','Οι φυτείες ποτίζονται με νερό άρδευσης.'],['Ποτίζουμε τον ανθώνα με λουλούδια','🌷','g','Τα λουλούδια του ανθώνα ποτίζονται με νερό άρδευσης.']];
+let N=15,SP=1,deck=[],ci=0,ph='cfg',tm=0,tl=0,paused=false,iv=null;const TH=[12,8,5];
+function cfg(){clearInterval(iv);ph='cfg';$('cd').style.background='#fff';$('cd').innerHTML='<div class="t">Μπλε ή πράσινος σωλήνας;</div><div style="font-size:17px;line-height:1.4">Θα δείτε μια δραστηριότητα. Σκεφτείτε από ποιο δίκτυο έρχεται το νερό της!<br><b>Ύδρευση:</b> σηκώστε τα χέρια ψηλά · <b>Άρδευση:</b> χέρια στο θρανίο.<br>Όσο προχωράμε, ο χρόνος σκέψης μικραίνει.</div>';
+ $('ct').innerHTML='<div class="row" style="width:100%"><b>Κάρτες:</b>'+[10,15,20].map(n=>'<button class="b'+(n==N?' on':'')+'" data-n="'+n+'">'+n+'</button>').join('')+'</div><div class="row" style="width:100%"><b>Ταχύτητα:</b>'+['Αργά','Κανονικά','Γρήγορα'].map((n,i)=>'<button class="b'+(i==SP?' on':'')+'" data-s="'+i+'">'+n+'</button>').join('')+'</div><button class="b on" id="go" style="font-size:20px">▶ Ξεκινάμε!</button>';
+ $('ct').querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{N=+b.dataset.n;cfg()});$('ct').querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{SP=+b.dataset.s;cfg()});$('go').onclick=go;$('m').textContent=''}
+function go(){const w=shuf(IT.filter(x=>x[2]=='w')),g=shuf(IT.filter(x=>x[2]=='g'));deck=shuf(w.slice(0,Math.ceil(N/2)).concat(g.slice(0,Math.floor(N/2))));ci=0;card()}
+function card(){clearInterval(iv);if(ci>=deck.length){end();return}const c=deck[ci];ph='think';paused=false;const f=1-0.45*ci/Math.max(1,deck.length-1);tl=tm=TH[SP]*f;
+ $('cd').style.background='#fff';$('cd').innerHTML='<small style="color:#64748b;font-weight:700">Κάρτα '+(ci+1)+' από '+deck.length+'</small><div class="e">'+c[1]+'</div><div class="t">'+c[0]+'</div><div id="bar"><i></i></div>';
+ $('ct').innerHTML='<button class="b" id="ps">⏸ Παύση</button><button class="b" id="sh">Δείξε τώρα</button><button class="b" id="rt">🔄 Από την αρχή</button>';$('m').textContent='';
+ $('ps').onclick=()=>{paused=!paused;$('ps').textContent=paused?'▶ Συνέχεια':'⏸ Παύση'};$('sh').onclick=()=>reveal();$('rt').onclick=cfg;
+ iv=setInterval(()=>{if(paused)return;tl-=.1;const b=document.querySelector('#bar i');if(b)b.style.width=Math.max(0,tl/tm*100)+'%';if(tl<=0)reveal()},100)}
+function reveal(){clearInterval(iv);if(ph!='think')return;ph='show';const c=deck[ci],w=c[2]=='w';$('cd').style.background=w?'#dbeafe':'#dcfce7';
+ $('cd').innerHTML='<div class="e">'+c[1]+'</div><div class="t" style="color:'+(w?'#1e3a8a':'#14532d')+'">'+(w?'💧 ΥΔΡΕΥΣΗ — χέρια ψηλά!':'🌱 ΑΡΔΕΥΣΗ — χέρια στο θρανίο!')+'</div><div style="font-size:18px;line-height:1.4">'+c[3]+'</div>';
+ $('ct').innerHTML='<button class="b on" id="nx">Επόμενη κάρτα →</button><button class="b" id="rt">🔄 Από την αρχή</button>';$('nx').onclick=()=>{ci++;card()};$('rt').onclick=cfg}
+function end(){ph='end';$('cd').style.background='#fff';$('cd').innerHTML='<div class="e">🎉</div><div class="t">Τέλος! Μπράβο στην τάξη!</div><div style="font-size:17px;line-height:1.5;text-align:left">'+deck.map(c=>c[1]+' '+c[0]+' → '+(c[2]=='w'?'💧':'🌱')).join('<br>')+'</div>';$('ct').innerHTML='<button class="b on" id="rt">🔄 Ξανά</button>';$('rt').onclick=cfg}
+cfg();
+
+</script></body></html>

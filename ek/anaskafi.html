@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ανασκαφή δεινοσαύρων — συντεταγμένες</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>:root{--line:#334155;--g:#22c55e;--g2:#bbf7d0;--sun:#fbbf24;--tx:#1e293b;--mu:#64748b;--paper:#f0f9ff;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{max-width:100%;overflow-x:hidden}body{margin:0;font-family:Fredoka,system-ui,sans-serif;background:var(--paper);color:var(--tx);font-size:19px;min-height:100vh}
+header{background:linear-gradient(135deg,#a16207,#16a34a);color:#fff;padding:14px 16px;text-align:center}header h1{margin:0;font-size:clamp(26px,5vw,36px)}header p{margin:2px 0 0;opacity:.95;font-size:15px}
+main{max-width:680px;margin:0 auto;padding:10px 12px 34px}.hint{color:var(--mu);font-size:15px;margin:8px 4px;line-height:1.4}
+</style></head><body>
+<header><h1>🦖 Ανασκαφή δεινοσαύρων</h1><p>Βρες τα κόκαλα με συντεταγμένες (x, y)</p></header>
+<main>
+<style>.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0}.b{border:3px solid var(--line);background:#fff;font:700 17px Fredoka;border-radius:99px;padding:8px 16px;cursor:pointer;color:var(--tx);min-height:44px}.b.on{background:var(--sun)}.b:disabled{opacity:.4;cursor:default}.msg{text-align:center;font-weight:700;min-height:32px;font-size:19px;margin:8px;line-height:1.35}.sc{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:8px 0}.tc{padding:5px 12px;border-radius:99px;border:3px solid transparent;font:700 16px Fredoka;color:#fff}.tc.cur{border-color:#1e293b;box-shadow:0 0 0 3px #fde68a}.card{background:#fff;border:3px solid var(--line);border-radius:16px;padding:12px;margin:10px 0}svg{max-width:100%;height:auto;display:block;margin:0 auto;touch-action:manipulation}.ok{color:#15803d}.no{color:#b91c1c}</style><style>#gd{display:grid;grid-template-columns:26px repeat(10,1fr);gap:2px;width:min(520px,100%);margin:6px auto;user-select:none}#gd .ax{display:flex;align-items:center;justify-content:center;font-weight:700;color:#b91c1c;font-size:14px}#gd button{aspect-ratio:1;border:0;border-radius:6px;background:#d6a86b;font:700 clamp(12px,3.4vw,20px) Fredoka;cursor:pointer;padding:0;color:#78350f;display:flex;align-items:center;justify-content:center}#gd button.sel{outline:4px solid #f59e0b;background:#fcd34d}#gd button.miss{background:#a16207;color:#fef3c7}#gd button.hit{background:#fde68a}#gd button.full{background:#bbf7d0}#gd button:disabled{cursor:default}.cin{width:64px;font:700 24px Fredoka;text-align:center;border:3px solid var(--line);border-radius:12px;padding:6px;background:#fff}#fl{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0}#fl span{background:#fff;border:2px solid #94a3b8;border-radius:12px;padding:4px 10px;font-size:15px;font-weight:700}#fl span.d{background:#bbf7d0;border-color:#16a34a}</style>
+<div class="row" id="tm"></div><div class="sc" id="sc"></div>
+<div class="row" style="align-items:center"><span style="font-weight:700">Πού σκάβουμε;</span> ( <input class="cin" id="cx" type="number" min="1" max="10" inputmode="numeric" aria-label="x"> , <input class="cin" id="cy" type="number" min="1" max="10" inputmode="numeric" aria-label="y"> ) <button class="b on" id="dg">⛏️ Σκάψε!</button></div>
+<div class="msg" id="m"></div><div id="gd"></div><div id="fl"></div>
+<div class="row"><label style="font-size:16px;font-weight:600"><input type="checkbox" id="hp"> Βοήθεια: δείξε πόσα κόκαλα είναι στα γειτονικά τετράγωνα</label></div><div class="row"><button class="b" id="nw">🔄 Νέα ανασκαφή</button></div>
+<p class="hint"><b>Συντεταγμένες:</b> πρώτα ο αριθμός κάτω (οριζόντια), μετά ο αριθμός αριστερά (κάθετα). Κάθε σκελετός έχει τόσα κόκαλα όσα τετράγωνα. Αν βρεις κόκαλο ξαναπαίζεις· αν όχι, παίζει η επόμενη ομάδα. +10 ανά κόκαλο, +20 μπόνους για ολόκληρο σκελετό.</p>
+</main>
+<script>
+const $=i=>document.getElementById(i);
+const TC=['#f97316','#8b5cf6','#3b82f6','#16a34a','#ef4444','#ca8a04'];
+const T={n:0,cur:0,s:[0],
+ pick(list,cb){const h=$('tm');h.innerHTML=list.map(k=>'<button class="b'+(k==this.n?' on':'')+'" data-k="'+k+'">'+(k?k+' ομάδες':'Όλη η τάξη')+'</button>').join('');
+  h.querySelectorAll('.b').forEach(b=>b.onclick=()=>{this.set(+b.dataset.k);this.pick(list,cb);cb&&cb()})},
+ set(k){this.n=k;this.cur=0;this.s=Array(Math.max(k,1)).fill(0);this.draw()},
+ ok(p){this.s[this.cur]+=this.n?(p==null?10:p):1;this.draw()},
+ bad(p){if(this.n){this.s[this.cur]=Math.max(0,this.s[this.cur]-(p==null?5:p));this.draw()}},
+ next(){if(this.n>1)this.cur=(this.cur+1)%this.n;this.draw()},
+ who(){return this.n>0?'Ομάδα '+(this.cur+1):'Όλη η τάξη'},
+ draw(){const e=$('sc');if(!e)return;if(!this.n){e.innerHTML='<span class="tc" style="background:#475569">Σωστά: '+this.s[0]+'</span>';return}
+  e.innerHTML=this.s.map((v,i)=>'<span class="tc'+(i==this.cur&&this.n>1?' cur':'')+'" style="background:'+TC[i]+'">Ομάδα '+(i+1)+': '+v+'</span>').join('')},
+ final(){if(!this.n)return '🎉 Σωστές απαντήσεις: '+this.s[0];const m=Math.max(...this.s);const w=this.s.map((v,i)=>v==m?i+1:0).filter(x=>x);return '🏆 '+(w.length>1?'Ισοπαλία: ομάδες '+w.join(', '):'Νικήτρια η Ομάδα '+w[0])+' με '+m+' πόντους!'}};
+const shuf=a=>a.slice().sort(()=>Math.random()-.5);
+
+const FS=[['Τυραννόσαυρος','🦖',5],['Τρικεράτοπας','🦕',4],['Στεγόσαυρος','🦎',4],['Βελοσιράπτορας','🐊',3],['Πτερόσαυρος','🦅',2]];
+let F=[],D={},sel=null,over=false,digs=0;
+function place(){for(;;){const g={},res=[];let okk=true;for(const f of FS){let t=0,c;do{const h=Math.random()<.5,x=1+Math.floor(Math.random()*(h?11-f[2]:10)),y=1+Math.floor(Math.random()*(h?10:11-f[2]));c=[];for(let k=0;k<f[2];k++)c.push(h?[x+k,y]:[x,y+k]);t++}while(c.some(p=>g[p])&&t<200);if(c.some(p=>g[p])){okk=false;break}c.forEach(p=>g[p]=f[0]);res.push({n:f[0],e:f[1],c:c,found:[]})}if(okk)return res}}
+function nb(x,y){let n=0;for(let dx=-1;dx<=1;dx++)for(let dy=-1;dy<=1;dy++){if(!dx&&!dy)continue;if(bone(x+dx,y+dy))n++}return n}
+function bone(x,y){return F.some(f=>f.c.some(p=>p[0]==x&&p[1]==y))}
+function draw(){let s='';for(let y=10;y>=1;y--){s+='<div class="ax">'+y+'</div>';for(let x=1;x<=10;x++){const k=x+','+y,st=D[k];let c='',t='';if(st=='hit'){c='hit';t='🦴'}else if(st=='full'){c='full';t='🦴'}else if(st=='miss'){c='miss';t=$('hp').checked?(nb(x,y)||''):'·'}if(sel&&sel[0]==x&&sel[1]==y)c+=' sel';s+='<button class="'+c+'" data-x="'+x+'" data-y="'+y+'"'+(st||over?' disabled':'')+' aria-label="('+x+','+y+')">'+t+'</button>'}}
+ s+='<div></div>';for(let x=1;x<=10;x++)s+='<div class="ax">'+x+'</div>';$('gd').innerHTML=s;$('gd').querySelectorAll('button').forEach(b=>b.onclick=()=>{sel=[+b.dataset.x,+b.dataset.y];$('cx').value=sel[0];$('cy').value=sel[1];draw()});
+ $('fl').innerHTML=F.map(f=>'<span class="'+(f.found.length==f.c.length?'d':'')+'">'+f.e+' '+f.n+' '+f.found.length+'/'+f.c.length+'</span>').join('')}
+function turn(){return T.who()}
+function dig(){if(over)return;const x=+$('cx').value,y=+$('cy').value;if(!(x>=1&&x<=10&&y>=1&&y<=10&&Number.isInteger(x)&&Number.isInteger(y))){$('m').className='msg no';$('m').textContent='Γράψε αριθμούς από 1 μέχρι 10.';return}
+ if(D[x+','+y]){$('m').className='msg no';$('m').textContent='Εδώ έχουμε ήδη σκάψει!';return}
+ digs++;const f=F.find(f=>f.c.some(p=>p[0]==x&&p[1]==y));
+ if(f){f.found.push([x,y]);D[x+','+y]='hit';T.ok();let m='🦴 Βρήκαμε κόκαλο! ('+turn()+' ξαναπαίζει)';
+  if(f.found.length==f.c.length){f.c.forEach(p=>D[p]='full');T.ok(20);if(!T.n)T.s[0]+=0;m='🎉 Ολόκληρος ο '+f.n+' '+f.e+'! Μπόνους +20!'}
+  $('m').className='msg ok';$('m').textContent=m;
+  if(F.every(f=>f.found.length==f.c.length)){over=true;$('m').textContent='🏆 Βρήκαμε όλους τους σκελετούς με '+digs+' σκαψίματα! '+T.final()}}
+ else{D[x+','+y]='miss';T.bad(0);const h=nb(x,y);$('m').className='msg no';$('m').textContent='Μόνο χώμα… '+(h?'('+h+' κόκαλα κοντά)':'')+' '+(T.n>1?'Παίζει η επόμενη ομάδα.':'');T.next()}
+ sel=null;$('cx').value='';$('cy').value='';draw()}
+function start(){F=place();D={};sel=null;over=false;digs=0;$('m').textContent='';T.set(T.n);T.pick([0,2,3,4,5,6],start);draw()}
+$('dg').onclick=dig;$('nw').onclick=start;$('hp').onchange=draw;['cx','cy'].forEach(i=>$(i).onkeydown=e=>{if(e.key=='Enter')dig()});
+start();
+
+</script></body></html>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Φέρε νερό στο χωριό — ύδρευση και άρδευση</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>:root{--line:#334155;--g:#22c55e;--g2:#bbf7d0;--sun:#fbbf24;--tx:#1e293b;--mu:#64748b;--paper:#f0f9ff;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{max-width:100%;overflow-x:hidden}body{margin:0;font-family:Fredoka,system-ui,sans-serif;background:var(--paper);color:var(--tx);font-size:19px;min-height:100vh}
+header{background:linear-gradient(135deg,#0369a1,#16a34a);color:#fff;padding:14px 16px;text-align:center}header h1{margin:0;font-size:clamp(26px,5vw,36px)}header p{margin:2px 0 0;opacity:.95;font-size:15px}
+main{max-width:680px;margin:0 auto;padding:10px 12px 34px}.hint{color:var(--mu);font-size:15px;margin:8px 4px;line-height:1.4}
+</style></head><body>
+<header><h1>💧 Φέρε νερό στο χωριό</h1><p>Μπλε σωλήνας για πόσιμο νερό, πράσινος για πότισμα</p></header>
+<main>
+<style>.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0}.b{border:3px solid var(--line);background:#fff;font:700 17px Fredoka;border-radius:99px;padding:8px 16px;cursor:pointer;color:var(--tx);min-height:44px}.b.on{background:var(--sun)}.b:disabled{opacity:.4;cursor:default}.msg{text-align:center;font-weight:700;min-height:32px;font-size:19px;margin:8px;line-height:1.35}.sc{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:8px 0}.tc{padding:5px 12px;border-radius:99px;border:3px solid transparent;font:700 16px Fredoka;color:#fff}.tc.cur{border-color:#1e293b;box-shadow:0 0 0 3px #fde68a}.card{background:#fff;border:3px solid var(--line);border-radius:16px;padding:12px;margin:10px 0}svg{max-width:100%;height:auto;display:block;margin:0 auto;touch-action:manipulation}.ok{color:#15803d}.no{color:#b91c1c}</style><div class="row" id="tm"></div><div class="sc" id="sc"></div>
+<div class="card" id="tk" style="text-align:center;font-size:21px;font-weight:700;background:#fef9c3"></div>
+<svg id="sv" viewBox="0 0 660 400" role="img" aria-label="Το χωριό και τα δίκτυα νερού"></svg>
+<div class="msg" id="m"></div><div class="row"><button class="b" id="nx" style="display:none">Επόμενο κτίριο →</button><button class="b" id="rs">🔄 Από την αρχή</button></div>
+<p class="hint"><b>Πώς παίζουμε:</b> Διάλεξε σωλήνα — 💧 μπλε (πόσιμο νερό, <i>ύδρευση</i>) ή 🌱 πράσινο (νερό για πότισμα, <i>άρδευση</i>). Σύρε τον από τη βρύση στο φράγμα μέχρι το κτίριο που ζητάει νερό (ή πάτησε τον σωλήνα και μετά το κτίριο). Σωστός σωλήνας: +10 πόντοι. Λάθος: −5 και παίζει η επόμενη ομάδα στο ίδιο κτίριο.</p>
+</main>
+<script>
+const $=i=>document.getElementById(i);
+const TC=['#f97316','#8b5cf6','#3b82f6','#16a34a','#ef4444','#ca8a04'];
+const T={n:0,cur:0,s:[0],
+ pick(list,cb){const h=$('tm');h.innerHTML=list.map(k=>'<button class="b'+(k==this.n?' on':'')+'" data-k="'+k+'">'+(k?k+' ομάδες':'Όλη η τάξη')+'</button>').join('');
+  h.querySelectorAll('.b').forEach(b=>b.onclick=()=>{this.set(+b.dataset.k);this.pick(list,cb);cb&&cb()})},
+ set(k){this.n=k;this.cur=0;this.s=Array(Math.max(k,1)).fill(0);this.draw()},
+ ok(p){this.s[this.cur]+=this.n?(p==null?10:p):1;this.draw()},
+ bad(p){if(this.n){this.s[this.cur]=Math.max(0,this.s[this.cur]-(p==null?5:p));this.draw()}},
+ next(){if(this.n>1)this.cur=(this.cur+1)%this.n;this.draw()},
+ who(){return this.n>0?'Ομάδα '+(this.cur+1):'Όλη η τάξη'},
+ draw(){const e=$('sc');if(!e)return;if(!this.n){e.innerHTML='<span class="tc" style="background:#475569">Σωστά: '+this.s[0]+'</span>';return}
+  e.innerHTML=this.s.map((v,i)=>'<span class="tc'+(i==this.cur&&this.n>1?' cur':'')+'" style="background:'+TC[i]+'">Ομάδα '+(i+1)+': '+v+'</span>').join('')},
+ final(){if(!this.n)return '🎉 Σωστές απαντήσεις: '+this.s[0];const m=Math.max(...this.s);const w=this.s.map((v,i)=>v==m?i+1:0).filter(x=>x);return '🏆 '+(w.length>1?'Ισοπαλία: ομάδες '+w.join(', '):'Νικήτρια η Ομάδα '+w[0])+' με '+m+' πόντους!'}};
+const shuf=a=>a.slice().sort(()=>Math.random()-.5);
+
+const BD=[['Περιβόλι','🍊','g',230,70,'Τα πορτοκαλόδεντρα ποτίζονται με νερό άρδευσης.'],['Σπίτια','🏠','w',350,70,'Στα σπίτια πίνουμε, μαγειρεύουμε και πλενόμαστε· χρειάζονται πόσιμο νερό.'],['Φούρνος','🥖','w',470,70,'Το ψωμί είναι τρόφιμο· η ζύμη φτιάχνεται με πόσιμο νερό.'],['Αμπέλι','🍇','g',590,70,'Τα αμπέλια ποτίζονται με νερό άρδευσης.'],
+['Χωράφι','🌾','g',230,190,'Τα χωράφια ποτίζονται με νερό άρδευσης.'],['Σχολείο','🏫','w',350,190,'Τα παιδιά πίνουν νερό και πλένουν τα χέρια τους· πόσιμο νερό.'],['Θερμοκήπιο','🍅','g',470,190,'Οι ντομάτες ποτίζονται με σταγόνα-σταγόνα· νερό άρδευσης.'],['Εστιατόριο','🍽️','w',590,190,'Μαγειρεύουν φαγητό που τρώμε· το νερό πρέπει να είναι πόσιμο.'],
+['Ξενοδοχείο','🏨','w',230,310,'Οι επισκέπτες πίνουν νερό και κάνουν ντους· πόσιμο νερό.'],['Σχολικός κήπος','🌻','g',350,310,'Τα λουλούδια και τα λαχανικά του κήπου ποτίζονται με νερό άρδευσης.'],['Κέντρο Υγείας','🏥','w',470,310,'Καθαριότητα και υγιεινή· χρειάζεται πόσιμο νερό.'],['Πάρκο','🌳','g',590,310,'Τα πάρκα ποτίζονται συχνά με ανακυκλωμένο νερό άρδευσης.']];
+const KN={w:{x:50,y:130,c:'#2563eb',l:'💧 Πόσιμο'},g:{x:50,y:250,c:'#16a34a',l:'🌱 Άρδευση'}};
+let order=[],oi=0,served=[],sel=null,tries=0,done=false,drag=null;
+const sv=$('sv');
+function pipe(k,b){const K=KN[k],by=b[4]>K.y?b[4]-40:b[4]+40;return 'M'+K.x+','+K.y+' H'+b[3]+' V'+by}
+function render(extra){let s='<rect width="660" height="400" rx="16" fill="#ecfccb"/><text x="50" y="28" text-anchor="middle" font-size="30">🏞️</text><text x="50" y="52" text-anchor="middle" font-size="13" font-weight="700">Φράγμα</text>';
+ s+='<path d="M38,60 V130" stroke="#2563eb" stroke-width="9" fill="none"/><path d="M62,60 V250" stroke="#16a34a" stroke-width="9" fill="none"/>';
+ served.forEach(i=>{const b=BD[i],k=b[2];s+='<path d="'+pipe(k,b)+'" stroke="'+KN[k].c+'" stroke-width="9" fill="none" stroke-linecap="round" stroke-dasharray="14 8" class="fl"/>'});
+ if(extra)s+=extra;
+ BD.forEach((b,i)=>{const t=order[oi]==i&&!done,sv_=served.includes(i);s+='<g class="bd" data-i="'+i+'" style="cursor:pointer"><rect x="'+(b[3]-52)+'" y="'+(b[4]-40)+'" width="104" height="80" rx="14" fill="'+(sv_?'#dcfce7':'#fff')+'" stroke="'+(t?'#f59e0b':'#94a3b8')+'" stroke-width="'+(t?6:3)+'"'+(t?' stroke-dasharray="10 6"':'')+'/><text x="'+b[3]+'" y="'+(b[4]+8)+'" text-anchor="middle" font-size="38">'+b[1]+'</text><text x="'+b[3]+'" y="'+(b[4]+32)+'" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">'+b[0]+'</text>'+(sv_?'<text x="'+(b[3]+38)+'" y="'+(b[4]-26)+'" font-size="20">'+(b[2]=='w'?'💧':'🌱')+'</text>':'')+'</g>'});
+ ['w','g'].forEach(k=>{const K=KN[k];s+='<g class="kn" data-k="'+k+'" style="cursor:grab;touch-action:none"><circle cx="'+K.x+'" cy="'+K.y+'" r="'+(sel==k?30:26)+'" fill="'+K.c+'" stroke="'+(sel==k?'#f59e0b':'#fff')+'" stroke-width="5"/><text x="'+K.x+'" y="'+(K.y+50)+'" text-anchor="middle" font-size="13" font-weight="700" fill="'+K.c+'">'+K.l+'</text><text x="'+K.x+'" y="'+(K.y+9)+'" text-anchor="middle" font-size="26" style="pointer-events:none">'+K.l.split(' ')[0]+'</text></g>'});
+ sv.innerHTML=s;bind()}
+const css=document.createElement('style');css.textContent='.fl{animation:fl 1s linear infinite}@keyframes fl{to{stroke-dashoffset:-22}}';document.head.appendChild(css);
+function pt(e){const r=sv.getBoundingClientRect();return{x:(e.clientX-r.left)*660/r.width,y:(e.clientY-r.top)*400/r.height}}
+function bind(){sv.querySelectorAll('.kn').forEach(g=>g.onpointerdown=e=>{if(done)return;e.preventDefault();drag={k:g.dataset.k,x0:e.clientX,y0:e.clientY,moved:false};sel=drag.k;});
+ sv.querySelectorAll('.bd').forEach(g=>g.onclick=()=>{if(sel&&!drag)attempt(sel,+g.dataset.i)})}
+document.addEventListener('pointermove',e=>{if(!drag)return;if(Math.hypot(e.clientX-drag.x0,e.clientY-drag.y0)>8)drag.moved=true;if(drag.moved){const p=pt(e),K=KN[drag.k];let l=sv.querySelector('#dl');if(!l){l=document.createElementNS('http://www.w3.org/2000/svg','path');l.id='dl';l.setAttribute('fill','none');l.setAttribute('stroke-width','9');l.setAttribute('stroke-linecap','round');l.setAttribute('opacity','.7');sv.appendChild(l)}l.setAttribute('stroke',K.c);l.setAttribute('d','M'+K.x+','+K.y+' L'+p.x+','+p.y)}});
+document.addEventListener('pointerup',e=>{if(!drag)return;const d=drag;drag=null;const l=sv.querySelector('#dl');if(l)l.remove();
+ if(d.moved){const el=document.elementFromPoint(e.clientX,e.clientY),g=el&&el.closest&&el.closest('.bd');if(g)attempt(d.k,+g.dataset.i);else{sel=null;render()}}else render()});
+function ask(){const i=order[oi];done=false;sel=null;tries=0;$('nx').style.display='none';$('m').textContent='';$('m').className='msg';
+ if(oi>=order.length){done=true;$('tk').innerHTML='Το χωριό έχει νερό παντού! 🎉';$('m').textContent=T.final();$('m').className='msg ok';render();return}
+ $('tk').innerHTML='Φέρτε νερό στο: <span style="font-size:26px">'+BD[i][1]+' '+BD[i][0]+'</span><br><small style="color:#64748b">Σειρά έχει: '+T.who()+' · '+(oi+1)+'/'+order.length+'</small>';render()}
+function attempt(k,i){if(done)return;const b=BD[order[oi]];
+ if(i!=order[oi]){$('m').className='msg no';$('m').textContent='Τώρα φέρνουμε νερό στο: '+b[0]+'.';return}
+ if(k==b[2]){T.ok();served.push(i);done=true;$('m').className='msg ok';$('m').textContent='✅ Σωστά! '+b[5];$('nx').style.display='';sel=null;render()}
+ else{T.bad();tries++;const mx=T.n>1?T.n:2;const wrongP=sv.querySelector('#dl');
+  const cn=k=='w'?'Πόσιμο νερό (μπλε)':'Νερό άρδευσης (πράσινο)';
+  if(tries>=mx){served.push(i);done=true;T.next();$('m').className='msg no';$('m').textContent='❌ Όχι ο '+(k=='w'?'μπλε':'πράσινος')+' σωλήνας. Σωστός: ο '+(b[2]=='w'?'μπλε':'πράσινος')+'. '+b[5];$('nx').style.display='';sel=null;render()}
+  else{T.next();sel=null;$('m').className='msg no';$('m').textContent='❌ Ο '+(k=='w'?'μπλε':'πράσινος')+' σωλήνας δεν ταιριάζει εδώ. '+(T.n>1?'Δοκιμάζει η επόμενη ομάδα ('+T.who()+')!':'Δοκίμασε ξανά!');$('tk').querySelector('small').textContent='Σειρά έχει: '+T.who()+' · '+(oi+1)+'/'+order.length;render()}}}
+$('nx').onclick=()=>{oi++;ask()};
+function start(){order=shuf(BD.map((b,i)=>i));oi=0;served=[];T.set(T.n);T.pick([0,2,3,4],start);ask()}
+$('rs').onclick=start;start();
+
+</script></body></html>

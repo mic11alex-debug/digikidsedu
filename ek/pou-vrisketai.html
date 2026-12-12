@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Πού βρίσκεται; — Κατευθύνσεις στον χάρτη της Κύπρου</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>:root{--line:#334155;--g:#22c55e;--g2:#bbf7d0;--sun:#fbbf24;--tx:#1e293b;--mu:#64748b;--paper:#f0f9ff;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{max-width:100%;overflow-x:hidden}body{margin:0;font-family:Fredoka,system-ui,sans-serif;background:var(--paper);color:var(--tx);font-size:19px;min-height:100vh}
+header{background:linear-gradient(135deg,#0891b2,#16a34a);color:#fff;padding:14px 16px;text-align:center}header h1{margin:0;font-size:clamp(26px,5vw,36px)}header p{margin:2px 0 0;opacity:.95;font-size:15px}
+main{max-width:680px;margin:0 auto;padding:10px 12px 34px}.hint{color:var(--mu);font-size:15px;margin:8px 4px;line-height:1.4}
+</style></head><body>
+<header><h1>🧭 Πού βρίσκεται;</h1><p>Βρες προς τα πού βρίσκεται κάθε τόπος σε σχέση με τη Λευκωσία</p></header>
+<main>
+<style>.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0}.b{border:3px solid var(--line);background:#fff;font:700 17px Fredoka;border-radius:99px;padding:8px 16px;cursor:pointer;color:var(--tx);min-height:44px}.b.on{background:var(--sun)}.b:disabled{opacity:.4;cursor:default}.msg{text-align:center;font-weight:700;min-height:32px;font-size:19px;margin:8px;line-height:1.35}.sc{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:8px 0}.tc{padding:5px 12px;border-radius:99px;border:3px solid transparent;font:700 16px Fredoka;color:#fff}.tc.cur{border-color:#1e293b;box-shadow:0 0 0 3px #fde68a}.card{background:#fff;border:3px solid var(--line);border-radius:16px;padding:12px;margin:10px 0}svg{max-width:100%;height:auto;display:block;margin:0 auto;touch-action:manipulation}.ok{color:#15803d}.no{color:#b91c1c}</style><div class="row" id="md"></div><div class="row" id="tm"></div><div class="sc" id="sc"></div><div class="msg" id="q"></div><div id="mp"></div><div class="row" id="ab"></div><div class="msg" id="m"></div><div class="row"><button class="b" id="nx" style="display:none">Επόμενη ερώτηση →</button></div>
+<p class="hint">Κάθε ομάδα που απαντά σωστά κερδίζει 10 πόντους· κάθε λάθος κοστίζει 5. Αν κάποια ομάδα κάνει λάθος, παίζει η επόμενη στην ίδια ερώτηση.</p>
+</main>
+<script>
+const $=i=>document.getElementById(i);
+const TC=['#f97316','#8b5cf6','#3b82f6','#16a34a','#ef4444','#ca8a04'];
+const T={n:0,cur:0,s:[0],
+ pick(list,cb){const h=$('tm');h.innerHTML=list.map(k=>'<button class="b'+(k==this.n?' on':'')+'" data-k="'+k+'">'+(k?k+' ομάδες':'Όλη η τάξη')+'</button>').join('');
+  h.querySelectorAll('.b').forEach(b=>b.onclick=()=>{this.set(+b.dataset.k);this.pick(list,cb);cb&&cb()})},
+ set(k){this.n=k;this.cur=0;this.s=Array(Math.max(k,1)).fill(0);this.draw()},
+ ok(p){this.s[this.cur]+=this.n?(p==null?10:p):1;this.draw()},
+ bad(p){if(this.n){this.s[this.cur]=Math.max(0,this.s[this.cur]-(p==null?5:p));this.draw()}},
+ next(){if(this.n>1)this.cur=(this.cur+1)%this.n;this.draw()},
+ who(){return this.n>0?'Ομάδα '+(this.cur+1):'Όλη η τάξη'},
+ draw(){const e=$('sc');if(!e)return;if(!this.n){e.innerHTML='<span class="tc" style="background:#475569">Σωστά: '+this.s[0]+'</span>';return}
+  e.innerHTML=this.s.map((v,i)=>'<span class="tc'+(i==this.cur&&this.n>1?' cur':'')+'" style="background:'+TC[i]+'">Ομάδα '+(i+1)+': '+v+'</span>').join('')},
+ final(){if(!this.n)return '🎉 Σωστές απαντήσεις: '+this.s[0];const m=Math.max(...this.s);const w=this.s.map((v,i)=>v==m?i+1:0).filter(x=>x);return '🏆 '+(w.length>1?'Ισοπαλία: ομάδες '+w.join(', '):'Νικήτρια η Ομάδα '+w[0])+' με '+m+' πόντους!'}};
+const shuf=a=>a.slice().sort(()=>Math.random()-.5);
+
+const ISL=[[32.27,35.09],[32.41,35.05],[32.6,35.14],[32.82,35.18],[32.9,35.3],[32.93,35.4],[33.1,35.36],[33.32,35.34],[33.6,35.37],[33.85,35.46],[34.05,35.56],[34.3,35.68],[34.57,35.69],[34.55,35.6],[34.35,35.5],[34.1,35.35],[33.97,35.2],[33.95,35.1],[34.05,35.01],[34.08,34.96],[33.85,34.97],[33.65,34.91],[33.62,34.82],[33.3,34.72],[33.03,34.66],[32.95,34.57],[32.75,34.65],[32.5,34.72],[32.4,34.77],[32.3,34.85],[32.27,34.97]];
+const MX=lo=>(lo-32.2)*330,MY=la=>(35.8-la)*400;const PTS=ISL.map(([a,b])=>MX(a).toFixed(1)+','+MY(b).toFixed(1)).join(' ');
+const NI=[33.38,35.17];
+const DN=['Β','ΒΑ','Α','ΝΑ','Ν','ΝΔ','Δ','ΒΔ'],DF=['βόρεια','βορειοανατολικά','ανατολικά','νοτιοανατολικά','νότια','νοτιοδυτικά','δυτικά','βορειοδυτικά'];
+const PL=[['Καρπασία',34.30,35.60,1,'b'],['Ακανθού',33.75,35.35,1,'t'],['Λάπηθος',33.18,35.34,1,'l'],['Κερύνεια',33.32,35.34,1,'t'],['Μόρφου',32.99,35.19,1,'b'],['Αμμόχωστος',33.94,35.12,1,'r'],['Παραλίμνι',33.98,35.04,0,'r'],['Λάρνακα',33.63,34.92,0,'r'],['Λεύκαρα',33.30,34.91,0,'b'],['Λεμεσός',33.04,34.68,0,'t'],['Πάφος',32.42,34.77,0,'t'],['Κούριο',32.89,34.66,0,'l'],['Πέτρα του Ρωμιού',32.63,34.66,0,'b'],['Πόλις',32.43,35.04,0,'r']].map(p=>{const dx=(p[1]-NI[0])*Math.cos(35*Math.PI/180),dy=p[2]-NI[1];const a=(Math.atan2(dx,dy)*180/Math.PI+360)%360;return{n:p[0],a:{'Παραλίμνι':'το','Κούριο':'το','Λεύκαρα':'τα'}[p[0]]||'η',v:p[0]=='Λεύκαρα'?'βρίσκονται':'βρίσκεται',x:MX(p[1]),y:MY(p[2]),o:p[3],pos:p[4],d:Math.floor((a+22.5)/45)%8}});
+const cap=w=>w[0].toUpperCase()+w.slice(1);const SX=MX(NI[0]),SY=MY(NI[1]);
+let mode='dir',lv=8,Q=[],qi=0,tries=0,done=false,lines=[],wrong=[];
+function menu(){$('md').innerHTML=[['dir','Ποια κατεύθυνση;'],['place','Ποιος τόπος;']].map(a=>'<button class="b'+(mode==a[0]?' on':'')+'" data-m="'+a[0]+'">'+a[1]+'</button>').join('')+[[4,'4 κατευθύνσεις'],[8,'8 κατευθύνσεις']].map(a=>'<button class="b'+(lv==a[0]?' on':'')+'" data-l="'+a[0]+'">'+a[1]+'</button>').join('');
+ $('md').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;start()});$('md').querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{lv=+b.dataset.l;start()})}
+function start(){const pool=PL.filter(p=>lv==8||p.d%2==0);
+ if(mode=='dir')Q=shuf(pool).slice(0,10);else{const ds=lv==8?[0,1,2,3,4,5,6,7]:[0,2,4,6,0,2,4,6];Q=shuf(ds)}
+ qi=0;T.set(T.n);menu();T.pick([0,2,3,4],start);ask()}
+function mapSvg(){let s='<svg viewBox="-20 -10 840 520" role="img" aria-label="Χάρτης της Κύπρου"><rect x="-20" y="-10" width="840" height="520" rx="18" fill="#bae6fd"/><polygon points="'+PTS+'" fill="#fde68a" stroke="#b45309" stroke-width="4" stroke-linejoin="round"/>';
+ for(let k=0;k<8;k++){const a=k*Math.PI/4,L=lv==8||k%2==0?110:0;if(!L)continue;const ex=SX+L*Math.sin(a),ey=SY-L*Math.cos(a);s+='<line x1="'+SX+'" y1="'+SY+'" x2="'+ex+'" y2="'+ey+'" stroke="#92400e" stroke-width="2.5" stroke-dasharray="7 6" opacity=".75"/><text x="'+(SX+(L+15)*Math.sin(a))+'" y="'+(SY-(L+15)*Math.cos(a)+7)+'" text-anchor="middle" font-size="22" font-weight="700" fill="#7c2d12">'+DN[k]+'</text>'}
+ lines.forEach(l=>{s+='<line x1="'+SX+'" y1="'+SY+'" x2="'+l.x+'" y2="'+l.y+'" stroke="'+l.c+'" stroke-width="5" stroke-linecap="round"/>'});
+ s+='<text x="'+SX+'" y="'+(SY+10)+'" text-anchor="middle" font-size="30">⭐</text><text x="'+SX+'" y="'+(SY+34)+'" text-anchor="middle" font-size="16" font-weight="700" fill="#1e293b">Λευκωσία</text>';
+ const show=mode=='dir'?[Q[qi]]:PL;
+ show.forEach(p=>{const i=PL.indexOf(p);const dx=p.pos=='l'?-16:p.pos=='r'?16:0,dy=p.pos=='t'?-16:p.pos=='b'?28:5,an=p.pos=='l'?'end':p.pos=='r'?'start':'middle';
+  s+='<g class="pl" data-i="'+i+'" style="cursor:pointer"><circle cx="'+p.x+'" cy="'+p.y+'" r="26" fill="transparent"/><circle cx="'+p.x+'" cy="'+p.y+'" r="9" fill="'+(wrong.includes(i)?'#ef4444':'#dc2626')+'" stroke="#fff" stroke-width="3"/><text x="'+(p.x+dx)+'" y="'+(p.y+dy)+'" text-anchor="'+an+'" font-size="17" font-weight="700" fill="#1e293b" stroke="#fef9c3" stroke-width="4" paint-order="stroke">'+p.n+'</text></g>'});
+ return s+'</svg>'}
+function ask(){done=false;tries=0;lines=[];wrong=[];$('nx').style.display='none';$('m').textContent='';
+ if(qi>=Q.length){$('q').textContent='Τέλος παιχνιδιού!';$('mp').innerHTML='';$('ab').innerHTML='';$('m').textContent=T.final();$('nx').style.display='';$('nx').textContent='🔄 Ξανά';return}
+ const q=Q[qi];$('q').innerHTML=(mode=='dir'?'Προς τα πού '+q.v+' '+q.a+' <b>'+q.n+'</b> σε σχέση με τη Λευκωσία;':'Πάτησε στον χάρτη έναν τόπο που βρίσκεται <b>προς τα '+DF[q]+'</b> της Λευκωσίας.')+' <span style="color:#64748b">('+T.who()+' · '+(qi+1)+'/'+Q.length+')</span>';
+ draw()}
+function draw(){$('mp').innerHTML=mapSvg();$('mp').querySelectorAll('.pl').forEach(g=>g.onclick=()=>tapPlace(+g.dataset.i));
+ if(mode=='dir'){const dirs=lv==8?[0,1,2,3,4,5,6,7]:[0,2,4,6];const ps={0:[1,0],1:[2,0],7:[0,0],6:[0,1],2:[2,1],5:[0,2],4:[1,2],3:[2,2]};
+  let cells=Array(9).fill('<span></span>');cells[4]='<span style="align-self:center;text-align:center;font-weight:700">⭐ Λευκωσία</span>';
+  const pos={0:1,1:2,2:5,3:8,4:7,5:6,6:3,7:0};dirs.forEach(k=>{cells[pos[k]]='<button class="b dbtn" data-k="'+k+'" style="margin:0;padding:6px 4px"'+(done?' disabled':'')+'>'+DN[k]+'<br><small>'+DF[k]+'</small></button>'});
+  $('ab').innerHTML='<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:min(360px,100%)">'+cells.join('')+'</div>';
+  $('ab').querySelectorAll('.dbtn').forEach(b=>{if(wrong.includes('d'+b.dataset.k)){b.disabled=true;b.style.background='#fecaca'}b.onclick=()=>tapDir(+b.dataset.k)})}else $('ab').innerHTML=''}
+function fin(msg,good){done=true;$('m').innerHTML=msg;$('m').className='msg '+(good?'ok':'no');$('nx').style.display='';$('nx').textContent='Επόμενη ερώτηση →';draw()}
+function tapDir(k){if(done)return;const q=Q[qi];if(k==q.d){T.ok();lines=[{x:q.x,y:q.y,c:'#16a34a'}];fin('✅ Σωστά! '+cap(q.a)+' '+q.n+' '+q.v+' '+DF[k]+' της Λευκωσίας.'+(q.o?' (κατεχόμενη περιοχή)':''),1)}
+ else{T.bad();wrong.push('d'+k);tries++;const mx=T.n>1?T.n:2;if(tries>=mx){lines=[{x:q.x,y:q.y,c:'#16a34a'}];T.next();fin('❌ Η σωστή απάντηση: '+q.a+' '+q.n+' '+q.v+' '+DF[q.d]+' της Λευκωσίας ('+DN[q.d]+').',0)}else{T.next();$('m').className='msg no';$('m').textContent='❌ Όχι ακόμα — δοκίμασε ξανά ('+T.who()+')';draw()}}}
+function tapPlace(i){if(done||mode!='place')return;const p=PL[i],t=Q[qi];
+ if(p.d==t){T.ok();lines=[{x:p.x,y:p.y,c:'#16a34a'}];fin('✅ Σωστά! '+cap(p.a)+' '+p.n+' '+p.v+' '+DF[t]+' της Λευκωσίας.'+(p.o?' (κατεχόμενη περιοχή)':''),1)}
+ else{T.bad();wrong.push(i);lines.push({x:p.x,y:p.y,c:'#ef4444'});tries++;const mx=T.n>1?T.n:2;
+  if(tries>=mx){const c=PL.find(z=>z.d==t);lines.push({x:c.x,y:c.y,c:'#16a34a'});T.next();fin('❌ Όχι. '+cap(p.a)+' '+p.n+' '+(p.v=='βρίσκονται'?'είναι':'είναι')+' '+DF[p.d]+'. Σωστό παράδειγμα: '+c.a+' '+c.n+' ('+DF[t]+').',0)}
+  else{T.next();$('m').className='msg no';$('m').textContent='❌ '+cap(p.a)+' '+p.n+' '+p.v+' '+DF[p.d]+' της Λευκωσίας. Δοκίμασε ξανά ('+T.who()+')';draw()}}}
+$('nx').onclick=()=>{if(qi>=Q.length){start();return}qi++;ask()};
+start();
+
+</script></body></html>
