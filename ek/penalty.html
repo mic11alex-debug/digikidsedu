@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Πέναλτι</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>:root{--line:#334155;--g:#22c55e;--g2:#bbf7d0;--sun:#fbbf24;--tx:#1e293b;--mu:#64748b;--paper:#f0f9ff;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{max-width:100%;overflow-x:hidden}body{margin:0;font-family:Fredoka,system-ui,sans-serif;background:var(--paper);color:var(--tx);font-size:19px;min-height:100vh}
+header{background:linear-gradient(135deg,#16a34a,#0ea5e9);color:#fff;padding:14px 16px;text-align:center}header h1{margin:0;font-size:clamp(26px,5vw,36px)}header p{margin:2px 0 0;opacity:.95;font-size:15px}
+main{max-width:680px;margin:0 auto;padding:10px 12px 34px}.hint{color:var(--mu);font-size:15px;margin:8px 4px;line-height:1.4}
+</style></head><body>
+<header><h1>⚽ Πέναλτι</h1><p>Σημάδεψε και σούταρε! Θα σε σταματήσει ο τερματοφύλακας;</p></header>
+<main>
+<style>.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0}.b{border:3px solid var(--line);background:#fff;font:700 17px Fredoka;border-radius:99px;padding:8px 16px;cursor:pointer;color:var(--tx)}.b.on{background:var(--sun)}.msg{text-align:center;font-weight:700;min-height:32px;font-size:20px;margin:8px}.hint{text-align:center}canvas{display:block;margin:8px auto;border:4px solid var(--line);border-radius:14px;touch-action:none;width:min(360px,96%)}</style>
+<style>#fd{position:relative;width:min(400px,96%);aspect-ratio:10/8;margin:10px auto;background:linear-gradient(#7dd3fc 0 45%,#4ade80 45%);border:4px solid var(--line);border-radius:14px;overflow:hidden;cursor:crosshair;touch-action:manipulation}#gl{position:absolute;left:12%;top:8%;width:76%;height:44%;border:6px solid #fff;border-bottom:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.35) 0 2px,transparent 2px 14px),repeating-linear-gradient(90deg,rgba(255,255,255,.35) 0 2px,transparent 2px 14px)}#kp{position:absolute;font-size:clamp(36px,11vw,56px);transition:left .35s,top .35s;transform:translate(-50%,-50%);line-height:1}#bl{position:absolute;font-size:clamp(28px,8vw,40px);left:50%;top:88%;transform:translate(-50%,-50%);transition:left .35s,top .35s,font-size .35s;line-height:1}.sc{text-align:center;font-size:21px;font-weight:700}</style>
+<div class="row" id="lv"></div><div class="sc" id="sc"></div><div class="msg" id="m"></div><div id="fd"><div id="gl"></div><div id="kp">🧤</div><div id="bl">⚽</div></div><div class="row"><button class="b" id="nw">🔄 Νέο παιχνίδι</button></div>
+<p class="hint">Πάτα στο σημείο του τέρματος που θέλεις να στείλεις τη μπάλα. Αν πατήσεις έξω από τα δοκάρια, η μπάλα χάνεται! 5 σουτ.</p>
+</main>
+<script>
+
+const $=i=>document.getElementById(i);let lvl=0,k,g,hist,busy;
+function init(){k=0;g=0;hist=[0,0,0,0,0,0];busy=false;draw();reset();$('m').textContent='Πάτα στο τέρμα για να σουτάρεις!'}
+function draw(){$('lv').innerHTML=['Εύκολο','Δύσκολο'].map((n,i)=>'<button class="b'+(i==lvl?' on':'')+'" data-i="'+i+'">'+n+'</button>').join('');document.querySelectorAll('#lv .b').forEach(b=>b.onclick=()=>{lvl=+b.dataset.i;init()});$('sc').textContent='Σουτ '+Math.min(k+1,5)+' / 5 · Γκολ: '+g}
+function reset(){$('kp').style.left='50%';$('kp').style.top='34%';$('bl').style.left='50%';$('bl').style.top='88%';$('bl').style.fontSize=''}
+const ZC=[27,50,73],ZR=[24,42];
+$('fd').addEventListener('pointerdown',e=>{if(busy||k>=5)return;const r=$('fd').getBoundingClientRect(),X=(e.clientX-r.left)/r.width*100,Y=(e.clientY-r.top)/r.height*100;busy=true;
+const gl=$('gl').getBoundingClientRect(),inG=e.clientX>gl.left&&e.clientX<gl.right&&e.clientY>gl.top&&e.clientY<gl.bottom;
+const col=X<38?0:X<62?1:2,row=Y<33?0:1,z=row*3+col;
+let kz;if(lvl==1&&k>0&&Math.random()<.6){let m=0;for(let i=1;i<6;i++)if(hist[i]>hist[m])m=i;kz=m}else kz=Math.floor(Math.random()*6);
+$('bl').style.left=X+'%';$('bl').style.top=Y+'%';$('bl').style.fontSize='22px';$('kp').style.left=ZC[kz%3]+'%';$('kp').style.top=ZR[Math.floor(kz/3)]+'%';hist[z]++;
+setTimeout(()=>{let m;if(!inG)m='Άουτ! 😬 Έξω από το τέρμα';else if(kz==z)m='🧤 Το έσωσε ο τερματοφύλακας!';else{g++;m='⚽ ΓΚΟΟΟΛ!'}k++;draw();$('m').textContent=m;
+setTimeout(()=>{if(k>=5){$('m').textContent='Τέλος! Έβαλες '+g+' γκολ από 5'+(g==5?' 🏆':'')+'. Πάτα «Νέο παιχνίδι»';busy=true}else{reset();busy=false}},1400)},450)});
+$('nw').onclick=init;init();
+
+</script></body></html>

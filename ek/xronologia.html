@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Βάλε στη σειρά τα γεγονότα</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>:root{--line:#334155;--g:#22c55e;--g2:#bbf7d0;--sun:#fbbf24;--tx:#1e293b;--mu:#64748b;--paper:#f0f9ff;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{max-width:100%;overflow-x:hidden}body{margin:0;font-family:Fredoka,system-ui,sans-serif;background:var(--paper);color:var(--tx);font-size:19px;min-height:100vh}
+header{background:linear-gradient(135deg,#92400e,#f59e0b);color:#fff;padding:14px 16px;text-align:center}header h1{margin:0;font-size:clamp(26px,5vw,36px)}header p{margin:2px 0 0;opacity:.95;font-size:15px}
+main{max-width:680px;margin:0 auto;padding:10px 12px 34px}.hint{color:var(--mu);font-size:15px;margin:8px 4px;line-height:1.4}
+</style></head><body>
+<header><h1>⏳ Βάλε στη σειρά τα γεγονότα</h1><p>Πάτα τα γεγονότα με τη σειρά που συνέβησαν, από το παλαιότερο στο νεότερο!</p></header>
+<main>
+<style>.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0}.b{border:3px solid var(--line);background:#fff;font:700 17px Fredoka;border-radius:99px;padding:8px 16px;cursor:pointer;color:var(--tx)}.b.on{background:var(--sun)}.b:disabled{opacity:.4}.msg{text-align:center;font-weight:700;min-height:32px;font-size:20px;margin:8px}.hint{text-align:center}.sc{text-align:center;font-size:21px;font-weight:700}</style>
+<style>#ev{display:flex;flex-direction:column;gap:10px;width:min(460px,96%);margin:12px auto}#ev button{border-radius:14px;border:3px solid var(--line);background:#fff;font:700 18px Fredoka;padding:12px;cursor:pointer;text-align:left;color:var(--tx)}#ev button.ok{background:#bbf7d0;border-color:#16a34a}#ev button.no{background:#fecaca}</style>
+<div class="sc" id="sc"></div><div class="msg" id="m"></div><div id="ev"></div><div class="row"><button class="b" id="nw">🔄 Νέος γύρος</button></div>
+<p class="hint">Ποιο έγινε πρώτο; Πάτα πρώτα το πιο παλιό γεγονός και συνέχισε με τα επόμενα. Έχεις 3 ζωές!</p>
+</main>
+<script>
+
+const $=i=>document.getElementById(i);const E=[['Οι πρώτοι αρχαίοι Ολυμπιακοί Αγώνες',-776],['Η μάχη του Μαραθώνα',-490],['Ο θάνατος του Μεγάλου Αλεξάνδρου',-323],['Η άλωση της Κωνσταντινούπολης',1453],['Ο Κολόμβος φτάνει στην Αμερική',1492],['Η Ελληνική Επανάσταση ξεκινά',1821],['Η έναρξη του αγώνα της ΕΟΚΑ',1955],['Η ανεξαρτησία της Κύπρου',1960],['Ο άνθρωπος πατά στη Σελήνη',1969],['Η τουρκική εισβολή στην Κύπρο',1974],['Η Κύπρος μπαίνει στην Ευρωπαϊκή Ένωση',2004],['Η Κύπρος υιοθετεί το ευρώ',2008]];let c,order,k,lives,rounds=0,sc=0;
+const yr=y=>y<0?(-y)+' π.Χ.':y;
+function init(){c=E.slice().sort(()=>Math.random()-.5).slice(0,5);order=c.slice().sort((a,b)=>a[1]-b[1]);k=0;lives=3;draw();$('m').textContent=''}
+function draw(){$('sc').textContent='Ζωές: '+'❤️'.repeat(lives)+' · Στη σειρά: '+k+' / 5';$('ev').innerHTML=c.map((e,i)=>{const d=order.indexOf(e)<k;return '<button class="'+(d?'ok':'')+'" data-i="'+i+'">'+(d?(order.indexOf(e)+1)+'. ':'')+e[0]+(d?' — '+yr(e[1]):'')+'</button>'}).join('')+'';document.querySelectorAll('#ev button').forEach(b=>b.onclick=()=>tap(+b.dataset.i,b))}
+function tap(i,b){if(lives<=0||k>=5)return;const e=c[i];if(order.indexOf(e)<k)return;if(e==order[k]){k++;draw();if(k==5)$('m').textContent='🎉 Μπράβο! Όλα στη σωστή σειρά!'}else{lives--;b.classList.add('no');$('sc').textContent='Ζωές: '+'❤️'.repeat(lives)+' · Στη σειρά: '+k+' / 5';$('m').textContent=lives>0?'Όχι ακόμα… κάποιο άλλο έγινε νωρίτερα!':'Τέλος! Η σωστή σειρά: '+order.map(x=>x[0]+' ('+yr(x[1])+')').join(' → ')}}
+$('nw').onclick=init;init();
+
+</script></body></html>

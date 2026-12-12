@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Δυαδικοί αριθμοί</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>:root{--line:#334155;--g:#22c55e;--g2:#bbf7d0;--sun:#fbbf24;--tx:#1e293b;--mu:#64748b;--paper:#f0f9ff;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{max-width:100%;overflow-x:hidden}body{margin:0;font-family:Fredoka,system-ui,sans-serif;background:var(--paper);color:var(--tx);font-size:19px;min-height:100vh}
+header{background:linear-gradient(135deg,#0ea5e9,#22c55e);color:#fff;padding:14px 16px;text-align:center}header h1{margin:0;font-size:clamp(26px,5vw,36px)}header p{margin:2px 0 0;opacity:.95;font-size:15px}
+main{max-width:680px;margin:0 auto;padding:10px 12px 34px}.hint{color:var(--mu);font-size:15px;margin:8px 4px;line-height:1.4}
+</style></head><body>
+<header><h1>🔢 Δυαδικοί αριθμοί</h1><p>Οι υπολογιστές μετράνε με λαμπάκια ON και OFF! Μάθε να τα διαβάζεις.</p></header>
+<main>
+<style>.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0}.b{border:3px solid var(--line);background:#fff;font:700 17px Fredoka;border-radius:99px;padding:8px 16px;cursor:pointer;color:var(--tx)}.b.on{background:var(--sun)}.b:disabled{opacity:.4}.msg{text-align:center;font-weight:700;min-height:32px;font-size:20px;margin:8px}.hint{text-align:center}.sc{text-align:center;font-size:21px;font-weight:700}</style>
+<style>#lm{display:flex;gap:8px;justify-content:center;margin:14px 0}.lb{display:flex;flex-direction:column;align-items:center;gap:6px;font:700 20px Fredoka}.lb button{width:clamp(48px,14vw,64px);height:clamp(48px,14vw,64px);border-radius:50%;border:4px solid var(--line);background:#e2e8f0;font-size:22px;cursor:pointer}.lb button.on{background:#facc15;box-shadow:0 0 14px #facc15}.tg{text-align:center;font-size:44px;font-weight:700;margin:8px}</style>
+<div class="row" id="md"></div><div class="sc" id="sc"></div><div class="tg" id="tg"></div><div class="msg" id="m"></div><div id="lm"></div><div class="row" id="op"></div>
+<p class="hint">Κάθε λαμπάκι αξίζει διπλάσια από το διπλανό του: 1, 2, 4, 8, 16. Αν είναι αναμμένο, προσθέτεις την αξία του!</p>
+</main>
+<script>
+
+const $=i=>document.getElementById(i);let md=0,bits,tg,n=0,sc=0,done=false,bn=4;const V=[16,8,4,2,1];
+function menu(){$('md').innerHTML=['💡 Άναψε το νούμερο','🔍 Διάβασε τα λαμπάκια'].map((x,i)=>'<button class="b'+(i==md?' on':'')+'" data-i="'+i+'">'+x+'</button>').join('')+['4 λαμπάκια','5 λαμπάκια'].map((x,i)=>'<button class="b'+(bn==4+i?' on':'')+'" data-b="'+i+'">'+x+'</button>').join('');document.querySelectorAll('#md .b').forEach(b=>b.onclick=()=>{if(b.dataset.i!==undefined)md=+b.dataset.i;else bn=4+ +b.dataset.b;n=0;sc=0;nq()})}
+function nq(){if(n>=8){$('tg').textContent='🏆';$('m').textContent='Τέλος! Σωστά '+sc+' / 8';$('lm').innerHTML='';$('op').innerHTML='<button class="b" id="ag">🔄 Ξανά</button>';$('ag').onclick=()=>{n=0;sc=0;nq()};menu();return}n++;done=false;const mx=(1<<bn)-1;tg=1+Math.floor(Math.random()*mx);bits=md==0?new Array(5).fill(0):V.map(v=>(tg&v)?1:0);if(bn==4)bits[0]=0;draw();menu()}
+function draw(){$('sc').textContent='Ερώτηση '+n+' / 8 · Σωστά: '+sc;$('lm').innerHTML=V.map((v,i)=>bn==4&&i==0?'':'<div class="lb"><button class="'+(bits[i]?'on':'')+'" data-i="'+i+'">'+(bits[i]?1:0)+'</button>'+v+'</div>').join('');
+if(md==0){$('tg').textContent='Φτιάξε το '+tg;document.querySelectorAll('.lb button').forEach(b=>b.onclick=()=>{if(done)return;bits[+b.dataset.i]^=1;draw();if(bits.reduce((s,x,i)=>s+x*V[i],0)==tg){done=true;sc++;$('m').textContent='✔️ Σωστά!';setTimeout(nq,900)}else $('m').textContent='Άθροισμα: '+bits.reduce((s,x,i)=>s+x*V[i],0)});$('op').innerHTML=''}
+else{$('tg').textContent='Ποιος αριθμός είναι;';$('m').textContent='';const o=new Set([tg]);const mx=(1<<bn)-1;while(o.size<4)o.add(1+Math.floor(Math.random()*mx));$('op').innerHTML=[...o].sort(()=>Math.random()-.5).map(x=>'<button class="b" data-v="'+x+'" style="font-size:24px;min-width:70px">'+x+'</button>').join('');document.querySelectorAll('#op .b').forEach(b=>b.onclick=()=>{if(done)return;done=true;if(+b.dataset.v==tg){sc++;$('m').textContent='✔️ Σωστά!'}else $('m').textContent='✖ Ήταν το '+tg;setTimeout(nq,1100)})}}
+menu();nq();
+
+</script></body></html>

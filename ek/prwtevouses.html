@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Πρωτεύουσες: βρες το ζευγάρι</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>:root{--line:#334155;--g:#22c55e;--g2:#bbf7d0;--sun:#fbbf24;--tx:#1e293b;--mu:#64748b;--paper:#f0f9ff;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{max-width:100%;overflow-x:hidden}body{margin:0;font-family:Fredoka,system-ui,sans-serif;background:var(--paper);color:var(--tx);font-size:19px;min-height:100vh}
+header{background:linear-gradient(135deg,#2563eb,#16a34a);color:#fff;padding:14px 16px;text-align:center}header h1{margin:0;font-size:clamp(26px,5vw,36px)}header p{margin:2px 0 0;opacity:.95;font-size:15px}
+main{max-width:680px;margin:0 auto;padding:10px 12px 34px}.hint{color:var(--mu);font-size:15px;margin:8px 4px;line-height:1.4}
+</style></head><body>
+<header><h1>🏛️ Πρωτεύουσες: βρες το ζευγάρι</h1><p>Γύρισε δύο κάρτες και ταίριαξε κάθε πρωτεύουσα με τη χώρα της!</p></header>
+<main>
+<style>.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0}.b{border:3px solid var(--line);background:#fff;font:700 17px Fredoka;border-radius:99px;padding:8px 16px;cursor:pointer;color:var(--tx)}.b.on{background:var(--sun)}.b:disabled{opacity:.4}.msg{text-align:center;font-weight:700;min-height:32px;font-size:20px;margin:8px}.hint{text-align:center}.sc{text-align:center;font-size:21px;font-weight:700}</style>
+<style>#bd{display:grid;gap:8px;width:min(440px,96%);margin:12px auto}#bd button{aspect-ratio:1.1;border-radius:12px;border:3px solid var(--line);background:#c7d2fe;font:700 clamp(13px,3.7vw,18px) Fredoka;cursor:pointer;padding:2px;color:var(--tx)}#bd button.up{background:#fff}#bd button.cp{background:#fde68a}#bd button.ok{background:#bbf7d0;border-color:#16a34a}</style>
+<div class="row" id="lv"></div><div class="sc" id="sc"></div><div class="msg" id="m"></div><div id="bd"></div><div class="row"><button class="b" id="nw">🔄 Νέο</button></div>
+<p class="hint">Κάθε χώρα έχει μία πρωτεύουσα (🏛️). Βρες τα ζευγάρια!</p>
+</main>
+<script>
+
+const $=i=>document.getElementById(i);const P=[['Λευκωσία','Κύπρος'],['Αθήνα','Ελλάδα'],['Ρώμη','Ιταλία'],['Παρίσι','Γαλλία'],['Μαδρίτη','Ισπανία'],['Βερολίνο','Γερμανία'],['Λονδίνο','Ηνωμένο Βασίλειο'],['Κάιρο','Αίγυπτος'],['Βιέννη','Αυστρία'],['Λισαβόνα','Πορτογαλία'],['Βρυξέλλες','Βέλγιο'],['Άμστερνταμ','Ολλανδία']],NP=[6,8,10];let lvl=0,K,fl,mt,lock,mv;
+function init(){const p=P.slice().sort(()=>Math.random()-.5).slice(0,NP[lvl]);K=[];p.forEach((x,i)=>{K.push({i,t:'🏛️ '+x[0]});K.push({i,t:x[1]})});K.sort(()=>Math.random()-.5);fl=[];mt=new Set();lock=false;mv=0;draw()}
+function draw(){$('lv').innerHTML=['Εύκολο','Μέτριο','Δύσκολο'].map((n,i)=>'<button class="b'+(i==lvl?' on':'')+'" data-i="'+i+'">'+n+'</button>').join('');document.querySelectorAll('#lv .b').forEach(b=>b.onclick=()=>{lvl=+b.dataset.i;init()});
+const c=K.length<=12?3:4;$('bd').style.gridTemplateColumns='repeat('+(K.length<=12?4:K.length<=16?4:5)+',1fr)';$('bd').innerHTML=K.map((k,j)=>{const o=mt.has(j)?'ok':fl.includes(j)?'up cp':'';return '<button class="'+o+'" data-j="'+j+'">'+(o?k.t:'❓')+'</button>'}).join('');
+document.querySelectorAll('#bd button').forEach(b=>b.onclick=()=>tap(+b.dataset.j));$('sc'). textContent='Κινήσεις: '+mv+' · Ζευγάρια: '+mt.size/2+' / '+K.length/2;$('m').textContent=mt.size==K.length?'🎉 Μπράβο! Τα βρήκες όλα σε '+mv+' κινήσεις!':''}
+function tap(j){if(lock||mt.has(j)||fl.includes(j))return;fl.push(j);draw();if(fl.length==2){mv++;lock=true;const[a,b]=fl;if(K[a].i==K[b].i){mt.add(a);mt.add(b);fl=[];lock=false;draw()}else setTimeout(()=>{fl=[];lock=false;draw()},1000)}}
+$('nw').onclick=init;init();
+
+</script></body></html>

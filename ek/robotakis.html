@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Το ρομποτάκι και οι εντολές</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>:root{--line:#334155;--g:#22c55e;--g2:#bbf7d0;--sun:#fbbf24;--tx:#1e293b;--mu:#64748b;--paper:#f0f9ff;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{max-width:100%;overflow-x:hidden}body{margin:0;font-family:Fredoka,system-ui,sans-serif;background:var(--paper);color:var(--tx);font-size:19px;min-height:100vh}
+header{background:linear-gradient(135deg,#0ea5e9,#8b5cf6);color:#fff;padding:14px 16px;text-align:center}header h1{margin:0;font-size:clamp(26px,5vw,36px)}header p{margin:2px 0 0;opacity:.95;font-size:15px}
+main{max-width:680px;margin:0 auto;padding:10px 12px 34px}.hint{color:var(--mu);font-size:15px;margin:8px 4px;line-height:1.4}
+</style></head><body>
+<header><h1>🤖 Το ρομποτάκι και οι εντολές</h1><p>Φτιάξε πρόγραμμα με κάρτες εντολών και οδήγησε το ρομπότ στο αστέρι!</p></header>
+<main>
+<style>.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0}.b{border:3px solid var(--line);background:#fff;font:700 17px Fredoka;border-radius:99px;padding:8px 16px;cursor:pointer;color:var(--tx)}.b.on{background:var(--sun)}.b:disabled{opacity:.4}.msg{text-align:center;font-weight:700;min-height:32px;font-size:20px;margin:8px}.hint{text-align:center}.sc{text-align:center;font-size:21px;font-weight:700}</style>
+<style>#bd{display:grid;gap:3px;width:min(360px,94%);margin:10px auto;background:#475569;padding:4px;border-radius:12px}#bd div{aspect-ratio:1;background:#e0f2fe;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:clamp(20px,7vw,36px)}#bd div.w{background:#78716c}#pr{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;min-height:56px;padding:8px;border:3px dashed var(--line);border-radius:14px;margin:10px 0;background:#fff}.cd{width:48px;height:48px;border-radius:10px;border:3px solid var(--line);font-size:24px;background:#fef9c3;display:flex;align-items:center;justify-content:center;cursor:pointer}.cd.on{background:#86efac}.cd.x{background:#fbcfe8;font:700 18px Fredoka}.pal{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.pal .cd{width:58px;height:58px}</style>
+<div class="row" id="lv"></div><div class="msg" id="m"></div><div id="bd"></div><div id="pr"></div><div class="pal" id="pl"></div><div class="row"><button class="b" id="run">▶️ Τρέξε</button><button class="b" id="un">⌫ Σβήσε μία</button><button class="b" id="cl">🧹 Καθάρισε</button><button class="b" id="nw">🔄 Νέο ταμπλό</button></div>
+<p class="hint">⬆️ = προχώρα ένα κουτάκι · ↩️ = στρίψε αριστερά · ↪️ = στρίψε δεξιά · ×2 και ×3 = η επόμενη εντολή γίνεται 2 ή 3 φορές. Φτιάξε το πρόγραμμα όσο πιο σύντομο μπορείς!</p>
+</main>
+<script>
+
+const $=i=>document.getElementById(i);const LV=[[5,4],[6,6],[7,9]],DR=[[-1,0],[0,1],[1,0],[0,-1]],AR=['⬆️','➡️','⬇️','⬅️'];let lvl=0,N,W,S,Gl,prog,busy,pos,dir,min;
+function bfs(){const key=(r,c,d)=>(r*N+c)*4+d;const dist=new Map([[key(S[0],S[1],0),0]]),q=[[S[0],S[1],0]];while(q.length){const[r,c,d]=q.shift(),ds=dist.get(key(r,c,d));if(r==Gl[0]&&c==Gl[1])return ds;const nx=[[r,c,(d+1)%4],[r,c,(d+3)%4]];const a=r+DR[d][0],b=c+DR[d][1];if(a>=0&&a<N&&b>=0&&b<N&&!W[a*N+b])nx.push([a,b,d]);for(const m of nx){const k=key(...m);if(!dist.has(k)){dist.set(k,ds+1);q.push(m)}}}return -1}
+function gen(){[N,min]=LV[lvl];for(let t=0;t<4000;t++){W=new Array(N*N).fill(0);for(let i=0;i<N*N;i++)W[i]=Math.random()<.2?1:0;S=[N-1,Math.floor(Math.random()*N)];Gl=[Math.floor(Math.random()*(N-2)),Math.floor(Math.random()*N)];W[S[0]*N+S[1]]=0;W[Gl[0]*N+Gl[1]]=0;const d=bfs();if(d>=min&&d<=min+3){min=d;return}}min=0}
+function init(){gen();prog=[];reset();draw()}
+function reset(){pos=S.slice();dir=0;busy=false}
+function draw(){$('lv').innerHTML=['Εύκολο','Μέτριο','Δύσκολο'].map((n,i)=>'<button class="b'+(i==lvl?' on':'')+'" data-i="'+i+'">'+n+'</button>').join('');document.querySelectorAll('#lv .b').forEach(b=>b.onclick=()=>{if(!busy){lvl=+b.dataset.i;init()}});
+$('bd').style.gridTemplateColumns='repeat('+N+',1fr)';$('bd').innerHTML=W.map((w,i)=>{const r=Math.floor(i/N),c=i%N;return '<div class="'+(w?'w':'')+'">'+(r==pos[0]&&c==pos[1]?'🤖':r==Gl[0]&&c==Gl[1]?'⭐':w?'🪨':'')+'</div>'}).join('');
+$('pr').innerHTML=prog.length?prog.map((p,i)=>'<div class="cd'+(p[0]=='x'?' x':'')+'" data-i="'+i+'">'+({F:'⬆️',L:'↩️',R:'↪️'}[p]||'×'+p[1])+'</div>').join(''):'<span style="color:#94a3b8">Πρόγραμμα: πάτα κάρτες από κάτω</span>';
+$('pl').innerHTML=[['F','⬆️'],['L','↩️'],['R','↪️'],['x2','×2'],['x3','×3']].map(c=>'<div class="cd'+(c[0][0]=='x'?' x':'')+'" data-c="'+c[0]+'">'+c[1]+'</div>').join('');
+document.querySelectorAll('#pl .cd').forEach(e=>e.onclick=()=>{if(!busy&&prog.length<16){prog.push(e.dataset.c);draw()}})}
+function expand(){const o=[];for(let i=0;i<prog.length;i++){const p=prog[i];if(p[0]=='x'){const m=+p[1];const nx=prog[i+1];if(nx&&nx[0]!='x'){for(let k=0;k<m;k++)o.push(nx);i++}}else o.push(p)}return o}
+$('run').onclick=async()=>{if(busy||!prog.length)return;reset();busy=true;draw();const ex=expand();let ok=false;for(const c of ex){await new Promise(r=>setTimeout(r,320));if(c=='L')dir=(dir+3)%4;else if(c=='R')dir=(dir+1)%4;else{const a=pos[0]+DR[dir][0],b=pos[1]+DR[dir][1];if(a<0||a>=N||b<0||b>=N||W[a*N+b]){$('m').textContent='💥 Το ρομπότ χτύπησε! Άλλαξε το πρόγραμμα.';draw();busy=false;return}pos=[a,b]}draw();$('bd').children[pos[0]*N+pos[1]].textContent='🤖';if(pos[0]==Gl[0]&&pos[1]==Gl[1]){ok=true;break}}
+$('m').textContent=ok?'🎉 Μπράβο! Έφτασε στο αστέρι με '+prog.length+' κάρτες!'+(prog.length<=min?' Τέλειο πρόγραμμα!':''):'Δεν έφτασε στο αστέρι. Δοκίμασε ξανά!';busy=false;if(!ok){reset();draw()}};
+$('un').onclick=()=>{if(!busy){prog.pop();draw()}};$('cl').onclick=()=>{if(!busy){prog=[];reset();$('m').textContent='';draw()}};$('nw').onclick=()=>{if(!busy){$('m').textContent='';init()}};init();
+
+</script></body></html>

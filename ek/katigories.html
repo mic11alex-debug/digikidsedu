@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ουσιαστικό, ρήμα ή επίθετο;</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>:root{--line:#334155;--g:#22c55e;--g2:#bbf7d0;--sun:#fbbf24;--tx:#1e293b;--mu:#64748b;--paper:#f0f9ff;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{max-width:100%;overflow-x:hidden}body{margin:0;font-family:Fredoka,system-ui,sans-serif;background:var(--paper);color:var(--tx);font-size:19px;min-height:100vh}
+header{background:linear-gradient(135deg,#be185d,#6366f1);color:#fff;padding:14px 16px;text-align:center}header h1{margin:0;font-size:clamp(26px,5vw,36px)}header p{margin:2px 0 0;opacity:.95;font-size:15px}
+main{max-width:680px;margin:0 auto;padding:10px 12px 34px}.hint{color:var(--mu);font-size:15px;margin:8px 4px;line-height:1.4}
+</style></head><body>
+<header><h1>📝 Ουσιαστικό, ρήμα ή επίθετο;</h1><p>Ποιο είδος λέξης είναι; Απάντησε γρήγορα και σωστά!</p></header>
+<main>
+<style>.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0}.b{border:3px solid var(--line);background:#fff;font:700 17px Fredoka;border-radius:99px;padding:8px 16px;cursor:pointer;color:var(--tx)}.b.on{background:var(--sun)}.b:disabled{opacity:.4}.msg{text-align:center;font-weight:700;min-height:32px;font-size:20px;margin:8px}.hint{text-align:center}.sc{text-align:center;font-size:21px;font-weight:700}</style>
+<style>.wd{text-align:center;font:700 clamp(40px,12vw,60px) Fredoka;margin:20px;min-height:80px}.bt{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.bt button{font:700 20px Fredoka;border:4px solid var(--line);border-radius:16px;padding:14px 18px;cursor:pointer;background:#fff;color:var(--tx)}</style>
+<div class="sc" id="sc"></div><div class="wd" id="wd"></div><div class="msg" id="m"></div><div class="bt" id="bt"></div><div class="row"><button class="b" id="nw">🔄 Νέο</button></div>
+<p class="hint">Ουσιαστικό: ονομάζει πρόσωπο, ζώο ή πράγμα (σχολείο). Ρήμα: δείχνει ενέργεια (τρέχω). Επίθετο: λέει πώς είναι κάτι (μεγάλος).</p>
+</main>
+<script>
+
+const $=i=>document.getElementById(i);const W={'Ουσιαστικό':['σχολείο','παιδί','θάλασσα','βιβλίο','γάτα','δάσκαλος','ήλιος','τετράδιο','αυτοκίνητο','παραλία','πόλη','δέντρο'],'Ρήμα':['τρέχω','γράφω','παίζει','διαβάζουμε','κολυμπούν','χορεύεις','τραγουδάω','ζωγραφίζει','πηδάνε','μαγειρεύουμε','κοιμάται','ανεβαίνω'],'Επίθετο':['μεγάλος','όμορφη','γρήγορο','κόκκινος','ψηλή','ζεστό','καθαρό','χαρούμενος','μικρή','βαρύ','έξυπνος','ωραίο']};let Q,n,sc,cur;
+function init(){Q=[];Object.keys(W).forEach(k=>W[k].sort(()=>Math.random()-.5).slice(0,4).forEach(w=>Q.push([w,k])));Q.sort(()=>Math.random()-.5);n=0;sc=0;$('bt').innerHTML=Object.keys(W).map(k=>'<button data-k="'+k+'">'+k+'</button>').join('');document.querySelectorAll('#bt button').forEach(b=>b.onclick=()=>ans(b.dataset.k));nq()}
+function nq(){if(n>=Q.length){$('wd').textContent='🏆';$('m').textContent='Τέλος! Σωστά '+sc+' / '+Q.length;$('bt').innerHTML='';return}cur=Q[n];$('wd').textContent=cur[0];$('sc').textContent='Λέξη '+(n+1)+' / '+Q.length+' · Σωστά: '+sc}
+function ans(k){if(!cur)return;if(k==cur[1]){sc++;$('m').textContent='✔️ Σωστά!'}else $('m').textContent='✖ Ήταν: '+cur[1];n++;setTimeout(()=>{$('m').textContent='';nq()},800)}
+$('nw').onclick=init;init();
+
+</script></body></html>

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Συντομεύσεις πληκτρολογίου</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>:root{--line:#334155;--g:#22c55e;--g2:#bbf7d0;--sun:#fbbf24;--tx:#1e293b;--mu:#64748b;--paper:#f0f9ff;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{max-width:100%;overflow-x:hidden}body{margin:0;font-family:Fredoka,system-ui,sans-serif;background:var(--paper);color:var(--tx);font-size:19px;min-height:100vh}
+header{background:linear-gradient(135deg,#0ea5e9,#6366f1);color:#fff;padding:14px 16px;text-align:center}header h1{margin:0;font-size:clamp(26px,5vw,36px)}header p{margin:2px 0 0;opacity:.95;font-size:15px}
+main{max-width:680px;margin:0 auto;padding:10px 12px 34px}.hint{color:var(--mu);font-size:15px;margin:8px 4px;line-height:1.4}
+</style></head><body>
+<header><h1>⌨️ Συντομεύσεις πληκτρολογίου</h1><p>Πάτα τον σωστό συνδυασμό πλήκτρων για κάθε εντολή!</p></header>
+<main>
+<style>.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0}.b{border:3px solid var(--line);background:#fff;font:700 17px Fredoka;border-radius:99px;padding:8px 16px;cursor:pointer;color:var(--tx)}.b.on{background:var(--sun)}.msg{text-align:center;font-weight:700;min-height:32px;font-size:20px;margin:8px}.hint{text-align:center}.sc{text-align:center;font-size:21px;font-weight:700}</style>
+<style>.kb{display:flex;gap:10px;justify-content:center;margin:14px}.key{border:3px solid var(--line);border-bottom-width:7px;background:#fff;border-radius:12px;padding:12px 18px;font:700 22px Fredoka;min-width:64px;text-align:center}.key.dn{background:var(--sun);border-bottom-width:3px;transform:translateY(4px)}.task{text-align:center;font-size:28px;font-weight:700;margin:14px;min-height:44px}.big{text-align:center;font-size:50px}</style>
+<div class="row" id="lv"></div><div class="sc" id="sc"></div><div class="big" id="ic"></div><div class="task" id="tk"></div><div class="kb" id="kb"></div><div class="msg" id="m"></div><div class="row"><button class="b" id="go">▶️ Ξεκίνα</button></div>
+<p class="hint">Παίζεται με πληκτρολόγιο υπολογιστή. Κράτα πατημένο το Ctrl (ή το Cmd σε Mac) και πάτα το γράμμα. Στο «Δύσκολο» δεν φαίνονται βοηθήματα!</p>
+</main>
+<script>
+
+const $=i=>document.getElementById(i);const Q=[['Αντιγραφή','C','📄📄'],['Επικόλληση','V','📋'],['Αποκοπή','X','✂️'],['Αναίρεση','Z','↩️'],['Επιλογή όλων','A','🔲'],['Αποθήκευση','S','💾'],['Εκτύπωση','P','🖨️'],['Έντονα γράμματα','B','🅱️'],['Αναζήτηση','F','🔍'],['Επανάληψη','Y','↪️']];let lvl=0,q,n,sc,run=false,t0;
+function menu(){$('lv').innerHTML=['Με βοήθεια','Χωρίς βοήθεια','Με χρόνο'].map((x,i)=>'<button class="b'+(i==lvl?' on':'')+'" data-i="'+i+'">'+x+'</button>').join('');document.querySelectorAll('#lv .b').forEach(b=>b.onclick=()=>{if(!run){lvl=+b.dataset.i;menu()}})}
+function nextQ(){if(n>=8){run=false;$('tk').textContent='';$('ic').textContent='🏆';$('m').textContent='Τέλος! Σωστά: '+sc+' / 8';$('kb').innerHTML='';return}n++;q=Q[Math.floor(Math.random()*Q.length)];$('ic').textContent=q[2];$('tk').textContent=q[0]+' ('+(lvl==0?'Ctrl + '+q[1]:'ποιος συνδυασμός;')+')';$('kb').innerHTML='<div class="key" id="kc">Ctrl</div><div class="key" id="kl">'+(lvl==0?q[1]:'?')+'</div>';$('sc').textContent='Ερώτηση '+n+' / 8 · Σωστά: '+sc;t0=Date.now();
+if(lvl==2){clearTimeout(tm);tm=setTimeout(()=>{if(run){$('m').textContent='⏱️ Πέρασε ο χρόνος!';nextQ()}},4000)}}
+let tm;
+document.addEventListener('keydown',e=>{if(e.key=='Control'||e.key=='Meta'){const k=$('kc');if(k)k.classList.add('dn')}
+if(!run)return;if(e.key=='Control'||e.key=='Meta'||e.key=='Shift'||e.key=='Alt')return;e.preventDefault();
+if(e.ctrlKey||e.metaKey){const c=e.key.toUpperCase();const k=$('kl');if(k){k.textContent=c;k.classList.add('dn')}
+if(c==q[1]||(e.code&&e.code=='Key'+q[1])){sc++;$('m').textContent='✔️ Σωστά!';clearTimeout(tm);setTimeout(nextQ,500)}else $('m').textContent='✖ Όχι, δοκίμασε ξανά'}else $('m').textContent='Κράτα πατημένο το Ctrl!'});
+document.addEventListener('keyup',e=>{if(e.key=='Control'||e.key=='Meta'){const k=$('kc');if(k)k.classList.remove('dn')}});
+$('go').onclick=()=>{if(run)return;run=true;sc=0;n=0;$('m').textContent='';nextQ()};menu();
+
+</script></body></html>

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Αποφυγή</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>:root{--line:#334155;--g:#22c55e;--g2:#bbf7d0;--sun:#fbbf24;--tx:#1e293b;--mu:#64748b;--paper:#f0f9ff;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{max-width:100%;overflow-x:hidden}body{margin:0;font-family:Fredoka,system-ui,sans-serif;background:var(--paper);color:var(--tx);font-size:19px;min-height:100vh}
+header{background:linear-gradient(135deg,#4f46e5,#06b6d4);color:#fff;padding:14px 16px;text-align:center}header h1{margin:0;font-size:clamp(26px,5vw,36px)}header p{margin:2px 0 0;opacity:.95;font-size:15px}
+main{max-width:680px;margin:0 auto;padding:10px 12px 34px}.hint{color:var(--mu);font-size:15px;margin:8px 4px;line-height:1.4}
+</style></head><body>
+<header><h1>💫 Αποφυγή</h1><p>Κράτα το πλανητάκι ασφαλές και απόφυγε τα βράχια που πέφτουν!</p></header>
+<main>
+<style>.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0}.b{border:3px solid var(--line);background:#fff;font:700 17px Fredoka;border-radius:99px;padding:8px 16px;cursor:pointer;color:var(--tx)}.b.on{background:var(--sun)}.msg{text-align:center;font-weight:700;min-height:32px;font-size:20px;margin:8px}.hint{text-align:center}canvas{display:block;margin:8px auto;border:4px solid var(--line);border-radius:14px;touch-action:none;width:min(360px,96%)}</style>
+<canvas id="c" width="360" height="520" style="background:#0f172a"></canvas><div class="msg" id="m"></div><div class="row"><button class="b" id="nw">🔄 Νέο παιχνίδι</button></div>
+<p class="hint">Σύρε το δάχτυλο ή το ποντίκι. Απόφυγε τα κόκκινα βράχια και μάζεψε αστέρια ⭐ για μπόνους πόντους. Όσο περνά ο χρόνος, έρχονται περισσότερα!</p>
+</main>
+<script>
+
+const $=i=>document.getElementById(i),cv=$('c'),x=cv.getContext('2d');let P,tg,H,S,fr,sc,over,best=+(localStorage.dkDodge||0);
+function init(){P={x:180,y:420};tg={x:180,y:420};H=[];S=[];fr=0;sc=0;over=false}
+function step(){if(over)return;fr++;P.x+=(tg.x-P.x)*.3;P.y+=(tg.y-P.y)*.3;const rate=Math.max(10,40-Math.floor(fr/90));
+if(fr%rate==0){const r=10+Math.random()*14;H.push({x:Math.random()*360,y:-20,vx:(Math.random()-.5)*(1+fr/900),vy:1.8+Math.random()*1.5+fr/700,r})}
+if(fr%240==0)S.push({x:30+Math.random()*300,y:-20,vy:2});
+for(const h of H){h.x+=h.vx;h.y+=h.vy;if(Math.hypot(h.x-P.x,h.y-P.y)<h.r+9){over=true;sc=Math.floor(fr/6)+sc;if(sc>best){best=sc;try{localStorage.dkDodge=best}catch(e){}}}}
+for(const s of S){s.y+=s.vy;if(Math.hypot(s.x-P.x,s.y-P.y)<24){s.d=1;sc+=20}}
+H=H.filter(h=>h.y<560);S=S.filter(s=>!s.d&&s.y<560);$('m').textContent=(over?'Τέλος! ':'')+'Πόντοι: '+(over?sc:Math.floor(fr/6)+sc)+' · Ρεκόρ: '+best}
+function draw(){x.clearRect(0,0,360,520);x.fillStyle='#ef4444';for(const h of H){x.beginPath();x.arc(h.x,h.y,h.r,0,7);x.fill();x.fillStyle='#b91c1c';x.beginPath();x.arc(h.x-h.r*.3,h.y-h.r*.3,h.r*.35,0,7);x.fill();x.fillStyle='#ef4444'}
+x.font='28px serif';x.textAlign='center';x.textBaseline='middle';for(const s of S)x.fillText('⭐',s.x,s.y);x.font='30px serif';x.fillText('🪐',P.x,P.y);
+if(over){x.fillStyle='rgba(0,0,0,.5)';x.fillRect(0,0,360,520);x.fillStyle='#fff';x.font='700 34px sans-serif';x.fillText('Τέλος!',180,250)}}
+function loop(){step();draw();requestAnimationFrame(loop)}
+function pos(e){const r=cv.getBoundingClientRect();tg={x:(e.clientX-r.left)*360/r.width,y:(e.clientY-r.top)*520/r.height}}
+cv.addEventListener('pointerdown',pos);cv.addEventListener('pointermove',e=>{if(e.buttons||e.pointerType=='touch'||true)pos(e)});$('nw').onclick=init;init();loop();
+
+</script></body></html>
