@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Χτύπα τον τυφλοπόντικα</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>:root{--line:#334155;--g:#22c55e;--g2:#bbf7d0;--sun:#fbbf24;--tx:#1e293b;--mu:#64748b;--paper:#f0f9ff;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{max-width:100%;overflow-x:hidden}body{margin:0;font-family:Fredoka,system-ui,sans-serif;background:var(--paper);color:var(--tx);font-size:19px;min-height:100vh}
+header{background:linear-gradient(135deg,#92400e,#16a34a);color:#fff;padding:14px 16px;text-align:center}header h1{margin:0;font-size:clamp(26px,5vw,36px)}header p{margin:2px 0 0;opacity:.95;font-size:15px}
+main{max-width:680px;margin:0 auto;padding:10px 12px 34px}.hint{color:var(--mu);font-size:15px;margin:8px 4px;line-height:1.4}
+</style></head><body>
+<header><h1>🔨 Χτύπα τον τυφλοπόντικα</h1><p>Χτύπα τους τυφλοπόντικες μόλις βγουν, αλλά όχι τον σκαντζόχοιρο!</p></header>
+<main>
+<style>.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0}.b{border:3px solid var(--line);background:#fff;font:700 17px Fredoka;border-radius:99px;padding:8px 16px;cursor:pointer;color:var(--tx)}.b.on{background:var(--sun)}.msg{text-align:center;font-weight:700;min-height:32px;font-size:20px;margin:8px}.hint{text-align:center}</style>
+<style>#bd{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:min(380px,94%);margin:12px auto}#bd button{aspect-ratio:1;border-radius:50%;border:5px solid #78350f;background:radial-gradient(circle at 50% 70%,#451a03,#78350f);font-size:clamp(40px,14vw,70px);cursor:pointer;padding:0;overflow:hidden;line-height:1;-webkit-user-select:none;user-select:none}#bd button:active{transform:scale(.95)}.st{text-align:center;font-size:21px;font-weight:700}</style>
+<div class="row" id="lv"></div><div class="st" id="st"></div><div class="msg" id="m"></div><div id="bd"></div><div class="row"><button class="b" id="go">▶️ Ξεκίνα (30″)</button></div>
+<p class="hint">🐹 = +1 πόντος · 🦔 = −2 πόντοι. Όσο πιο γρήγορα χτυπάς, τόσο πιο γρήγορα εμφανίζονται!</p>
+</main>
+<script>
+
+const $=i=>document.getElementById(i);const LV=[[1000,1100],[750,850],[550,650]];let lvl=0,sc=0,tl=0,run=false,H=Array(9).fill(''),tm=[],iv,sp,best=JSON.parse(localStorage.dkTalpa||'[0,0,0]');
+function draw(){$('lv').innerHTML=['Εύκολο','Μέτριο','Δύσκολο'].map((n,i)=>'<button class="b'+(i==lvl?' on':'')+'" data-i="'+i+'">'+n+'</button>').join('');document.querySelectorAll('#lv .b').forEach(b=>b.onclick=()=>{if(!run){lvl=+b.dataset.i;draw()}});
+$('bd').innerHTML=H.map((h,i)=>'<button data-i="'+i+'">'+h+'</button>').join('');document.querySelectorAll('#bd button').forEach(b=>b.onpointerdown=e=>{e.preventDefault();hit(+b.dataset.i)});
+$('st').textContent='🔨 '+sc+' · ⏱️ '+tl+'″ · Ρεκόρ '+best[lvl]}
+function hit(i){if(!run||!H[i])return;sc+=H[i]=='🐹'?1:-2;if(sc<0)sc=0;H[i]='';draw()}
+function pop(){if(!run)return;const e=[];H.forEach((h,i)=>{if(!h)e.push(i)});if(e.length){const i=e[Math.floor(Math.random()*e.length)];H[i]=Math.random()<.22?'🦔':'🐹';draw();const d=LV[lvl][0]*(1-Math.min(.4,sc/120));tm.push(setTimeout(()=>{H[i]='';draw()},d))}
+tm.push(setTimeout(pop,LV[lvl][1]*(1-Math.min(.45,sc/110))*.55))}
+function start(){tm.forEach(clearTimeout);clearInterval(iv);sc=0;tl=30;run=true;H=Array(9).fill('');$('m').textContent='';draw();pop();iv=setInterval(()=>{tl--;if(tl<=0){clearInterval(iv);run=false;tm.forEach(clearTimeout);H=Array(9).fill('');if(sc>best[lvl]){best[lvl]=sc;try{localStorage.dkTalpa=JSON.stringify(best)}catch(e){}}$('m').textContent='Τέλος! Πόντοι: '+sc;tl=0}draw()},1000)}
+$('go').onclick=start;draw();
+
+</script></body></html>
