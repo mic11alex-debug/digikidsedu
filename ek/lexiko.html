@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Το λεξικό του υπολογιστή</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f0f9ff;--card:#fff;--tx:#1e293b;--mu:#64748b;--bd:#e2e8f0;--teal:#14b8a6;--blue:#3b82f6;--purple:#8b5cf6;--amber:#f59e0b;--green:#10b981;--red:#ef4444;--soft:#f1f5f9;--hl:#fef9c3}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b1b2e;--card:#16253d;--tx:#f1f5f9;--mu:#94a3b8;--bd:#2c4466;--soft:#1e3350;--hl:#4a3f10}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:Fredoka,system-ui,sans-serif;background:var(--bg);color:var(--tx);font-size:19px}
+header{background:linear-gradient(135deg,#f59e0b,#ec4899 55%,#8b5cf6);color:#fff;padding:14px 16px;text-align:center}
+header h1{margin:0;font-size:clamp(24px,5vw,34px)}header p{margin:2px 0 0;opacity:.95;font-size:15px}
+#tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:12px 10px 0}
+#tabs button{border:3px solid var(--bd);background:var(--card);color:var(--tx);font:700 16px Fredoka,system-ui,sans-serif;border-radius:99px;padding:8px 16px;cursor:pointer;position:relative}
+#tabs button.on{background:var(--amber);border-color:#d97706;color:#fff}
+#tabs button.ok::after{content:"✓";position:absolute;right:-4px;top:-8px;background:var(--green);color:#fff;border-radius:50%;width:22px;height:22px;font-size:14px;display:grid;place-items:center}
+main{max-width:1000px;margin:0 auto;padding:12px 14px 40px}
+.card{background:var(--card);border:3px solid var(--bd);border-radius:24px;padding:18px;box-shadow:0 8px 0 rgba(0,0,0,.07)}
+h2{margin:0 0 6px;font-size:clamp(22px,4.5vw,30px)}.lead{color:var(--mu);margin:0 0 14px}
+.btn{border:0;cursor:pointer;font:700 19px Fredoka,system-ui,sans-serif;color:#fff;background:var(--teal);padding:12px 24px;border-radius:16px;box-shadow:0 5px 0 #0d9488;margin:4px}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #0d9488}.btn.b{background:var(--blue);box-shadow:0 5px 0 #1d4ed8}.btn.p{background:var(--purple);box-shadow:0 5px 0 #6d28d9}.btn.g{background:var(--soft);color:var(--tx);box-shadow:0 5px 0 var(--bd)}
+/* αλφάβητο */
+#abc{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin-bottom:12px}
+#abc button{min-width:40px;height:40px;border-radius:12px;border:3px solid var(--bd);background:var(--card);color:var(--tx);font:700 18px Fredoka,system-ui,sans-serif;cursor:pointer;padding:0 8px}
+#abc button.on{background:var(--purple);border-color:#6d28d9;color:#fff}
+#abc button:disabled{opacity:.28;cursor:default}
+.srch{display:flex;gap:8px;margin-bottom:12px}
+.srch input{flex:1;font:600 19px Fredoka,system-ui,sans-serif;padding:10px 14px;border-radius:14px;border:3px solid var(--bd);background:var(--card);color:var(--tx);outline:0}
+.srch input:focus{border-color:var(--blue)}
+.lx{display:grid;grid-template-columns:290px 1fr;gap:14px}
+@media(max-width:720px){.lx{grid-template-columns:1fr}#list{max-height:220px!important}}
+#list{list-style:none;margin:0;padding:6px;max-height:520px;overflow:auto;border:3px solid var(--bd);border-radius:18px;background:var(--soft)}
+#list li{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;cursor:pointer;font-weight:600;margin-bottom:3px;background:var(--card)}
+#list li .e{font-size:26px;width:34px;text-align:center}
+#list li.on{background:var(--blue);color:#fff}
+#list li .sn{margin-left:auto;color:var(--green);font-size:16px}#list li.on .sn{color:#fff}
+#list .none{padding:14px;color:var(--mu);text-align:center;cursor:default;background:none}
+.def{border:3px solid var(--bd);border-radius:22px;padding:18px;text-align:center;position:relative;min-height:420px;display:flex;flex-direction:column;align-items:center;background:linear-gradient(180deg,var(--hl),var(--card) 45%)}
+.def .ico{font-size:110px;line-height:1.1;margin:6px 0;filter:drop-shadow(0 6px 0 rgba(0,0,0,.08));animation:pop .35s}
+@keyframes pop{0%{transform:scale(.5)}70%{transform:scale(1.1)}100%{transform:scale(1)}}
+.def h3{margin:0;font-size:clamp(28px,5vw,40px)}
+.def .en{color:var(--mu);font-size:16px;margin-top:2px}
+.def p.d{font-size:22px;line-height:1.45;margin:14px 6px 8px;max-width:560px}
+.def .ex{background:var(--soft);border-radius:14px;padding:10px 14px;font-size:18px;max-width:560px}
+.def .ex b{color:var(--purple)}
+.def .tag{position:absolute;left:14px;top:12px;background:var(--purple);color:#fff;font-weight:700;border-radius:12px;width:44px;height:44px;display:grid;place-items:center;font-size:24px}
+.nav{display:flex;gap:6px;margin-top:auto;padding-top:14px;flex-wrap:wrap;justify-content:center}
+.say{position:absolute;right:12px;top:10px;font-size:28px;border:0;background:var(--card);border:3px solid var(--bd);border-radius:50%;width:54px;height:54px;cursor:pointer}
+.say.talk{animation:pulse 1s infinite}@keyframes pulse{50%{transform:scale(1.12)}}
+.cnt{color:var(--mu);font-size:15px;text-align:center;margin-top:8px}
+/* παιχνίδι */
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.mode{border:3px solid var(--bd);border-radius:22px;padding:18px;text-align:center;cursor:pointer;background:var(--card);font-family:Fredoka;color:var(--tx)}
+.mode:hover{border-color:var(--amber);transform:translateY(-2px)}
+.mode .big{font-size:64px}.mode b{display:block;font-size:22px;margin:4px 0}.mode small{color:var(--mu);font-size:16px}
+.prog{height:14px;border-radius:99px;background:var(--soft);overflow:hidden;margin:6px 0 14px}.prog i{display:block;height:100%;background:var(--green);width:0;transition:width .3s}
+.qtop{display:flex;justify-content:space-between;align-items:center;font-weight:700;color:var(--mu)}
+.qbox{text-align:center;margin:6px 0 14px}
+.qbox .ico{font-size:120px;line-height:1.15;animation:pop .35s}
+.qbox .qd{font-size:23px;line-height:1.45;background:var(--hl);border-radius:18px;padding:14px 16px;max-width:640px;margin:0 auto}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.opt{border:3px solid var(--bd);background:var(--card);color:var(--tx);border-radius:18px;padding:14px;font:700 22px Fredoka,system-ui,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;min-height:76px}
+.opt .e{font-size:40px}
+.opt:hover:not(:disabled){border-color:var(--blue)}
+.opt.right{background:#bbf7d0;border-color:var(--green);color:#14532d}.opt.wrong{background:#fecaca;border-color:var(--red);color:#7f1d1d;animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.fb{min-height:34px;text-align:center;font-weight:700;font-size:21px;margin-top:10px}
+.ok-t{color:var(--green)}.bad-t{color:var(--red)}
+.win{text-align:center;padding:14px}.win .big{font-size:80px}.stars{font-size:40px;letter-spacing:4px}
+.mini{font-size:22px;border:3px solid var(--bd);background:var(--card);border-radius:50%;width:46px;height:46px;cursor:pointer}
+</style></head><body>
+<header><h1>📖 Το λεξικό του υπολογιστή</h1><p>Μαθαίνω τις λέξεις της πληροφορικής από το Α ως το Ω</p></header>
+<div id="tabs"></div>
+<main><div class="card" id="v"></div></main>
+<script>
+/* Όροι: [λέξη, εικονίδιο, ορισμός για παιδιά, παράδειγμα, αγγλικά] */
+const W=[
+["Ακουστικά","🎧","Τα φοράμε στα αυτιά για να ακούμε ήχους από τον υπολογιστή, χωρίς να ενοχλούμε τους άλλους.","Βάζω τα <b>ακουστικά</b> για να ακούσω το τραγούδι.","headphones"],
+["Αναζήτηση","🔍","Ψάχνω κάτι στον υπολογιστή ή στο διαδίκτυο γράφοντας λέξεις σε ένα κουτάκι.","Έκανα <b>αναζήτηση</b> για «δελφίνια» και βρήκα φωτογραφίες.","search"],
+["Αναίρεση","↩️","Ακυρώνω την τελευταία κίνηση που έκανα, σαν να γυρίζω λίγο πίσω στον χρόνο. Πλήκτρα: Ctrl + Z.","Έσβησα κατά λάθος τη ζωγραφιά μου και πάτησα <b>αναίρεση</b>.","undo"],
+["Αντιγραφή","📋","Φτιάχνω ένα ίδιο αντίγραφο από μια λέξη, εικόνα ή αρχείο. Πλήκτρα: Ctrl + C.","Έκανα <b>αντιγραφή</b> στον τίτλο για να τον βάλω και αλλού.","copy"],
+["Αποθήκευση","💾","Φυλάω τη δουλειά μου στον υπολογιστή για να μη χαθεί και να την ξαναβρώ αργότερα. Πλήκτρα: Ctrl + S.","Πριν κλείσω τη ζωγραφική, κάνω <b>αποθήκευση</b>.","save"],
+["Αρχείο","📄","Ό,τι φτιάχνουμε και φυλάμε στον υπολογιστή: μια ζωγραφιά, ένα κείμενο, μια φωτογραφία ή ένα τραγούδι.","Η ζωγραφιά μου είναι ένα <b>αρχείο</b> με το όνομα «Ήλιος».","file"],
+["Βίντεο","🎬","Εικόνες που κινούνται, συνήθως με ήχο. Το βλέπουμε στην οθόνη σαν μικρή ταινία.","Είδαμε ένα <b>βίντεο</b> για τα ζώα της Αφρικής.","video"],
+["Γραμμή εργασιών","➖","Η μακριά λωρίδα στο κάτω μέρος της οθόνης. Εκεί βρίσκονται το κουμπί Έναρξη, τα ανοιχτά προγράμματα και το ρολόι.","Βρήκα το ρολόι κάτω δεξιά, στη <b>γραμμή εργασιών</b>.","taskbar"],
+["Δείκτης ποντικιού","👆","Το μικρό βελάκι στην οθόνη που κουνιέται όταν κουνάω το ποντίκι.","Πήγα τον <b>δείκτη</b> πάνω στο εικονίδιο.","pointer"],
+["Δεξί κλικ","🖱️","Πατάω μία φορά το δεξί κουμπί του ποντικιού. Ανοίγει ένα μικρό μενού με επιλογές.","Με <b>δεξί κλικ</b> βρήκα την επιλογή «Μετονομασία».","right click"],
+["Διαγραφή","❌","Σβήνω κάτι που δεν χρειάζομαι, μια λέξη ή ένα αρχείο. Τα αρχεία πάνε στον Κάδο ανακύκλωσης.","Έκανα <b>διαγραφή</b> στη λάθος φωτογραφία.","delete"],
+["Διαδίκτυο","🌐","Ένα τεράστιο δίχτυ που ενώνει υπολογιστές σε όλο τον κόσμο. Το λέμε και ίντερνετ.","Μέσα από το <b>διαδίκτυο</b> μιλήσαμε με ένα σχολείο της Ελλάδας.","internet"],
+["Διπλό κλικ","👆👆","Πατάω δύο φορές γρήγορα το αριστερό κουμπί του ποντικιού. Έτσι ανοίγουν τα εικονίδια.","Με <b>διπλό κλικ</b> άνοιξε το παιχνίδι.","double click"],
+["Έναρξη","🪟","Το κουμπί στη γραμμή εργασιών που ανοίγει μια λίστα με όλα τα προγράμματα του υπολογιστή.","Πάτησα <b>Έναρξη</b> και βρήκα τη Ζωγραφική.","start"],
+["Εικονίδιο","🔷","Μια μικρή εικόνα στην οθόνη. Όταν την ανοίγω, ανοίγει ένα πρόγραμμα, ένας φάκελος ή ένα αρχείο.","Το <b>εικονίδιο</b> με το πινέλο ανοίγει τη Ζωγραφική.","icon"],
+["Εκτυπωτής","🖨️","Μηχάνημα που τυπώνει σε χαρτί ό,τι βλέπουμε στην οθόνη.","Ο <b>εκτυπωτής</b> τύπωσε τη ζωγραφιά μου.","printer"],
+["Επικόλληση","📌","Βάζω σε νέα θέση αυτό που αντέγραψα πριν. Πλήκτρα: Ctrl + V.","Αντέγραψα τη λέξη και έκανα <b>επικόλληση</b> στο τέλος.","paste"],
+["Επιφάνεια εργασίας","🏞️","Η πρώτη οθόνη που βλέπουμε όταν ανοίγει ο υπολογιστής, με την εικόνα φόντου και τα εικονίδια.","Στην <b>επιφάνεια εργασίας</b> έχω φόντο με θάλασσα.","desktop"],
+["Ηλεκτρονικό ταχυδρομείο","📧","Γράμματα που στέλνουμε μέσα από τον υπολογιστή, πολύ γρήγορα. Το λέμε και email.","Η δασκάλα μάς έστειλε <b>ηλεκτρονικό μήνυμα</b>.","email"],
+["Ηχεία","🔊","Βγάζουν τον ήχο του υπολογιστή δυνατά, για να τον ακούνε όλοι.","Δυνάμωσα τα <b>ηχεία</b> για να ακούσει όλη η τάξη.","speakers"],
+["Θύρα USB","🔌","Μια μικρή τρυπούλα στον υπολογιστή όπου βάζουμε καλώδια, ποντίκι ή στικάκι.","Έβαλα το στικάκι στη <b>θύρα USB</b>.","USB port"],
+["Ιστοσελίδα","📰","Μια σελίδα στο διαδίκτυο με κείμενα, εικόνες και παιχνίδια.","Μπήκαμε στην <b>ιστοσελίδα</b> του σχολείου μας.","web page"],
+["Ιός υπολογιστή","🦠","Ένα κακό πρόγραμμα που μπορεί να χαλάσει τον υπολογιστή. Γι' αυτό δεν ανοίγουμε ό,τι βρούμε!","Το πρόγραμμα προστασίας φυλάει τον υπολογιστή από τους <b>ιούς</b>.","virus"],
+["Κάδος ανακύκλωσης","🗑️","Εκεί πηγαίνουν τα αρχεία που σβήνουμε. Αν το μετανιώσουμε, μπορούμε να τα πάρουμε πίσω.","Βρήκα τη ζωγραφιά μου στον <b>κάδο ανακύκλωσης</b> και την επανέφερα.","recycle bin"],
+["Κάμερα","📷","Βλέπει και τραβάει φωτογραφίες ή βίντεο. Πολλοί υπολογιστές έχουν μικρή κάμερα πάνω από την οθόνη.","Με την <b>κάμερα</b> βγάλαμε φωτογραφία την τάξη.","camera"],
+["Κινητό τηλέφωνο","📱","Ένας μικρός υπολογιστής που χωράει στην τσέπη. Με αυτό μιλάμε, γράφουμε μηνύματα και βγάζουμε φωτογραφίες.","Η μαμά μού έστειλε μήνυμα στο <b>κινητό</b>.","mobile phone"],
+["Κλικ","☝️","Πατάω μία φορά το αριστερό κουμπί του ποντικιού.","Κάνω <b>κλικ</b> στο κουμπί «Παίξε».","click"],
+["Κωδικός πρόσβασης","🔑","Μια μυστική λέξη που μόνο εγώ ξέρω. Ανοίγει τον λογαριασμό μου, σαν κλειδί.","Δεν λέω ποτέ τον <b>κωδικό</b> μου σε άλλους.","password"],
+["Λογαριασμός","👤","Ο δικός μου χώρος σε έναν υπολογιστή ή μια ιστοσελίδα. Μπαίνω με όνομα και κωδικό.","Μπήκα στον <b>λογαριασμό</b> μου για να δω τα μηνύματα.","account"],
+["Μικρόφωνο","🎤","Ακούει τη φωνή μας και τη στέλνει στον υπολογιστή.","Μίλησα στο <b>μικρόφωνο</b> και ηχογράφησα ένα τραγούδι.","microphone"],
+["Μπαταρία","🔋","Κρατάει ρεύμα μέσα της, για να δουλεύει η συσκευή χωρίς καλώδιο. Όταν αδειάζει, τη φορτίζουμε.","Η <b>μπαταρία</b> της ταμπλέτας έπεσε στο 10%.","battery"],
+["Οθόνη","🖥️","Εκεί βλέπουμε όσα κάνει ο υπολογιστής: εικόνες, γράμματα και βίντεο.","Η <b>οθόνη</b> δείχνει το παιχνίδι μου.","screen"],
+["Παράθυρο","🗔","Ένα κουτί στην οθόνη όπου τρέχει ένα πρόγραμμα. Το ανοίγω, το μεγαλώνω, το μικραίνω ή το κλείνω με το Χ.","Έκλεισα το <b>παράθυρο</b> πατώντας το Χ πάνω δεξιά.","window"],
+["Παιχνίδι","🎮","Πρόγραμμα που παίζουμε για να διασκεδάσουμε και να μάθουμε.","Το <b>παιχνίδι</b> με τα γράμματα μού αρέσει πολύ.","game"],
+["Πληκτρολόγιο","⌨️","Έχει πολλά πλήκτρα με γράμματα, αριθμούς και σύμβολα. Με αυτό γράφουμε στον υπολογιστή.","Έγραψα το όνομά μου με το <b>πληκτρολόγιο</b>.","keyboard"],
+["Ποντίκι","🖱️","Το κρατάμε στο χέρι και το κουνάμε στο τραπέζι για να κουνηθεί ο δείκτης στην οθόνη.","Με το <b>ποντίκι</b> διάλεξα το κόκκινο χρώμα.","mouse"],
+["Πρόγραμμα","🧩","Οδηγίες που λένε στον υπολογιστή τι να κάνει. Η Ζωγραφική και τα παιχνίδια είναι προγράμματα.","Άνοιξα το <b>πρόγραμμα</b> της Ζωγραφικής.","program"],
+["Ρομπότ","🤖","Μηχανή που κάνει δουλειές μόνη της, ακολουθώντας τις εντολές που της δίνουμε.","Δώσαμε εντολές στο <b>ρομπότ</b> να πάει μπροστά.","robot"],
+["Σαρωτής","🖼️","Μηχάνημα που «φωτογραφίζει» ένα χαρτί και το βάζει στον υπολογιστή.","Βάλαμε τη ζωγραφιά στον <b>σαρωτή</b> για να τη στείλουμε.","scanner"],
+["Σύρω και αφήνω","✋","Κρατάω πατημένο το αριστερό κουμπί, μετακινώ κάτι στην οθόνη και μετά αφήνω το κουμπί.","Με <b>σύρω και αφήνω</b> έβαλα το μήλο στο καλάθι.","drag and drop"],
+["Ταμπλέτα","📲","Ένας λεπτός υπολογιστής χωρίς πληκτρολόγιο. Τον χειριζόμαστε αγγίζοντας την οθόνη με το δάχτυλο.","Ζωγράφισα με το δάχτυλο στην <b>ταμπλέτα</b>.","tablet"],
+["Τερματισμός","⏻","Κλείνω σωστά τον υπολογιστή όταν τελειώσω. Πρώτα κλείνω τα προγράμματα!","Στο τέλος του μαθήματος κάνουμε <b>τερματισμό</b>.","shut down"],
+["Υπολογιστής","💻","Μηχανή που μας βοηθά να γράφουμε, να ζωγραφίζουμε, να παίζουμε, να ψάχνουμε και να επικοινωνούμε.","Στο εργαστήριο κάθε παιδί έχει τον δικό του <b>υπολογιστή</b>.","computer"],
+["Φάκελος","📁","Ένα κουτί μέσα στον υπολογιστή όπου βάζουμε αρχεία, για να είναι τακτοποιημένα.","Έβαλα όλες τις ζωγραφιές μου στον <b>φάκελο</b> «Ζωγραφιές».","folder"],
+["Φορητός υπολογιστής","💻","Υπολογιστής που κλείνει σαν βιβλίο και τον παίρνουμε μαζί μας. Το λέμε και λάπτοπ.","Ο δάσκαλος έφερε τον <b>φορητό</b> του στην τάξη.","laptop"],
+["Φόρτιση","⚡","Γεμίζω με ρεύμα την μπαταρία μιας συσκευής, βάζοντάς τη στο καλώδιο.","Βάζω το κινητό σε <b>φόρτιση</b> το βράδυ.","charging"],
+["Φωτογραφία","🖼️","Μια εικόνα που τραβήξαμε με κάμερα ή κινητό. Στον υπολογιστή είναι αρχείο.","Έβαλα μια <b>φωτογραφία</b> με τον σκύλο μου στη ζωγραφική.","photo"],
+["Φυλλομετρητής","🧭","Το πρόγραμμα με το οποίο μπαίνουμε στο διαδίκτυο και βλέπουμε ιστοσελίδες. Το λέμε και browser.","Άνοιξα τον <b>φυλλομετρητή</b> για να μπω στο DigiKidsEdu.","browser"],
+["Χρήστης","🧑‍💻","Ο άνθρωπος που χρησιμοποιεί τον υπολογιστή. Τώρα ο χρήστης είσαι εσύ!","Κάθε <b>χρήστης</b> έχει το δικό του όνομα.","user"],
+["Ψηφιακός","🔢","Κάτι που υπάρχει μέσα σε υπολογιστή ή συσκευή, φτιαγμένο από αριθμούς. Π.χ. ψηφιακή φωτογραφία, ψηφιακό βιβλίο.","Διάβασα ένα <b>ψηφιακό</b> βιβλίο στην ταμπλέτα.","digital"],
+["Wi‑Fi","📶","Ένας τρόπος να συνδεθούμε στο διαδίκτυο χωρίς καλώδιο, μέσα από τον αέρα.","Η ταμπλέτα μπήκε στο διαδίκτυο με <b>Wi‑Fi</b>.","Wi‑Fi"]
+].map((x,i)=>({i,w:x[0],e:x[1],d:x[2],x:x[3],en:x[4]}));
+const ABC='ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩ'.split('');
+const strip=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase();
+const first=t=>{const c=strip(t)[0];return ABC.includes(c)?c:'#'};
+const $=id=>document.getElementById(id);
+const sh=a=>[...a].sort(()=>Math.random()-.5);
+
+/* πρόοδος */
+let seen={},done={};const KEY='lexiko_done',KS='lexiko_seen';
+try{done=JSON.parse(localStorage.getItem(KEY)||'{}');seen=JSON.parse(localStorage.getItem(KS)||'{}')}catch(e){}
+const T=[{n:'📖 Το λεξικό'},{n:'🖼️ Βρες τη λέξη'},{n:'💬 Τι σημαίνει;'}];
+const NEED=15;
+function mark(i){if(!done[i]){done[i]=1;try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}tabs();try{parent.postMessage({sgame:KEY,n:Object.keys(done).length,t:T.length},'*')}catch(e){}}}
+function see(i){if(!seen[i]){seen[i]=1;try{localStorage.setItem(KS,JSON.stringify(seen))}catch(e){}if(Object.keys(seen).length>=NEED)mark(0)}}
+
+/* φωνή */
+let VO=null;
+function pickVoice(){try{const v=speechSynthesis.getVoices();VO=v.find(x=>/^el/i.test(x.lang))||null}catch(e){}}
+try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
+function say(t,btn){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/<[^>]+>/g,''));u.lang='el-GR';if(VO)u.voice=VO;u.rate=.9;if(btn){btn.classList.add('talk');u.onend=u.onerror=()=>btn.classList.remove('talk')}speechSynthesis.speak(u)}catch(e){}}
+
+/* ήχοι */
+let AC=null;function beep(ok){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.connect(g);g.connect(AC.destination);o.type='sine';const t=AC.currentTime;if(ok){o.frequency.setValueAtTime(660,t);o.frequency.setValueAtTime(880,t+.09)}else{o.frequency.setValueAtTime(220,t);o.frequency.setValueAtTime(170,t+.12)}g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.start(t);o.stop(t+.3)}catch(e){}}
+
+let tab=0;
+function tabs(){const t=$('tabs');t.innerHTML='';T.forEach((x,i)=>{const b=document.createElement('button');b.textContent=x.n;if(i===tab)b.className='on';if(done[i])b.classList.add('ok');b.onclick=()=>go(i);t.appendChild(b)})}
+function go(i){tab=i;try{speechSynthesis.cancel()}catch(e){}tabs();[lexicon,()=>game(1),()=>game(2)][i]()}
+
+/* ---------- ΛΕΞΙΚΟ ---------- */
+let L='all',Q='',cur=0;
+function lexicon(){
+ const has=new Set(W.map(o=>first(o.w)));
+ $('v').innerHTML=`<h2>Το λεξικό μου</h2><p class="lead">Διάλεξε ένα γράμμα ή μια λέξη. Πάτα 🔊 για να ακούσεις.</p>
+ <div id="abc"></div><div class="srch"><input id="q" placeholder="🔍 Γράψε μια λέξη…" autocomplete="off"></div>
+ <div class="lx"><ul id="list"></ul><div class="def" id="def"></div></div><div class="cnt" id="cnt"></div>`;
+ const a=$('abc');
+ const mk=(lab,val,dis)=>{const b=document.createElement('button');b.textContent=lab;b.disabled=dis;if(L===val)b.className='on';b.onclick=()=>{L=val;Q='';$('q').value='';lexicon()};a.appendChild(b)};
+ mk('Όλα','all',false);ABC.forEach(c=>mk(c,c,!has.has(c)));if(has.has('#'))mk('A‑Z','#',false);
+ $('q').value=Q;$('q').oninput=e=>{Q=e.target.value;L='all';[...a.children].forEach((b,k)=>b.classList.toggle('on',k===0));list()};
+ list();
+}
+function filt(){const q=strip(Q.trim());return W.filter(o=>(L==='all'||first(o.w)===L)&&(!q||strip(o.w).includes(q)||strip(o.en).includes(q)))}
+function list(){
+ const F=filt(),u=$('list');u.innerHTML='';
+ if(!F.length){u.innerHTML='<li class="none">Δεν βρήκα αυτή τη λέξη 🤔</li>';$('def').innerHTML='<div class="ico">🔎</div><p class="d">Δοκίμασε άλλη λέξη ή διάλεξε «Όλα».</p>';return}
+ if(!F.some(o=>o.i===cur))cur=F[0].i;
+ F.forEach(o=>{const li=document.createElement('li');li.innerHTML=`<span class="e">${o.e}</span>${o.w}${seen[o.i]?'<span class="sn">✓</span>':''}`;if(o.i===cur)li.className='on';li.onclick=()=>{cur=o.i;list()};u.appendChild(li)});
+ const on=u.querySelector('.on');if(on)on.scrollIntoView({block:'nearest'});
+ show(F);
+}
+function show(F){
+ const o=W[cur],k=F.findIndex(x=>x.i===cur);see(cur);
+ $('def').innerHTML=`<div class="tag">${first(o.w)==='#'?'A':first(o.w)}</div><button class="say" id="say" title="Άκου">🔊</button>
+ <div class="ico">${o.e}</div><h3>${o.w}</h3><div class="en">στα αγγλικά: ${o.en}</div>
+ <p class="d">${o.d}</p><div class="ex">✏️ ${o.x}</div>
+ <div class="nav"><button class="btn g" id="pv">◀ Προηγούμενη</button><button class="btn b" id="nx">Επόμενη ▶</button></div>`;
+ $('say').onclick=e=>say(o.w+'. '+o.d,e.currentTarget);
+ $('pv').onclick=()=>{cur=F[(k-1+F.length)%F.length].i;list()};
+ $('nx').onclick=()=>{cur=F[(k+1)%F.length].i;list()};
+ const n=Object.keys(seen).length;
+ $('cnt').textContent=n>=NEED?`🌟 Μπράβο! Διάβασες ${n} από τις ${W.length} λέξεις.`:`Διάβασες ${n} από τις ${W.length} λέξεις · διάβασε ${NEED} για να πάρεις ✓`;
+}
+document.addEventListener('keydown',e=>{if(tab!==0||e.target.tagName==='INPUT')return;if(e.key==='ArrowRight'||e.key==='ArrowDown'){const b=$('nx');if(b){e.preventDefault();b.click()}}if(e.key==='ArrowLeft'||e.key==='ArrowUp'){const b=$('pv');if(b){e.preventDefault();b.click()}}});
+
+/* ---------- ΠΑΙΧΝΙΔΙΑ ---------- */
+const N=10;let G=null;
+function game(m){
+ const info=m===1?['🖼️','Βρες τη λέξη','Βλέπεις μια εικόνα. Διάλεξε τη σωστή λέξη.']:['💬','Τι σημαίνει;','Διαβάζεις (ή ακούς) τι σημαίνει. Διάλεξε τη σωστή λέξη.'];
+ $('v').innerHTML=`<div class="win"><div class="big">${info[0]}</div><h2>${info[1]}</h2><p class="lead">${info[2]}<br>${N} ερωτήσεις · +10 πόντοι για κάθε σωστή, −5 για κάθε λάθος.</p>
+ <div class="modes" style="max-width:620px;margin:0 auto">
+ <button class="mode" data-o="3"><div class="big">🐣</div><b>Εύκολο</b><small>3 επιλογές${m===2?' με εικονίδια':''}</small></button>
+ <button class="mode" data-o="4"><div class="big">🦊</div><b>Δύσκολο</b><small>4 επιλογές${m===2?', χωρίς εικονίδια':''}</small></button></div></div>`;
+ document.querySelectorAll('.mode').forEach(b=>b.onclick=()=>start(m,+b.dataset.o));
+}
+function start(m,o){G={m,o,q:sh(W).slice(0,N),k:0,pts:0,ok:0,miss:0,t0:Date.now()};ask()}
+function ask(){
+ const g=G,a=g.q[g.k];
+ const pool=sh(W.filter(x=>x.i!==a.i&&(g.m!==1||x.e!==a.e)));
+ const ch=[a];for(const x of pool){if(ch.length>=g.o)break;if(g.m===1&&ch.some(c=>c.e===x.e))continue;ch.push(x)}
+ const opts=sh(ch);
+ const showIco=g.m===2&&g.o===3;
+ $('v').innerHTML=`<div class="qtop"><span>Ερώτηση ${g.k+1} / ${N}</span><span>⭐ ${g.pts} πόντοι</span></div>
+ <div class="prog"><i style="width:${g.k/N*100}%"></i></div>
+ <div class="qbox">${g.m===1?`<div class="ico">${a.e}</div><p class="lead">Ποια λέξη ταιριάζει στην εικόνα;</p>`:`<div class="qd">${a.d.replace(new RegExp(a.w,'gi'),'…')} <button class="mini" id="say" title="Άκου">🔊</button></div>`}</div>
+ <div class="opts" id="op"></div><div class="fb" id="fb"></div>`;
+ if(g.m===2)$('say').onclick=e=>say(a.d,e.currentTarget);
+ const op=$('op');let locked=false,wrong=0;
+ opts.forEach(x=>{const b=document.createElement('button');b.className='opt';b.innerHTML=(showIco?`<span class="e">${x.e}</span>`:'')+x.w;
+  b.onclick=()=>{if(locked)return;
+   if(x.i===a.i){locked=true;b.classList.add('right');beep(1);g.pts+=10;if(!wrong)g.ok++;$('fb').innerHTML=`<span class="ok-t">${sh(['Μπράβο! 🎉','Σωστά! 👏','Τέλεια! 🌟','Πολύ καλά! 💪'])[0]}</span>`;say(a.w);
+    setTimeout(()=>{g.k++;g.k<N?ask():end()},1300)}
+   else{if(b.disabled)return;b.classList.add('wrong');b.disabled=true;beep(0);wrong++;g.pts-=5;g.miss++;$('fb').innerHTML='<span class="bad-t">Όχι αυτό… Ξαναδοκίμασε! 🙂</span>';document.querySelector('.qtop span:last-child').textContent=`⭐ ${g.pts} πόντοι`}};
+  op.appendChild(b)});
+}
+function end(){
+ const g=G,sec=Math.round((Date.now()-g.t0)/1000);
+ const st=g.ok>=9?3:g.ok>=6?2:1;
+ if(g.ok>=7)mark(g.m);
+ $('v').innerHTML=`<div class="win"><div class="big">${st===3?'🏆':st===2?'🥈':'💪'}</div><h2>${st===3?'Είσαι αστέρι του λεξικού!':st===2?'Πολύ καλή δουλειά!':'Καλή προσπάθεια!'}</h2>
+ <div class="stars">${'⭐'.repeat(st)}${'☆'.repeat(3-st)}</div>
+ <p class="lead" style="font-size:20px">Σωστά με την πρώτη: <b>${g.ok} / ${N}</b> · Λάθη: <b>${g.miss}</b><br>Πόντοι: <b>${g.pts}</b> · Χρόνος: <b>${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}</b></p>
+ ${g.ok<7?'<p class="lead">Βρες 7 σωστές με την πρώτη για να πάρεις ✓.</p>':''}
+ <button class="btn" id="ag">🔁 Ξανά</button><button class="btn p" id="lx">📖 Στο λεξικό</button></div>`;
+ $('ag').onclick=()=>start(g.m,g.o);$('lx').onclick=()=>go(0);
+}
+go(0);
+</script>
+</body></html>
