@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Κάρτα εποχής — Χριστούγεννα, Πάσχα, Καλοκαίρι, Φθινόπωρο</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>:root{--line:#334155;--g:#22c55e;--g2:#bbf7d0;--sun:#fbbf24;--tx:#1e293b;--mu:#64748b;--paper:#f0f9ff;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{max-width:100%;overflow-x:hidden}body{margin:0;font-family:Fredoka,system-ui,sans-serif;background:var(--paper);color:var(--tx);font-size:19px;min-height:100vh}
+header{background:linear-gradient(135deg,#dc2626,#16a34a);color:#fff;padding:14px 16px;text-align:center}header h1{margin:0;font-size:clamp(26px,5vw,36px)}header p{margin:2px 0 0;opacity:.95;font-size:15px}
+main{max-width:680px;margin:0 auto;padding:10px 12px 34px}.hint{color:var(--mu);font-size:15px;margin:8px 4px;line-height:1.4}
+</style></head><body>
+<header><h1>🎅 Εποχιακά doodle</h1><p>Φτιάξε κάρτες για κάθε γιορτή και εποχή</p></header>
+<main>
+<style>.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0}.b{border:3px solid var(--line);background:#fff;font:700 17px Fredoka;border-radius:99px;padding:8px 16px;cursor:pointer;color:var(--tx);min-height:44px}.b.on{background:var(--sun)}.b:disabled{opacity:.4;cursor:default}.msg{text-align:center;font-weight:700;min-height:32px;font-size:19px;margin:8px;line-height:1.35}.sc{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:8px 0}.tc{padding:5px 12px;border-radius:99px;border:3px solid transparent;font:700 16px Fredoka;color:#fff}.tc.cur{border-color:#1e293b;box-shadow:0 0 0 3px #fde68a}.card{background:#fff;border:3px solid var(--line);border-radius:16px;padding:12px;margin:10px 0}svg{max-width:100%;height:auto;display:block;margin:0 auto;touch-action:manipulation}.ok{color:#15803d}.no{color:#b91c1c}</style><style>.sw{width:36px;height:36px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #94a3b8;cursor:pointer;padding:0}.sw.on{box-shadow:0 0 0 4px #1e293b}canvas.cv{display:block;width:min(520px,100%);height:auto;margin:8px auto;border:4px solid var(--line);border-radius:14px;background:#fff;touch-action:none}.sl{display:flex;align-items:center;gap:8px;justify-content:center;font-weight:700;flex-wrap:wrap;margin:6px 0}.sl input[type=range]{width:min(220px,50vw)}.tb{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:6px 0}</style><div class="tb" id="sc"></div><div class="tb" id="tl"></div><div class="tb" id="sk"></div><div class="tb" id="pl"></div><canvas class="cv" id="cv" width="560" height="560"></canvas><div class="tb"><button class="b" id="un">↩ Πίσω</button><button class="b" id="cl">🗑 Καθαρισμός</button><button class="b on" id="sv">💾 Σώσε</button></div><p class="hint">Διάλεξε εποχή και φτιάξε τη δική σου κάρτα! Βάλε αυτοκόλλητα και ζωγράφισε με το μαρκαδόρο.</p>
+</main>
+<script>
+const $=i=>document.getElementById(i);
+const PAL=['#111827','#ef4444','#f97316','#facc15','#22c55e','#06b6d4','#3b82f6','#8b5cf6','#ec4899','#92400e','#ffffff','#94a3b8'];
+function pal(id,cur,cb,cols){const h=$(id);cols=cols||PAL;h.innerHTML=cols.map(c=>'<button class="sw'+(c==cur?' on':'')+'" data-c="'+c+'" style="background:'+c+'" aria-label="χρώμα '+c+'"></button>').join('');h.querySelectorAll('.sw').forEach(b=>b.onclick=()=>{h.querySelectorAll('.sw').forEach(x=>x.classList.remove('on'));b.classList.add('on');cb(b.dataset.c)})}
+function saveC(cv,name,bg){const o=document.createElement('canvas');o.width=cv.width;o.height=cv.height;const x=o.getContext('2d');if(bg){x.fillStyle=bg;x.fillRect(0,0,o.width,o.height)}x.drawImage(cv,0,0);o.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name+'.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000)})}
+function ptr(cv,fn){const g=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]};let d=false;cv.style.touchAction='none';
+ cv.addEventListener('pointerdown',e=>{e.preventDefault();d=true;try{cv.setPointerCapture(e.pointerId)}catch(_){}fn.down&&fn.down(...g(e),e)});
+ cv.addEventListener('pointermove',e=>{if(d)fn.move&&fn.move(...g(e),e)});
+ const up=e=>{if(d){d=false;fn.up&&fn.up(...g(e),e)}};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up)}
+function hist(cv){const s=[];return{push(){s.push(cv.getContext('2d').getImageData(0,0,cv.width,cv.height));if(s.length>25)s.shift()},undo(){const p=s.pop();if(p)cv.getContext('2d').putImageData(p,0,0)}}}
+const shuf=a=>a.slice().sort(()=>Math.random()-.5);
+
+const cv=$('cv'),cx=cv.getContext('2d'),H=hist(cv),S=560;let sc='xm',tool='pen',stk='🎄',col='#ef4444',last=null;
+const SC={xm:{n:'🎄 Χριστούγεννα',bg:['#0c2a5c','#1e3a8a','#e0f2fe'],s:['🎄','🎅','⭐','🎁','⛄','🔔','🦌','❄️','🕯️','🧦'],t:'Καλά Χριστούγεννα!'},pa:{n:'🐣 Πάσχα',bg:['#bbf7d0','#fef9c3','#86efac'],s:['🥚','🐣','🐰','🌷','🌼','🕯️','🐑','🦋','🌸','🧺'],t:'Καλό Πάσχα!'},su:{n:'☀️ Καλοκαίρι',bg:['#7dd3fc','#fef08a','#fde68a'],s:['☀️','🏖️','🍉','🐚','🦀','⛵','🍦','🌴','🐬','🕶️'],t:'Καλό καλοκαίρι!'},au:{n:'🍂 Φθινόπωρο',bg:['#fed7aa','#fdba74','#fde68a'],s:['🍂','🍁','🍄','🌰','🐿️','🎃','🍇','☔','🦔','🍎'],t:'Καλό φθινόπωρο!'}};
+function base(){const b=SC[sc].bg;const g=cx.createLinearGradient(0,0,0,S);g.addColorStop(0,b[0]);g.addColorStop(.7,b[1]);g.addColorStop(1,b[2]);cx.fillStyle=g;cx.fillRect(0,0,S,S);
+ if(sc=='xm'){cx.fillStyle='#fff';cx.beginPath();cx.ellipse(120,560,260,90,0,0,7);cx.ellipse(430,570,260,100,0,0,7);cx.fill();for(let i=0;i<50;i++){cx.beginPath();cx.arc((i*97)%S,(i*53)%380,2+i%3,0,7);cx.fill()}}
+ if(sc=='pa'){cx.fillStyle='#4ade80';cx.beginPath();cx.ellipse(280,590,420,120,0,0,7);cx.fill()}
+ if(sc=='su'){cx.fillStyle='#fde68a';cx.beginPath();cx.ellipse(280,590,420,100,0,0,7);cx.fill();cx.fillStyle='#38bdf8';cx.fillRect(0,380,S,60)}
+ if(sc=='au'){cx.fillStyle='#a16207';cx.beginPath();cx.ellipse(280,590,420,100,0,0,7);cx.fill()}
+ cx.font='bold 34px Arial';cx.textAlign='center';cx.fillStyle=sc=='xm'?'#fff':'#1e293b';cx.fillText(SC[sc].t,S/2,50)}
+function bar(){$('sc').innerHTML=Object.keys(SC).map(k=>'<button class="b'+(k==sc?' on':'')+'" data-k="'+k+'">'+SC[k].n+'</button>').join('');$('sc').querySelectorAll('.b').forEach(b=>b.onclick=()=>{sc=b.dataset.k;stk=SC[sc].s[0];tool='pen';H.push();base();bar()});
+ $('tl').innerHTML='<button class="b'+(tool=='pen'?' on':'')+'" data-t="pen">🖍️ Μαρκαδόρος</button><button class="b'+(tool=='stk'?' on':'')+'" data-t="stk">🧷 Αυτοκόλλητο</button>';$('tl').querySelectorAll('.b').forEach(b=>b.onclick=()=>{tool=b.dataset.t;bar()});
+ $('sk').innerHTML=SC[sc].s.map(e=>'<button class="b'+(tool=='stk'&&e==stk?' on':'')+'" data-e="'+e+'" style="font-size:24px;padding:4px 10px">'+e+'</button>').join('');$('sk').querySelectorAll('.b').forEach(b=>b.onclick=()=>{stk=b.dataset.e;tool='stk';bar()})}
+ptr(cv,{down(x,y){H.push();if(tool=='stk'){cx.font='64px serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillText(stk,x,y)}else{last=[x,y];cx.strokeStyle=col;cx.lineWidth=8;cx.lineCap='round';cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+.1,y);cx.stroke()}},move(x,y){if(tool=='pen'){cx.strokeStyle=col;cx.lineWidth=8;cx.lineCap='round';cx.beginPath();cx.moveTo(last[0],last[1]);cx.lineTo(x,y);cx.stroke();last=[x,y]}}});
+pal('pl',col,c=>{col=c;tool='pen';bar()});$('un').onclick=()=>H.undo();$('cl').onclick=()=>{H.push();base()};$('sv').onclick=()=>saveC(cv,'karta-epoxis');base();bar();
+
+</script></body></html>
