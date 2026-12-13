@@ -96,91 +96,166 @@ input.nm{font:600 15px Fredoka;border:2px solid #cbd5e1;border-radius:10px;paddi
 .snr{display:flex;gap:8px;align-items:center;border:2px solid #e2e8f0;border-radius:12px;padding:5px 8px;margin:5px 0;background:#faf5ff}
 .snr b{font-size:13px;color:#6b21a8}
 .recon{animation:pul 1s infinite;background:#fca5a5}@keyframes pul{50%{opacity:.55}}
+
+#stw{position:relative}
+#stw:fullscreen{background:#111;max-width:none;aspect-ratio:auto;border:0;border-radius:0;width:100vw;height:100vh}
+#stw:fullscreen #st{left:0;top:0}
+.stbar{position:absolute;right:4px;top:4px;display:flex;gap:4px;z-index:30}
+.stbar button{background:#ffffffd0;border:2px solid #334155;border-radius:8px;font-size:16px;cursor:pointer;padding:1px 6px}
+.stbar button.on{background:#fde047}
+#askbox{position:absolute;left:8px;right:8px;bottom:8px;background:#fff;border:3px solid #7c3aed;border-radius:12px;padding:6px 8px;z-index:40;display:none;font:600 15px Fredoka}
+#askbox div{margin-bottom:4px}#askbox input{width:calc(100% - 52px);font:600 16px Fredoka;border:2px solid #cbd5e1;border-radius:8px;padding:5px 8px}
+#askbox button{font-size:18px;border:2px solid #334155;background:#86efac;border-radius:8px;cursor:pointer;margin-left:4px}
+.think{border-style:dashed}
+#mon{max-width:220px}
+#mon span.l{display:block;background:#fc4a1a;color:#fff;border-radius:6px;padding:2px 8px;font:600 12px Fredoka;white-space:pre-line}
+.info{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;align-items:center;font:600 13px Fredoka;background:#fff;border:2px solid #cbd5e1;border-radius:10px;padding:5px 8px}
+.info input[type=text],.info input[type=number]{width:62px;font:600 13px Fredoka;border:2px solid #e2e8f0;border-radius:6px;padding:2px 4px}
+.info input.nmi{width:110px}
+.sp.stg{font-size:15px;padding:4px 8px;display:flex;flex-direction:column;align-items:center;line-height:1.1}
+.sp.stg i{display:block;width:44px;height:33px;border:2px solid #94a3b8;border-radius:4px;margin-bottom:2px;background-size:cover;background-position:center}
+.zb{position:absolute;right:8px;top:6px;display:flex;gap:4px;z-index:50}
+.zb button{background:#ffffffe0;border:2px solid #334155;border-radius:8px;font-size:15px;cursor:pointer;padding:1px 7px}
+#wsw{position:relative;min-width:0}
+.note{position:absolute;width:190px;background:#fef9c3;border:2px solid #ca8a04;border-radius:8px;z-index:2;box-shadow:0 2px 6px #0003}
+.note .nh{background:#facc15;padding:2px 6px;font:700 12px Fredoka;cursor:move;display:flex;justify-content:space-between;touch-action:none;border-radius:6px 6px 0 0}
+.note textarea{width:100%;height:70px;border:0;background:transparent;resize:vertical;font:500 13px Fredoka;padding:4px;color:#1e293b}
+#ctx{position:fixed;background:#fff;border:2px solid #334155;border-radius:10px;z-index:100000;display:none;padding:4px;box-shadow:0 4px 14px #0004}
+#ctx button{display:block;width:100%;text-align:left;border:0;background:none;font:600 14px Fredoka;padding:6px 12px;cursor:pointer;border-radius:6px;white-space:nowrap}#ctx button:hover{background:#e0e7ff}
+.pbar{display:flex;gap:4px;flex-wrap:wrap;justify-content:center;margin:4px 0}.pbar .bt{padding:3px 9px;min-height:34px;font-size:14px}
+#pcv{width:min(100%,var(--pw,300px));aspect-ratio:auto;height:auto}
+.wave{display:block;width:100%;height:120px;background:#0f172a;border-radius:10px;touch-action:none;cursor:crosshair}
+.th.bg .ci{width:64px;height:44px;border-radius:4px;background-size:cover;background-position:center;margin:0 auto;border:1px solid #cbd5e1}
+.myb{border:3px dashed #ff6680;border-radius:10px;background:#fff1f3;color:#be123c;font:700 14px Fredoka;padding:5px 10px;cursor:pointer}
+.app.big{grid-template-columns:1fr}
+@media(min-width:900px){.app.big{grid-template-columns:min(52%,720px) 1fr}}
+.app.big #stw{max-width:720px}
+.pick2{display:flex;gap:6px;justify-content:center;width:100%}
+.mini{font-size:12px;color:#475569}
 </style></head><body>
 <header><h1>🧩 Προγραμματισμός με μπλοκ</h1><p>Σύρε μπλοκ, φτιάξε πρόγραμμα και δες το είδωλο να ζωντανεύει!</p></header>
 <div class="top">
- <button class="bt go" id="bgo">🏁 Εκκίνηση</button><button class="bt stop" id="bstop">⏹ Στοπ</button><button class="bt" id="brst">⟲ Επαναφορά σκηνής</button>
+ <button class="bt go" id="bgo">🏁 Εκκίνηση</button><button class="bt stop" id="bstop">⏹ Στοπ</button><button class="bt" id="brst">⟲ Καθάρισμα σκηνής</button>
  <select class="bt" id="bex" aria-label="Παραδείγματα"><option value="">📚 Παραδείγματα…</option></select>
  <button class="bt" id="bsave">💾 Σώσε</button><button class="bt" id="bopen">📂 Άνοιξε</button><button class="bt" id="bclr">🗑 Καθαρισμός</button>
  <input type="file" id="fopen" accept=".json,application/json" hidden>
 </div>
-<div class="app">
+<div class="app" id="app">
  <div class="left">
-  <div id="stw"><div id="st"><canvas id="pen" width="480" height="360"></canvas><div id="mon"></div></div></div>
-  <div class="cap" id="cap">Σκηνή · κάνε κλικ σε ένα είδωλο</div>
+  <div id="stw"><div id="st"><canvas id="pen" width="480" height="360"></canvas><div id="mon"></div></div>
+   <div class="stbar"><button id="bturbo" title="Γρήγορη εκτέλεση (turbo)">⚡</button><button id="bbig" title="Μεγάλη / μικρή σκηνή">◧</button><button id="bfull" title="Πλήρης οθόνη">⛶</button></div>
+   <div id="askbox"><div id="askq"></div><input id="aski" type="text" aria-label="Απάντηση"><button id="askok">✔</button></div></div>
+  <div class="info" id="info"></div>
   <div class="sprs" id="sprs"></div><div id="pick"></div>
   <div class="bgs" id="bgs"></div>
  </div>
- <div class="rcol"><div class="tabs" id="tabs"><button class="bt on" data-t="code">🧩 Κώδικας</button><button class="bt" data-t="cos">👕 Ενδυμασίες</button><button class="bt" data-t="snd">🔊 Ήχοι</button></div><div class="right" id="tcode">
+ <div class="rcol"><div class="tabs" id="tabs"><button class="bt on" data-t="code">🧩 Κώδικας</button><button class="bt" data-t="cos" id="tabcos">👕 Ενδυμασίες</button><button class="bt" data-t="snd">🔊 Ήχοι</button></div>
+ <div class="right" id="tcode">
   <div class="pal"><div class="cats" id="cats"></div><div id="pl" class="inpal"></div></div>
-  <div id="ws"><div id="wsh"></div><div id="empty">👈 Σύρε μπλοκ εδώ (ή πάτησε πάνω τους) και φτιάξε πρόγραμμα. Ξεκίνα με ένα κίτρινο μπλοκ «όταν πατηθεί 🏁».</div></div>
+  <div id="wsw"><div class="zb"><button id="zun" title="Αναίρεση (Ctrl+Z)">↩</button><button id="zre" title="Επανάληψη (Ctrl+Y)">↪</button><button id="zm" title="Σμίκρυνση">−</button><button id="zp" title="Μεγέθυνση">＋</button><button id="zcl" title="Τακτοποίηση μπλοκ">🧹</button></div>
+  <div id="ws"><div id="wsh"></div><div id="empty">👈 Σύρε μπλοκ εδώ (ή πάτησε πάνω τους) και φτιάξε πρόγραμμα. Ξεκίνα με ένα κίτρινο μπλοκ «όταν πατηθεί 🏁». Δεξί κλικ σε μπλοκ ή στον χώρο: αντιγραφή, διαγραφή, σημείωση.</div></div></div>
  </div>
  <div id="tcos" class="ed" hidden>
-  <div class="edh"><b>Ενδυμασίες του ειδώλου</b> <span class="cap">Πάτα μία για να τη φορέσει το είδωλο</span></div>
+  <div class="edh"><b id="cost">Ενδυμασίες του ειδώλου</b> <span class="cap">Πάτα μία για να τη φορέσει το είδωλο</span></div>
   <div id="cosl" class="thumbs"></div>
-  <div class="tb"><input id="cosn" class="nm" placeholder="Όνομα ντυσίματος" aria-label="Όνομα ντυσίματος"><button class="bt" id="cosdel">🗑 Διαγραφή</button></div>
-  <div class="tb"><button class="bt on" id="cosadd">😀 Από τη βιβλιοθήκη</button><label class="bt">📷 Από τον υπολογιστή<input type="file" id="cfile" accept="image/*" hidden></label><button class="bt" id="cospaint">🖌️ Ζωγράφισε</button></div>
+  <div class="tb"><input id="cosn" class="nm" placeholder="Όνομα" aria-label="Όνομα"><button class="bt" id="cosed">✏️ Επεξεργασία</button><button class="bt" id="cosdup">⧉ Αντίγραφο</button><button class="bt" id="cosdel">🗑 Διαγραφή</button></div>
+  <div class="tb"><button class="bt on" id="cosadd">😀 Από τη βιβλιοθήκη</button><label class="bt">📷 Από τον υπολογιστή<input type="file" id="cfile" accept="image/*" hidden></label><button class="bt" id="cospaint">🖌️ Ζωγράφισε νέο</button></div>
   <div id="coslib" class="lib" hidden></div>
   <div id="paintbox" hidden>
+   <div class="pbar" id="ptools"></div>
    <canvas id="pcv" width="240" height="240"></canvas>
    <div class="tb" id="ppal"></div>
-   <div class="sl"><span>Πάχος</span><input type="range" id="psz" min="2" max="30" value="8"><button class="bt" id="pera">🧽 Γόμα</button><button class="bt" id="pun">↩</button><button class="bt" id="pcl">🗑</button></div>
-   <div class="tb"><button class="bt go" id="psv">✔ Κράτα το ντύσιμο</button><button class="bt stop" id="pcn">✖ Άκυρο</button></div>
+   <div class="sl"><span>Πάχος</span><input type="range" id="psz" min="1" max="40" value="8"><label>Γέμισμα <input type="checkbox" id="pfill"></label><input type="color" id="pcol" value="#ef4444" aria-label="Δικό μου χρώμα"></div>
+   <div class="pbar"><button class="bt" id="pun">↩ Αναίρεση</button><button class="bt" id="pfh">⇋ Καθρέφτης ↔</button><button class="bt" id="pfv">⇅ Καθρέφτης ↕</button><button class="bt" id="prot">⟳ Στροφή 90°</button><button class="bt" id="pcl">🗑 Καθαρισμός</button></div>
+   <div class="tb"><button class="bt go" id="psv">✔ Κράτα το</button><button class="bt stop" id="pcn">✖ Άκυρο</button></div>
   </div>
  </div>
  <div id="tsnd" class="ed" hidden>
-  <div class="edh"><b>Ήχοι του ειδώλου</b> <span class="cap">Χρησιμοποίησέ τους με το μπλοκ «παίξε ήχο»</span></div>
+  <div class="edh"><b>Ήχοι</b> <span class="cap">Χρησιμοποίησέ τους με το μπλοκ «παίξε ήχο»</span></div>
   <div id="sndl"></div>
   <div class="tb"><button class="bt on" id="sndadd">🎵 Βιβλιοθήκη ήχων</button><button class="bt" id="sndrec">🎤 Ηχογράφηση</button><label class="bt">📂 Από τον υπολογιστή<input type="file" id="sfile" accept="audio/*" hidden></label></div>
   <div id="sndlib" class="lib" hidden></div><div id="recmsg" class="cap"></div>
+  <div id="sedit" hidden>
+   <canvas id="wcv" class="wave" width="800" height="160"></canvas>
+   <div class="cap" id="winfo"></div>
+   <div class="pbar"><button class="bt" id="wpl">▶ Ακρόαση</button><button class="bt" id="wcut">✂ Διαγραφή επιλογής</button><button class="bt" id="wcrop">▣ Κράτα την επιλογή</button><button class="bt" id="wrev">↔ Ανάποδα</button><button class="bt" id="wup">🔊 Πιο δυνατά</button><button class="bt" id="wdn">🔉 Πιο σιγά</button><button class="bt" id="wfast">⏩ Πιο γρήγορα</button><button class="bt" id="wslow">⏪ Πιο αργά</button><button class="bt" id="wfi">◢ Fade in</button><button class="bt" id="wfo">◣ Fade out</button><button class="bt" id="wun">↩ Αναίρεση</button></div>
+   <div class="tb"><button class="bt go" id="wsv">✔ Κράτα τον ήχο</button><button class="bt stop" id="wcn">✖ Άκυρο</button></div>
+  </div>
  </div>
 </div></div>
-<details><summary>ℹ️ Πώς δουλεύει;</summary><p class="hint">🧱 <b>Σύρε</b> μπλοκ από τα αριστερά στον χώρο εργασίας και κόλλησέ τα το ένα κάτω από το άλλο. Τα μπλοκ σχήματος «C» (επανάλαβε, αν…) κλείνουν άλλα μπλοκ μέσα τους.<br>🔵 Τα στρογγυλά και τα εξάγωνα μπλοκ (αριθμοί, συνθήκες, μεταβλητές) μπαίνουν <b>μέσα στις τρύπες</b> των άλλων μπλοκ.<br>▶️ Πάτησε πάνω σε ένα πρόγραμμα για να τρέξει, ή πάτησε 🏁. Για να σβήσεις μπλοκ, σύρε το πίσω στην παλέτα.<br>⌨️ Με «όταν πατηθεί το πλήκτρο» μπορείς να οδηγήσεις το είδωλο με το πληκτρολόγιο. Η πένα ζωγραφίζει καθώς κινείται το είδωλο.</p></details>
-<div id="ind"></div>
+<details><summary>ℹ️ Πώς δουλεύει;</summary><p class="hint">🧱 <b>Σύρε</b> μπλοκ από την παλέτα στον χώρο εργασίας και κόλλησέ τα. Τα μπλοκ «C» (επανάλαβε, αν…) κλείνουν άλλα μπλοκ. Στρογγυλά και εξάγωνα μπλοκ μπαίνουν <b>μέσα στις τρύπες</b> των άλλων.<br>▶️ Πάτα πάνω σε ένα πρόγραμμα για να τρέξει ή πάτα 🏁. Σύρε ένα μπλοκ πίσω στην παλέτα για να το σβήσεις.<br>🖱️ <b>Δεξί κλικ</b> (ή παρατεταμένο πάτημα) σε μπλοκ: αντιγραφή/διαγραφή· στον κενό χώρο: σημείωση, τακτοποίηση.<br>🎭 Επίλεξε <b>Σκηνή</b> για να φτιάξεις φόντα και προγράμματα της σκηνής. Σύρε τα ειδώλια πάνω στη σκηνή για να τα μετακινήσεις.<br>🧩 Στα «Τα μπλοκ μου» φτιάχνεις δικά σου μπλοκ. Στις «Μεταβλητές» υπάρχουν και λίστες. Με τους κλώνους ένα είδωλο φτιάχνει αντίγραφα του εαυτού του την ώρα που τρέχει το πρόγραμμα.</p></details>
+<div id="ind"></div><div id="ctx"></div>
 <script>
 const $=i=>document.getElementById(i);
-const CATS=[['mot','Κίνηση','#4c97ff'],['look','Εμφάνιση','#9966ff'],['snd','Ήχος','#cf63cf'],['evt','Συμβάντα','#e0a000'],['ctl','Έλεγχος','#ee9a1a'],['sen','Αισθητήρες','#2e9fcf'],['op','Τελεστές','#4cb04c'],['var','Μεταβλητές','#ff8c1a'],['pen','Πένα','#0fbd8c']];
+const CATS=[['mot','Κίνηση','#4c97ff'],['look','Εμφάνιση','#9966ff'],['snd','Ήχος','#cf63cf'],['evt','Συμβάντα','#e0a000'],['ctl','Έλεγχος','#ee9a1a'],['sen','Αισθητήρες','#2e9fcf'],['op','Τελεστές','#4cb04c'],['var','Μεταβλητές','#ff8c1a'],['myb','Τα μπλοκ μου','#ff6680'],['pen','Πένα','#0fbd8c'],['mus','Μουσική','#b04fb0'],['spk','Ομιλία','#3d9a8b']];
 const CC=Object.fromEntries(CATS.map(c=>[c[0],c[2]]));
-const KEYS=['κενό','πάνω','κάτω','αριστερά','δεξιά','a','b','c','d','e','f','g','h','i','j','k','l','m','n','o','p','q','r','s','t','u','v','w','x','y','z'];
+const KEYS=['κενό','πάνω','κάτω','αριστερά','δεξιά','a','b','c','d','e','f','g','h','i','j','k','l','m','n','o','p','q','r','s','t','u','v','w','x','y','z','0','1','2','3','4','5','6','7','8','9'];
 const NOTES=['Ντο','Ρε','Μι','Φα','Σολ','Λα','Σι','Ντο΄'],NF=[261.63,293.66,329.63,349.23,392,440,493.88,523.25];
 const PCOL={'κόκκινο':[0,85,50],'πορτοκαλί':[30,95,50],'κίτρινο':[52,95,48],'πράσινο':[130,65,40],'γαλάζιο':[185,80,45],'μπλε':[220,85,55],'μωβ':[275,65,55],'ροζ':[325,80,62],'μαύρο':[0,0,10]};
-const BGS={'άσπρο':'#ffffff','ουρανός':'linear-gradient(#7dd3fc,#e0f2fe 70%,#86efac 70%)','γρασίδι':'linear-gradient(#bbf7d0,#4ade80)','θάλασσα':'linear-gradient(#bae6fd,#0284c7)','νύχτα':'linear-gradient(#1e1b4b,#4338ca)','διάστημα':'radial-gradient(circle at 30% 30%,#312e81,#020617)','άμμος':'linear-gradient(#fef3c7,#fcd34d)','πλέγμα':'#fff repeating-linear-gradient(0deg,#e2e8f0 0 1px,transparent 1px 40px),repeating-linear-gradient(90deg,#e2e8f0 0 1px,transparent 1px 40px)'};
-/* kind: st stack, hat, c (one slot), ce (if/else), rep, bol */
+const BGS={'άσπρο':'#ffffff','ουρανός':'linear-gradient(#7dd3fc,#e0f2fe 70%,#86efac 70%)','γρασίδι':'linear-gradient(#bbf7d0,#4ade80)','θάλασσα':'linear-gradient(#bae6fd,#0284c7)','νύχτα':'linear-gradient(#1e1b4b,#4338ca)','διάστημα':'radial-gradient(circle at 30% 30%,#312e81,#020617)','άμμος':'linear-gradient(#fef3c7,#fcd34d)','πλέγμα':'#fff repeating-linear-gradient(0deg,#e2e8f0 0 1px,transparent 1px 40px),repeating-linear-gradient(90deg,#e2e8f0 0 1px,transparent 1px 40px)','ηλιοβασίλεμα':'linear-gradient(#fb923c,#f472b6 55%,#312e81)','βουνά':'linear-gradient(#bae6fd 55%,#94a3b8 55% 70%,#4ade80 70%)','χειμώνας':'linear-gradient(#e0f2fe,#ffffff 70%,#e2e8f0)','δωμάτιο':'linear-gradient(#fde68a 62%,#a16207 62%)','ζούγκλα':'linear-gradient(#bbf7d0,#16a34a 60%,#14532d)','βάθος θάλασσας':'linear-gradient(#0ea5e9,#0c4a6e 60%,#082f49)'};
+const BDEF=Object.keys(BGS).slice(0,8);
+const DRUMS={'τύμπανο':'drum','χτύπημα':'pop','χειροκρότημα':'clap','κουδούνι':'bell'};
+const INSTR={'απαλό':'triangle','καθαρό':'sine','ηλεκτρικό':'square','βουητό':'sawtooth'};
+const EFX=['χρώμα','διαφάνεια','φωτεινότητα','θόλωμα'];
+/* kind: st stack, hat, c, ce(if-else), rep, bol ; ns: not for stage */
 const BD={
 move:{c:'mot',k:'st',s:'κινήσου %n βήματα',d:[10]},
 turnR:{c:'mot',k:'st',s:'στρίψε ↻ %n μοίρες',d:[15]},
 turnL:{c:'mot',k:'st',s:'στρίψε ↺ %n μοίρες',d:[15]},
 goto:{c:'mot',k:'st',s:'πήγαινε στο x: %n y: %n',d:[0,0]},
+gotom:{c:'mot',k:'st',s:'πήγαινε σε %m',d:['τυχαία θέση'],m:['tgt']},
 gorand:{c:'mot',k:'st',s:'πήγαινε σε τυχαία θέση',d:[]},
 glide:{c:'mot',k:'st',s:'γλίστρα %n δευτ. στο x: %n y: %n',d:[1,100,50]},
+glidem:{c:'mot',k:'st',s:'γλίστρα %n δευτ. σε %m',d:[1,'τυχαία θέση'],m:['tgt']},
 point:{c:'mot',k:'st',s:'στρέψου προς %n μοίρες',d:[90]},
+pointm:{c:'mot',k:'st',s:'στρέψου προς %m',d:['ποντίκι'],m:['tgtp']},
 changex:{c:'mot',k:'st',s:'άλλαξε x κατά %n',d:[10]},
 setx:{c:'mot',k:'st',s:'όρισε x σε %n',d:[0]},
 changey:{c:'mot',k:'st',s:'άλλαξε y κατά %n',d:[10]},
 sety:{c:'mot',k:'st',s:'όρισε y σε %n',d:[0]},
 bounce:{c:'mot',k:'st',s:'αν αγγίζεις άκρο, αναπήδησε',d:[]},
+setrot:{c:'mot',k:'st',s:'στυλ περιστροφής: %m',d:['γύρω-γύρω'],m:['rotm']},
 xpos:{c:'mot',k:'rep',s:'x',d:[]},ypos:{c:'mot',k:'rep',s:'y',d:[]},dirv:{c:'mot',k:'rep',s:'κατεύθυνση',d:[]},
 say:{c:'look',k:'st',s:'πες %s',d:['Γεια σου!']},
 sayfor:{c:'look',k:'st',s:'πες %s για %n δευτ.',d:['Γεια σου!',2]},
+think:{c:'look',k:'st',s:'σκέψου %s',d:['Χμμμ…']},
+thinkfor:{c:'look',k:'st',s:'σκέψου %s για %n δευτ.',d:['Χμμμ…',2]},
 show:{c:'look',k:'st',s:'εμφάνισε',d:[]},hide:{c:'look',k:'st',s:'κρύψου',d:[]},
-nextcos:{c:'look',k:'st',s:'επόμενο ντύσιμο',d:[]},
 costume:{c:'look',k:'st',s:'άλλαξε ντύσιμο σε %m',d:[''],m:['cosm']},
+nextcos:{c:'look',k:'st',s:'επόμενο ντύσιμο',d:[]},
 costnum:{c:'look',k:'rep',s:'αριθμός ντυσίματος',d:[]},
+costname:{c:'look',k:'rep',s:'όνομα ντυσίματος',d:[]},
+setbg:{c:'look',k:'st',s:'άλλαξε φόντο σε %m',d:[''],m:['bgm']},
+nextbg:{c:'look',k:'st',s:'επόμενο φόντο',d:[]},
+bgnum:{c:'look',k:'rep',s:'αριθμός φόντου',d:[]},
+bgname:{c:'look',k:'rep',s:'όνομα φόντου',d:[]},
 setsize:{c:'look',k:'st',s:'όρισε μέγεθος σε %n %',d:[100]},
 chsize:{c:'look',k:'st',s:'άλλαξε μέγεθος κατά %n',d:[10]},
-chhue:{c:'look',k:'st',s:'άλλαξε χρώμα είδους κατά %n',d:[25]},
-setbg:{c:'look',k:'st',s:'άλλαξε φόντο σε %m',d:['ουρανός'],m:['bgs']},
 sizev:{c:'look',k:'rep',s:'μέγεθος',d:[]},
+chefx:{c:'look',k:'st',s:'άλλαξε εφέ %m κατά %n',d:['χρώμα',25],m:['efx']},
+setefx:{c:'look',k:'st',s:'όρισε εφέ %m σε %n',d:['χρώμα',0],m:['efx']},
+cleareff:{c:'look',k:'st',s:'καθάρισε τα εφέ',d:[]},
+front:{c:'look',k:'st',s:'πήγαινε στο %m επίπεδο',d:['μπροστινό'],m:['layer']},
+layers:{c:'look',k:'st',s:'πήγαινε %m κατά %n επίπεδα',d:['μπροστά',1],m:['layerd']},
+chhue:{c:'look',k:'st',s:'άλλαξε χρώμα είδους κατά %n',d:[25]},
 sound:{c:'snd',k:'st',s:'παίξε ήχο %m',d:[''],m:['sndm']},
 soundw:{c:'snd',k:'st',s:'παίξε ήχο %m ως το τέλος',d:[''],m:['sndm']},
 stopsnd:{c:'snd',k:'st',s:'σταμάτα όλους τους ήχους',d:[]},
+setvol:{c:'snd',k:'st',s:'όρισε ένταση σε %n %',d:[100]},
+chvol:{c:'snd',k:'st',s:'άλλαξε ένταση κατά %n',d:[-10]},
+vol:{c:'snd',k:'rep',s:'ένταση',d:[]},
+setpitch:{c:'snd',k:'st',s:'όρισε τόνο σε %n',d:[0]},
+chpitch:{c:'snd',k:'st',s:'άλλαξε τόνο κατά %n',d:[5]},
 note:{c:'snd',k:'st',s:'παίξε νότα %m για %n δευτ.',d:['Ντο',0.5],m:['notes']},
 rest:{c:'snd',k:'st',s:'σιγή για %n δευτ.',d:[0.5]},
 hatFlag:{c:'evt',k:'hat',s:'όταν πατηθεί η 🏁',d:[]},
 hatKey:{c:'evt',k:'hat',s:'όταν πατηθεί το πλήκτρο %m',d:['κενό'],m:['keys']},
 hatClick:{c:'evt',k:'hat',s:'όταν πατηθεί αυτό το είδωλο',d:[]},
+hatBg:{c:'evt',k:'hat',s:'όταν το φόντο γίνει %m',d:[''],m:['bgm']},
+hatTimer:{c:'evt',k:'hat',s:'όταν το χρονόμετρο > %n',d:[5]},
 hatMsg:{c:'evt',k:'hat',s:'όταν λάβω το μήνυμα %s',d:['μήνυμα1']},
 bcast:{c:'evt',k:'st',s:'στείλε μήνυμα %s',d:['μήνυμα1']},
+bcastw:{c:'evt',k:'st',s:'στείλε μήνυμα %s και περίμενε',d:['μήνυμα1']},
 wait:{c:'ctl',k:'st',s:'περίμενε %n δευτ.',d:[1]},
 repeat:{c:'ctl',k:'c',s:'επανάλαβε %n φορές',d:[10]},
 forever:{c:'ctl',k:'c',s:'επανάλαβε για πάντα',d:[]},
@@ -188,7 +263,14 @@ if:{c:'ctl',k:'c',s:'αν %b τότε',d:[null]},
 ifelse:{c:'ctl',k:'ce',s:'αν %b τότε',d:[null],e:'αλλιώς'},
 waituntil:{c:'ctl',k:'st',s:'περίμενε μέχρι %b',d:[null]},
 repuntil:{c:'ctl',k:'c',s:'επανάλαβε μέχρι %b',d:[null]},
+stop:{c:'ctl',k:'st',s:'σταμάτα %m',d:['όλα'],m:['stopm']},
 stopall:{c:'ctl',k:'st',s:'σταμάτα όλα',d:[]},
+hatClone:{c:'ctl',k:'hat',s:'όταν ξεκινάω ως κλώνος',d:[]},
+clone:{c:'ctl',k:'st',s:'φτιάξε κλώνο του %m',d:['εμένα'],m:['clonem']},
+delclone:{c:'ctl',k:'st',s:'διέγραψε αυτόν τον κλώνο',d:[]},
+touching:{c:'sen',k:'bol',s:'αγγίζει το %m;',d:['άκρο'],m:['touchm']},
+touchcol:{c:'sen',k:'bol',s:'αγγίζει χρώμα πένας %m;',d:['κόκκινο'],m:['pcol']},
+dist:{c:'sen',k:'rep',s:'απόσταση από %m',d:['ποντίκι'],m:['distm']},
 keyp:{c:'sen',k:'bol',s:'πατήθηκε το πλήκτρο %m;',d:['κενό'],m:['keys']},
 edge:{c:'sen',k:'bol',s:'αγγίζει το άκρο;',d:[]},
 touch:{c:'sen',k:'bol',s:'αγγίζει άλλο είδωλο;',d:[]},
@@ -197,226 +279,415 @@ mx:{c:'sen',k:'rep',s:'x ποντικιού',d:[]},my:{c:'sen',k:'rep',s:'y πο
 ask:{c:'sen',k:'st',s:'ρώτα %s και περίμενε',d:['Πώς σε λένε;']},
 answer:{c:'sen',k:'rep',s:'απάντηση',d:[]},
 timer:{c:'sen',k:'rep',s:'χρονόμετρο',d:[]},
+rtimer:{c:'sen',k:'st',s:'μηδένισε το χρονόμετρο',d:[]},
+now:{c:'sen',k:'rep',s:'τρέχον %m',d:['ώρα'],m:['nowm']},
 add:{c:'op',k:'rep',s:'%n + %n',d:[1,1]},sub:{c:'op',k:'rep',s:'%n − %n',d:[1,1]},
 mul:{c:'op',k:'rep',s:'%n × %n',d:[2,2]},div:{c:'op',k:'rep',s:'%n ÷ %n',d:[10,2]},
 rand:{c:'op',k:'rep',s:'τυχαίος από %n έως %n',d:[1,10]},
-mod:{c:'op',k:'rep',s:'%n υπόλοιπο του %n',d:[10,3]},
-join:{c:'op',k:'rep',s:'ένωσε %s %s',d:['γεια ','σου']},
 gt:{c:'op',k:'bol',s:'%n > %n',d:[50,50]},lt:{c:'op',k:'bol',s:'%n < %n',d:[50,50]},eq:{c:'op',k:'bol',s:'%n = %n',d:[50,50]},
 and:{c:'op',k:'bol',s:'%b και %b',d:[null,null]},or:{c:'op',k:'bol',s:'%b ή %b',d:[null,null]},not:{c:'op',k:'bol',s:'όχι %b',d:[null]},
+join:{c:'op',k:'rep',s:'ένωσε %s %s',d:['γεια ','σου']},
+letter:{c:'op',k:'rep',s:'γράμμα %n του %s',d:[1,'μήλο']},
+len:{c:'op',k:'rep',s:'μήκος του %s',d:['μήλο']},
+contains:{c:'op',k:'bol',s:'το %s περιέχει το %s;',d:['μήλο','μ']},
+mod:{c:'op',k:'rep',s:'%n υπόλοιπο του %n',d:[10,3]},
+round:{c:'op',k:'rep',s:'στρογγυλοποίηση %n',d:[2.5]},
+mathf:{c:'op',k:'rep',s:'%m του %n',d:['απόλυτο',-10],m:['mathm']},
 setvar:{c:'var',k:'st',s:'όρισε %v σε %n',d:[null,0]},
 chvar:{c:'var',k:'st',s:'άλλαξε %v κατά %n',d:[null,1]},
+showvar:{c:'var',k:'st',s:'δείξε τη μεταβλητή %v',d:[null]},
+hidevar:{c:'var',k:'st',s:'κρύψε τη μεταβλητή %v',d:[null]},
+ladd:{c:'var',k:'st',s:'πρόσθεσε %s στη λίστα %l',d:['πράγμα',null]},
+ldel:{c:'var',k:'st',s:'διέγραψε το %n της λίστας %l',d:[1,null]},
+ldelall:{c:'var',k:'st',s:'διέγραψε όλα της λίστας %l',d:[null]},
+linsert:{c:'var',k:'st',s:'βάλε %s στη θέση %n της λίστας %l',d:['πράγμα',1,null]},
+lrepl:{c:'var',k:'st',s:'αντικατάστησε το %n της λίστας %l με %s',d:[1,null,'πράγμα']},
+litem:{c:'var',k:'rep',s:'στοιχείο %n της λίστας %l',d:[1,null]},
+llen:{c:'var',k:'rep',s:'μήκος της λίστας %l',d:[null]},
+lidx:{c:'var',k:'rep',s:'θέση του %s στη λίστα %l',d:['πράγμα',null]},
+lcont:{c:'var',k:'bol',s:'η λίστα %l περιέχει το %s;',d:[null,'πράγμα']},
 pendown:{c:'pen',k:'st',s:'πένα κάτω',d:[]},penup:{c:'pen',k:'st',s:'πένα πάνω',d:[]},
 penclear:{c:'pen',k:'st',s:'καθάρισε τη σκηνή',d:[]},
+stamp:{c:'pen',k:'st',s:'σφράγισε',d:[]},
 pencol:{c:'pen',k:'st',s:'όρισε χρώμα πένας %m',d:['κόκκινο'],m:['pcol']},
-penhue:{c:'pen',k:'st',s:'άλλαξε χρώμα πένας κατά %n',d:[10]},
+pencolor:{c:'pen',k:'st',s:'όρισε χρώμα πένας σε %c',d:['#ff0000']},
+penhue:{c:'pen',k:'st',s:'άλλαξε απόχρωση πένας κατά %n',d:[10]},
+pensethue:{c:'pen',k:'st',s:'όρισε απόχρωση πένας σε %n',d:[0]},
 pensize:{c:'pen',k:'st',s:'όρισε πάχος πένας %n',d:[3]},
-stamp:{c:'pen',k:'st',s:'σφράγισε',d:[]}
+penchsize:{c:'pen',k:'st',s:'άλλαξε πάχος πένας κατά %n',d:[1]},
+mnote:{c:'mus',k:'st',s:'παίξε νότα %n για %n χτύπους',d:[60,0.5]},
+mdrum:{c:'mus',k:'st',s:'παίξε %m για %n χτύπους',d:['τύμπανο',0.25],m:['drums']},
+mrest:{c:'mus',k:'st',s:'σιγή για %n χτύπους',d:[0.25]},
+minstr:{c:'mus',k:'st',s:'όρισε όργανο %m',d:['απαλό'],m:['instr']},
+mtempo:{c:'mus',k:'st',s:'όρισε ρυθμό σε %n',d:[60]},
+mchtempo:{c:'mus',k:'st',s:'άλλαξε ρυθμό κατά %n',d:[20]},
+tempov:{c:'mus',k:'rep',s:'ρυθμός',d:[]},
+speak:{c:'spk',k:'st',s:'πες δυνατά %s',d:['Γεια σου!']},
+speakw:{c:'spk',k:'st',s:'πες δυνατά %s και περίμενε',d:['Γεια σου!']},
+def:{c:'myb',k:'hat',s:'',d:[]},call:{c:'myb',k:'st',s:'',d:[]},__par:{c:'myb',k:'rep',s:'',d:[]},__var:{c:'var',k:'rep',s:'',d:[]},__lst:{c:'var',k:'rep',s:'',d:[]}
 };
-const ORDER={mot:['move','turnR','turnL','goto','gorand','glide','point','changex','setx','changey','sety','bounce','xpos','ypos','dirv'],
-look:['say','sayfor','show','hide','nextcos','costume','costnum','setsize','chsize','chhue','setbg','sizev'],snd:['sound','soundw','stopsnd','note','rest'],
-evt:['hatFlag','hatKey','hatClick','hatMsg','bcast'],ctl:['wait','repeat','forever','if','ifelse','waituntil','repuntil','stopall'],
-sen:['keyp','edge','touch','mdown','mx','my','ask','answer','timer'],op:['add','sub','mul','div','rand','mod','join','gt','lt','eq','and','or','not'],
-var:['setvar','chvar'],pen:['pendown','penup','penclear','pencol','penhue','pensize','stamp']};
-const MENU={cosm:()=>cnames(S()),sndm:()=>S().snd.map(x=>x.n),keys:KEYS,notes:NOTES,pcol:Object.keys(PCOL),bgs:Object.keys(BGS)};
+const ORDER={mot:['move','turnR','turnL','gotom','goto','glidem','glide','point','pointm','changex','setx','changey','sety','bounce','setrot','xpos','ypos','dirv'],
+look:['say','sayfor','think','thinkfor','show','hide','costume','nextcos','costnum','costname','setbg','nextbg','bgnum','bgname','setsize','chsize','sizev','chefx','setefx','cleareff','front','layers'],
+snd:['sound','soundw','stopsnd','setvol','chvol','vol','setpitch','chpitch','note','rest'],
+evt:['hatFlag','hatKey','hatClick','hatBg','hatTimer','hatMsg','bcast','bcastw'],
+ctl:['wait','repeat','forever','if','ifelse','waituntil','repuntil','stop','hatClone','clone','delclone'],
+sen:['touching','touchcol','dist','keyp','mdown','mx','my','ask','answer','timer','rtimer','now'],
+op:['add','sub','mul','div','rand','gt','lt','eq','and','or','not','join','letter','len','contains','mod','round','mathf'],
+var:['setvar','chvar','showvar','hidevar','ladd','ldel','ldelall','linsert','lrepl','litem','llen','lidx','lcont'],
+pen:['pendown','penup','penclear','stamp','pencol','pencolor','penhue','pensethue','pensize','penchsize'],
+mus:['mnote','mdrum','mrest','minstr','mtempo','mchtempo','tempov'],spk:['speak','speakw'],myb:[]};
+/* blocks that make no sense for the Stage */
+const NOSTAGE=new Set(['move','turnR','turnL','gotom','goto','glidem','glide','point','pointm','changex','setx','changey','sety','bounce','setrot','xpos','ypos','dirv','say','sayfor','think','thinkfor','show','hide','costume','nextcos','costnum','costname','setsize','chsize','sizev','front','layers','hatClick','hatClone','clone','delclone','touching','touchcol','dist','stamp','pendown','penup','pencol','pencolor','penhue','pensethue','pensize','penchsize']);
+const ONLYSTAGE=new Set(['setbg','nextbg','bgnum','bgname','hatBg']);
+const MENU={cosm:()=>cnames(S()),sndm:()=>S().snd.map(x=>x.n),bgm:()=>cnames(STG),keys:KEYS,notes:NOTES,pcol:Object.keys(PCOL),
+ tgt:()=>['τυχαία θέση','ποντίκι',...otherNames()],tgtp:()=>['ποντίκι',...otherNames()],touchm:()=>['ποντίκι','άκρο',...otherNames()],distm:()=>['ποντίκι',...otherNames()],
+ clonem:()=>['εμένα',...otherNames()],efx:EFX,rotm:['γύρω-γύρω','αριστερά-δεξιά','καθόλου'],layer:['μπροστινό','πίσω'],layerd:['μπροστά','πίσω'],
+ stopm:['όλα','αυτό το πρόγραμμα','τα άλλα προγράμματα του ειδώλου'],nowm:['έτος','μήνας','ημέρα','ημέρα εβδομάδας','ώρα','λεπτά','δευτερόλεπτα'],
+ mathm:['απόλυτο','πάτωμα','ταβάνι','ρίζα','ημ','συν','εφ','ln','log','e^','10^'],drums:Object.keys(DRUMS),instr:Object.keys(INSTR)};
 /* parse specs */
-Object.values(BD).forEach(d=>{d.tk=[];let i=0;d.s.split(/(%[nsbmv])/).forEach(p=>{if(!p)return;if(/^%[nsbmv]$/.test(p))d.tk.push({ty:p[1],i:i++});else d.tk.push({t:p})})});
+function parseSpec(d){d.tk=[];let i=0;String(d.s).split(/(%[nsbmvlc])/).forEach(p=>{if(!p)return;if(/^%[nsbmvlc]$/.test(p))d.tk.push({ty:p[1],i:i++});else d.tk.push({t:p})})}
+Object.values(BD).forEach(parseSpec);
 const COSTS=[['🐱','😺','😸'],['🐶','🐕','🦮'],['🐟','🐠','🐡'],['🦋','🐛','🐝'],['🚀','🛸','🌠'],['🚗','🚕','🚙'],['🤖','👾','👽'],['🐢','🐊','🦎'],['🐦','🦅','🦉'],['⚽','🏀','🏐'],['⭐','🌟','✨'],['🦖','🦕','🐉'],['🧑','👧','👦'],['🍎','🍌','🍇'],['🌸','🌼','🌻'],['🏠','🏰','⛪'],['img:img/milis.webp'],['img:img/nasa.webp']];
 const CNAME={16:'Μίλης',17:'Νάσα'},PICKORD=[16,17,0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15];
-const isImg=c=>String(c).indexOf('img:')==0,imgSrc=c=>String(c).slice(4);
+const isImg=c=>String(c).indexOf('img:')==0,isBgc=c=>String(c).indexOf('bg:')==0,imgSrc=c=>String(c).slice(4);
 const imgCache={};function getImg(c){if(!imgCache[c]){const i=new Image();i.src=imgSrc(c);imgCache[c]=i}return imgCache[c]}
 const cosHTML=(c,px)=>isImg(c)?'<img src="'+imgSrc(c)+'" alt="" draggable="false" style="height:'+px+'px;width:auto;display:block;pointer-events:none">':c;
-/* state */
-let sprites=[],cur=0,vars={},bgName='ουρανός',uid=1,sel=null,catSel='mot';
+/* ===== state ===== */
+let sprites=[],clones=[],cur=0,curStage=false,vars={},lists={},hiddenVars={},uid=1,sel=null,catSel='mot';
+const MKST=()=>({x:0,y:0,dir:90,size:100,vis:true,say:'',sayT:'say',eff:{col:0,gh:0,br:0,bl:0},rot:'all',z:0,pen:false,ps:3,pc:PCOL['κόκκινο'].slice(),vol:100,pitch:0,vars:{}});
+const STG=Object.assign(MKST(),{id:0,isStage:true,name:'Σκηνή',cos:BDEF.map(n=>'bg:'+n),cn:[],ki:1,scripts:[],notes:[],snd:[],vis:false});
+function mkSprite(ci,x){const co=COSTS[ci];return Object.assign(MKST(),{id:uid++,name:CNAME[ci]||'Είδωλο',ci,cos:co.slice(),cn:[],ki:0,scripts:[],notes:[],snd:[],x:x||0})}
+const S=()=>curStage?STG:sprites[cur];
 const newBlock=(t)=>{const d=BD[t],b={t,a:d.d.map(x=>x)};if(d.k=='c'||d.k=='ce')b.c=[];if(d.k=='ce')b.e=[];return b};
-function mkSprite(ci,x){const co=COSTS[ci];return{id:uid++,ci,cos:co.slice(),ki:0,scripts:[],cn:[],snd:[],x:x||0,y:0,dir:90,size:100,vis:true,say:'',hue:0,pen:false,ph:0,ps:3,pc:PCOL['κόκκινο'].slice()}}
-const S=()=>sprites[cur];
-/* ----- rendering of blocks ----- */
-function varNames(){return Object.keys(vars)}
+const allT=()=>[STG,...sprites,...clones];
+const cnm=(sp,i)=>sp.cn[i]||(sp.isStage?String(sp.cos[i]).slice(3):'ντύσιμο '+(i+1));
+function cnames(sp){return sp.cos.map((c,i)=>cnm(sp,i))}
+function uniqName(n,except){let m=n,k=2;const used=()=>sprites.some(s=>s!==except&&s.name==m);while(used())m=n+' '+k++;return m}
+function otherNames(){return sprites.filter(s=>s!==S()).map(s=>s.name)}
+function varNames(){const sp=S();return [...Object.keys(vars),...(sp&&!sp.isStage?Object.keys(sp.vars):[])]}
+function getVar(sp,n){return sp&&sp.vars&&n in sp.vars?sp.vars[n]:(n in vars?vars[n]:0)}
+function setVar(sp,n,v){if(sp&&sp.vars&&n in sp.vars)sp.vars[n]=v;else vars[n]=v}
+/* custom blocks (derived from scripts) */
+function procs(){const m={};allT().forEach(t=>{if(t.isClone)return;t.scripts.forEach(sc=>{const h=sc.b[0];if(h&&h.t=='def'&&!(h.a[0] in m))m[h.a[0]]=h.a.slice(1)})});return m}
+function findDef(sp,name){const own=sp.scripts.find(sc=>sc.b[0]&&sc.b[0].t=='def'&&sc.b[0].a[0]==name);if(own)return own;for(const t of allT()){const f=t.scripts.find(sc=>sc.b[0]&&sc.b[0].t=='def'&&sc.b[0].a[0]==name);if(f)return f}return null}
+/* ===== rendering of blocks ===== */
+let zoom=1;
+function mkSlot(b,i,ty,hd,d,mi){
+ const v=b.a[i];
+ if(v&&typeof v=='object'){const n=mkEl(v,null,0);n.__par={b,i};hd.appendChild(n);return}
+ if(ty=='b'){const s=document.createElement('span');s.className='slot bs';s.__par={b,i};s.dataset.ty='b';hd.appendChild(s);return}
+ if(ty=='n'||ty=='s'){const s=document.createElement('span');s.className='slot';s.__par={b,i};s.dataset.ty=ty;const inp=document.createElement('input');inp.value=v==null?'':v;inp.setAttribute('aria-label','τιμή');
+  const fit=()=>inp.style.setProperty('--w',Math.max(3.4,String(inp.value).length+2)+'ch');fit();
+  inp.oninput=()=>{b.a[i]=inp.value;fit();save()};inp.onpointerdown=e=>e.stopPropagation();s.appendChild(inp);hd.appendChild(s);return}
+ if(ty=='c'){const inp=document.createElement('input');inp.type='color';inp.value=/^#[0-9a-f]{6}$/i.test(v)?v:'#ff0000';inp.style.cssText='width:34px;height:22px;padding:0;border:2px solid #fff;border-radius:6px;vertical-align:middle;margin:0 2px';
+  inp.oninput=()=>{b.a[i]=inp.value;save()};inp.onpointerdown=e=>e.stopPropagation();hd.appendChild(inp);return}
+ const sl=document.createElement('select');let opts;
+ if(ty=='v')opts=(b.t=='showvar'||b.t=='hidevar')?[...varNames(),...Object.keys(lists)]:varNames();
+ else if(ty=='l')opts=Object.keys(lists);
+ else{opts=MENU[d.m[mi]||d.m[0]];if(typeof opts=='function')opts=opts()}
+ opts=opts.slice();if(v!=null&&v!==''&&opts.indexOf(String(v))<0&&ty=='m')opts.push(String(v));
+ if(!opts.length)opts=['—'];
+ if((b.a[i]==null||b.a[i]==='')&&opts[0]!='—')b.a[i]=opts[0];
+ opts.forEach(o=>{const op=document.createElement('option');op.value=op.textContent=o;sl.appendChild(op)});sl.value=b.a[i];
+ if(sl.value!=String(b.a[i])&&opts.length&&opts[0]!='—'){b.a[i]=opts[0];sl.value=opts[0]}
+ sl.onchange=()=>{b.a[i]=sl.value;save()};sl.onpointerdown=e=>e.stopPropagation();hd.appendChild(sl)}
 function mkEl(b,list,pal){
- const d=BD[b.t],el=document.createElement(d.k=='bol'?'span':d.k=='rep'?'span':'div');
+ if(b.t=='__var'||b.t=='__lst'||b.t=='__par'){const el=document.createElement('span');el.className='blk rep';el.style.setProperty('--c',b.t=='__lst'?'#e5541a':CC[b.t=='__par'?'myb':'var']);el.textContent=b.a[0];el.__b=b;el.__l=list;return el}
+ const d=BD[b.t];if(!d)return document.createElement('span');
+ const el=document.createElement(d.k=='bol'||d.k=='rep'?'span':'div');
  el.className='blk '+(d.k=='bol'?'bol':d.k=='rep'?'rep':d.k);el.style.setProperty('--c',CC[d.c]);el.__b=b;el.__l=list;
  const hd=(d.k=='c'||d.k=='ce')?document.createElement('div'):el;if(hd!==el){hd.className='hd';el.appendChild(hd)}
+ if(b.t=='def'){hd.appendChild(document.createTextNode('ορισμός '));const nm=document.createElement('b');nm.textContent=b.a[0];hd.appendChild(nm);
+  b.a.slice(1).forEach(p=>{const c=document.createElement('span');c.className='blk rep';c.style.setProperty('--c','#ff3355');c.textContent=p;c.__src=p;c.title='Σύρε με μέσα στο μπλοκ για να τη χρησιμοποιήσεις';hd.appendChild(c)});return el}
+ if(b.t=='call'){const ps=procs()[b.a[0]]||[];hd.appendChild(document.createTextNode(b.a[0]+' '));ps.forEach((p,k)=>{if(ps.length>1||1)hd.appendChild(document.createTextNode(p+':'));mkSlot(b,1+k,'s',hd,d,0)});return el}
+ let mi=0;
  d.tk.forEach(tk=>{
   if(tk.t!=null){hd.appendChild(document.createTextNode(tk.t));return}
-  const i=tk.i,v=b.a[i];
-  if(v&&typeof v=='object'){const n=mkEl(v,null,pal);n.__par={b,i};hd.appendChild(n);return}
-  if(tk.ty=='b'){const s=document.createElement('span');s.className='slot bs';s.__par={b,i};s.dataset.ty='b';hd.appendChild(s);return}
-  if(tk.ty=='n'||tk.ty=='s'){const s=document.createElement('span');s.className='slot';s.__par={b,i};s.dataset.ty=tk.ty;const inp=document.createElement('input');inp.value=v==null?'':v;
-   const fit=()=>inp.style.setProperty('--w',Math.max(3.4,String(inp.value).length+2)+'ch');fit();
-   inp.oninput=()=>{b.a[i]=inp.value;fit();save()};inp.onpointerdown=e=>e.stopPropagation();
-   s.appendChild(inp);hd.appendChild(s);return}
-  if(tk.ty=='m'||tk.ty=='v'){const sl=document.createElement('select');let opts=tk.ty=='v'?varNames():MENU[d.m[tk.i]||d.m[0]];if(typeof opts=='function')opts=opts();if(!opts.length)opts=['—'];
-   if(tk.ty=='v'&&b.a[i]==null)b.a[i]=opts[0]||'';
-   opts.forEach(o=>{const op=document.createElement('option');op.value=op.textContent=o;sl.appendChild(op)});sl.value=b.a[i];if(sl.value!=b.a[i]&&opts.length){b.a[i]=opts[0];sl.value=opts[0]}
-   sl.onchange=()=>{b.a[i]=sl.value;save()};sl.onpointerdown=e=>e.stopPropagation();hd.appendChild(sl)}
- });
+  mkSlot(b,tk.i,tk.ty,hd,d,tk.ty=='m'?mi++:0)});
  if(d.k=='c'||d.k=='ce'){
   const cs=document.createElement('div');cs.className='cs';el.appendChild(cs);el.__cs=cs;b.c.forEach(x=>cs.appendChild(mkEl(x,b.c,pal)));el.__hd=hd;
   if(d.k=='ce'){const h2=document.createElement('div');h2.className='hd2';h2.textContent=d.e;el.appendChild(h2);const c2=document.createElement('div');c2.className='cs';el.appendChild(c2);el.__cs2=c2;b.e.forEach(x=>c2.appendChild(mkEl(x,b.e,pal)))}
   const ft=document.createElement('div');ft.className='ft';el.appendChild(ft)}
  return el}
 function rScript(s,pal){const el=document.createElement('div');el.className='script';el.dataset.id=s.id;s.b.forEach(b=>el.appendChild(mkEl(b,s.b,pal)));return el}
-function renderWS(){const h=$('wsh');h.innerHTML='';const sp=S();sp.scripts.forEach(s=>{const el=rScript(s);el.style.left=s.x+'px';el.style.top=s.y+'px';el.__s=s;h.appendChild(el)});$('empty').style.display=sp.scripts.length?'none':'block';markRun()}
+function applyZoom(){$('wsh').style.transform='scale('+zoom+')';$('wsh').style.transformOrigin='0 0'}
+function renderWS(){const h=$('wsh');h.innerHTML='';const sp=S();
+ sp.scripts.forEach(s=>{const el=rScript(s);el.style.left=s.x+'px';el.style.top=s.y+'px';el.__s=s;h.appendChild(el)});
+ (sp.notes||[]).forEach(n=>h.appendChild(mkNote(n)));
+ $('empty').style.display=sp.scripts.length||(sp.notes||[]).length?'none':'block';applyZoom();markRun()}
+function mkNote(n){const el=document.createElement('div');el.className='note';el.style.left=n.x+'px';el.style.top=n.y+'px';
+ el.innerHTML='<div class="nh"><span>📝 Σημείωση</span><span class="x" style="cursor:pointer" title="Διαγραφή">✖</span></div><textarea aria-label="Σημείωση"></textarea>';
+ const ta=el.querySelector('textarea');ta.value=n.t||'';ta.oninput=()=>{n.t=ta.value;save()};
+ el.querySelector('.x').onclick=()=>{const l=S().notes;l.splice(l.indexOf(n),1);el.remove();save()};
+ const hd=el.querySelector('.nh');let st=null;
+ hd.onpointerdown=e=>{if(e.target.classList.contains('x'))return;st={x:e.clientX,y:e.clientY,nx:n.x,ny:n.y};hd.setPointerCapture(e.pointerId)};
+ hd.onpointermove=e=>{if(!st)return;n.x=Math.max(0,st.nx+(e.clientX-st.x)/zoom);n.y=Math.max(0,st.ny+(e.clientY-st.y)/zoom);el.style.left=n.x+'px';el.style.top=n.y+'px'};
+ hd.onpointerup=hd.onpointercancel=()=>{if(st){st=null;save()}};
+ el.onpointerdown=e=>e.stopPropagation();return el}
+function mkBlockBtn(txt,cls,fn){const b=document.createElement('button');b.className=cls;b.textContent=txt;b.onclick=fn;return b}
 function renderPal(){
  $('cats').innerHTML='';CATS.forEach(([k,n,c])=>{const b=document.createElement('button');b.textContent=n;b.style.background=c;if(k==catSel)b.className='on';b.onclick=()=>{catSel=k;renderPal()};$('cats').appendChild(b)});
- const pl=$('pl');pl.innerHTML='';
- if(catSel=='var'){const mk=document.createElement('button');mk.className='mk';mk.textContent='➕ Φτιάξε μεταβλητή';mk.onclick=()=>{const n=(prompt('Όνομα μεταβλητής (π.χ. σκορ):')||'').trim();if(n&&!(n in vars)){vars[n]=0;if(!ensureVarsOK())return;renderPal();renderWS();mon();save()}};pl.appendChild(mk);
-  varNames().forEach(n=>{const b={t:'__var',a:[n]};const el=mkEl(b,null,1);el.__pal=b;pl.appendChild(el)})}
- (ORDER[catSel]||[]).forEach(t=>{if(catSel=='var'&&!varNames().length)return;const b=newBlock(t);if(t=='setvar'||t=='chvar')b.a[0]=varNames()[0];const el=mkEl(b,null,1);el.__pal=b;el.style.margin='1px 0';pl.appendChild(el)})}
-function ensureVarsOK(){return true}
-BD.__var={c:'var',k:'rep',s:'%x',d:[],tk:[],isvar:true};
-/* var reporter render special-case */
-const _mkEl=mkEl;mkEl=function(b,list,pal){if(b.t=='__var'){const el=document.createElement('span');el.className='blk rep';el.style.setProperty('--c',CC.var);el.textContent=b.a[0];el.__b=b;el.__l=list;return el}return _mkEl(b,list,pal)};
-/* ----- drag and drop ----- */
-let drag=null;
-const ind=$('ind');
+ const pl=$('pl');pl.innerHTML='';const stg=curStage;
+ const addB=t=>{if(stg&&NOSTAGE.has(t))return;if(!stg&&ONLYSTAGE.has(t))return;const b=newBlock(t);
+   (BD[t].tk||[]).forEach(tk=>{if(tk.ty=='v'&&(b.a[tk.i]==null))b.a[tk.i]=varNames()[0]||'';if(tk.ty=='l'&&b.a[tk.i]==null)b.a[tk.i]=Object.keys(lists)[0]||''});
+   const el=mkEl(b,null,1);el.__pal=b;el.style.margin='1px 0';pl.appendChild(el)};
+ if(catSel=='var'){
+  pl.appendChild(mkBlockBtn('➕ Φτιάξε μεταβλητή','mk',()=>mkVar()));
+  varNames().forEach(n=>{const b={t:'__var',a:[n]};const el=mkEl(b,null,1);el.__pal=b;pl.appendChild(el)});
+  ['setvar','chvar','showvar','hidevar'].forEach(t=>{if(varNames().length||t=='showvar'||t=='hidevar')addB(t)});
+  pl.appendChild(mkBlockBtn('➕ Φτιάξε λίστα','mk',()=>mkList()));
+  Object.keys(lists).forEach(n=>{const b={t:'__lst',a:[n]};const el=mkEl(b,null,1);el.__pal=b;pl.appendChild(el)});
+  if(Object.keys(lists).length)['ladd','ldel','ldelall','linsert','lrepl','litem','llen','lidx','lcont'].forEach(addB);return}
+ if(catSel=='myb'){pl.appendChild(mkBlockBtn('➕ Φτιάξε ένα μπλοκ','myb',()=>mkProc()));
+  const P=procs();Object.keys(P).forEach(n=>{const b={t:'call',a:[n,...P[n].map(()=>'')]};const el=mkEl(b,null,1);el.__pal=b;pl.appendChild(el)});
+  if(!Object.keys(P).length){const h=document.createElement('div');h.className='hint';h.textContent='Φτιάξε δικά σου μπλοκ: δώσε όνομα και (αν θες) παραμέτρους. Μετά βάλε μέσα τα μπλοκ που θες και χρησιμοποίησέ το όσες φορές θέλεις!';pl.appendChild(h)}
+  return}
+ (ORDER[catSel]||[]).forEach(addB)}
+function mkVar(){const n=(prompt('Όνομα μεταβλητής (π.χ. σκορ):')||'').trim();if(!n)return;if(n in vars||n in lists||(!curStage&&n in S().vars)){alert('Υπάρχει ήδη κάτι με αυτό το όνομα.');return}
+ let loc=false;if(!curStage)loc=!confirm('Να είναι η μεταβλητή «'+n+'» για ΟΛΑ τα ειδώλια;\n\nOK = για όλα · Άκυρο = μόνο για αυτό το είδωλο');
+ if(loc)S().vars[n]=0;else vars[n]=0;renderPal();renderWS();save()}
+function mkList(){const n=(prompt('Όνομα λίστας (π.χ. ψώνια):')||'').trim();if(!n)return;if(n in vars||n in lists){alert('Υπάρχει ήδη κάτι με αυτό το όνομα.');return}lists[n]=[];renderPal();renderWS();save()}
+function mkProc(){let n=(prompt('Όνομα του νέου μπλοκ (π.χ. τετράγωνο):')||'').trim();if(!n)return;if(procs()[n]){alert('Υπάρχει ήδη μπλοκ με αυτό το όνομα.');return}
+ const ps=(prompt('Παράμετροι (αν θες), χωρισμένες με κόμμα. Π.χ.: πλευρές, μήκος\nΑφησέ το κενό αν δε θες παραμέτρους.','')||'').split(',').map(s=>s.trim()).filter(Boolean);
+ const sp=S();const my=sp.scripts.reduce((m,c)=>Math.max(m,c.y),-60);sp.scripts.push({id:uid++,x:20,y:my+130,b:[{t:'def',a:[n,...ps]}]});renderWS();renderPal();save()}
+/* ===== drag & drop ===== */
+let drag=null;const ind=$('ind');
+const inside=(r,e,m=0)=>e.clientX>=r.left-m&&e.clientX<=r.right+m&&e.clientY>=r.top-m&&e.clientY<=r.bottom+m;
 function blkOf(e){let t=e.target;while(t&&!(t.classList&&t.classList.contains('blk')))t=t.parentElement;return t}
+let lpT=null;
 document.addEventListener('pointerdown',e=>{
+ hideCtx(e);
  if(e.button>0)return;const el=blkOf(e);if(!el||!(el.closest('#ws')||el.closest('#pl')))return;
- /* take the outermost-hit block: nested reporter inside a stack block should be the grabbed one (blkOf returns innermost) */
  const inPal=!!el.closest('#pl');
  drag={el,inPal,sx:e.clientX,sy:e.clientY,on:false,id:e.pointerId};e.preventDefault();
+ if(!inPal&&e.pointerType!='mouse'){clearTimeout(lpT);const ee={clientX:e.clientX,clientY:e.clientY,target:e.target};lpT=setTimeout(()=>{if(drag&&!drag.on){drag=null;ctxFor(ee,true)}},650)}
 });
 document.addEventListener('pointermove',e=>{
  if(!drag)return;
- if(!drag.on){if(Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)<6)return;startDrag(e)}
+ if(!drag.on){if(Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)<6)return;clearTimeout(lpT);startDrag(e)}
  moveGhost(e)});
-document.addEventListener('pointerup',e=>{if(!drag)return;const d=drag;ind.style.display='none';document.querySelectorAll('.hl').forEach(x=>x.classList.remove('hl'));
- try{if(!d.on)clickBlock(d);else dropGhost(d,e)}finally{drag=null}});
-document.addEventListener('pointercancel',e=>{if(drag&&drag.on){cancelDrag()}drag=null;ind.style.display='none'});
+document.addEventListener('pointerup',e=>{clearTimeout(lpT);if(!drag)return;const d=drag;ind.style.display='none';document.querySelectorAll('.hl').forEach(x=>x.classList.remove('hl'));
+ try{if(!d.on)clickBlock(d,e);else dropGhost(d,e)}finally{drag=null}});
+document.addEventListener('pointercancel',e=>{clearTimeout(lpT);if(drag&&drag.on){cancelDrag()}drag=null;ind.style.display='none'});
+function cloneBlk(b){return JSON.parse(JSON.stringify(b))}
 function startDrag(e){
- const el=drag.el,b=el.__b,r=el.getBoundingClientRect();let blocks,rep=null;drag.on=true;
- if(drag.inPal){const nb=el.__pal.t=='__var'?{t:'__var',a:[el.__pal.a[0]]}:{t:el.__pal.t,a:el.__pal.a.map(x=>x),};const d=BD[nb.t];if(d.k=='c'||d.k=='ce'){nb.c=[];if(d.k=='ce')nb.e=[]}
+ const el=drag.el,b=el.__b,r=el.getBoundingClientRect();let blocks=null,rep=null;drag.on=true;
+ if(drag.inPal){const pb=el.__pal;const nb=cloneBlk(pb);const d=BD[nb.t];if(d.k=='c'||d.k=='ce'){nb.c=[];if(d.k=='ce')nb.e=[]}
   if(d.k=='rep'||d.k=='bol')rep=nb;else blocks=[nb];drag.from='pal'}
+ else if(el.__src!=null){rep={t:'__par',a:[el.__src]};drag.from='chip'}
  else if(el.__par){rep=b;const p=el.__par;p.b.a[p.i]=defOf(p.b,p.i);drag.from='slot';renderWS()}
- else{const l=el.__l,i=l.indexOf(b);blocks=l.splice(i);drag.from='ws';
-  /* script position */
+ else if(!b){drag=null;return}
+ else{const l=el.__l,i=l.indexOf(b);if(i<0){drag=null;return}blocks=l.splice(i);drag.from='ws';
   const sc=el.closest('.script').__s;drag.orig={s:sc};
-  /* remove empty script */
   if(!sc.b.length){const sp=S();sp.scripts.splice(sp.scripts.indexOf(sc),1)}
   renderWS()}
  drag.blocks=blocks;drag.rep=rep;
  const g=rep?rScript({id:0,b:[]},1):rScript({id:0,b:blocks},1);
- if(rep){const x=mkEl(rep,null,1);g.appendChild(x)}
- g.classList.add('ghost');g.style.left=r.left+'px';g.style.top=r.top+'px';document.body.appendChild(g);drag.g=g;drag.ox=e.clientX-r.left;drag.oy=e.clientY-r.top;
- if(drag.from=='pal'){drag.ox=Math.min(drag.ox,30);drag.oy=Math.min(drag.oy,12)}
- g.classList.add('inpal');
+ if(rep){g.appendChild(mkEl(rep,null,1))}
+ g.classList.add('ghost','inpal');g.style.left=r.left+'px';g.style.top=r.top+'px';
+ g.style.transformOrigin='0 0';g.style.transform='scale('+zoom+')';
+ document.body.appendChild(g);drag.g=g;drag.ox=e.clientX-r.left;drag.oy=e.clientY-r.top;
+ if(drag.from=='pal'||drag.from=='chip'){drag.ox=Math.min(drag.ox,30);drag.oy=Math.min(drag.oy,12)}
 }
-function defOf(b,i){const d=BD[b.t];const tk=d.tk.find(t=>t.i===i);if(tk&&tk.ty=='b')return null;const v=d.d[i];return v==null?'':v}
-function moveGhost(e){
- if(!drag.on)return;const g=drag.g;g.style.left=(e.clientX-drag.ox)+'px';g.style.top=(e.clientY-drag.oy)+'px';
- const t=target(e);hilite(t)}
-function cancelDrag(){if(drag&&drag.g)drag.g.remove()}
+function defOf(b,i){const d=BD[b.t];if(!d||!d.tk)return '';const tk=d.tk.find(t=>t.i===i);if(tk&&tk.ty=='b')return null;const v=d.d[i];return v==null?'':v}
+function moveGhost(e){if(!drag||!drag.on)return;const g=drag.g;g.style.left=(e.clientX-drag.ox)+'px';g.style.top=(e.clientY-drag.oy)+'px';hilite(target(e))}
+function cancelDrag(){if(drag&&drag.g)drag.g.remove();renderWS()}
 function target(e){
- const ws=$('ws'),wr=ws.getBoundingClientRect();
- if(!(e.clientX>=wr.left&&e.clientX<=wr.right&&e.clientY>=wr.top&&e.clientY<=wr.bottom))return null;
+ const ws=$('ws'),wr=ws.getBoundingClientRect();if(!inside(wr,e))return null;
  const gr=drag.g.getBoundingClientRect();
  if(drag.rep){const isBol=BD[drag.rep.t].k=='bol';let best=null;
-  ws.querySelectorAll('.slot,.blk[class*="rep"],.blk.bol').forEach(s=>{if(!s.__par)return;const ty=s.dataset.ty||(s.classList.contains('bol')?'b':'n');
-   if(isBol&&ty!='b')return;if(!isBol&&ty=='b')return;const r=s.getBoundingClientRect();
-   if(e.clientX>=r.left-6&&e.clientX<=r.right+6&&e.clientY>=r.top-6&&e.clientY<=r.bottom+6)best=s});
+  ws.querySelectorAll('.slot,.blk.rep,.blk.bol').forEach(s=>{if(!s.__par||s.closest('.ghost'))return;const ty=s.dataset.ty||(s.classList.contains('bol')?'b':'n');
+   if(isBol&&ty!='b')return;if(!isBol&&ty=='b')return;if(inside(s.getBoundingClientRect(),e,6))best=s});
   return best?{kind:'slot',el:best}:null}
- const first=drag.blocks[0],isHat=BD[first.t].k=='hat',last=drag.blocks[drag.blocks.length-1];
- const cands=[];
- const gx=gr.left,gy=gr.top,bx=gr.left,by=gr.bottom;
- ws.querySelectorAll('.script').forEach(sc=>{
-  const s=sc.__s;if(!s)return;
-  const walk=(listEl,list,isTop)=>{
-   const kids=[...listEl.children].filter(k=>k.classList.contains('blk'));
-   kids.forEach((k,idx)=>{const r=k.getBoundingClientRect(),b=k.__b,d=BD[b.t];
-    if(idx==0&&d.k!='hat'&&(isTop||!isHat))cands.push({kind:'ins',list,i:0,x:r.left,y:r.top,dx:bx-r.left,dy:by-r.top});
-    if(!isHat){
-     const k2=k.__hd?k.__hd.getBoundingClientRect():r;
-     if(d.k=='c'||d.k=='ce'){cands.push({kind:'ins',list:b.c,i:0,x:k.__cs.getBoundingClientRect().left,y:k.__cs.getBoundingClientRect().top,dx:gx-k.__cs.getBoundingClientRect().left,dy:gy-k.__cs.getBoundingClientRect().top});if(d.k=='ce')cands.push({kind:'ins',list:b.e,i:0,x:k.__cs2.getBoundingClientRect().left,y:k.__cs2.getBoundingClientRect().top,dx:gx-k.__cs2.getBoundingClientRect().left,dy:gy-k.__cs2.getBoundingClientRect().top})}
-     if(BD[b.t].k!='st'||true)cands.push({kind:'ins',list,i:list.indexOf(b)+1,x:r.left,y:r.bottom,dx:gx-r.left,dy:gy-r.bottom});
-     if(d.k=='c'||d.k=='ce'){walk(k.__cs,b.c,false);if(d.k=='ce')walk(k.__cs2,b.e,false)}
-    }else if(d.k=='c'||d.k=='ce'){/* hats can't go inside */}
-   })};
-  walk(sc,s.b,true);
- });
- let best=null,bd=40;cands.forEach(c=>{const dd=Math.hypot(c.dx,c.dy);if(dd<bd){bd=dd;best=c}});
+ const isHat=BD[drag.blocks[0].t].k=='hat';const cands=[];
+ ws.querySelectorAll('.script').forEach(sc=>{const s=sc.__s;if(!s)return;
+  const walk=(listEl,list,top)=>{
+   [...listEl.children].filter(k=>k.classList&&k.classList.contains('blk')).forEach((k,idx)=>{const r=k.getBoundingClientRect(),b=k.__b,d=BD[b.t];
+    if(idx==0&&top&&d.k!='hat'&&b.t!='def')cands.push({list,i:0,x:r.left,y:r.top,dx:gr.left-r.left,dy:gr.bottom-r.top});
+    if(isHat)return;
+    if(d.k=='c'||d.k=='ce'){const c1=k.__cs.getBoundingClientRect();cands.push({list:b.c,i:0,x:c1.left,y:c1.top,dx:gr.left-c1.left,dy:gr.top-c1.top});
+     if(d.k=='ce'){const c2=k.__cs2.getBoundingClientRect();cands.push({list:b.e,i:0,x:c2.left,y:c2.top,dx:gr.left-c2.left,dy:gr.top-c2.top})}}
+    cands.push({list,i:idx+1,x:r.left,y:r.bottom,dx:gr.left-r.left,dy:gr.top-r.bottom});
+    if(d.k=='c'||d.k=='ce'){walk(k.__cs,b.c,false);if(d.k=='ce')walk(k.__cs2,b.e,false)}})};
+  walk(sc,s.b,true)});
+ let best=null,bd=40*Math.max(1,zoom);cands.forEach(c=>{const dd=Math.hypot(c.dx,c.dy);if(dd<bd){bd=dd;best=c}});
  return best?Object.assign({},best,{kind:'stack'}):null}
 function hilite(t){document.querySelectorAll('.hl').forEach(x=>x.classList.remove('hl'));ind.style.display='none';if(!t)return;
  if(t.kind=='slot'){t.el.classList.add('hl');return}
  ind.style.display='block';ind.style.left=t.x+'px';ind.style.top=(t.y-3)+'px'}
 function dropGhost(d,e){
- const g=d.g,gr=g.getBoundingClientRect();
- const t=target(e);g.remove();const ws=$('ws'),wr=ws.getBoundingClientRect(),sp=S();
- const over=(el)=>{const r=el.getBoundingClientRect();return e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom};
- if(d.rep){if(t&&t.kind=='slot'){const p=t.el.__par;p.b.a[p.i]=d.rep}
-  renderWS();renderPal();save();return}
- if(t&&t.kind=='stack'){const ins=t.list;ins.splice(t.i,0,...d.blocks);
-  renderWS();save();return}
- if(over(document.querySelector('.pal'))){renderWS();renderPal();save();return} /* deleted */
- if(!over(ws)){/* outside: drop to ws top-left */
-  sp.scripts.push({id:uid++,x:ws.scrollLeft+16,y:ws.scrollTop+16,b:d.blocks});renderWS();save();return}
- sp.scripts.push({id:uid++,x:Math.max(0,gr.left-wr.left+ws.scrollLeft),y:Math.max(0,gr.top-wr.top+ws.scrollTop),b:d.blocks});renderWS();save()}
-function clickBlock(d){
- if(d.inPal){/* tap: add block */
-  const pb=d.el.__pal,t=pb.t;if(t=='__var'||BD[t].k=='rep'||BD[t].k=='bol')return;
-  const nb={t,a:pb.a.map(x=>x)};const dd=BD[t];if(dd.k=='c'||dd.k=='ce'){nb.c=[];if(dd.k=='ce')nb.e=[]}
+ const g=d.g,gr=g.getBoundingClientRect();const t=target(e);g.remove();
+ const ws=$('ws'),wr=ws.getBoundingClientRect(),sp=S();
+ const over=el=>inside(el.getBoundingClientRect(),e);
+ if(d.rep){if(t&&t.kind=='slot'){const p=t.el.__par;p.b.a[p.i]=d.rep}renderWS();renderPal();save();return}
+ if(t&&t.kind=='stack'){t.list.splice(t.i,0,...d.blocks);renderWS();save();return}
+ if(over(document.querySelector('.pal'))){renderWS();renderPal();save();return}
+ if(!over(ws)){sp.scripts.push({id:uid++,x:ws.scrollLeft/zoom+16,y:ws.scrollTop/zoom+16,b:d.blocks});renderWS();save();return}
+ const sx=(gr.left-wr.left+ws.scrollLeft)/zoom,sy=(gr.top-wr.top+ws.scrollTop)/zoom;
+ sp.scripts.push({id:uid++,x:Math.max(0,sx),y:Math.max(0,sy),b:d.blocks});renderWS();save()}
+function say2(el,txt){const b=document.createElement('div');b.textContent=txt;b.style.cssText='position:fixed;z-index:100001;background:#fff;border:2px solid #334155;border-radius:10px;padding:3px 9px;font:700 14px Fredoka;pointer-events:none;max-width:260px';const r=el.getBoundingClientRect();b.style.left=Math.max(4,r.left)+'px';b.style.top=Math.max(4,r.top-34)+'px';document.body.appendChild(b);setTimeout(()=>b.remove(),1800)}
+function clickBlock(d,e){
+ const el=d.el;
+ if(d.inPal){const pb=el.__pal,t=pb.t,dd=BD[t];
+  if(dd.k=='rep'||dd.k=='bol'){if(t!='__par'){try{let v=ev(S().isStage?STG:S(),cloneBlk(pb));if(typeof v=='boolean')v=v?'αληθές':'ψευδές';say2(el,String(v))}catch(_){}}return}
+  const nb=cloneBlk(pb);if(dd.k=='c'||dd.k=='ce'){nb.c=[];if(dd.k=='ce')nb.e=[]}
   const sp=S();let sc=sel&&sp.scripts.find(s=>s.id==sel);
   if(sc&&dd.k!='hat'){sc.b.push(nb)}else{const n=sp.scripts.length,yy=(n*150)%450;sp.scripts.push({id:uid++,x:20+Math.floor(n*150/450)*270,y:20+yy,b:[nb]});sc=sp.scripts[sp.scripts.length-1]}
   sel=sc.id;renderWS();save();return}
- const sc=d.el.closest('.script');if(sc&&sc.__s){sel=sc.__s.id;if(!d.el.__par)startScript(S(),sc.__s)}}
-/* ----- interpreter ----- */
-let threads=[],keys={},mouse={x:0,y:0,down:false},t0=performance.now(),answer='',audio=null;
+ if(el.__src!=null)return;
+ const sc=el.closest('.script');
+ if(el.__par||el.classList.contains('rep')||el.classList.contains('bol')){if(el.__b&&el.__b.t!='__par'){try{let v=ev(S(),el.__b);if(typeof v=='boolean')v=v?'αληθές':'ψευδές';say2(el,String(v))}catch(_){}}return}
+ if(sc&&sc.__s){sel=sc.__s.id;startScript(S(),sc.__s)}}
+/* ===== context menu ===== */
+function hideCtx(e){const c=$('ctx');if(c.style.display=='block'&&!(e&&c.contains(e.target)))c.style.display='none'}
+function showCtx(x,y,items){const c=$('ctx');c.innerHTML='';items.forEach(([t,f])=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{c.style.display='none';f()};c.appendChild(b)});
+ c.style.display='block';c.style.left=Math.min(x,innerWidth-190)+'px';c.style.top=Math.min(y,innerHeight-items.length*34-10)+'px'}
+function ctxFor(e,lp){
+ const el=blkOf(e);const ws=$('ws');
+ if(el&&el.closest('#pl')){const pb=el.__pal;if(pb&&(pb.t=='__var'||pb.t=='__lst')){const isL=pb.t=='__lst',n=pb.a[0];
+   showCtx(e.clientX,e.clientY,[['✏️ Μετονομασία',()=>{const m=(prompt('Νέο όνομα:',n)||'').trim();if(!m||m==n)return;if(m in vars||m in lists){alert('Υπάρχει ήδη.');return}
+     const o=isL?lists:(n in vars?vars:S().vars);o[m]=o[n];delete o[n];if(hiddenVars[n]){hiddenVars[m]=1;delete hiddenVars[n]}
+     allT().forEach(t=>renameRef(t.scripts,pb.t,n,m));renderPal();renderWS();save()}],['🗑 Διαγραφή',()=>{if(!confirm('Να σβήσω «'+n+'»;'))return;if(isL)delete lists[n];else if(n in vars)delete vars[n];else delete S().vars[n];renderPal();renderWS();save()}]]);return true}
+  return false}
+ if(el&&el.closest('#ws')){const b=el.__b;if(!b||el.__src!=null)return false;const l=el.__l,sc=el.closest('.script').__s;const items=[];
+  if(l){items.push(['⧉ Αντιγραφή (μαζί με τα επόμενα)',()=>{const i=l.indexOf(b);const cp=cloneBlk(l.slice(i));S().scripts.push({id:uid++,x:(sc?sc.x:20)+30,y:(sc?sc.y:20)+30,b:cp});renderWS();save()}]);
+   items.push(['🗑 Διαγραφή αυτού του μπλοκ',()=>{const i=l.indexOf(b);if(i>=0)l.splice(i,1);if(sc&&!sc.b.length)S().scripts.splice(S().scripts.indexOf(sc),1);renderWS();save()}])}
+  else if(el.__par){items.push(['🗑 Βγάλε το',()=>{const p=el.__par;p.b.a[p.i]=defOf(p.b,p.i);renderWS();save()}])}
+  if(b.t=='def')items.push(['✏️ Άλλαξε όνομα / παραμέτρους',()=>editDef(b)]);
+  items.push(['📝 Σημείωση εδώ',()=>addNote(e)]);showCtx(e.clientX,e.clientY,items);return true}
+ const wr=ws.getBoundingClientRect();if(inside(wr,e)){showCtx(e.clientX,e.clientY,[['📝 Νέα σημείωση',()=>addNote(e)],['🧹 Τακτοποίηση μπλοκ',cleanup],['↩ Αναίρεση',undo],['↪ Επανάληψη',redo]]);return true}
+ return false}
+function renameRef(list,ty,a,b){(list||[]).forEach(x=>{if(!x||typeof x!='object')return;if(x.t==ty&&x.a[0]==a)x.a[0]=b;else if(BD[x.t]&&BD[x.t].tk)BD[x.t].tk.forEach(tk=>{if((tk.ty=='v'||tk.ty=='l')&&x.a[tk.i]==a)x.a[tk.i]=b});
+  if(x.a)x.a.forEach(v=>{if(v&&typeof v=='object')renameRef([v],ty,a,b)});if(x.c)renameRef(x.c,ty,a,b);if(x.e)renameRef(x.e,ty,a,b)})}
+document.addEventListener('contextmenu',e=>{if(e.target.closest&&(e.target.closest('#ws')||e.target.closest('#pl'))&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)){if(ctxFor(e))e.preventDefault()}});
+function addNote(e){const wr=$('ws').getBoundingClientRect(),ws=$('ws');const sp=S();(sp.notes=sp.notes||[]).push({id:uid++,x:Math.max(0,(e.clientX-wr.left+ws.scrollLeft)/zoom),y:Math.max(0,(e.clientY-wr.top+ws.scrollTop)/zoom),t:''});renderWS();save()}
+function editDef(b){const old=b.a[0];const n=(prompt('Όνομα μπλοκ:',old)||'').trim();if(!n)return;if(n!=old&&procs()[n]){alert('Υπάρχει ήδη μπλοκ με αυτό το όνομα.');return}
+ const ps=(prompt('Παράμετροι χωρισμένες με κόμμα:',b.a.slice(1).join(', '))||'').split(',').map(s=>s.trim()).filter(Boolean);
+ b.a=[n,...ps];const walk=l=>(l||[]).forEach(x=>{if(!x)return;if(x.t=='call'&&x.a[0]==old){x.a[0]=n;while(x.a.length<ps.length+1)x.a.push('');x.a.length=ps.length+1}if(x.a)x.a.forEach(v=>{if(v&&typeof v=='object')walk([v])});walk(x.c);walk(x.e)});
+ allT().forEach(t=>walk(t.scripts.reduce((a,s)=>a.concat(s.b),[])));renderWS();renderPal();save()}
+function cleanup(){const sp=S();let y=20;const els=[...$('wsh').querySelectorAll('.script')];sp.scripts.sort((a,b)=>a.y-b.y||a.x-b.x);
+ sp.scripts.forEach(s=>{s.x=20;s.y=y;const el=els.find(e=>e.__s===s);const h=el?el.getBoundingClientRect().height/zoom:60;y+=h+24});renderWS();save()}
+/* zoom + undo */
+let ustack=[],uptr=-1,ulock=false;
+function snap(){return JSON.stringify(allT0().map(t=>[t.scripts,t.notes||[]]))}
+function allT0(){return [STG,...sprites]}
+function pushU(){if(ulock)return;const s=snap();if(ustack[uptr]===s)return;ustack=ustack.slice(0,uptr+1);ustack.push(s);if(ustack.length>80)ustack.shift();uptr=ustack.length-1}
+function loadSnap(s){const a=JSON.parse(s);allT0().forEach((t,i)=>{if(a[i]){t.scripts=a[i][0];t.notes=a[i][1]}});clones.forEach(c=>{c.scripts=c.parent.scripts});renderWS();renderPal()}
+function undo(){pushU();if(uptr>0){uptr--;loadSnap(ustack[uptr]);saveNow()}}
+function redo(){if(uptr<ustack.length-1){uptr++;loadSnap(ustack[uptr]);saveNow()}}
+$('zun').onclick=undo;$('zre').onclick=redo;$('zcl').onclick=cleanup;
+$('zp').onclick=()=>{zoom=Math.min(1.6,Math.round((zoom+.15)*100)/100);applyZoom()};
+$('zm').onclick=()=>{zoom=Math.max(.5,Math.round((zoom-.15)*100)/100);applyZoom()};
+window.addEventListener('keydown',e=>{const t=e.target;if(t&&/INPUT|SELECT|TEXTAREA/.test(t.tagName))return;if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&e.code=='KeyZ'){e.preventDefault();undo()}else if((e.ctrlKey||e.metaKey)&&(e.code=='KeyY'||(e.shiftKey&&e.code=='KeyZ'))){e.preventDefault();redo()}});
+/* ===== interpreter ===== */
+let threads=[],keys={},mouse={x:0,y:0,down:false},t0=performance.now(),answer='',turbo=false,CURTH=null,askRes=null;
+const STOPT={stop:1};
 const now=()=>performance.now();
-const num=(sp,v)=>{const x=ev(sp,v);const n=parseFloat(x);return isNaN(n)?0:n};
+const hs=sp=>24*sp.size/100;
+const hex2hsl=h=>{let r=parseInt(h.slice(1,3),16)/255,g=parseInt(h.slice(3,5),16)/255,b=parseInt(h.slice(5,7),16)/255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b);let H=0,Sx=0,L=(mx+mn)/2;if(mx!=mn){const d=mx-mn;Sx=L>.5?d/(2-mx-mn):d/(mx+mn);H=mx==r?(g-b)/d+(g<b?6:0):mx==g?(b-r)/d+2:(r-g)/d+4;H*=60}return[Math.round(H),Math.round(Sx*100),Math.round(L*100)]};
+const toNum=x=>{const n=parseFloat(x);return isNaN(n)?0:n};
+function num(sp,v){return toNum(ev(sp,v))}
+function findT(name){return sprites.find(s=>s.name==name)}
+function tgtXY(sp,m){if(m=='ποντίκι')return[mouse.x,mouse.y];if(m=='τυχαία θέση')return[Math.round(Math.random()*400-200),Math.round(Math.random()*300-150)];const t=findT(String(m));return t?[t.x,t.y]:null}
+function penAt(x,y){const c=pen.getContext('2d');try{return c.getImageData(Math.round(240+x)-1,Math.round(180-y)-1,3,3).data}catch(e){return null}}
+function touchingCol(sp,nm){const hsl=PCOL[nm];if(!hsl)return false;const R=Math.max(4,hs(sp));const c=pen.getContext('2d');let img;try{img=c.getImageData(Math.round(240+sp.x-R),Math.round(180-sp.y-R),Math.round(2*R),Math.round(2*R)).data}catch(e){return false}
+ for(let i=0;i<img.length;i+=4){if(img[i+3]<200)continue;const [h,s,l]=rgb2hsl(img[i],img[i+1],img[i+2]);let dh=Math.abs(h-hsl[0]);dh=Math.min(dh,360-dh);if(hsl[1]==0){if(s<25&&Math.abs(l-hsl[2])<25)return true}else if(s>30&&dh<18)return true}return false}
+function rgb2hsl(r,g,b){return hex2hsl('#'+[r,g,b].map(x=>x.toString(16).padStart(2,'0')).join(''))}
+function touchesOf(sp,m){if(!sp.vis&&!sp.isStage)return false;
+ if(m=='άκρο')return Math.abs(sp.x)>=240-hs(sp)||Math.abs(sp.y)>=180-hs(sp);
+ if(m=='ποντίκι')return Math.hypot(mouse.x-sp.x,mouse.y-sp.y)<hs(sp);
+ return [...sprites,...clones].some(o=>o!==sp&&o.name==m&&o.vis&&Math.hypot(o.x-sp.x,o.y-sp.y)<hs(o)+hs(sp))}
 function ev(sp,v){
  if(v==null)return 0;if(typeof v!='object')return v;
- const a=v.a,N=i=>num(sp,a[i]);
+ const a=v.a,N=i=>num(sp,a[i]),T=i=>String(ev(sp,a[i]));
  switch(v.t){
-  case '__var':return vars[a[0]]!=null?vars[a[0]]:0;
-  case 'xpos':return Math.round(sp.x);case 'ypos':return Math.round(sp.y);case 'dirv':return Math.round(sp.dir);case 'sizev':return sp.size;case 'costnum':return sp.ki+1;
+  case '__var':return getVar(sp,a[0]);
+  case '__lst':return (lists[a[0]]||[]).join(' ');
+  case '__par':return 0;
+  case 'xpos':return Math.round(sp.x);case 'ypos':return Math.round(sp.y);case 'dirv':return Math.round(sp.dir);case 'sizev':return Math.round(sp.size);
+  case 'costnum':return sp.ki+1;case 'costname':return cnm(sp,sp.ki);
+  case 'bgnum':return STG.ki+1;case 'bgname':return cnm(STG,STG.ki);
+  case 'vol':return Math.round(sp.vol);case 'tempov':return tempo;
   case 'add':return N(0)+N(1);case 'sub':return N(0)-N(1);case 'mul':return N(0)*N(1);case 'div':return N(1)?N(0)/N(1):0;
   case 'mod':return N(1)?((N(0)%N(1))+N(1))%N(1):0;
+  case 'round':return Math.round(N(0));
+  case 'mathf':{const x=N(1);switch(a[0]){case 'απόλυτο':return Math.abs(x);case 'πάτωμα':return Math.floor(x);case 'ταβάνι':return Math.ceil(x);case 'ρίζα':return x<0?0:Math.sqrt(x);case 'ημ':return Math.round(Math.sin(x*Math.PI/180)*1e10)/1e10;case 'συν':return Math.round(Math.cos(x*Math.PI/180)*1e10)/1e10;case 'εφ':return Math.round(Math.tan(x*Math.PI/180)*1e10)/1e10;case 'ln':return x>0?Math.log(x):0;case 'log':return x>0?Math.log10(x):0;case 'e^':return Math.exp(x);case '10^':return Math.pow(10,x)}return 0}
   case 'rand':{let lo=N(0),hi=N(1);if(lo>hi)[lo,hi]=[hi,lo];return Number.isInteger(lo)&&Number.isInteger(hi)?lo+Math.floor(Math.random()*(hi-lo+1)):lo+Math.random()*(hi-lo)}
-  case 'join':return String(ev(sp,a[0]))+String(ev(sp,a[1]));
-  case 'gt':return N(0)>N(1);case 'lt':return N(0)<N(1);case 'eq':{const x=ev(sp,a[0]),y=ev(sp,a[1]);return String(x)==String(y)||(!isNaN(parseFloat(x))&&parseFloat(x)==parseFloat(y))}
+  case 'join':return T(0)+T(1);
+  case 'letter':{const s=T(1),i=Math.floor(N(0));return i>=1&&i<=s.length?s[i-1]:''}
+  case 'len':return T(0).length;
+  case 'contains':return T(0).toLowerCase().indexOf(T(1).toLowerCase())>=0;
+  case 'gt':return N(0)>N(1);case 'lt':return N(0)<N(1);
+  case 'eq':{const x=ev(sp,a[0]),y=ev(sp,a[1]);return String(x).toLowerCase()==String(y).toLowerCase()||(!isNaN(parseFloat(x))&&!isNaN(parseFloat(y))&&parseFloat(x)==parseFloat(y))}
   case 'and':return !!ev(sp,a[0])&&!!ev(sp,a[1]);case 'or':return !!ev(sp,a[0])||!!ev(sp,a[1]);case 'not':return !ev(sp,a[0]);
   case 'keyp':return keyDown(a[0]);
-  case 'edge':return Math.abs(sp.x)>=240-hs(sp)||Math.abs(sp.y)>=180-hs(sp);
-  case 'touch':return sprites.some(o=>o!==sp&&o.vis&&sp.vis&&Math.hypot(o.x-sp.x,o.y-sp.y)<hs(o)+hs(sp));
+  case 'edge':return touchesOf(sp,'άκρο');
+  case 'touching':return touchesOf(sp,a[0]);
+  case 'touchcol':return touchingCol(sp,a[0]);
+  case 'touch':return touchesOf(sp,'__any__')||[...sprites,...clones].some(o=>o!==sp&&o.vis&&sp.vis&&Math.hypot(o.x-sp.x,o.y-sp.y)<hs(o)+hs(sp));
+  case 'dist':{const p=tgtXY(sp,a[0]);return p?Math.round(Math.hypot(p[0]-sp.x,p[1]-sp.y)):10000}
   case 'mdown':return mouse.down;case 'mx':return Math.round(mouse.x);case 'my':return Math.round(mouse.y);
   case 'answer':return answer;case 'timer':return Math.round((now()-t0)/100)/10;
+  case 'now':{const d=new Date();switch(a[0]){case 'έτος':return d.getFullYear();case 'μήνας':return d.getMonth()+1;case 'ημέρα':return d.getDate();case 'ημέρα εβδομάδας':return d.getDay()+1;case 'ώρα':return d.getHours();case 'λεπτά':return d.getMinutes();default:return d.getSeconds()}}
+  case 'litem':{const l=lists[a[0]]||[],i=Math.floor(N(1));return i>=1&&i<=l.length?l[i-1]:''}
+  case 'llen':return (lists[a[0]]||[]).length;
+  case 'lidx':{const l=lists[a[1]]||[],s=T(0).toLowerCase();return l.findIndex(x=>String(x).toLowerCase()==s)+1}
+  case 'lcont':{const l=lists[a[0]]||[],s=T(1).toLowerCase();return l.some(x=>String(x).toLowerCase()==s)}
  }return 0}
-const hs=sp=>24*sp.size/100;
-function keyDown(n){if(n=='κενό')return !!keys.Space;if(n=='πάνω')return !!keys.ArrowUp;if(n=='κάτω')return !!keys.ArrowDown;if(n=='αριστερά')return !!keys.ArrowLeft;if(n=='δεξιά')return !!keys.ArrowRight;return !!keys['Key'+String(n).toUpperCase()]}
-function keyMatch(n,code){if(n=='κενό')return code=='Space';if(n=='πάνω')return code=='ArrowUp';if(n=='κάτω')return code=='ArrowDown';if(n=='αριστερά')return code=='ArrowLeft';if(n=='δεξιά')return code=='ArrowRight';return code=='Key'+String(n).toUpperCase()}
-function setPos(sp,nx,ny){nx=Math.max(-2000,Math.min(2000,nx));ny=Math.max(-2000,Math.min(2000,ny));if(sp.pen){const c=pen.getContext('2d');c.strokeStyle=pcss(sp);c.lineWidth=sp.ps;c.lineCap='round';c.beginPath();c.moveTo(240+sp.x,180-sp.y);c.lineTo(240+nx,180-ny);c.stroke()}sp.x=nx;sp.y=ny}
+function keyDown(n){if(n=='κενό')return !!keys.Space;if(n=='πάνω')return !!keys.ArrowUp;if(n=='κάτω')return !!keys.ArrowDown;if(n=='αριστερά')return !!keys.ArrowLeft;if(n=='δεξιά')return !!keys.ArrowRight;return !!keys['Key'+String(n).toUpperCase()]||!!keys['Digit'+n]}
+function keyMatch(n,code){if(n=='κενό')return code=='Space';if(n=='πάνω')return code=='ArrowUp';if(n=='κάτω')return code=='ArrowDown';if(n=='αριστερά')return code=='ArrowLeft';if(n=='δεξιά')return code=='ArrowRight';return code=='Key'+String(n).toUpperCase()||code=='Digit'+n}
 const pcss=sp=>'hsl('+sp.pc[0]+','+sp.pc[1]+'%,'+sp.pc[2]+'%)';
+function setPos(sp,nx,ny){nx=Math.max(-2000,Math.min(2000,nx));ny=Math.max(-2000,Math.min(2000,ny));if(sp.pen){const c=pen.getContext('2d');c.strokeStyle=pcss(sp);c.lineWidth=sp.ps;c.lineCap='round';c.beginPath();c.moveTo(240+sp.x,180-sp.y);c.lineTo(240+nx,180-ny);c.stroke()}sp.x=nx;sp.y=ny}
 function* wait(ms){const t=now()+ms;while(now()<t)yield}
-function beep(f,d){try{if(!audio)audio=new (window.AudioContext||window.webkitAudioContext)();const o=audio.createOscillator(),g=audio.createGain();o.type='triangle';o.frequency.value=f;g.gain.value=.25;o.connect(g);g.connect(audio.destination);const t=audio.currentTime;g.gain.setValueAtTime(.25,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.start();o.stop(t+d+.02)}catch(e){}}
+function subst(v,m){if(Array.isArray(v))return v.map(x=>subst(x,m));if(v&&typeof v=='object'){if(v.t=='__par')return v.a[0] in m?m[v.a[0]]:0;const o={t:v.t,a:v.a.map(x=>subst(x,m))};if(v.c)o.c=subst(v.c,m);if(v.e)o.e=subst(v.e,m);return o}return v}
 function* exec(sp,list){for(const b of list)yield* step(sp,b)}
 function* step(sp,b){
- const a=b.a,N=i=>num(sp,a[i]);
+ const a=b.a,N=i=>num(sp,a[i]),T=i=>String(ev(sp,a[i]));
  switch(b.t){
   case 'move':{const r=(sp.dir-90)*Math.PI/180,n=N(0);setPos(sp,sp.x+n*Math.cos(r),sp.y-n*Math.sin(r));break}
   case 'turnR':sp.dir=(sp.dir+N(0))%360;break;case 'turnL':sp.dir=(sp.dir-N(0))%360;break;
   case 'goto':setPos(sp,N(0),N(1));break;
   case 'gorand':setPos(sp,Math.round(Math.random()*400-200),Math.round(Math.random()*300-150));break;
-  case 'glide':{const d=N(0)*1000,x0=sp.x,y0=sp.y,x1=N(1),y1=N(2),ts=now();while(true){const k=d<=0?1:Math.min(1,(now()-ts)/d);setPos(sp,x0+(x1-x0)*k,y0+(y1-y0)*k);if(k>=1)break;yield}break}
+  case 'gotom':{const p=tgtXY(sp,a[0]);if(p)setPos(sp,p[0],p[1]);break}
+  case 'glide':case 'glidem':{const d=N(0)*1000,x0=sp.x,y0=sp.y;let x1,y1;if(b.t=='glide'){x1=N(1);y1=N(2)}else{const p=tgtXY(sp,a[1]);if(!p)break;x1=p[0];y1=p[1]}const ts=now();while(true){const k=d<=0?1:Math.min(1,(now()-ts)/d);setPos(sp,x0+(x1-x0)*k,y0+(y1-y0)*k);if(k>=1)break;yield}break}
   case 'point':sp.dir=N(0);break;
+  case 'pointm':{const p=tgtXY(sp,a[0]);if(p&&p[0]!=sp.x||p&&p[1]!=sp.y)sp.dir=Math.atan2(p[0]-sp.x,p[1]-sp.y)*180/Math.PI;break}
   case 'changex':setPos(sp,sp.x+N(0),sp.y);break;case 'setx':setPos(sp,N(0),sp.y);break;
   case 'changey':setPos(sp,sp.x,sp.y+N(0));break;case 'sety':setPos(sp,sp.x,N(0));break;
+  case 'setrot':sp.rot=a[0]=='αριστερά-δεξιά'?'lr':a[0]=='καθόλου'?'none':'all';break;
   case 'bounce':{const m=hs(sp);let nx=sp.x,ny=sp.y,d=sp.dir,hit=false;if(nx>240-m){nx=240-m;d=360-d;hit=true}if(nx<-240+m){nx=-240+m;d=360-d;hit=true}
    if(ny>180-m){ny=180-m;d=180-d;hit=true}if(ny<-180+m){ny=-180+m;d=180-d;hit=true}if(hit){sp.x=nx;sp.y=ny;sp.dir=((d%360)+360)%360}break}
-  case 'say':sp.say=String(ev(sp,a[0]));break;
-  case 'sayfor':sp.say=String(ev(sp,a[0]));yield* wait(N(1)*1000);sp.say='';break;
+  case 'say':sp.say=T(0);sp.sayT='say';break;
+  case 'sayfor':sp.say=T(0);sp.sayT='say';yield* wait(N(1)*1000);sp.say='';break;
+  case 'think':sp.say=T(0);sp.sayT='think';break;
+  case 'thinkfor':sp.say=T(0);sp.sayT='think';yield* wait(N(1)*1000);sp.say='';break;
   case 'show':sp.vis=true;break;case 'hide':sp.vis=false;break;
   case 'nextcos':sp.ki=(sp.ki+1)%sp.cos.length;break;
-  case 'setsize':sp.size=Math.max(5,Math.min(500,N(0)));break;case 'chsize':sp.size=Math.max(5,Math.min(500,sp.size+N(0)));break;
-  case 'chhue':sp.hue=(sp.hue+N(0)*3.6)%360;break;
-  case 'setbg':setBg(a[0]);break;
   case 'costume':{let i=cnames(sp).indexOf(String(a[0]));if(i<0){const n=parseInt(a[0]);if(n>0)i=(n-1)%sp.cos.length}if(i>=0)sp.ki=i;break}
+  case 'setbg':{let i=cnames(STG).indexOf(String(a[0]));if(i<0){const n=parseInt(a[0]);if(n>0)i=(n-1)%STG.cos.length}if(i>=0)changeBg(i);break}
+  case 'nextbg':changeBg((STG.ki+1)%STG.cos.length);break;
+  case 'setsize':sp.size=Math.max(5,Math.min(540,N(0)));break;case 'chsize':sp.size=Math.max(5,Math.min(540,sp.size+N(0)));break;
+  case 'chhue':sp.eff.col+=N(0);break;
+  case 'chefx':case 'setefx':{const k={'χρώμα':'col','διαφάνεια':'gh','φωτεινότητα':'br','θόλωμα':'bl'}[a[0]];if(k){sp.eff[k]=b.t=='setefx'?N(1):sp.eff[k]+N(1);if(k=='gh')sp.eff.gh=Math.max(0,Math.min(100,sp.eff.gh));if(k=='bl')sp.eff.bl=Math.max(0,sp.eff.bl)}break}
+  case 'cleareff':sp.eff={col:0,gh:0,br:0,bl:0};break;
+  case 'front':{const zs=allT().map(t=>t.z);sp.z=a[0]=='πίσω'?Math.min(...zs)-1:Math.max(...zs)+1;break}
+  case 'layers':sp.z+=(a[0]=='πίσω'?-1:1)*N(1);break;
   case 'sound':playSnd(sp,a[0]);break;
-  case 'soundw':{const h=playSnd(sp,a[0]);while(h&&!h.done)yield;break}
+  case 'soundw':{const h=playSnd(sp,a[0]);const t1=now()+20000;while(h&&!h.done&&now()<t1)yield;break}
   case 'stopsnd':stopSnds();break;
-  case 'note':{const i=NOTES.indexOf(a[0]),d=Math.max(.05,N(1));beep(NF[i<0?0:i],d);yield* wait(d*1000);break}
+  case 'setvol':sp.vol=Math.max(0,Math.min(100,N(0)));break;case 'chvol':sp.vol=Math.max(0,Math.min(100,sp.vol+N(0)));break;
+  case 'setpitch':sp.pitch=N(0);break;case 'chpitch':sp.pitch+=N(0);break;
+  case 'note':{const i=NOTES.indexOf(a[0]),d=Math.max(.05,N(1));beep(sp,NF[i<0?0:i],d,'triangle');yield* wait(d*1000);break}
   case 'rest':yield* wait(N(0)*1000);break;
-  case 'bcast':{const m=String(ev(sp,a[0]));sprites.forEach(s=>s.scripts.forEach(sc=>{const h=sc.b[0];if(h&&h.t=='hatMsg'&&String(h.a[0])==m)startScript(s,sc)}));break}
+  case 'mnote':{const d=Math.max(.02,N(1))*60/tempo;beep(sp,440*Math.pow(2,(N(0)-69)/12),d,instr);yield* wait(d*1000);break}
+  case 'mdrum':{const d=Math.max(.02,N(1))*60/tempo,k=DRUMS[a[0]]||'pop';drumSnd(sp,k);yield* wait(d*1000);break}
+  case 'mrest':yield* wait(Math.max(0,N(0))*60/tempo*1000);break;
+  case 'minstr':instr=INSTR[a[0]]||'triangle';break;
+  case 'mtempo':tempo=Math.max(20,Math.min(500,N(0)));break;case 'mchtempo':tempo=Math.max(20,Math.min(500,tempo+N(0)));break;
+  case 'speak':speak(sp,T(0));break;
+  case 'speakw':{const h=speak(sp,T(0));const t1=now()+20000;while(h&&!h.done&&now()<t1)yield;break}
+  case 'bcast':bcast(String(ev(sp,a[0])));break;
+  case 'bcastw':{const hs2=bcast(String(ev(sp,a[0])));while(hs2.some(t=>threads.indexOf(t)>=0))yield;break}
   case 'wait':yield* wait(N(0)*1000);break;
   case 'repeat':{const n=Math.floor(N(0));for(let i=0;i<n;i++){yield* exec(sp,b.c);yield}break}
   case 'forever':while(true){yield* exec(sp,b.c);yield}
@@ -424,165 +695,351 @@ function* step(sp,b){
   case 'ifelse':if(ev(sp,a[0]))yield* exec(sp,b.c);else yield* exec(sp,b.e);break;
   case 'waituntil':while(!ev(sp,a[0]))yield;break;
   case 'repuntil':while(!ev(sp,a[0])){yield* exec(sp,b.c);yield}break;
-  case 'stopall':stopAll();yield;break;
-  case 'ask':{const r=prompt(String(ev(sp,a[0])));answer=r==null?'':r;yield;break}
-  case 'setvar':vars[a[0]]=ev(sp,a[1]);break;
-  case 'chvar':{const x=parseFloat(vars[a[0]]);vars[a[0]]=(isNaN(x)?0:x)+N(1);break}
+  case 'stopall':stopAll();throw STOPT;
+  case 'stop':{if(a[0]=='όλα'){stopAll();throw STOPT}if(a[0]=='αυτό το πρόγραμμα')throw STOPT;
+   const me=CURTH;threads=threads.filter(t=>t===me||t.sp!==sp);markRun();break}
+  case 'clone':{let src=sp;if(a[0]!='εμένα'){src=findT(String(a[0]));if(!src)break}makeClone(src);break}
+  case 'delclone':if(sp.isClone){delClone(sp);throw STOPT}break;
+  case 'ask':{showAsk(T(0));while(askRes===null)yield;answer=askRes;askRes=null;break}
+  case 'rtimer':t0=now();allT().forEach(t=>t.scripts.forEach(sc=>sc.__tp=0));break;
+  case 'setvar':setVar(sp,a[0],ev(sp,a[1]));break;
+  case 'chvar':{const x=parseFloat(getVar(sp,a[0]));setVar(sp,a[0],(isNaN(x)?0:x)+N(1));break}
+  case 'showvar':delete hiddenVars[a[0]];break;case 'hidevar':hiddenVars[a[0]]=1;break;
+  case 'ladd':{const l=lists[a[1]];if(l&&l.length<20000)l.push(ev(sp,a[0]));break}
+  case 'ldel':{const l=lists[a[1]];if(l){const i=Math.floor(N(0));if(i>=1&&i<=l.length)l.splice(i-1,1)}break}
+  case 'ldelall':{const l=lists[a[0]];if(l)l.length=0;break}
+  case 'linsert':{const l=lists[a[2]];if(l){const i=Math.floor(N(1));if(i>=1&&i<=l.length+1)l.splice(i-1,0,ev(sp,a[0]))}break}
+  case 'lrepl':{const l=lists[a[1]];if(l){const i=Math.floor(N(0));if(i>=1&&i<=l.length)l[i-1]=ev(sp,a[2])}break}
+  case 'call':{const def=findDef(sp,a[0]);if(!def)break;const ps=def.b[0].a.slice(1),m={};ps.forEach((p,i)=>m[p]=ev(sp,a[1+i]));
+   if(callDepth>60)break;callDepth++;try{yield* exec(sp,subst(def.b.slice(1),m))}finally{callDepth--}break}
   case 'pendown':sp.pen=true;{const c=pen.getContext('2d');c.fillStyle=pcss(sp);c.beginPath();c.arc(240+sp.x,180-sp.y,sp.ps/2,0,7);c.fill()}break;
   case 'penup':sp.pen=false;break;
   case 'penclear':pen.getContext('2d').clearRect(0,0,480,360);break;
   case 'pencol':sp.pc=(PCOL[a[0]]||PCOL['κόκκινο']).slice();break;
+  case 'pencolor':sp.pc=/^#[0-9a-f]{6}$/i.test(a[0])?hex2hsl(a[0]):sp.pc;break;
   case 'penhue':sp.pc[0]=(sp.pc[0]+N(0)*3.6+360)%360;if(sp.pc[1]<20){sp.pc[1]=80;sp.pc[2]=50}break;
-  case 'pensize':sp.ps=Math.max(1,Math.min(60,N(0)));break;
+  case 'pensethue':sp.pc[0]=((N(0)*3.6)%360+360)%360;if(sp.pc[1]<20){sp.pc[1]=80;sp.pc[2]=50}break;
+  case 'pensize':sp.ps=Math.max(1,Math.min(100,N(0)));break;case 'penchsize':sp.ps=Math.max(1,Math.min(100,sp.ps+N(0)));break;
   case 'stamp':{const c=pen.getContext('2d');c.save();c.translate(240+sp.x,180-sp.y);c.rotate((sp.dir-90)*Math.PI/180);const co=sp.cos[sp.ki],fz=48*sp.size/100;if(isImg(co)){const im=getImg(co);if(im.complete&&im.naturalWidth)c.drawImage(im,-fz*im.naturalWidth/im.naturalHeight/2,-fz/2,fz*im.naturalWidth/im.naturalHeight,fz)}else{c.font=fz+'px serif';c.textAlign='center';c.textBaseline='middle';c.fillText(co,0,0)}c.restore();break}
  }}
-function startScript(sp,sc){threads=threads.filter(t=>t.sc!==sc);const th={sp,sc,g:exec(sp,sc.b)};threads.push(th);markRun()}
-function stopAll(){threads=[];markRun();sprites.forEach(s=>s.say='')}
-function markRun(){const ids=new Set(threads.map(t=>t.sc.id));document.querySelectorAll('#wsh .script').forEach(e=>e.classList.toggle('run',ids.has(+e.dataset.id)))}
-function runFlag(){stopAll();sprites.forEach(sp=>sp.scripts.forEach(sc=>{if(sc.b[0]&&sc.b[0].t=='hatFlag')startScript(sp,sc)}))}
+let callDepth=0,tempo=60,instr='triangle';
+function bcast(m){const st=[];allT().forEach(t=>t.scripts.forEach(sc=>{const h=sc.b[0];if(h&&h.t=='hatMsg'&&String(h.a[0])==m){const th=startScript(t,sc);if(th)st.push(th)}}));return st}
+function changeBg(i){if(STG.ki==i)return;STG.ki=i;const nm=cnm(STG,i);allT().forEach(t=>t.scripts.forEach(sc=>{const h=sc.b[0];if(h&&h.t=='hatBg'&&String(h.a[0])==nm)startScript(t,sc)}))}
+function makeClone(src){if(clones.length>=300)return;const c=Object.assign({},src,{isClone:true,parent:src.isClone?src.parent:src,id:uid++,eff:Object.assign({},src.eff),pc:src.pc.slice(),vars:Object.assign({},src.vars),cos:src.cos,cn:src.cn,snd:src.snd,notes:[],say:''});c.scripts=c.parent.scripts;clones.push(c);
+ c.scripts.forEach(sc=>{if(sc.b[0]&&sc.b[0].t=='hatClone')startScript(c,sc)})}
+function delClone(c){const i=clones.indexOf(c);if(i>=0)clones.splice(i,1);threads=threads.filter(t=>t.sp!==c);markRun()}
+function startScript(sp,sc){const h=sc.b[0];if(h&&h.t=='def')return null;threads=threads.filter(t=>!(t.sc===sc&&t.sp===sp));const th={sp,sc,g:exec(sp,sc.b)};threads.push(th);markRun();return th}
+function stopAll(){threads=[];clones.length=0;allT().forEach(t=>{t.say=''});stopSnds();try{speechSynthesis.cancel()}catch(e){}hideAsk();markRun()}
+function markRun(){const ids=new Set(threads.filter(t=>t.sp===S()||t.sp.parent===S()).map(t=>t.sc.id));document.querySelectorAll('#wsh .script').forEach(e=>e.classList.toggle('run',ids.has(+e.dataset.id)))}
+function runFlag(){stopAll();t0=now();clones.length=0;allT().forEach(sp=>{sp.scripts.forEach(sc=>{sc.__tp=0;if(sc.b[0]&&sc.b[0].t=='hatFlag')startScript(sp,sc)})})}
+function runThreads(){let changed=false;
+ for(const th of threads.slice()){if(threads.indexOf(th)<0)continue;CURTH=th;let r;try{r=th.g.next()}catch(e){r={done:true};if(e!==STOPT)console.warn(e)}if(r.done){const i=threads.indexOf(th);if(i>=0)threads.splice(i,1);changed=true}}
+ CURTH=null;return changed}
 function tick(){
  let changed=false;
- for(const th of threads.slice()){let r;try{r=th.g.next()}catch(e){r={done:true};console.warn(e)}if(r.done){threads=threads.filter(x=>x!==th);changed=true}}
+ if(turbo&&threads.length){const t1=now()+12;let n=0;do{if(runThreads())changed=true;n++}while(now()<t1&&threads.length&&n<4000)}
+ else if(runThreads())changed=true;
+ /* timer hats */
+ const tm=(now()-t0)/1000;allT().forEach(t=>{if(t.isClone)return;t.scripts.forEach(sc=>{const h=sc.b[0];if(h&&h.t=='hatTimer'){const lim=toNum(h.a[0]);if(tm>lim&&!sc.__tp){sc.__tp=1;startScript(t,sc)}else if(tm<=lim)sc.__tp=0}})});
  if(changed)markRun();
  draw();requestAnimationFrame(tick)}
-/* ----- stage ----- */
-const pen=$('pen'),stage=$('st');
-function setBg(n){if(!BGS[n])return;bgName=n;stage.style.background=BGS[n];save()}
-function fitStage(){const w=$('stw').clientWidth;stage.style.transform='scale('+(w/480)+')'}
-window.addEventListener('resize',fitStage);
-const sel_els=new Map();
-function draw(){
- sprites.forEach(sp=>{let e=sel_els.get(sp.id);if(!e){e=document.createElement('div');e.className='spr';e.innerHTML='<i></i>';e.onpointerdown=ev2=>{ev2.preventDefault();sprites.forEach(s=>{});sp.scripts.forEach(sc=>{if(sc.b[0]&&sc.b[0].t=='hatClick')startScript(sp,sc)});const i=sprites.indexOf(sp);if(i!=cur){cur=i;renderAll()}};
-   const sy=document.createElement('div');sy.className='say';sy.style.display='none';e.__say=sy;stage.appendChild(e);stage.appendChild(sy);sel_els.set(sp.id,e)}
-  const i=e.firstChild;e.style.left=(240+sp.x)+'px';e.style.top=(180-sp.y)+'px';e.style.display=sp.vis?'block':'none';
-  const fs=48*sp.size/100;i.style.fontSize=fs+'px';i.style.transform='translate(-50%,-50%) rotate('+(sp.dir-90)+'deg)';i.style.filter=sp.hue?'hue-rotate('+sp.hue+'deg)':'';const ck=sp.cos[sp.ki]+'|'+Math.round(fs);if(e.__ck!==ck){e.__ck=ck;i.innerHTML=cosHTML(sp.cos[sp.ki],fs)}
-  const sy=e.__say;if(sp.say&&sp.vis){sy.style.display='block';sy.textContent=sp.say;const R=sp.x>0;sy.style.left=(R?240+sp.x-fs*.35:240+sp.x+fs*.35)+'px';sy.style.top=(180-sp.y-fs*.5)+'px';sy.style.transform=R?'translate(-100%,-100%)':'translate(-20px,-100%)'}else sy.style.display='none';
-  e.style.outline=''});
- for(const [id,e] of sel_els){if(!sprites.some(s=>s.id==id)){e.__say.remove();e.remove();sel_els.delete(id)}}
- mon()}
-function mon(){const m=$('mon'),ns=varNames();const html=ns.map(n=>'<span>'+n+': '+(typeof vars[n]=='number'?Math.round(vars[n]*100)/100:vars[n])+'</span>').join('');if(m.__h!==html){m.__h=html;m.innerHTML=html}}
-$('stw').addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect();mouse.x=(e.clientX-r.left)/r.width*480-240;mouse.y=180-(e.clientY-r.top)/r.height*360});
-$('stw').addEventListener('pointerdown',e=>{mouse.down=true});window.addEventListener('pointerup',()=>mouse.down=false);
-window.addEventListener('keydown',e=>{const t=e.target;if(t&&/INPUT|SELECT|TEXTAREA/.test(t.tagName))return;keys[e.code]=true;let used=false;
- sprites.forEach(sp=>sp.scripts.forEach(sc=>{const h=sc.b[0];if(h&&h.t=='hatKey'&&keyMatch(h.a[0],e.code)){used=true;if(!threads.some(x=>x.sc===sc))startScript(sp,sc)}}));if(used)e.preventDefault()});
-window.addEventListener('keyup',e=>{keys[e.code]=false});
-/* ----- sprites UI ----- */
-function renderSprites(){const h=$('sprs');h.innerHTML='';sprites.forEach((sp,i)=>{const b=document.createElement('button');b.className='sp'+(i==cur?' on':'');b.innerHTML=cosHTML(sp.cos[0],30);b.title=CNAME[sp.ci]||('Είδωλο '+(i+1));
-  b.onclick=()=>{cur=i;sel=null;renderAll()};const x=document.createElement('b');x.textContent='×';x.title='Διαγραφή ειδώλου';x.onclick=e=>{e.stopPropagation();if(sprites.length<2){alert('Χρειάζεται τουλάχιστον ένα είδωλο.');return}if(!confirm('Να σβήσω αυτό το είδωλο;'))return;threads=threads.filter(t=>t.sp!==sp);sprites.splice(i,1);cur=Math.max(0,Math.min(cur,sprites.length-1));renderAll();save()};b.appendChild(x);h.appendChild(b)});
- const add=document.createElement('button');add.className='bt';add.textContent='➕ Είδωλο';add.onclick=()=>{pickMode='add';togglePick()};h.appendChild(add);
- const chg=document.createElement('button');chg.className='bt';chg.textContent='🎭 Άλλαξε αβατάρ';chg.onclick=()=>{pickMode='change';togglePick()};h.appendChild(chg);
- const p=$('pick');p.innerHTML='<div id="pickt" style="width:100%;text-align:center;font-weight:700;font-size:14px"></div>';PICKORD.forEach(i=>{const c=COSTS[i],b=document.createElement('button');b.innerHTML=cosHTML(c[0],34);b.title=CNAME[i]||'';b.onclick=()=>{if(pickMode=='change'){const sp=S();sp.ci=i;sp.cos=c.slice();sp.cn=[];sp.ki=0}else{sprites.push(mkSprite(i,Math.round(Math.random()*200-100)));cur=sprites.length-1}p.style.display='none';renderAll();save()};p.appendChild(b)})}
-let pickMode='add';
-function togglePick(){const p=$('pick');const t=p.querySelector('#pickt');if(t)t.textContent=pickMode=='change'?'Διάλεξε νέο αβατάρ για το επιλεγμένο είδωλο':'Διάλεξε είδωλο για να προσθέσεις';p.style.display=p.style.display=='flex'?'none':'flex'}
-function renderBgs(){const h=$('bgs');h.innerHTML='<span class="cap">Φόντο:</span>';Object.keys(BGS).forEach(n=>{const b=document.createElement('button');b.style.background=BGS[n];b.title=n;b.onclick=()=>setBg(n);h.appendChild(b)})}
-function renderAll(){renderSprites();renderPal();renderWS();renderCos();renderSnd();$('cap').textContent='Σκηνή · επιλεγμένο είδωλο: '+(CNAME[S().ci]||S().cos[0])}
-/* ----- save/load/examples ----- */
-function ser(){return{v:1,bg:bgName,vars:Object.keys(vars),sprites:sprites.map(s=>({ci:s.ci,cos:s.cos,cn:s.cn,ki:s.ki,snd:s.snd,scripts:s.scripts.map(c=>({x:c.x,y:c.y,b:c.b}))}))}}
-function des(d){stopAll();vars={};(d.vars||[]).forEach(n=>vars[n]=0);sprites=(d.sprites||[]).map((s,i)=>{const sp=mkSprite(s.ci||0,0);sp.x=(d.sprites.length>1?(i-(d.sprites.length-1)/2)*80:0);if(s.cos&&s.cos.length){sp.cos=s.cos;sp.cn=s.cn||[];sp.ki=Math.min(s.ki||0,s.cos.length-1)}sp.snd=s.snd||[];sp.scripts=(s.scripts||[]).map(c=>({id:uid++,x:c.x,y:c.y,b:c.b}));return sp});if(!sprites.length)sprites=[mkSprite(16)];cur=0;sel=null;pen.getContext('2d').clearRect(0,0,480,360);setBg(d.bg||'ουρανός');renderAll()}
-let st=null;function save(){clearTimeout(st);st=setTimeout(()=>{try{localStorage.setItem('dk_blocks',JSON.stringify(ser()))}catch(e){}},400)}
-$('bsave').onclick=()=>{const b=new Blob([JSON.stringify(ser())],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='programma-mploks.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
-$('bopen').onclick=()=>$('fopen').click();
-$('fopen').onchange=()=>{const f=$('fopen').files[0];$('fopen').value='';if(!f)return;const r=new FileReader();r.onload=()=>{try{des(JSON.parse(r.result))}catch(e){alert('Αυτό το αρχείο δεν είναι πρόγραμμα με μπλοκ.')}};r.readAsText(f)};
-$('bclr').onclick=()=>{if(!confirm('Να σβήσω όλα τα προγράμματα;'))return;stopAll();sprites.forEach(s=>s.scripts=[]);renderWS();save()};
-$('bgo').onclick=runFlag;$('bstop').onclick=stopAll;
-$('brst').onclick=()=>{stopAll();sprites.forEach((s,i)=>{s.x=sprites.length>1?(i-(sprites.length-1)/2)*70:0;s.y=0;s.dir=90;s.size=100;s.vis=true;s.hue=0;s.pen=false;s.ki=0;s.say=''});Object.keys(vars).forEach(k=>vars[k]=0);pen.getContext('2d').clearRect(0,0,480,360)};
-const B=(t,...a)=>({t,a}),C=(t,a,c,e)=>{const b={t,a,c};if(e)b.e=e;return b};
-const EX={
-'Γεια σου! (πες και κινήσου)':{sp:[[16,[[B('hatFlag'),B('goto',0,0),B('sayfor','Γεια σου! Είμαι ο Μίλης.',2),B('move',100),B('sayfor','Πάμε βόλτα!',2),B('say','')]]]]},
-'Τετράγωνο με την πένα':{sp:[[16,[[B('hatFlag'),B('penclear'),B('goto',-50,-50),B('point',90),B('pencol','μπλε'),B('pensize',4),B('pendown'),C('repeat',[4],[B('move',100),B('turnR',90)]),B('penup')]]]]},
-'Αστέρι':{sp:[[16,[[B('hatFlag'),B('penclear'),B('goto',-70,30),B('point',90),B('pencol','πορτοκαλί'),B('pensize',4),B('pendown'),C('repeat',[5],[B('move',140),B('turnR',144)]),B('penup')]]]]},
-'Έγχρωμη σπείρα (μεταβλητές)':{vars:['μήκος'],sp:[[16,[[B('hatFlag'),B('penclear'),B('goto',0,0),B('point',90),B('setvar','μήκος',2),B('pensize',3),B('pendown'),C('repeat',[90],[B('move',{t:'__var',a:['μήκος']}),B('turnR',91),B('chvar','μήκος',2),B('penhue',4)]),B('penup')]]]]},
-'Οδήγησε με τα βέλη':{sp:[[16,[[B('hatKey','δεξιά'),B('point',90),B('move',15)],[B('hatKey','αριστερά'),B('point',-90),B('move',15)],[B('hatKey','πάνω'),B('point',0),B('move',15)],[B('hatKey','κάτω'),B('point',180),B('move',15)]]]]},
-'Αναπήδηση στα τοιχώματα':{sp:[[17,[[B('hatFlag'),B('goto',0,0),B('point',45),C('forever',[],[B('move',6),B('bounce')])]]]]},
-'Πιάσε το μήλο (σκορ)':{vars:['σκορ'],bg:'γρασίδι',sp:[[13,[[B('hatFlag'),B('setvar','σκορ',0),B('gorand'),B('say','Πάτα με!')],[B('hatClick'),B('chvar','σκορ',1),B('gorand'),C('if',[B('gt',{t:'__var',a:['σκορ']},4)],[B('say','Μπράβο! Έπιασες 5!')])]]]]},
-'Ο Μίλης και η Νάσα μιλούν':{bg:'νύχτα',sp:[[16,[[B('hatFlag'),B('goto',-120,0),B('sayfor','Γεια σου φίλε!',2),B('bcast','απάντησε')]]],[17,[[B('hatMsg','απάντησε'),B('goto',120,0),B('sayfor','Γεια σου! Τι κάνεις;',2),B('bcast','τέλος')],[B('hatFlag'),B('goto',120,0)]]]]},
-'Μουσική: Ντο-Ρε-Μι':{sp:[[16,[[B('hatFlag'),C('repeat',[2],[B('note','Ντο',0.4),B('note','Ρε',0.4),B('note','Μι',0.4),B('note','Ντο',0.4)]),B('note','Μι',0.4),B('note','Φα',0.4),B('note','Σολ',0.8)]]]]}};
-Object.keys(EX).forEach(k=>{const o=document.createElement('option');o.textContent=k;o.value=k;$('bex').appendChild(o)});
-$('bex').onchange=()=>{const k=$('bex').value;$('bex').value='';if(!k)return;const e=EX[k];
- const d={bg:e.bg||'ουρανός',vars:e.vars||[],sprites:e.sp.map(([ci,scs])=>({ci,scripts:scs.map((b,i)=>({x:20+(i%2)*260,y:20+Math.floor(i/2)*170+(i%2?0:0),b:JSON.parse(JSON.stringify(b))}))}))};
- des(d);if(!window.__ex_noauto){}};
-
-/* ===== Tabs ===== */
-function showTab(t){document.querySelectorAll('#tabs .bt').forEach(b=>b.classList.toggle('on',b.dataset.t==t));$('tcode').hidden=t!='code';$('tcos').hidden=t!='cos';$('tsnd').hidden=t!='snd';if(t=='cos')renderCos();if(t=='snd')renderSnd();if(t=='code'){renderPal();renderWS()}}
-document.querySelectorAll('#tabs .bt').forEach(b=>b.onclick=()=>showTab(b.dataset.t));
-/* ===== Costumes ===== */
-const cnm=(sp,i)=>sp.cn[i]||('ντύσιμο '+(i+1));
-function cnames(sp){return sp.cos.map((c,i)=>cnm(sp,i))}
-const EMO='😀 😎 🥳 🤖 👽 👻 🦸 🧙 🧚 🤠 🐱 🐶 🐭 🐹 🐰 🦊 🐻 🐼 🐨 🐯 🦁 🐮 🐷 🐸 🐵 🐔 🐧 🐦 🦆 🦉 🦇 🐺 🐴 🦄 🐝 🦋 🐌 🐞 🐢 🐍 🦎 🐙 🦀 🐠 🐟 🐬 🐳 🦈 🐘 🦒 🦓 🦖 🐉 🍎 🍌 🍇 🍓 🍉 🍕 🍔 🍦 🍩 🎂 ⚽ 🏀 🎾 🏐 🎈 🎁 ⭐ 🌟 ❤️ 🌈 ☀️ 🌙 ☁️ 🔥 💧 🌸 🌻 🌳 🍄 🚗 🚕 🚌 🚑 🚒 🚜 🚂 ✈️ 🚁 🚀 🛸 ⛵ 🚲 🏠 🏰 ⛪ 🏆 🔑 💎 🎸 🥁 📚 ✏️ 💡 ⚙️'.split(' ');
-function renderCos(){
- const sp=S(),l=$('cosl');if(!l)return;l.innerHTML='';
- sp.cos.forEach((c,i)=>{const d=document.createElement('div');d.className='th'+(i==sp.ki?' on':'');d.innerHTML='<i>'+(i+1)+'</i><div class="ci">'+(isImg(c)?'<img src="'+imgSrc(c)+'" alt="">':c)+'</div><small></small>';d.querySelector('small').textContent=cnm(sp,i);d.onclick=()=>{sp.ki=i;renderCos();save()};l.appendChild(d)});
- $('cosn').value=cnm(sp,sp.ki);
-}
-$('cosn').oninput=()=>{const sp=S();while(sp.cn.length<sp.cos.length)sp.cn.push('');sp.cn[sp.ki]=$('cosn').value;const t=$('cosl').children[sp.ki];if(t)t.querySelector('small').textContent=cnm(sp,sp.ki);save()};
-$('cosn').onchange=()=>{renderPal();renderWS()};
-$('cosdel').onclick=()=>{const sp=S();if(sp.cos.length<2){alert('Χρειάζεται τουλάχιστον ένα ντύσιμο.');return}sp.cos.splice(sp.ki,1);sp.cn.splice(sp.ki,1);sp.ki=Math.min(sp.ki,sp.cos.length-1);renderCos();renderSprites();save()};
-function addCos(c,name){const sp=S();while(sp.cn.length<sp.cos.length)sp.cn.push('');sp.cos.push(c);sp.cn.push(name||'');sp.ki=sp.cos.length-1;renderCos();renderSprites();save()}
-$('cosadd').onclick=()=>{const L=$('coslib');if(!L.hidden){L.hidden=true;return}L.innerHTML='';
- [['img:img/milis.webp','Μίλης'],['img:img/nasa.webp','Νάσα']].forEach(([c,n])=>{const b=document.createElement('button');b.innerHTML=cosHTML(c,32);b.title=n;b.onclick=()=>addCos(c,n);L.appendChild(b)});
- EMO.forEach(e=>{const b=document.createElement('button');b.textContent=e;b.onclick=()=>addCos(e);L.appendChild(b)});L.hidden=false};
-function loadImgFile(f){if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const m=256,k=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));c.getContext('2d').drawImage(im,0,0,c.width,c.height);addCos('img:'+c.toDataURL('image/png'),(f.name||'εικόνα').replace(/\.[^.]*$/,'').slice(0,18))};im.onerror=()=>alert('Δεν μπόρεσα να διαβάσω αυτή την εικόνα.');im.src=r.result};r.readAsDataURL(f)}
-$('cfile').onchange=()=>{const f=$('cfile').files[0];$('cfile').value='';loadImgFile(f)};
-/* paint editor */
-const PCV=$('pcv'),pcx=PCV.getContext('2d');let pcol='#ef4444',pera=false,phist=[],plast=null;
-const PCOLS=['#111827','#ef4444','#f97316','#facc15','#22c55e','#06b6d4','#3b82f6','#8b5cf6','#ec4899','#92400e','#ffffff','#94a3b8'];
-function ppal(){$('ppal').innerHTML=PCOLS.map(c=>'<button class="sw'+(c==pcol&&!pera?' on':'')+'" data-c="'+c+'" style="background:'+c+'" aria-label="χρώμα"></button>').join('');$('ppal').querySelectorAll('.sw').forEach(b=>b.onclick=()=>{pcol=b.dataset.c;pera=false;$('pera').classList.remove('on');ppal()})}
-function ppush(){phist.push(pcx.getImageData(0,0,240,240));if(phist.length>25)phist.shift()}
-const pgt=e=>{const r=PCV.getBoundingClientRect();return[(e.clientX-r.left)*240/r.width,(e.clientY-r.top)*240/r.height]};
-let pdown=false;
-PCV.addEventListener('pointerdown',e=>{e.preventDefault();pdown=true;try{PCV.setPointerCapture(e.pointerId)}catch(_){}ppush();plast=pgt(e);pseg(plast,plast)});
-PCV.addEventListener('pointermove',e=>{if(!pdown)return;const p=pgt(e);pseg(plast,p);plast=p});
-['pointerup','pointercancel'].forEach(t=>PCV.addEventListener(t,()=>pdown=false));
-function pseg(a,b){pcx.lineCap=pcx.lineJoin='round';pcx.lineWidth=+$('psz').value;if(pera){pcx.globalCompositeOperation='destination-out';pcx.strokeStyle='#000'}else{pcx.globalCompositeOperation='source-over';pcx.strokeStyle=pcol}pcx.beginPath();pcx.moveTo(a[0],a[1]);pcx.lineTo(b[0]+.01,b[1]);pcx.stroke();pcx.globalCompositeOperation='source-over'}
-$('pera').onclick=()=>{pera=!pera;$('pera').classList.toggle('on',pera);ppal()};
-$('pun').onclick=()=>{const p=phist.pop();if(p)pcx.putImageData(p,0,0)};
-$('pcl').onclick=()=>{ppush();pcx.clearRect(0,0,240,240)};
-$('cospaint').onclick=()=>{$('paintbox').hidden=false;$('coslib').hidden=true;pcx.clearRect(0,0,240,240);phist=[];ppal()};
-$('pcn').onclick=()=>$('paintbox').hidden=true;
-$('psv').onclick=()=>{/* crop to drawn area */const d=pcx.getImageData(0,0,240,240).data;let x0=240,y0=240,x1=-1,y1=-1;for(let y=0;y<240;y++)for(let x=0;x<240;x++)if(d[(y*240+x)*4+3]>10){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
- if(x1<0){alert('Ζωγράφισε κάτι πρώτα!');return}const w=x1-x0+1,h=y1-y0+1,c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(PCV,x0,y0,w,h,0,0,w,h);addCos('img:'+c.toDataURL('image/png'),'δικό μου');$('paintbox').hidden=true};
-/* ===== Sounds ===== */
-let ac=null,actives=[];
-function actx(){if(!ac)ac=audio||new (window.AudioContext||window.webkitAudioContext)();audio=ac;if(ac.state=='suspended')ac.resume();return ac}
-function tone(type,f0,f1,t0,d,v){const c=actx(),o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f0,t0);o.frequency.exponentialRampToValueAtTime(Math.max(20,f1),t0+d);g.gain.setValueAtTime(v,t0);g.gain.exponentialRampToValueAtTime(.001,t0+d);o.connect(g);g.connect(c.destination);o.start(t0);o.stop(t0+d+.03);actives.push(o);return o}
-function noise(t0,d,v,fc){const c=actx(),n=Math.floor(c.sampleRate*d),b=c.createBuffer(1,n,c.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=Math.random()*2-1;const s=c.createBufferSource();s.buffer=b;const f=c.createBiquadFilter();f.type='lowpass';f.frequency.value=fc;const g=c.createGain();g.gain.setValueAtTime(v,t0);g.gain.exponentialRampToValueAtTime(.001,t0+d);s.connect(f);f.connect(g);g.connect(c.destination);s.start(t0);actives.push(s)}
+/* ===== sound engine (synth + files) ===== */
+let AC=null,RENDER=null,actives=[],PK=1,VK=1;
+function actx(){if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state=='suspended')AC.resume();return AC}
+const ctxOf=()=>RENDER||actx();
+function tone(type,f0,f1,t0,d,v){const c=ctxOf(),o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f0*PK,t0);o.frequency.exponentialRampToValueAtTime(Math.max(20,f1*PK),t0+d);const vv=Math.max(.0002,v*VK);g.gain.setValueAtTime(vv,t0);g.gain.exponentialRampToValueAtTime(.001,t0+d);o.connect(g);g.connect(c.destination);o.start(t0);o.stop(t0+d+.03);if(!RENDER)actives.push(o);return o}
+function noise(t0,d,v,fc){const c=ctxOf(),n=Math.floor(c.sampleRate*d),b=c.createBuffer(1,n,c.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=Math.random()*2-1;const s=c.createBufferSource();s.buffer=b;const f=c.createBiquadFilter();f.type='lowpass';f.frequency.value=fc;const g=c.createGain();const vv=Math.max(.0002,v*VK);g.gain.setValueAtTime(vv,t0);g.gain.exponentialRampToValueAtTime(.001,t0+d);s.connect(f);f.connect(g);g.connect(c.destination);s.start(t0);if(!RENDER)actives.push(s)}
 const SYN={pop:['Ποπ',.15,t=>tone('sine',700,160,t,.12,.5)],bell:['Κουδούνι',.9,t=>{tone('sine',880,880,t,.9,.35);tone('sine',1760,1760,t,.5,.12)}],laser:['Λέιζερ',.3,t=>tone('sawtooth',1400,160,t,.28,.2)],
  win:['Νίκη',.6,t=>[523,659,784,1046].forEach((f,i)=>tone('square',f,f,t+i*.13,.14,.12))],lose:['Λάθος',.6,t=>{tone('sawtooth',320,200,t,.28,.2);tone('sawtooth',220,90,t+.3,.3,.2)}],
  drum:['Τύμπανο',.4,t=>{tone('sine',160,40,t,.35,.8);noise(t,.1,.3,3000)}],meow:['Μιάου',.65,t=>{tone('triangle',520,950,t,.25,.35);tone('triangle',950,420,t+.25,.38,.35)}],
  bark:['Γάβγισμα',.45,t=>{[0,.2].forEach(o=>{noise(t+o,.09,.5,900);tone('sawtooth',320,140,t+o,.12,.3)})}],wow:['Ουάου',.7,t=>{tone('sine',300,720,t,.3,.4);tone('sine',720,260,t+.3,.35,.4)}],
  clap:['Χειροκρότημα',.6,t=>[0,.12,.26,.38,.5].forEach(o=>noise(t+o,.07,.6,5000))]};
-function startSyn(key){const c=actx(),h={done:false,stop(){this.done=true}};SYN[key][2](c.currentTime+.02);setTimeout(()=>h.done=true,SYN[key][1]*1000+60);return h}
-let auds=[];
-function startSound(s){
- if(s.k.indexOf('syn:')==0)return startSyn(s.k.slice(4));
- const a=new Audio(s.k),h={done:false,stop(){a.pause();this.done=true}};a.onended=a.onerror=()=>h.done=true;auds.push(a);a.play().catch(()=>h.done=true);return h}
-const allH=[];
-function playSnd(sp,name){const s=sp.snd.find(x=>x.n==String(name));if(!s)return null;const h=startSound(s);allH.push(h);return h}
+function setKnobs(sp){PK=Math.pow(2,(sp&&sp.pitch||0)/12);VK=sp?sp.vol/100:1}
+function beep(sp,f,d,type){try{setKnobs(sp);const c=actx();tone(type||'triangle',f,f,c.currentTime+.01,d,.25)}catch(e){}}
+function drumSnd(sp,k){try{setKnobs(sp);SYN[k][2](actx().currentTime+.01)}catch(e){}}
+function startSyn(key,sp){setKnobs(sp);const c=actx(),h={done:false,stop(){this.done=true}};SYN[key][2](c.currentTime+.02);setTimeout(()=>h.done=true,SYN[key][1]*1000+60);return h}
+let auds=[];const allH=[];
+function startSound(s,sp){
+ if(s.k.indexOf('syn:')==0)return startSyn(s.k.slice(4),sp);
+ const a=new Audio(s.k),h={done:false,stop(){a.pause();this.done=true}};a.volume=sp?Math.max(0,Math.min(1,sp.vol/100)):1;try{a.preservesPitch=false;a.playbackRate=Math.pow(2,(sp&&sp.pitch||0)/12)}catch(e){}
+ a.onended=a.onerror=()=>h.done=true;auds.push(a);a.play().catch(()=>h.done=true);return h}
+function playSnd(sp,name){const s=sp.snd.find(x=>x.n==String(name));if(!s)return null;const h=startSound(s,sp);allH.push(h);return h}
 function stopSnds(){allH.splice(0).forEach(h=>{try{h.stop()}catch(e){}});actives.forEach(o=>{try{o.stop()}catch(e){}});actives=[];auds.forEach(a=>{try{a.pause()}catch(e){}});auds=[]}
+function speak(sp,txt){const h={done:false};try{if(!window.speechSynthesis){h.done=true;return h}const u=new SpeechSynthesisUtterance(txt);u.lang='el-GR';u.volume=sp.vol/100;u.pitch=Math.max(.1,Math.min(2,1+sp.pitch/50));u.onend=u.onerror=()=>h.done=true;speechSynthesis.speak(u);setTimeout(()=>h.done=true,Math.max(3000,txt.length*250))}catch(e){h.done=true}return h}
+/* ask box */
+function showAsk(q){$('askq').textContent=q;$('aski').value='';$('askbox').style.display='block';askRes=null;setTimeout(()=>$('aski').focus(),30)}
+function hideAsk(){$('askbox').style.display='none';askRes=askRes}
+function askDone(){if($('askbox').style.display!='block')return;askRes=$('aski').value;$('askbox').style.display='none'}
+$('askok').onclick=askDone;$('aski').onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();askDone()}e.stopPropagation()};
+/* ===== stage ===== */
+const pen=$('pen'),stage=$('st');
+const els=new Map();let fsOn=false;
+function fitStage(){const w=$('stw').clientWidth,h=$('stw').clientHeight;let s=w/480,ox=0,oy=0;
+ if(document.fullscreenElement===$('stw')){s=Math.min(w/480,h/360);ox=(w-480*s)/2;oy=(h-360*s)/2}
+ stage.style.transform='scale('+s+')';stage.style.left=ox+'px';stage.style.top=oy+'px'}
+window.addEventListener('resize',fitStage);document.addEventListener('fullscreenchange',()=>{fitStage();$('bfull').classList.toggle('on',!!document.fullscreenElement)});
+$('bfull').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else{const e=$('stw');(e.requestFullscreen||e.webkitRequestFullscreen||(()=>{}))?.call(e)}};
+$('bbig').onclick=()=>{$('app').classList.toggle('big');$('bbig').classList.toggle('on');setTimeout(fitStage,50)};
+$('bturbo').onclick=()=>{turbo=!turbo;$('bturbo').classList.toggle('on',turbo)};
+function bgCss(c){if(isBgc(c))return BGS[String(c).slice(3)]||'#fff';if(isImg(c))return '#fff url("'+imgSrc(c)+'") center/100% 100% no-repeat';return '#fff'}
+let lastBg=null;
+function elFor(t){let e=els.get(t);if(e)return e;
+ e=document.createElement('div');e.className='spr';e.innerHTML='<i></i>';
+ const sy=document.createElement('div');sy.className='say';sy.style.display='none';e.__say=sy;
+ e.onpointerdown=ev2=>sprDown(ev2,t);
+ stage.appendChild(e);stage.appendChild(sy);els.set(t,e);return e}
+function sprDown(e,t){e.preventDefault();e.stopPropagation();mouse.down=true;
+ const target=t.isClone?t.parent:t;const idx=sprites.indexOf(target);
+ const r=stage.getBoundingClientRect();const st={sx:e.clientX,sy:e.clientY,x0:t.x,y0:t.y,moved:false};
+ const mv=ev=>{const dx=(ev.clientX-st.sx)*480/r.width,dy=-(ev.clientY-st.sy)*360/r.height;if(!st.moved&&Math.hypot(ev.clientX-st.sx,ev.clientY-st.sy)<5)return;st.moved=true;t.x=Math.round(Math.max(-300,Math.min(300,st.x0+dx)));t.y=Math.round(Math.max(-240,Math.min(240,st.y0+dy)))};
+ const up=()=>{window.removeEventListener('pointermove',mv);window.removeEventListener('pointerup',up);window.removeEventListener('pointercancel',up);
+  if(!st.moved){t.scripts.forEach(sc=>{if(sc.b[0]&&sc.b[0].t=='hatClick')startScript(t,sc)})}
+  if(idx>=0&&(idx!=cur||curStage)){cur=idx;curStage=false;sel=null;renderAll()}};
+ window.addEventListener('pointermove',mv);window.addEventListener('pointerup',up);window.addEventListener('pointercancel',up)}
+function draw(){
+ const bgc=STG.cos[STG.ki];if(lastBg!==bgc){lastBg=bgc;stage.style.background=bgCss(bgc);renderSpritesThumb()}
+ const all=[...sprites,...clones],keep=new Set(all);
+ all.forEach(sp=>{const e=elFor(sp),i=e.firstChild;
+  e.style.display=sp.vis?'block':'none';if(!sp.vis){e.__say.style.display='none';return}
+  e.style.left=(240+sp.x)+'px';e.style.top=(180-sp.y)+'px';e.style.zIndex=1000+sp.z;
+  const fs=48*sp.size/100,co=sp.cos[sp.ki];let rot=sp.rot=='all'?sp.dir-90:0;const flip=sp.rot=='lr'&&((sp.dir%360+360)%360)>180;
+  i.style.transform='translate(-50%,-50%) rotate('+rot+'deg)'+(flip?' scaleX(-1)':'');i.style.fontSize=fs+'px';
+  const f=[];if(sp.eff.col)f.push('hue-rotate('+sp.eff.col*3.6+'deg)');if(sp.eff.br)f.push('brightness('+(1+sp.eff.br/100)+')');if(sp.eff.bl)f.push('blur('+sp.eff.bl/5+'px)');const ft=f.join(' ');if(e.__f!==ft){e.__f=ft;i.style.filter=ft}
+  i.style.opacity=1-sp.eff.gh/100;
+  const ck=co+'|'+Math.round(fs);if(e.__ck!==ck){e.__ck=ck;i.innerHTML=cosHTML(co,fs)}
+  const sy=e.__say;if(sp.say){sy.style.display='block';if(sy.__t!==sp.say){sy.__t=sp.say;sy.textContent=sp.say}sy.classList.toggle('think',sp.sayT=='think');const R=sp.x>0;sy.style.left=(R?240+sp.x-fs*.35:240+sp.x+fs*.35)+'px';sy.style.top=(180-sp.y-fs*.5)+'px';sy.style.zIndex=2000+sp.z;sy.style.transform=R?'translate(-100%,-100%)':'translate(-20px,-100%)'}else{sy.style.display='none';sy.__t=''}});
+ for(const [t,e] of els){if(!keep.has(t)){e.__say.remove();e.remove();els.delete(t)}}
+ mon();infoLive()}
+function fmtv(v){return typeof v=='number'?String(Math.round(v*100)/100):String(v)}
+function mon(){const m=$('mon');let h='';
+ Object.keys(vars).forEach(n=>{if(!hiddenVars[n])h+='<span>'+esc(n)+': '+esc(fmtv(vars[n]))+'</span>'});
+ sprites.forEach(sp=>Object.keys(sp.vars).forEach(n=>{if(!hiddenVars[n]&&(sp===S()||true))h+='<span>'+esc(sp.name)+': '+esc(n)+': '+esc(fmtv(sp.vars[n]))+'</span>'}));
+ Object.keys(lists).forEach(n=>{if(!hiddenVars[n]){const l=lists[n];h+='<span class="l">'+esc(n)+' (μήκος '+l.length+')\n'+l.slice(0,6).map((x,i)=>(i+1)+'. '+esc(fmtv(x))).join('\n')+(l.length>6?'\n…':'')+'</span>'}});
+ if(m.__h!==h){m.__h=h;m.innerHTML=h}}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const stw=$('stw');
+stw.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect();mouse.x=(e.clientX-r.left)/r.width*480-240;mouse.y=180-(e.clientY-r.top)/r.height*360});
+stw.addEventListener('pointerdown',e=>{mouse.down=true;if(e.target.closest&&(e.target.closest('.stbar')||e.target.closest('#askbox')))return;const r=stage.getBoundingClientRect();mouse.x=(e.clientX-r.left)/r.width*480-240;mouse.y=180-(e.clientY-r.top)/r.height*360});
+window.addEventListener('pointerup',()=>mouse.down=false);
+window.addEventListener('keydown',e=>{const t=e.target;if(t&&/INPUT|SELECT|TEXTAREA/.test(t.tagName))return;keys[e.code]=true;let used=false;
+ allT().forEach(sp=>sp.scripts.forEach(sc=>{const h=sc.b[0];if(h&&h.t=='hatKey'&&keyMatch(h.a[0],e.code)){used=true;if(!threads.some(x=>x.sc===sc&&x.sp===sp))startScript(sp,sc)}}));if(used)e.preventDefault()});
+window.addEventListener('keyup',e=>{keys[e.code]=false});
+/* ===== sprites row, info ===== */
+let pickMode='add';
+function renderSpritesThumb(){const s=document.querySelector('.sp.stg i');if(s)s.style.background=bgCss(STG.cos[STG.ki])}
+function renderSprites(){const h=$('sprs');h.innerHTML='';
+ const sb=document.createElement('button');sb.className='sp stg'+(curStage?' on':'');sb.innerHTML='<i></i>Σκηνή';sb.onclick=()=>{curStage=true;sel=null;renderAll()};h.appendChild(sb);renderSpritesThumb();
+ sprites.forEach((sp,i)=>{const b=document.createElement('button');b.className='sp'+(!curStage&&i==cur?' on':'');b.innerHTML=cosHTML(sp.cos[0],30);b.title=sp.name;
+  b.onclick=()=>{cur=i;curStage=false;sel=null;renderAll()};
+  const x=document.createElement('b');x.textContent='×';x.title='Διαγραφή ειδώλου';x.onclick=e=>{e.stopPropagation();delSprite(i)};b.appendChild(x);h.appendChild(b)});
+ const add=document.createElement('button');add.className='bt';add.textContent='➕ Είδωλο';add.onclick=()=>{pickMode='add';togglePick()};h.appendChild(add);
+ const chg=document.createElement('button');chg.className='bt';chg.textContent='🎭 Άλλαξε αβατάρ';chg.onclick=()=>{if(curStage){alert('Διάλεξε πρώτα ένα είδωλο.');return}pickMode='change';togglePick()};h.appendChild(chg);
+ const dup=document.createElement('button');dup.className='bt';dup.textContent='⧉ Αντίγραφο';dup.onclick=()=>{if(!curStage)dupSprite()};h.appendChild(dup);
+ const p=$('pick');p.innerHTML='<div id="pickt" style="width:100%;text-align:center;font-weight:700;font-size:14px"></div><div class="pick2"><button class="bt" id="pkpaint">🖌️ Ζωγράφισε</button><label class="bt">📷 Από εικόνα<input type="file" id="pkfile" accept="image/*" hidden></label></div>';
+ PICKORD.forEach(i=>{const c=COSTS[i],b=document.createElement('button');b.innerHTML=cosHTML(c[0],34);b.title=CNAME[i]||'';b.onclick=()=>{
+   if(pickMode=='change'){const sp=S();sp.ci=i;sp.cos=c.slice();sp.cn=[];sp.ki=0;if(CNAME[i])sp.name=uniqName(CNAME[i],sp)}else{const sp=mkSprite(i,Math.round(Math.random()*200-100));sp.name=uniqName(sp.name,sp);sprites.push(sp);cur=sprites.length-1;curStage=false}
+   p.style.display='none';renderAll();save()};p.appendChild(b)});
+ $('pkpaint').onclick=()=>{p.style.display='none';const sp=mkSprite(0,Math.round(Math.random()*160-80));sp.name=uniqName('Είδωλο',sp);sp.cos=['⭐'];sprites.push(sp);cur=sprites.length-1;curStage=false;renderAll();showTab('cos');openPaint(-1)};
+ $('pkfile').onchange=()=>{const f=$('pkfile').files[0];$('pkfile').value='';if(!f)return;p.style.display='none';fileToImg(f,256,(url,nm)=>{const sp=mkSprite(0,Math.round(Math.random()*160-80));sp.cos=['img:'+url];sp.cn=[nm];sp.name=uniqName(nm||'Είδωλο',sp);sprites.push(sp);cur=sprites.length-1;curStage=false;renderAll();save()})}}
+function togglePick(){const p=$('pick');const t=p.querySelector('#pickt');if(t)t.textContent=pickMode=='change'?'Διάλεξε νέο αβατάρ για το επιλεγμένο είδωλο':'Διάλεξε είδωλο για να προσθέσεις';p.style.display=p.style.display=='flex'?'none':'flex'}
+function delSprite(i){if(sprites.length<2){alert('Χρειάζεται τουλάχιστον ένα είδωλο.');return}if(!confirm('Να σβήσω το είδωλο «'+sprites[i].name+'»;'))return;const sp=sprites[i];threads=threads.filter(t=>t.sp!==sp&&t.sp.parent!==sp);clones=clones.filter(c=>c.parent!==sp);sprites.splice(i,1);cur=Math.max(0,Math.min(cur,sprites.length-1));renderAll();save()}
+function dupSprite(){const s=S(),c=JSON.parse(JSON.stringify({ci:s.ci,cos:s.cos,cn:s.cn,ki:s.ki,snd:s.snd,notes:s.notes||[],scripts:s.scripts,vars:s.vars,x:s.x,y:s.y,dir:s.dir,size:s.size,vis:s.vis,rot:s.rot}));
+ const n=mkSprite(c.ci,c.x+30);Object.assign(n,c,{x:Math.min(220,c.x+30),y:c.y-20,name:uniqName(s.name,null)});const fix=l=>l.forEach(x=>{});n.scripts.forEach(sc=>sc.id=uid++);sprites.push(n);cur=sprites.length-1;renderAll();save()}
+function renameRefs(old,nw){const M=new Set(['tgt','tgtp','touchm','distm','clonem']);const walk=l=>(l||[]).forEach(x=>{if(!x||typeof x!='object')return;const d=BD[x.t];if(d&&d.m){let mi=0;(d.tk||[]).forEach(tk=>{if(tk.ty=='m'){const nm=d.m[mi++];if(M.has(nm)&&x.a[tk.i]==old)x.a[tk.i]=nw}})}
+ (x.a||[]).forEach(v=>{if(v&&typeof v=='object')walk([v])});walk(x.c);walk(x.e)});allT().forEach(t=>{if(!t.isClone)t.scripts.forEach(sc=>walk(sc.b))})}
+function renderInfo(){const h=$('info'),sp=S();
+ if(curStage){h.innerHTML='🎬 <b>Σκηνή</b> · φόντα: '+STG.cos.length+' · τρέχον: <b></b>';h.querySelector('b:last-child').textContent=cnm(STG,STG.ki);return}
+ h.innerHTML='<label>Όνομα <input type="text" class="nmi" id="inm" aria-label="Όνομα ειδώλου"></label><label>x <input type="number" id="ix"></label><label>y <input type="number" id="iy"></label><label>Μέγεθος <input type="number" id="isz" min="5" max="540"></label><label>Κατεύθυνση <input type="number" id="idr"></label><label><input type="checkbox" id="ivs"> Ορατό</label>';
+ $('inm').onchange=()=>{const o=sp.name,n=uniqName(($('inm').value||'Είδωλο').trim()||'Είδωλο',sp);sp.name=n;$('inm').value=n;if(o!=n)renameRefs(o,n);renderSprites();renderPal();renderWS();save()};
+ $('ix').onchange=()=>{sp.x=toNum($('ix').value)};$('iy').onchange=()=>{sp.y=toNum($('iy').value)};$('isz').onchange=()=>{sp.size=Math.max(5,Math.min(540,toNum($('isz').value)))};$('idr').onchange=()=>{sp.dir=toNum($('idr').value)};$('ivs').onchange=()=>{sp.vis=$('ivs').checked};
+ infoLive(true)}
+let infoN=0;
+function infoLive(force){if(curStage||!$('ix'))return;if(!force&&(++infoN%6))return;const sp=S(),ae=document.activeElement;
+ const set=(id,v)=>{const e=$(id);if(e&&e!==ae)e.value=Math.round(v)};set('ix',sp.x);set('iy',sp.y);set('isz',sp.size);set('idr',sp.dir);if($('ivs')&&$('ivs')!==ae)$('ivs').checked=sp.vis;if($('inm')&&$('inm')!==ae)$('inm').value=sp.name}
+function renderAll(){renderSprites();renderInfo();renderPal();renderWS();renderEd();$('tabcos').textContent=curStage?'🖼️ Φόντα':'👕 Ενδυμασίες'}
+/* ===== tabs ===== */
+function showTab(t){document.querySelectorAll('#tabs .bt').forEach(b=>b.classList.toggle('on',b.dataset.t==t));$('tcode').hidden=t!='code';$('tcos').hidden=t!='cos';$('tsnd').hidden=t!='snd';renderEd();if(t=='code'){renderPal();renderWS()}}
+document.querySelectorAll('#tabs .bt').forEach(b=>b.onclick=()=>showTab(b.dataset.t));
+function renderEd(){renderCos();renderSnd()}
+function fileToImg(f,max,cb){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/png'),(f.name||'εικόνα').replace(/\.[^.]*$/,'').slice(0,18))};im.onerror=()=>alert('Δεν μπόρεσα να διαβάσω αυτή την εικόνα.');im.src=r.result};r.readAsDataURL(f)}
+/* ===== costumes / backdrops ===== */
+const EMO='😀 😎 🥳 🤖 👽 👻 🦸 🧙 🧚 🤠 🐱 🐶 🐭 🐹 🐰 🦊 🐻 🐼 🐨 🐯 🦁 🐮 🐷 🐸 🐵 🐔 🐧 🐦 🦆 🦉 🦇 🐺 🐴 🦄 🐝 🦋 🐌 🐞 🐢 🐍 🦎 🐙 🦀 🐠 🐟 🐬 🐳 🦈 🐘 🦒 🦓 🦖 🐉 🍎 🍌 🍇 🍓 🍉 🍕 🍔 🍦 🍩 🎂 ⚽ 🏀 🎾 🏐 🎈 🎁 ⭐ 🌟 ❤️ 🌈 ☀️ 🌙 ☁️ 🔥 💧 🌸 🌻 🌳 🍄 🚗 🚕 🚌 🚑 🚒 🚜 🚂 ✈️ 🚁 🚀 🛸 ⛵ 🚲 🏠 🏰 ⛪ 🏆 🔑 💎 🎸 🥁 📚 ✏️ 💡 ⚙️'.split(' ');
+function renderCos(){
+ const sp=S(),l=$('cosl');if(!l)return;l.innerHTML='';$('cost').textContent=curStage?'Φόντα της σκηνής':'Ενδυμασίες του ειδώλου «'+sp.name+'»';
+ sp.cos.forEach((c,i)=>{const d=document.createElement('div');d.className='th'+(curStage?' bg':'')+(i==sp.ki?' on':'');
+  d.innerHTML='<i>'+(i+1)+'</i><div class="ci">'+(curStage?'':(isImg(c)?'<img src="'+imgSrc(c)+'" alt="">':c))+'</div><small></small>';
+  if(curStage){const ci=d.querySelector('.ci');ci.style.cssText='width:64px;height:44px;border-radius:4px;margin:0 auto;border:1px solid #cbd5e1;background:'+bgCss(c)}
+  d.querySelector('small').textContent=cnm(sp,i);d.onclick=()=>{if(curStage)changeBg(i);else sp.ki=i;renderCos();save()};l.appendChild(d)});
+ $('cosn').value=cnm(sp,sp.ki);$('cospaint').textContent=curStage?'🖌️ Ζωγράφισε νέο φόντο':'🖌️ Ζωγράφισε νέο';$('cosadd').textContent=curStage?'🖼️ Έτοιμα φόντα':'😀 Από τη βιβλιοθήκη';
+}
+$('cosn').oninput=()=>{const sp=S();while(sp.cn.length<sp.cos.length)sp.cn.push('');sp.cn[sp.ki]=$('cosn').value;const t=$('cosl').children[sp.ki];if(t)t.querySelector('small').textContent=cnm(sp,sp.ki);save()};
+$('cosn').onchange=()=>{renderPal();renderWS()};
+$('cosdel').onclick=()=>{const sp=S();if(sp.cos.length<2){alert('Χρειάζεται τουλάχιστον ένα.');return}sp.cos.splice(sp.ki,1);sp.cn.splice(sp.ki,1);sp.ki=Math.min(sp.ki,sp.cos.length-1);lastBg=null;renderCos();renderSprites();save()};
+$('cosdup').onclick=()=>{const sp=S();while(sp.cn.length<sp.cos.length)sp.cn.push('');sp.cos.splice(sp.ki+1,0,sp.cos[sp.ki]);sp.cn.splice(sp.ki+1,0,cnm(sp,sp.ki)+' 2');sp.ki++;renderCos();save()};
+function addCos(c,name){const sp=S();while(sp.cn.length<sp.cos.length)sp.cn.push('');sp.cos.push(c);sp.cn.push(name||'');sp.ki=sp.cos.length-1;lastBg=null;renderCos();renderSprites();save()}
+$('cosadd').onclick=()=>{const L=$('coslib');if(!L.hidden){L.hidden=true;return}L.innerHTML='';
+ if(curStage){Object.keys(BGS).forEach(n=>{const b=document.createElement('button');b.style.cssText='width:64px;height:44px;padding:0;background:'+BGS[n];b.title=n;b.onclick=()=>addCos('bg:'+n,n);L.appendChild(b)})}
+ else{[['img:img/milis.webp','Μίλης'],['img:img/nasa.webp','Νάσα']].forEach(([c,n])=>{const b=document.createElement('button');b.innerHTML=cosHTML(c,32);b.title=n;b.onclick=()=>addCos(c,n);L.appendChild(b)});
+  EMO.forEach(e=>{const b=document.createElement('button');b.textContent=e;b.onclick=()=>addCos(e);L.appendChild(b)})}
+ L.hidden=false};
+$('cfile').onchange=()=>{const f=$('cfile').files[0];$('cfile').value='';if(f)fileToImg(f,curStage?480:256,(u,n)=>addCos('img:'+u,n))};
+/* ===== paint editor v2 ===== */
+const PCV=$('pcv'),pcx=PCV.getContext('2d',{willReadFrequently:true});let pcol='#ef4444',ptool='brush',phist=[],plast=null,pedit=-1,PW=240,PH=240,pbase=null,pstart=null,pdown=false;
+const PCOLS=['#111827','#ef4444','#f97316','#facc15','#22c55e','#06b6d4','#3b82f6','#8b5cf6','#ec4899','#92400e','#ffffff','#94a3b8'];
+const PTOOLS=[['brush','✏️ Πινέλο'],['line','╱ Γραμμή'],['rect','▭ Ορθογώνιο'],['ellipse','◯ Έλλειψη'],['bucket','🪣 Γέμισμα'],['text','🔤 Κείμενο'],['eraser','🧽 Γόμα']];
+function ptoolsR(){$('ptools').innerHTML='';PTOOLS.forEach(([k,n])=>{const b=document.createElement('button');b.className='bt'+(ptool==k?' on':'');b.textContent=n;b.onclick=()=>{ptool=k;ptoolsR()};$('ptools').appendChild(b)})}
+function ppal(){$('ppal').innerHTML=PCOLS.map(c=>'<button class="sw'+(c==pcol?' on':'')+'" data-c="'+c+'" style="background:'+c+'" aria-label="χρώμα"></button>').join('');$('ppal').querySelectorAll('.sw').forEach(b=>b.onclick=()=>{pcol=b.dataset.c;$('pcol').value=pcol;if(ptool=='eraser'){ptool='brush';ptoolsR()}ppal()})}
+$('pcol').oninput=()=>{pcol=$('pcol').value;if(ptool=='eraser'){ptool='brush';ptoolsR()}ppal()};
+function ppush(){phist.push(pcx.getImageData(0,0,PW,PH));if(phist.length>30)phist.shift()}
+const pgt=e=>{const r=PCV.getBoundingClientRect();return[(e.clientX-r.left)*PW/r.width,(e.clientY-r.top)*PH/r.height]};
+function psetStyle(){pcx.lineCap=pcx.lineJoin='round';pcx.lineWidth=+$('psz').value;pcx.strokeStyle=pcx.fillStyle=pcol;pcx.globalCompositeOperation='source-over'}
+PCV.addEventListener('pointerdown',e=>{e.preventDefault();const p=pgt(e);
+ if(ptool=='bucket'){ppush();floodFill(Math.floor(p[0]),Math.floor(p[1]),pcol);return}
+ if(ptool=='text'){const t=prompt('Γράψε το κείμενο:');if(!t)return;ppush();psetStyle();pcx.font='700 '+(+$('psz').value*3+14)+'px Fredoka,sans-serif';pcx.textBaseline='middle';pcx.fillText(t,p[0],p[1]);return}
+ pdown=true;try{PCV.setPointerCapture(e.pointerId)}catch(_){}ppush();plast=p;pstart=p;pbase=pcx.getImageData(0,0,PW,PH);
+ if(ptool=='brush'||ptool=='eraser')pseg(p,p)});
+PCV.addEventListener('pointermove',e=>{if(!pdown)return;const p=pgt(e);
+ if(ptool=='brush'||ptool=='eraser'){pseg(plast,p);plast=p;return}
+ pcx.putImageData(pbase,0,0);psetStyle();const [x0,y0]=pstart,[x1,y1]=p,fill=$('pfill').checked;
+ if(ptool=='line'){pcx.beginPath();pcx.moveTo(x0,y0);pcx.lineTo(x1,y1);pcx.stroke()}
+ else if(ptool=='rect'){if(fill)pcx.fillRect(x0,y0,x1-x0,y1-y0);else pcx.strokeRect(x0,y0,x1-x0,y1-y0)}
+ else if(ptool=='ellipse'){pcx.beginPath();pcx.ellipse((x0+x1)/2,(y0+y1)/2,Math.abs(x1-x0)/2,Math.abs(y1-y0)/2,0,0,7);if(fill)pcx.fill();else pcx.stroke()}});
+['pointerup','pointercancel'].forEach(t=>PCV.addEventListener(t,()=>pdown=false));
+function pseg(a,b){pcx.lineCap=pcx.lineJoin='round';pcx.lineWidth=+$('psz').value;if(ptool=='eraser'){pcx.globalCompositeOperation='destination-out';pcx.strokeStyle='#000'}else{pcx.globalCompositeOperation='source-over';pcx.strokeStyle=pcol}pcx.beginPath();pcx.moveTo(a[0],a[1]);pcx.lineTo(b[0]+.01,b[1]);pcx.stroke();pcx.globalCompositeOperation='source-over'}
+function floodFill(sx,sy,col){if(sx<0||sy<0||sx>=PW||sy>=PH)return;const img=pcx.getImageData(0,0,PW,PH),d=img.data;const c=document.createElement('canvas').getContext('2d');c.fillStyle=col;c.fillRect(0,0,1,1);const f=c.getImageData(0,0,1,1).data;
+ const i0=(sy*PW+sx)*4,tr=d[i0],tg=d[i0+1],tb=d[i0+2],ta=d[i0+3];if(Math.abs(tr-f[0])+Math.abs(tg-f[1])+Math.abs(tb-f[2])<6&&ta>250)return;
+ const near=i=>Math.abs(d[i]-tr)+Math.abs(d[i+1]-tg)+Math.abs(d[i+2]-tb)+Math.abs(d[i+3]-ta)<60;const st=[[sx,sy]],seen=new Uint8Array(PW*PH);
+ while(st.length){const [x,y]=st.pop();if(x<0||y<0||x>=PW||y>=PH)continue;const k=y*PW+x;if(seen[k])continue;const i=k*4;if(!near(i))continue;seen[k]=1;d[i]=f[0];d[i+1]=f[1];d[i+2]=f[2];d[i+3]=255;st.push([x+1,y],[x-1,y],[x,y+1],[x,y-1])}
+ pcx.putImageData(img,0,0)}
+$('pun').onclick=()=>{const p=phist.pop();if(p)pcx.putImageData(p,0,0)};
+$('pcl').onclick=()=>{ppush();pcx.clearRect(0,0,PW,PH)};
+function flip(h){ppush();const t=document.createElement('canvas');t.width=PW;t.height=PH;t.getContext('2d').drawImage(PCV,0,0);pcx.clearRect(0,0,PW,PH);pcx.save();if(h){pcx.translate(PW,0);pcx.scale(-1,1)}else{pcx.translate(0,PH);pcx.scale(1,-1)}pcx.drawImage(t,0,0);pcx.restore()}
+$('pfh').onclick=()=>flip(true);$('pfv').onclick=()=>flip(false);
+$('prot').onclick=()=>{if(PW!=PH)return;ppush();const t=document.createElement('canvas');t.width=PW;t.height=PH;t.getContext('2d').drawImage(PCV,0,0);pcx.clearRect(0,0,PW,PH);pcx.save();pcx.translate(PW/2,PH/2);pcx.rotate(Math.PI/2);pcx.drawImage(t,-PW/2,-PH/2);pcx.restore()};
+function paintSize(w,h){PW=w;PH=h;PCV.width=w;PCV.height=h;PCV.style.width='min(100%,'+(w>300?w:300)+'px)';PCV.style.aspectRatio=w+'/'+h;$('prot').style.display=w==h?'':'none'}
+function bgToCanvas(name,cb){const css=BGS[name]||'#fff';const svg='<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360"><foreignObject width="480" height="360"><div xmlns="http://www.w3.org/1999/xhtml" style="width:480px;height:360px;background:'+css.replace(/"/g,"'")+'"></div></foreignObject></svg>';
+ const im=new Image();im.onload=()=>{try{pcx.drawImage(im,0,0);pcx.getImageData(0,0,1,1);cb(true)}catch(e){pcx.clearRect(0,0,PW,PH);pcx.fillStyle='#fff';pcx.fillRect(0,0,PW,PH);cb(false)}};im.onerror=()=>{pcx.fillStyle='#fff';pcx.fillRect(0,0,PW,PH);cb(false)};im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)}
+function openPaint(idx){const sp=S();pedit=idx;paintSize(curStage?480:240,curStage?360:240);pcx.clearRect(0,0,PW,PH);phist=[];$('paintbox').hidden=false;$('coslib').hidden=true;ptoolsR();ppal();$('pcol').value=pcol;
+ if(idx>=0){const c=sp.cos[idx];
+  if(isImg(c)){const im=new Image();im.onload=()=>{const k=Math.min(1,PW/im.width,PH/im.height);const w=im.width*k,h=im.height*k;pcx.drawImage(im,(PW-w)/2,(PH-h)/2,w,h)};im.src=imgSrc(c)}
+  else if(isBgc(c))bgToCanvas(String(c).slice(3),()=>{});
+  else{pcx.font='170px serif';pcx.textAlign='center';pcx.textBaseline='middle';pcx.fillText(c,PW/2,PH/2+8);pcx.textAlign='start'}}}
+$('cospaint').onclick=()=>openPaint(-1);
+$('cosed').onclick=()=>openPaint(S().ki);
+$('pcn').onclick=()=>$('paintbox').hidden=true;
+$('psv').onclick=()=>{const sp=S();let url,x0=0,y0=0,w=PW,h=PH;
+ if(!curStage){const d=pcx.getImageData(0,0,PW,PH).data;let X0=PW,Y0=PH,X1=-1,Y1=-1;for(let y=0;y<PH;y++)for(let x=0;x<PW;x++)if(d[(y*PW+x)*4+3]>10){if(x<X0)X0=x;if(x>X1)X1=x;if(y<Y0)Y0=y;if(y>Y1)Y1=y}
+  if(X1<0){alert('Ζωγράφισε κάτι πρώτα!');return}x0=X0;y0=Y0;w=X1-X0+1;h=Y1-Y0+1}
+ const c=document.createElement('canvas');c.width=w;c.height=h;const cx=c.getContext('2d');if(curStage){cx.fillStyle='#fff';cx.fillRect(0,0,w,h)}cx.drawImage(PCV,x0,y0,w,h,0,0,w,h);url='img:'+c.toDataURL('image/png');
+ if(pedit>=0){sp.cos[pedit]=url;sp.ki=pedit;lastBg=null;renderCos();renderSprites();save()}else addCos(url,curStage?'δικό μου φόντο':'δικό μου');$('paintbox').hidden=true;if(curStage)lastBg=null};
+/* ===== sounds tab ===== */
 function renderSnd(){
  const sp=S(),l=$('sndl');if(!l)return;l.innerHTML='';
  if(!sp.snd.length){l.innerHTML='<p class="hint">Δεν υπάρχουν ήχοι ακόμα. Πρόσθεσε από τη βιβλιοθήκη, ηχογράφησε ή φόρτωσε αρχείο.</p>'}
- sp.snd.forEach((s,i)=>{const r=document.createElement('div');r.className='snr';r.innerHTML='<button class="bt" title="Ακρόαση">▶</button><input class="nm" aria-label="Όνομα ήχου"><b></b><button class="bt" title="Διαγραφή">🗑</button>';
-  const [pl,nm,inf,del]=[r.children[0],r.children[1],r.children[2],r.children[3]];nm.value=s.n;inf.textContent=s.k.indexOf('syn:')==0?'βιβλιοθήκη':'δικός μου';
-  pl.onclick=()=>{stopSnds();const h=startSound(s);allH.push(h)};nm.oninput=()=>{s.n=nm.value;save()};nm.onchange=()=>{renderPal();renderWS()};
-  del.onclick=()=>{sp.snd.splice(i,1);renderSnd();renderPal();renderWS();save()};l.appendChild(r)})}
-function uniqName(sp,n){let m=n,k=2;while(sp.snd.some(x=>x.n==m))m=n+' '+k++;return m}
-function addSnd(k,n){const sp=S();sp.snd.push({n:uniqName(sp,n),k});renderSnd();save();if(!$('tcode').hidden){renderPal();renderWS()}}
-$('sndadd').onclick=()=>{const L=$('sndlib');if(!L.hidden){L.hidden=true;return}L.innerHTML='';Object.keys(SYN).forEach(k=>{const b=document.createElement('button');b.className='sn';b.textContent='🔊 '+SYN[k][0];b.onclick=()=>{stopSnds();allH.push(startSyn(k));addSnd('syn:'+k,SYN[k][0])};L.appendChild(b)});L.hidden=false};
-$('sfile').onchange=()=>{const f=$('sfile').files[0];$('sfile').value='';if(!f)return;if(f.size>2.5e6){alert('Το αρχείο είναι μεγάλο (πάνω από 2,5 MB). Διάλεξε πιο σύντομο ήχο.');return}const r=new FileReader();r.onload=()=>addSnd(r.result,f.name.replace(/\.[^.]*$/,'').slice(0,18)||'ήχος');r.readAsDataURL(f)};
+ sp.snd.forEach((s,i)=>{const r=document.createElement('div');r.className='snr';r.innerHTML='<button class="bt" title="Ακρόαση">▶</button><input class="nm" aria-label="Όνομα ήχου"><b></b><button class="bt" title="Επεξεργασία ήχου">✏️</button><button class="bt" title="Διαγραφή">🗑</button>';
+  const [pl,nm,inf,ed,del]=r.children;nm.value=s.n;inf.textContent=s.k.indexOf('syn:')==0?'βιβλιοθήκη':'δικός μου';
+  pl.onclick=()=>{stopSnds();allH.push(startSound(s,sp))};nm.oninput=()=>{renameSnd(sp,s,nm.value);save()};nm.onchange=()=>{renderPal();renderWS()};
+  ed.onclick=()=>openSE(sp,s);del.onclick=()=>{sp.snd.splice(i,1);renderSnd();renderPal();renderWS();save()};l.appendChild(r)})}
+function renameSnd(sp,s,n){s.n=n}
+function uniqSnd(sp,n){let m=n,k=2;while(sp.snd.some(x=>x.n==m))m=n+' '+k++;return m}
+function addSnd(k,n){const sp=S(),s={n:uniqSnd(sp,n),k};sp.snd.push(s);renderSnd();save();if(!$('tcode').hidden){renderPal();renderWS()}return s}
+$('sndadd').onclick=()=>{const L=$('sndlib');if(!L.hidden){L.hidden=true;return}L.innerHTML='';Object.keys(SYN).forEach(k=>{const b=document.createElement('button');b.className='sn';b.textContent='🔊 '+SYN[k][0];b.onclick=()=>{addSnd('syn:'+k,SYN[k][0]);allH.push(startSyn(k,S()))};L.appendChild(b)});L.hidden=false};
+$('sfile').onchange=()=>{const f=$('sfile').files[0];$('sfile').value='';if(!f)return;if(f.size>2.5e6){alert('Το αρχείο είναι πολύ μεγάλο (έως 2,5 MB).');return}const r=new FileReader();r.onload=()=>addSnd(r.result,(f.name||'ήχος').replace(/\.[^.]*$/,'').slice(0,18));r.readAsDataURL(f)};
 let rec=null;
 $('sndrec').onclick=async()=>{
  if(rec){rec.stop();return}
- try{const st=await navigator.mediaDevices.getUserMedia({audio:true});const ch=[];const mr=new MediaRecorder(st);rec=mr;mr.ondataavailable=e=>ch.push(e.data);
-  mr.onstop=()=>{st.getTracks().forEach(t=>t.stop());clearTimeout(rt);rec=null;$('sndrec').classList.remove('recon');$('sndrec').textContent='🎤 Ηχογράφηση';$('recmsg').textContent='';const bl=new Blob(ch,{type:mr.mimeType||'audio/webm'});const r=new FileReader();r.onload=()=>addSnd(r.result,'ηχογράφηση');r.readAsDataURL(bl)};
-  mr.start();$('sndrec').classList.add('recon');$('sndrec').textContent='⏹ Τέλος ηχογράφησης';$('recmsg').textContent='🔴 Ηχογραφώ… (μέχρι 8 δευτερόλεπτα)';const rt=setTimeout(()=>{if(rec)rec.stop()},8000)}
- catch(e){$('recmsg').textContent='Δεν έγινε πρόσβαση στο μικρόφωνο. Δώσε άδεια στον φυλλομετρητή ή φόρτωσε αρχείο ήχου.'}};
-
-/* ----- init ----- */
-function boot(){
- renderBgs();fitStage();
- let ok=false;try{const d=JSON.parse(localStorage.getItem('dk_blocks')||'null');if(d&&d.sprites&&d.sprites.length){des(d);ok=true}}catch(e){}
- if(!ok){sprites=[mkSprite(16)];setBg('ουρανός');renderAll()}
- requestAnimationFrame(tick)}
-boot();
+ try{const st=await navigator.mediaDevices.getUserMedia({audio:true});const mr=new MediaRecorder(st),ch=[];rec=mr;mr.ondataavailable=e=>e.data.size&&ch.push(e.data);
+  mr.onstop=()=>{st.getTracks().forEach(t=>t.stop());rec=null;$('sndrec').classList.remove('recon');$('sndrec').textContent='🎤 Ηχογράφηση';$('recmsg').textContent='';const b=new Blob(ch,{type:mr.mimeType||'audio/webm'});const r=new FileReader();r.onload=()=>addSnd(r.result,'ηχογράφηση');r.readAsDataURL(b)};
+  mr.start();$('sndrec').classList.add('recon');$('sndrec').textContent='⏹ Σταμάτα';$('recmsg').textContent='Ηχογραφώ… (έως 8 δευτερόλεπτα)';setTimeout(()=>{if(rec===mr&&mr.state=='recording')mr.stop()},8000)}
+ catch(e){$('recmsg').textContent='Δεν μπόρεσα να ανοίξω το μικρόφωνο. Έλεγξε τις άδειες του προγράμματος περιήγησης.'}};
+/* ===== sound editor ===== */
+let SE=null;const wcv=$('wcv'),wcx=wcv.getContext('2d');
+function resample(a,from,to){if(from<=to)return{d:a,r:from};const k=from/to,n=Math.floor(a.length/k),o=new Float32Array(n);for(let i=0;i<n;i++){const p=i*k,i0=Math.floor(p),f=p-i0;o[i]=a[i0]*(1-f)+(a[Math.min(a.length-1,i0+1)])*f}return{d:o,r:to}}
+async function openSE(sp,s){
+ try{let ab;if(s.k.indexOf('syn:')==0){const key=s.k.slice(4),dur=SYN[key][1]+.15,R=22050;const oc=new OfflineAudioContext(1,Math.ceil(R*dur),R);RENDER=oc;PK=1;VK=1;try{SYN[key][2](.01)}finally{RENDER=null}const buf=await oc.startRendering();SE={sp,s,d:buf.getChannelData(0).slice(),r:R}}
+  else{const resp=await fetch(s.k);const arr=await resp.arrayBuffer();const buf=await actx().decodeAudioData(arr);let d=buf.getChannelData(0).slice(0,Math.floor(buf.sampleRate*20));const q=resample(d,buf.sampleRate,22050);SE={sp,s,d:q.d,r:q.r}}
+ }catch(e){alert('Δεν μπόρεσα να ανοίξω αυτόν τον ήχο για επεξεργασία.');return}
+ SE.sel=null;SE.hist=[];$('sedit').hidden=false;drawSE()}
+function drawSE(){if(!SE)return;const W=wcv.width,H=wcv.height,d=SE.d;wcx.fillStyle='#0f172a';wcx.fillRect(0,0,W,H);
+ if(SE.sel){const a=SE.sel[0]/d.length*W,b=SE.sel[1]/d.length*W;wcx.fillStyle='#3b82f655';wcx.fillRect(a,0,b-a,H)}
+ wcx.strokeStyle='#22d3ee';wcx.beginPath();const step=d.length/W;for(let x=0;x<W;x++){let mn=1,mx=-1;const i0=Math.floor(x*step),i1=Math.max(i0+1,Math.floor((x+1)*step));for(let i=i0;i<i1&&i<d.length;i+=Math.max(1,Math.floor((i1-i0)/20))){const v=d[i];if(v<mn)mn=v;if(v>mx)mx=v}wcx.moveTo(x+.5,H/2-mx*H/2*.95);wcx.lineTo(x+.5,H/2-mn*H/2*.95+1)}wcx.stroke();
+ $('winfo').textContent='Διάρκεια: '+(d.length/SE.r).toFixed(2)+' δευτ.'+(SE.sel?' · επιλεγμένο: '+((SE.sel[1]-SE.sel[0])/SE.r).toFixed(2)+' δευτ.':' · σύρε πάνω στο γράφημα για να επιλέξεις κομμάτι')}
+function seRange(){const n=SE.d.length;return SE.sel?[Math.max(0,Math.floor(SE.sel[0])),Math.min(n,Math.ceil(SE.sel[1]))]:[0,n]}
+function seDo(fn){if(!SE)return;SE.hist.push(SE.d.slice());if(SE.hist.length>15)SE.hist.shift();fn();drawSE()}
+let wsel=null;
+wcv.addEventListener('pointerdown',e=>{if(!SE)return;e.preventDefault();const r=wcv.getBoundingClientRect();wsel={x:e.clientX,a:(e.clientX-r.left)/r.width*SE.d.length};SE.sel=null;wcv.setPointerCapture(e.pointerId);drawSE()});
+wcv.addEventListener('pointermove',e=>{if(!wsel||!SE)return;const r=wcv.getBoundingClientRect(),b=Math.max(0,Math.min(SE.d.length,(e.clientX-r.left)/r.width*SE.d.length));if(Math.abs(e.clientX-wsel.x)>3)SE.sel=[Math.min(wsel.a,b),Math.max(wsel.a,b)];drawSE()});
+wcv.addEventListener('pointerup',()=>{wsel=null});wcv.addEventListener('pointercancel',()=>{wsel=null});
+$('wcut').onclick=()=>seDo(()=>{const [a,b]=seRange();if(b-a>=SE.d.length)return;const o=new Float32Array(SE.d.length-(b-a));o.set(SE.d.subarray(0,a));o.set(SE.d.subarray(b),a);SE.d=o;SE.sel=null});
+$('wcrop').onclick=()=>seDo(()=>{if(!SE.sel)return;const [a,b]=seRange();SE.d=SE.d.slice(a,b);SE.sel=null});
+$('wrev').onclick=()=>seDo(()=>{const [a,b]=seRange();SE.d.subarray(a,b).reverse()});
+const gain=g=>seDo(()=>{const [a,b]=seRange();for(let i=a;i<b;i++)SE.d[i]=Math.max(-1,Math.min(1,SE.d[i]*g))});
+$('wup').onclick=()=>gain(1.5);$('wdn').onclick=()=>gain(.6);
+const speed=k=>seDo(()=>{const [a,b]=seRange(),seg=SE.d.subarray(a,b),n=Math.max(8,Math.floor(seg.length/k)),o=new Float32Array(n);for(let i=0;i<n;i++){const p=i*k,i0=Math.floor(p),f=p-i0;o[i]=seg[Math.min(seg.length-1,i0)]*(1-f)+seg[Math.min(seg.length-1,i0+1)]*f}const r=new Float32Array(a+n+(SE.d.length-b));r.set(SE.d.subarray(0,a));r.set(o,a);r.set(SE.d.subarray(b),a+n);SE.d=r;SE.sel=null});
+$('wfast').onclick=()=>speed(1.4);$('wslow').onclick=()=>speed(.7);
+$('wfi').onclick=()=>seDo(()=>{const [a,b]=seRange();for(let i=a;i<b;i++)SE.d[i]*=(i-a)/(b-a)});
+$('wfo').onclick=()=>seDo(()=>{const [a,b]=seRange();for(let i=a;i<b;i++)SE.d[i]*=1-(i-a)/(b-a)});
+$('wun').onclick=()=>{if(SE&&SE.hist.length){SE.d=SE.hist.pop();SE.sel=null;drawSE()}};
+let wsrc=null;
+$('wpl').onclick=()=>{if(!SE)return;try{if(wsrc)wsrc.stop()}catch(e){}const c=actx(),[a,b]=seRange(),buf=c.createBuffer(1,Math.max(1,b-a),SE.r);buf.getChannelData(0).set(SE.d.subarray(a,b));wsrc=c.createBufferSource();wsrc.buffer=buf;wsrc.connect(c.destination);wsrc.start()};
+function wavUrl(d,r){const n=d.length,b=new ArrayBuffer(44+n*2),v=new DataView(b);const W=(o,s)=>[...s].forEach((c,i)=>v.setUint8(o+i,c.charCodeAt(0)));W(0,'RIFF');v.setUint32(4,36+n*2,true);W(8,'WAVE');W(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,r,true);v.setUint32(28,r*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);W(36,'data');v.setUint32(40,n*2,true);
+ for(let i=0;i<n;i++)v.setInt16(44+i*2,Math.max(-1,Math.min(1,d[i]))*32767,true);let s='';const u=new Uint8Array(b);for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return 'data:audio/wav;base64,'+btoa(s)}
+$('wsv').onclick=()=>{if(!SE)return;SE.s.k=wavUrl(SE.d,SE.r);SE=null;$('sedit').hidden=true;renderSnd();save()};
+$('wcn').onclick=()=>{SE=null;$('sedit').hidden=true};
+/* ===== save / load / examples ===== */
+function ser(){const T=t=>({name:t.name,ci:t.ci,cos:t.cos,cn:t.cn,ki:t.ki,snd:t.snd,notes:t.notes||[],scripts:t.scripts.map(c=>({x:c.x,y:c.y,b:c.b})),vars:t.vars});
+ return{v:2,vars,lists,hidden:Object.keys(hiddenVars),stage:{cos:STG.cos,cn:STG.cn,ki:STG.ki,snd:STG.snd,notes:STG.notes,scripts:STG.scripts.map(c=>({x:c.x,y:c.y,b:c.b}))},
+  sprites:sprites.map(s=>Object.assign(T(s),{x:s.x,y:s.y,dir:s.dir,size:s.size,vis:s.vis,rot:s.rot}))}}
+function des(d){stopAll();vars={};lists={};hiddenVars={};
+ if(Array.isArray(d.vars))d.vars.forEach(n=>vars[n]=0);else Object.assign(vars,d.vars||{});
+ Object.assign(lists,d.lists||{});(d.hidden||[]).forEach(n=>hiddenVars[n]=1);
+ const st=d.stage||{};STG.cos=st.cos&&st.cos.length?st.cos:BDEF.map(n=>'bg:'+n);STG.cn=st.cn||[];STG.snd=st.snd||[];STG.notes=st.notes||[];
+ STG.scripts=(st.scripts||[]).map(c=>({id:uid++,x:c.x,y:c.y,b:c.b}));STG.ki=Math.min(st.ki||0,STG.cos.length-1);
+ if(d.v!=2&&d.bg){const i=BDEF.indexOf(d.bg);STG.ki=i<0?1:i}
+ const names=new Set();
+ sprites=(d.sprites||[]).map((s,i)=>{const sp=mkSprite(s.ci||0,0);
+  sp.x=s.x!=null?s.x:(d.sprites.length>1?(i-(d.sprites.length-1)/2)*80:0);if(s.y!=null)sp.y=s.y;if(s.dir!=null)sp.dir=s.dir;if(s.size!=null)sp.size=s.size;if(s.vis!=null)sp.vis=s.vis;if(s.rot)sp.rot=s.rot;
+  if(s.cos&&s.cos.length){sp.cos=s.cos;sp.cn=s.cn||[];sp.ki=Math.min(s.ki||0,s.cos.length-1)}
+  let n=s.name||CNAME[s.ci]||'Είδωλο';let m=n,k=2;while(names.has(m))m=n+' '+k++;names.add(m);sp.name=m;
+  sp.snd=s.snd||[];sp.notes=s.notes||[];sp.vars=s.vars||{};sp.scripts=(s.scripts||[]).map(c=>({id:uid++,x:c.x,y:c.y,b:c.b}));return sp});
+ if(!sprites.length)sprites=[mkSprite(16)];cur=0;curStage=false;sel=null;lastBg=null;
+ pen.getContext('2d').clearRect(0,0,480,360);renderAll();ustack=[];uptr=-1;pushU()}
+let sto=null;
+function saveNow(){clearTimeout(sto);try{localStorage.setItem('dk_blocks',JSON.stringify(ser()))}catch(e){}pushU()}
+function save(){clearTimeout(sto);sto=setTimeout(saveNow,450)}
+$('bsave').onclick=()=>{const b=new Blob([JSON.stringify(ser())],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='programma-mploks.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+$('bopen').onclick=()=>$('fopen').click();
+$('fopen').onchange=()=>{const f=$('fopen').files[0];$('fopen').value='';if(!f)return;const r=new FileReader();r.onload=()=>{try{des(JSON.parse(r.result))}catch(e){alert('Αυτό το αρχείο δεν είναι πρόγραμμα με μπλοκ.')}};r.readAsText(f)};
+$('bclr').onclick=()=>{if(!confirm('Να σβήσω όλα τα προγράμματα;'))return;stopAll();allT0().forEach(s=>{s.scripts=[];s.notes=[]});renderWS();renderPal();save()};
+$('bgo').onclick=runFlag;$('bstop').onclick=stopAll;
+$('brst').onclick=()=>{stopAll();sprites.forEach((s,i)=>{Object.assign(s,{x:sprites.length>1?(i-(sprites.length-1)/2)*70:0,y:0,dir:90,size:100,vis:true,pen:false,ki:0,say:'',eff:{col:0,gh:0,br:0,bl:0},z:0});s.vars&&Object.keys(s.vars).forEach(k=>s.vars[k]=0)});STG.ki=0;lastBg=null;Object.keys(vars).forEach(k=>vars[k]=0);Object.keys(lists).forEach(k=>lists[k].length=0);pen.getContext('2d').clearRect(0,0,480,360)};
+const B=(t,...a)=>({t,a}),C=(t,a,c,e)=>{const b={t,a,c};if(e)b.e=e;return b},V=n=>({t:'__var',a:[n]}),P=n=>({t:'__par',a:[n]});
+const EX={
+'Γεια σου! (πες και κινήσου)':{sp:[[16,[[B('hatFlag'),B('goto',0,0),B('sayfor','Γεια σου! Είμαι ο Μίλης.',2),B('move',100),B('sayfor','Πάμε βόλτα!',2),B('say','')]]]]},
+'Τετράγωνο με την πένα':{sp:[[16,[[B('hatFlag'),B('penclear'),B('goto',-50,-50),B('point',90),B('pencol','μπλε'),B('pensize',4),B('pendown'),C('repeat',[4],[B('move',100),B('turnR',90)]),B('penup')]]]]},
+'Αστέρι':{sp:[[16,[[B('hatFlag'),B('penclear'),B('goto',-70,30),B('point',90),B('pencol','πορτοκαλί'),B('pensize',4),B('pendown'),C('repeat',[5],[B('move',140),B('turnR',144)]),B('penup')]]]]},
+'Έγχρωμη σπείρα (μεταβλητές)':{vars:{'μήκος':0},sp:[[16,[[B('hatFlag'),B('penclear'),B('goto',0,0),B('point',90),B('setvar','μήκος',2),B('pensize',3),B('pendown'),C('repeat',[90],[B('move',V('μήκος')),B('turnR',91),B('chvar','μήκος',2),B('penhue',4)]),B('penup')]]]]},
+'Οδήγησε με τα βέλη':{sp:[[16,[[B('hatKey','δεξιά'),B('point',90),B('move',15)],[B('hatKey','αριστερά'),B('point',-90),B('move',15)],[B('hatKey','πάνω'),B('point',0),B('move',15)],[B('hatKey','κάτω'),B('point',180),B('move',15)]]]]},
+'Αναπήδηση στα τοιχώματα':{sp:[[17,[[B('hatFlag'),B('goto',0,0),B('point',45),C('forever',[],[B('move',6),B('bounce')])]]]]},
+'Πιάσε το μήλο (σκορ)':{vars:{'σκορ':0},bg:'γρασίδι',sp:[[13,[[B('hatFlag'),B('setvar','σκορ',0),B('gorand'),B('say','Πάτα με!')],[B('hatClick'),B('chvar','σκορ',1),B('gorand'),C('if',[B('gt',V('σκορ'),4)],[B('say','Μπράβο! Έπιασες 5!')])]]]]},
+'Ο Μίλης και η Νάσα μιλούν':{bg:'νύχτα',sp:[[16,[[B('hatFlag'),B('goto',-120,0),B('sayfor','Γεια σου φίλε!',2),B('bcast','απάντησε')]]],[17,[[B('hatMsg','απάντησε'),B('goto',120,0),B('sayfor','Γεια σου! Τι κάνεις;',2),B('bcast','τέλος')],[B('hatFlag'),B('goto',120,0)]]]]},
+'Μουσική: Ντο-Ρε-Μι':{sp:[[16,[[B('hatFlag'),C('repeat',[2],[B('note','Ντο',0.4),B('note','Ρε',0.4),B('note','Μι',0.4),B('note','Ντο',0.4)]),B('note','Μι',0.4),B('note','Φα',0.4),B('note','Σολ',0.8)]]]]},
+'Δικό μου μπλοκ: πολύγωνο':{sp:[[16,[[{t:'def',a:['πολύγωνο','πλευρές','μήκος']},B('pendown'),C('repeat',[P('πλευρές')],[B('move',P('μήκος')),B('turnR',{t:'div',a:[360,P('πλευρές')]})]),B('penup')],
+  [B('hatFlag'),B('penclear'),B('pencol','μπλε'),B('goto',-120,40),B('call','πολύγωνο',3,60),B('goto',-20,40),B('pencol','κόκκινο'),B('call','πολύγωνο',5,50),B('goto',80,40),B('pencol','πράσινο'),B('call','πολύγωνο',8,35)]]]]},
+'Κλώνοι: βροχή από αστέρια':{bg:'νύχτα',sp:[[10,[[B('hatFlag'),B('hide'),B('setsize',60),C('repeat',[40],[B('goto',{t:'rand',a:[-220,220]},180),B('clone','εμένα'),B('wait',0.15)])],
+  [B('hatClone'),B('show'),C('repeat',[60],[B('changey',-6),B('turnR',10)]),B('delclone')]]]]},
+'Λίστα: τα ψώνια μου':{lists:{'ψώνια':[]},sp:[[16,[[B('hatFlag'),B('ldelall','ψώνια'),B('ladd','γάλα','ψώνια'),B('ladd','ψωμί','ψώνια'),B('ladd','μήλα','ψώνια'),B('sayfor',{t:'join',a:['Έχω ',{t:'llen',a:['ψώνια']}]},1),B('sayfor',{t:'litem',a:[2,'ψώνια']},2)]]]]},
+'Σκηνή: αλλάζει φόντο':{sp:[[17,[[B('hatMsg','αλλαγή'),B('say','Άλλαξε το φόντο!')]]]],stage:[[B('hatFlag'),C('repeat',[4],[B('wait',1.5),B('nextbg'),B('bcast','αλλαγή')])]]},
+'Ρώτα και μίλα (ομιλία)':{sp:[[16,[[B('hatFlag'),B('ask','Πώς σε λένε;'),B('sayfor',{t:'join',a:['Γεια σου ',{t:'answer',a:[]}]},2),B('speak',{t:'join',a:['Γεια σου ',{t:'answer',a:[]}]})]]]]}};
+Object.keys(EX).forEach(k=>{const o=document.createElement('option');o.textContent=k;o.value=k;$('bex').appendChild(o)});
+$('bex').onchange=()=>{const k=$('bex').value;$('bex').value='';if(!k)return;const e=EX[k];
+ const mk=(scs)=>scs.map((b,i)=>({x:20+(i%2)*260,y:20+Math.floor(i/2)*170,b:JSON.parse(JSON.stringify(b))}));
+ const d={v:2,bg:null,vars:e.vars||{},lists:e.lists||{},stage:{cos:BDEF.map(n=>'bg:'+n),ki:Math.max(0,BDEF.indexOf(e.bg||'ουρανός')),scripts:mk(e.stage||[])},sprites:e.sp.map(([ci,scs])=>({ci,scripts:mk(scs)}))};des(d)};
+/* ===== init ===== */
+(function init(){
+ let d=null;try{d=JSON.parse(localStorage.getItem('dk_blocks')||'null')}catch(e){}
+ if(d&&(d.sprites||[]).length){try{des(d)}catch(e){console.warn(e);des({v:2,sprites:[{ci:16}]})}}
+ else{sprites=[mkSprite(16)];renderAll();pushU()}
+ fitStage();requestAnimationFrame(tick);setTimeout(fitStage,300)})();
+window.addEventListener('beforeunload',()=>{try{localStorage.setItem('dk_blocks',JSON.stringify(ser()))}catch(e){}});
 </script><script src="imgsearch.js"></script></body></html>
