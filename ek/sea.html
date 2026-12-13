@@ -246,7 +246,10 @@ const SUB={chs:'k',sqn:'k',mbx:'g',ltr:'g',ballk:'k',rob:'k',hunt:'g',pac:'k',hn
 const XG={xkal:['kalathia.html','🧺','Σύρε στο σωστό καλάθι','Φρούτα, ζώα, οχήματα…','g','','Σύρε με το ποντίκι κάθε αντικείμενο στο σωστό καλάθι!'],
  xklk:['klik.html','🫧','Κλικ, διπλό κλικ, δεξί κλικ','Το σωστό κλικ στη φούσκα','c','','Κάνε το κλικ που ζητάει η φούσκα: απλό, διπλό ή δεξί!'],
  xsyn:['syntomeuseis.html','⌨️','Συντομεύσεις πληκτρολογίου','Ctrl+C, Ctrl+V, Ctrl+Z…','t','s','Μάθε τις συντομεύσεις με το Ctrl!'],
- xkef:['kefalaia.html','🔠','Κεφαλαία και Shift','Σωστά κεφαλαία με το Shift','t','g','Γράψε με σωστά κεφαλαία: κράτα πατημένο το Shift!']};
+ xkef:['kefalaia.html','🔠','Κεφαλαία και Shift','Σωστά κεφαλαία με το Shift','t','g','Γράψε με σωστά κεφαλαία: κράτα πατημένο το Shift!'],
+ xfti:['ftiaxe.html','🧩','Φτιάξε το δικό σου','Ρομπότ, δεινόσαυρος, αυτοκίνητο από κομμάτια','g','','Σύρε και διάλεξε κομμάτια για να φτιάξεις το δικό σου!'],
+ xdod:['alfavito-doodle.html','🔤','Αλφάβητο doodle','Ζωγραφίζω πάνω στα γράμματα','m','','Κινήσου με το ποντίκι και ζωγράφισε πάνω στα γράμματα!'],
+ xtel:['enotikes-teleies.html','🔢','Ενώνω τις τελείες','Ενώνω τους αριθμούς με τη σειρά','c','','Κάνε κλικ στις τελείες με τη σειρά των αριθμών!']};
 SUBS.push(['s','Συντομεύσεις']);
 Object.entries(XG).forEach(([k,x])=>{GAMES.push([k,x[1],x[2],x[3]]);CAT[k]=x[4];if(x[5])SUB[k]=x[5];OWNP.add(k);
  G[k]=(ar,T)=>{T(x[6]);ar.style.height='min(78vh,720px)';ar.style.background='#fff';ar.innerHTML=`<iframe src="${x[0]}" title="${x[2]}" style="width:100%;height:100%;border:0;display:block"></iframe>`;return()=>{ar.style.height='';ar.style.background=''}}});
