@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Προγραμματισμός με μπλοκ — φτιάξε το δικό σου πρόγραμμα</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--line:#334155;--sun:#fbbf24;--tx:#1e293b;--mu:#64748b;--paper:#f0f9ff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{max-width:100%;overflow-x:hidden}
+body{margin:0;font-family:Fredoka,system-ui,sans-serif;background:var(--paper);color:var(--tx);font-size:16px}
+header{background:linear-gradient(135deg,#7c3aed,#06b6d4);color:#fff;padding:10px 14px;text-align:center}
+header h1{margin:0;font-size:clamp(22px,4.5vw,32px)}header p{margin:2px 0 0;font-size:14px;opacity:.95}
+.top{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;align-items:center;padding:8px}
+.bt{border:3px solid var(--line);background:#fff;font:700 15px Fredoka,sans-serif;border-radius:99px;padding:6px 13px;cursor:pointer;color:var(--tx);min-height:40px}
+.bt.go{background:#86efac}.bt.stop{background:#fca5a5}.bt.on{background:var(--sun)}
+select.bt{padding:6px 10px}
+.app{display:grid;grid-template-columns:1fr;gap:10px;padding:0 8px 24px;max-width:1300px;margin:0 auto}
+@media(min-width:900px){.app{grid-template-columns:500px 1fr}}
+.left{display:flex;flex-direction:column;gap:8px}
+#stw{width:100%;max-width:500px;margin:0 auto;aspect-ratio:4/3;position:relative;border:4px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+#st{position:absolute;left:0;top:0;width:480px;height:360px;transform-origin:0 0;overflow:hidden}
+#pen{position:absolute;left:0;top:0}
+.spr{position:absolute;width:0;height:0;line-height:1;cursor:pointer;user-select:none;-webkit-user-select:none}
+.spr i{position:absolute;left:0;top:0;font-style:normal;transform:translate(-50%,-50%);white-space:nowrap}
+.say{position:absolute;background:#fff;border:2px solid #1e293b;border-radius:14px;padding:4px 9px;font:600 15px Fredoka,sans-serif;color:#1e293b;transform:translate(-20px,-100%);white-space:nowrap;max-width:300px;overflow:hidden;text-overflow:ellipsis;pointer-events:none;z-index:5}
+#mon{position:absolute;left:6px;top:6px;display:flex;flex-direction:column;gap:3px;z-index:6;pointer-events:none}
+#mon span{background:#ff8c1a;color:#fff;border-radius:6px;padding:1px 8px;font:700 13px Fredoka,sans-serif}
+.cap{font-size:13px;color:var(--mu);text-align:center}
+.sprs{display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:center}
+.sp{border:3px solid #cbd5e1;background:#fff;border-radius:12px;font-size:26px;padding:2px 8px;cursor:pointer;position:relative}
+.sp.on{border-color:#7c3aed;background:#ede9fe}
+.sp b{position:absolute;right:-6px;top:-8px;background:#ef4444;color:#fff;border-radius:50%;width:18px;height:18px;font:700 12px/18px Arial;text-align:center;display:none}
+.sp.on b{display:block}
+#pick{display:none;gap:4px;flex-wrap:wrap;justify-content:center;background:#fff;border:3px solid var(--line);border-radius:12px;padding:6px}
+#pick button{font-size:26px;border:2px solid #e2e8f0;background:#fff;border-radius:10px;cursor:pointer}
+.bgs{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;align-items:center}
+.bgs button{width:30px;height:30px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #94a3b8;cursor:pointer;padding:0}
+.right{display:grid;grid-template-columns:minmax(150px,200px) 1fr;gap:8px;min-width:0}
+@media(max-width:560px){.right{grid-template-columns:1fr}}
+.pal{background:#fff;border:3px solid var(--line);border-radius:14px;padding:6px;min-width:0}
+.cats{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px}
+.cats button{border:2px solid transparent;border-radius:99px;color:#fff;font:700 12.5px Fredoka,sans-serif;padding:3px 9px;cursor:pointer}
+.cats button.on{border-color:#1e293b;box-shadow:0 0 0 2px #fde68a}
+#pl{display:flex;flex-direction:column;gap:7px;align-items:flex-start;max-height:420px;overflow-y:auto;overflow-x:hidden;padding:2px 14px 4px 2px}
+@media(max-width:560px){#pl{max-height:none;flex-direction:row;flex-wrap:wrap;align-items:flex-start}}
+#ws{position:relative;background:#f8fafc;background-image:radial-gradient(#cbd5e1 1.3px,transparent 1.4px);background-size:22px 22px;border:3px solid var(--line);border-radius:14px;min-height:430px;height:560px;overflow:auto;min-width:0;touch-action:pan-x pan-y}
+#wsh{position:absolute;left:0;top:0;width:3000px;height:2000px}
+#empty{position:absolute;left:20px;top:20px;color:#94a3b8;font:600 17px Fredoka;pointer-events:none;max-width:300px;line-height:1.4}
+.script{position:absolute;width:max-content;z-index:1}
+.script.run{filter:drop-shadow(0 0 5px #fde047) drop-shadow(0 0 3px #fde047)}
+.script.ghost{position:fixed;z-index:9999;pointer-events:none;opacity:.92}
+/* blocks */
+.blk{--c:#4c97ff;color:#fff;font:600 14px Fredoka,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+.blk.st,.blk.hat,.blk.c{display:block;background:var(--c);border-radius:6px;box-shadow:inset 0 -2px 0 rgba(0,0,0,.22);min-width:100px;position:relative}
+.blk.st{padding:5px 8px;margin-top:1px}
+.blk.hat{padding:11px 8px 5px;border-radius:18px 18px 6px 6px}
+.blk.c{padding:0;margin-top:1px}
+.blk .hd{padding:5px 8px;display:block}
+.blk .cs{margin-left:14px;min-height:20px;background:rgba(0,0,0,.14);border-left:0}
+.blk .hd2{padding:3px 8px;display:block;background:var(--c)}
+.blk .ft{height:10px;background:var(--c);border-radius:0 0 6px 6px}
+.blk.rep,.blk.bol{display:inline-block;vertical-align:middle;background:var(--c);padding:1px 8px;margin:0 2px;box-shadow:inset 0 -2px 0 rgba(0,0,0,.2)}
+.blk.rep{border-radius:99px}
+.blk.bol{clip-path:polygon(9px 0,calc(100% - 9px) 0,100% 50%,calc(100% - 9px) 100%,9px 100%,0 50%);padding:1px 14px}
+.slot{display:inline-block;vertical-align:middle;margin:0 2px}
+.slot.bs{width:36px;height:20px;background:rgba(0,0,0,.28);clip-path:polygon(9px 0,calc(100% - 9px) 0,100% 50%,calc(100% - 9px) 100%,9px 100%,0 50%)}
+.slot input,.slot select,.blk select{font:600 14px Fredoka,sans-serif;border:0;border-radius:99px;background:#fff;color:#1e293b;padding:1px 6px;text-align:center;touch-action:auto}
+.slot input{width:var(--w,4ch);min-width:3ch}
+.blk select{border-radius:8px;margin:0 2px}
+.inpal .slot input,.inpal select{pointer-events:none}
+.hl{outline:3px solid #fff;outline-offset:1px;box-shadow:0 0 0 5px #7c3aed}
+#ind{position:fixed;height:6px;width:90px;background:#fff;border:2px solid #7c3aed;border-radius:4px;z-index:10000;pointer-events:none;display:none}
+.mk{border:3px dashed #ff8c1a;border-radius:10px;background:#fff7ed;color:#c2410c;font:700 14px Fredoka;padding:5px 10px;cursor:pointer}
+.hint{color:var(--mu);font-size:14px;line-height:1.45;margin:6px 4px}
+details{background:#fff;border:3px solid var(--line);border-radius:14px;padding:8px 12px;margin:6px 8px;max-width:1284px}
+summary{cursor:pointer;font-weight:700}
+</style></head><body>
+<header><h1>🧩 Προγραμματισμός με μπλοκ</h1><p>Σύρε μπλοκ, φτιάξε πρόγραμμα και δες το είδωλο να ζωντανεύει — σαν το Scratch!</p></header>
+<div class="top">
+ <button class="bt go" id="bgo">🏁 Εκκίνηση</button><button class="bt stop" id="bstop">⏹ Στοπ</button><button class="bt" id="brst">⟲ Επαναφορά σκηνής</button>
+ <select class="bt" id="bex" aria-label="Παραδείγματα"><option value="">📚 Παραδείγματα…</option></select>
+ <button class="bt" id="bsave">💾 Σώσε</button><button class="bt" id="bopen">📂 Άνοιξε</button><button class="bt" id="bclr">🗑 Καθαρισμός</button>
+ <input type="file" id="fopen" accept=".json,application/json" hidden>
+</div>
+<div class="app">
+ <div class="left">
+  <div id="stw"><div id="st"><canvas id="pen" width="480" height="360"></canvas><div id="mon"></div></div></div>
+  <div class="cap" id="cap">Σκηνή · κάνε κλικ σε ένα είδωλο</div>
+  <div class="sprs" id="sprs"></div><div id="pick"></div>
+  <div class="bgs" id="bgs"></div>
+ </div>
+ <div class="right">
+  <div class="pal"><div class="cats" id="cats"></div><div id="pl" class="inpal"></div></div>
+  <div id="ws"><div id="wsh"></div><div id="empty">👈 Σύρε μπλοκ εδώ (ή πάτησε πάνω τους) και φτιάξε πρόγραμμα. Ξεκίνα με ένα κίτρινο μπλοκ «όταν πατηθεί 🏁».</div></div>
+ </div>
+</div>
+<details><summary>ℹ️ Πώς δουλεύει;</summary><p class="hint">🧱 <b>Σύρε</b> μπλοκ από τα αριστερά στον χώρο εργασίας και κόλλησέ τα το ένα κάτω από το άλλο. Τα μπλοκ σχήματος «C» (επανάλαβε, αν…) κλείνουν άλλα μπλοκ μέσα τους.<br>🔵 Τα στρογγυλά και τα εξάγωνα μπλοκ (αριθμοί, συνθήκες, μεταβλητές) μπαίνουν <b>μέσα στις τρύπες</b> των άλλων μπλοκ.<br>▶️ Πάτησε πάνω σε ένα πρόγραμμα για να τρέξει, ή πάτησε 🏁. Για να σβήσεις μπλοκ, σύρε το πίσω στην παλέτα.<br>⌨️ Με «όταν πατηθεί το πλήκτρο» μπορείς να οδηγήσεις το είδωλο με το πληκτρολόγιο. Η πένα ζωγραφίζει καθώς κινείται το είδωλο.</p></details>
+<div id="ind"></div>
+<script>
+const $=i=>document.getElementById(i);
+const CATS=[['mot','Κίνηση','#4c97ff'],['look','Εμφάνιση','#9966ff'],['snd','Ήχος','#cf63cf'],['evt','Συμβάντα','#e0a000'],['ctl','Έλεγχος','#ee9a1a'],['sen','Αισθητήρες','#2e9fcf'],['op','Τελεστές','#4cb04c'],['var','Μεταβλητές','#ff8c1a'],['pen','Πένα','#0fbd8c']];
+const CC=Object.fromEntries(CATS.map(c=>[c[0],c[2]]));
+const KEYS=['κενό','πάνω','κάτω','αριστερά','δεξιά','a','b','c','d','e','f','g','h','i','j','k','l','m','n','o','p','q','r','s','t','u','v','w','x','y','z'];
+const NOTES=['Ντο','Ρε','Μι','Φα','Σολ','Λα','Σι','Ντο΄'],NF=[261.63,293.66,329.63,349.23,392,440,493.88,523.25];
+const PCOL={'κόκκινο':[0,85,50],'πορτοκαλί':[30,95,50],'κίτρινο':[52,95,48],'πράσινο':[130,65,40],'γαλάζιο':[185,80,45],'μπλε':[220,85,55],'μωβ':[275,65,55],'ροζ':[325,80,62],'μαύρο':[0,0,10]};
+const BGS={'άσπρο':'#ffffff','ουρανός':'linear-gradient(#7dd3fc,#e0f2fe 70%,#86efac 70%)','γρασίδι':'linear-gradient(#bbf7d0,#4ade80)','θάλασσα':'linear-gradient(#bae6fd,#0284c7)','νύχτα':'linear-gradient(#1e1b4b,#4338ca)','διάστημα':'radial-gradient(circle at 30% 30%,#312e81,#020617)','άμμος':'linear-gradient(#fef3c7,#fcd34d)','πλέγμα':'#fff repeating-linear-gradient(0deg,#e2e8f0 0 1px,transparent 1px 40px),repeating-linear-gradient(90deg,#e2e8f0 0 1px,transparent 1px 40px)'};
+/* kind: st stack, hat, c (one slot), ce (if/else), rep, bol */
+const BD={
+move:{c:'mot',k:'st',s:'κινήσου %n βήματα',d:[10]},
+turnR:{c:'mot',k:'st',s:'στρίψε ↻ %n μοίρες',d:[15]},
+turnL:{c:'mot',k:'st',s:'στρίψε ↺ %n μοίρες',d:[15]},
+goto:{c:'mot',k:'st',s:'πήγαινε στο x: %n y: %n',d:[0,0]},
+gorand:{c:'mot',k:'st',s:'πήγαινε σε τυχαία θέση',d:[]},
+glide:{c:'mot',k:'st',s:'γλίστρα %n δευτ. στο x: %n y: %n',d:[1,100,50]},
+point:{c:'mot',k:'st',s:'στρέψου προς %n μοίρες',d:[90]},
+changex:{c:'mot',k:'st',s:'άλλαξε x κατά %n',d:[10]},
+setx:{c:'mot',k:'st',s:'όρισε x σε %n',d:[0]},
+changey:{c:'mot',k:'st',s:'άλλαξε y κατά %n',d:[10]},
+sety:{c:'mot',k:'st',s:'όρισε y σε %n',d:[0]},
+bounce:{c:'mot',k:'st',s:'αν αγγίζεις άκρο, αναπήδησε',d:[]},
+xpos:{c:'mot',k:'rep',s:'x',d:[]},ypos:{c:'mot',k:'rep',s:'y',d:[]},dirv:{c:'mot',k:'rep',s:'κατεύθυνση',d:[]},
+say:{c:'look',k:'st',s:'πες %s',d:['Γεια σου!']},
+sayfor:{c:'look',k:'st',s:'πες %s για %n δευτ.',d:['Γεια σου!',2]},
+show:{c:'look',k:'st',s:'εμφάνισε',d:[]},hide:{c:'look',k:'st',s:'κρύψου',d:[]},
+nextcos:{c:'look',k:'st',s:'επόμενο ντύσιμο',d:[]},
+setsize:{c:'look',k:'st',s:'όρισε μέγεθος σε %n %',d:[100]},
+chsize:{c:'look',k:'st',s:'άλλαξε μέγεθος κατά %n',d:[10]},
+chhue:{c:'look',k:'st',s:'άλλαξε χρώμα είδους κατά %n',d:[25]},
+setbg:{c:'look',k:'st',s:'άλλαξε φόντο σε %m',d:['ουρανός'],m:['bgs']},
+sizev:{c:'look',k:'rep',s:'μέγεθος',d:[]},
+note:{c:'snd',k:'st',s:'παίξε νότα %m για %n δευτ.',d:['Ντο',0.5],m:['notes']},
+rest:{c:'snd',k:'st',s:'σιγή για %n δευτ.',d:[0.5]},
+hatFlag:{c:'evt',k:'hat',s:'όταν πατηθεί η 🏁',d:[]},
+hatKey:{c:'evt',k:'hat',s:'όταν πατηθεί το πλήκτρο %m',d:['κενό'],m:['keys']},
+hatClick:{c:'evt',k:'hat',s:'όταν πατηθεί αυτό το είδωλο',d:[]},
+hatMsg:{c:'evt',k:'hat',s:'όταν λάβω το μήνυμα %s',d:['μήνυμα1']},
+bcast:{c:'evt',k:'st',s:'στείλε μήνυμα %s',d:['μήνυμα1']},
+wait:{c:'ctl',k:'st',s:'περίμενε %n δευτ.',d:[1]},
+repeat:{c:'ctl',k:'c',s:'επανάλαβε %n φορές',d:[10]},
+forever:{c:'ctl',k:'c',s:'επανάλαβε για πάντα',d:[]},
+if:{c:'ctl',k:'c',s:'αν %b τότε',d:[null]},
+ifelse:{c:'ctl',k:'ce',s:'αν %b τότε',d:[null],e:'αλλιώς'},
+waituntil:{c:'ctl',k:'st',s:'περίμενε μέχρι %b',d:[null]},
+repuntil:{c:'ctl',k:'c',s:'επανάλαβε μέχρι %b',d:[null]},
+stopall:{c:'ctl',k:'st',s:'σταμάτα όλα',d:[]},
+keyp:{c:'sen',k:'bol',s:'πατήθηκε το πλήκτρο %m;',d:['κενό'],m:['keys']},
+edge:{c:'sen',k:'bol',s:'αγγίζει το άκρο;',d:[]},
+touch:{c:'sen',k:'bol',s:'αγγίζει άλλο είδωλο;',d:[]},
+mdown:{c:'sen',k:'bol',s:'πατημένο ποντίκι;',d:[]},
+mx:{c:'sen',k:'rep',s:'x ποντικιού',d:[]},my:{c:'sen',k:'rep',s:'y ποντικιού',d:[]},
+ask:{c:'sen',k:'st',s:'ρώτα %s και περίμενε',d:['Πώς σε λένε;']},
+answer:{c:'sen',k:'rep',s:'απάντηση',d:[]},
+timer:{c:'sen',k:'rep',s:'χρονόμετρο',d:[]},
+add:{c:'op',k:'rep',s:'%n + %n',d:[1,1]},sub:{c:'op',k:'rep',s:'%n − %n',d:[1,1]},
+mul:{c:'op',k:'rep',s:'%n × %n',d:[2,2]},div:{c:'op',k:'rep',s:'%n ÷ %n',d:[10,2]},
+rand:{c:'op',k:'rep',s:'τυχαίος από %n έως %n',d:[1,10]},
+mod:{c:'op',k:'rep',s:'%n υπόλοιπο του %n',d:[10,3]},
+join:{c:'op',k:'rep',s:'ένωσε %s %s',d:['γεια ','σου']},
+gt:{c:'op',k:'bol',s:'%n > %n',d:[50,50]},lt:{c:'op',k:'bol',s:'%n < %n',d:[50,50]},eq:{c:'op',k:'bol',s:'%n = %n',d:[50,50]},
+and:{c:'op',k:'bol',s:'%b και %b',d:[null,null]},or:{c:'op',k:'bol',s:'%b ή %b',d:[null,null]},not:{c:'op',k:'bol',s:'όχι %b',d:[null]},
+setvar:{c:'var',k:'st',s:'όρισε %v σε %n',d:[null,0]},
+chvar:{c:'var',k:'st',s:'άλλαξε %v κατά %n',d:[null,1]},
+pendown:{c:'pen',k:'st',s:'πένα κάτω',d:[]},penup:{c:'pen',k:'st',s:'πένα πάνω',d:[]},
+penclear:{c:'pen',k:'st',s:'καθάρισε τη σκηνή',d:[]},
+pencol:{c:'pen',k:'st',s:'όρισε χρώμα πένας %m',d:['κόκκινο'],m:['pcol']},
+penhue:{c:'pen',k:'st',s:'άλλαξε χρώμα πένας κατά %n',d:[10]},
+pensize:{c:'pen',k:'st',s:'όρισε πάχος πένας %n',d:[3]},
+stamp:{c:'pen',k:'st',s:'σφράγισε',d:[]}
+};
+const ORDER={mot:['move','turnR','turnL','goto','gorand','glide','point','changex','setx','changey','sety','bounce','xpos','ypos','dirv'],
+look:['say','sayfor','show','hide','nextcos','setsize','chsize','chhue','setbg','sizev'],snd:['note','rest'],
+evt:['hatFlag','hatKey','hatClick','hatMsg','bcast'],ctl:['wait','repeat','forever','if','ifelse','waituntil','repuntil','stopall'],
+sen:['keyp','edge','touch','mdown','mx','my','ask','answer','timer'],op:['add','sub','mul','div','rand','mod','join','gt','lt','eq','and','or','not'],
+var:['setvar','chvar'],pen:['pendown','penup','penclear','pencol','penhue','pensize','stamp']};
+const MENU={keys:KEYS,notes:NOTES,pcol:Object.keys(PCOL),bgs:Object.keys(BGS)};
+/* parse specs */
+Object.values(BD).forEach(d=>{d.tk=[];let i=0;d.s.split(/(%[nsbmv])/).forEach(p=>{if(!p)return;if(/^%[nsbmv]$/.test(p))d.tk.push({ty:p[1],i:i++});else d.tk.push({t:p})})});
+const COSTS=[['🐱','😺','😸'],['🐶','🐕','🦮'],['🐟','🐠','🐡'],['🦋','🐛','🐝'],['🚀','🛸','🌠'],['🚗','🚕','🚙'],['🤖','👾','👽'],['🐢','🐊','🦎'],['🐦','🦅','🦉'],['⚽','🏀','🏐'],['⭐','🌟','✨'],['🦖','🦕','🐉'],['🧑','👧','👦'],['🍎','🍌','🍇'],['🌸','🌼','🌻'],['🏠','🏰','⛪']];
+/* state */
+let sprites=[],cur=0,vars={},bgName='ουρανός',uid=1,sel=null,catSel='mot';
+const newBlock=(t)=>{const d=BD[t],b={t,a:d.d.map(x=>x)};if(d.k=='c'||d.k=='ce')b.c=[];if(d.k=='ce')b.e=[];return b};
+function mkSprite(ci,x){const co=COSTS[ci];return{id:uid++,ci,cos:co.slice(),ki:0,scripts:[],x:x||0,y:0,dir:90,size:100,vis:true,say:'',hue:0,pen:false,ph:0,ps:3,pc:PCOL['κόκκινο'].slice()}}
+const S=()=>sprites[cur];
+/* ----- rendering of blocks ----- */
+function varNames(){return Object.keys(vars)}
+function mkEl(b,list,pal){
+ const d=BD[b.t],el=document.createElement(d.k=='bol'?'span':d.k=='rep'?'span':'div');
+ el.className='blk '+(d.k=='bol'?'bol':d.k=='rep'?'rep':d.k);el.style.setProperty('--c',CC[d.c]);el.__b=b;el.__l=list;
+ const hd=(d.k=='c'||d.k=='ce')?document.createElement('div'):el;if(hd!==el){hd.className='hd';el.appendChild(hd)}
+ d.tk.forEach(tk=>{
+  if(tk.t!=null){hd.appendChild(document.createTextNode(tk.t));return}
+  const i=tk.i,v=b.a[i];
+  if(v&&typeof v=='object'){const n=mkEl(v,null,pal);n.__par={b,i};hd.appendChild(n);return}
+  if(tk.ty=='b'){const s=document.createElement('span');s.className='slot bs';s.__par={b,i};s.dataset.ty='b';hd.appendChild(s);return}
+  if(tk.ty=='n'||tk.ty=='s'){const s=document.createElement('span');s.className='slot';s.__par={b,i};s.dataset.ty=tk.ty;const inp=document.createElement('input');inp.value=v==null?'':v;
+   const fit=()=>inp.style.setProperty('--w',Math.max(3.4,String(inp.value).length+2)+'ch');fit();
+   inp.oninput=()=>{b.a[i]=inp.value;fit();save()};inp.onpointerdown=e=>e.stopPropagation();
+   s.appendChild(inp);hd.appendChild(s);return}
+  if(tk.ty=='m'||tk.ty=='v'){const sl=document.createElement('select');const opts=tk.ty=='v'?varNames():MENU[d.m[tk.i]||d.m[0]];
+   if(tk.ty=='v'&&b.a[i]==null)b.a[i]=opts[0]||'';
+   opts.forEach(o=>{const op=document.createElement('option');op.value=op.textContent=o;sl.appendChild(op)});sl.value=b.a[i];if(sl.value!=b.a[i]&&opts.length){b.a[i]=opts[0];sl.value=opts[0]}
+   sl.onchange=()=>{b.a[i]=sl.value;save()};sl.onpointerdown=e=>e.stopPropagation();hd.appendChild(sl)}
+ });
+ if(d.k=='c'||d.k=='ce'){
+  const cs=document.createElement('div');cs.className='cs';el.appendChild(cs);el.__cs=cs;b.c.forEach(x=>cs.appendChild(mkEl(x,b.c,pal)));el.__hd=hd;
+  if(d.k=='ce'){const h2=document.createElement('div');h2.className='hd2';h2.textContent=d.e;el.appendChild(h2);const c2=document.createElement('div');c2.className='cs';el.appendChild(c2);el.__cs2=c2;b.e.forEach(x=>c2.appendChild(mkEl(x,b.e,pal)))}
+  const ft=document.createElement('div');ft.className='ft';el.appendChild(ft)}
+ return el}
+function rScript(s,pal){const el=document.createElement('div');el.className='script';el.dataset.id=s.id;s.b.forEach(b=>el.appendChild(mkEl(b,s.b,pal)));return el}
+function renderWS(){const h=$('wsh');h.innerHTML='';const sp=S();sp.scripts.forEach(s=>{const el=rScript(s);el.style.left=s.x+'px';el.style.top=s.y+'px';el.__s=s;h.appendChild(el)});$('empty').style.display=sp.scripts.length?'none':'block';markRun()}
+function renderPal(){
+ $('cats').innerHTML='';CATS.forEach(([k,n,c])=>{const b=document.createElement('button');b.textContent=n;b.style.background=c;if(k==catSel)b.className='on';b.onclick=()=>{catSel=k;renderPal()};$('cats').appendChild(b)});
+ const pl=$('pl');pl.innerHTML='';
+ if(catSel=='var'){const mk=document.createElement('button');mk.className='mk';mk.textContent='➕ Φτιάξε μεταβλητή';mk.onclick=()=>{const n=(prompt('Όνομα μεταβλητής (π.χ. σκορ):')||'').trim();if(n&&!(n in vars)){vars[n]=0;if(!ensureVarsOK())return;renderPal();renderWS();mon();save()}};pl.appendChild(mk);
+  varNames().forEach(n=>{const b={t:'__var',a:[n]};const el=mkEl(b,null,1);el.__pal=b;pl.appendChild(el)})}
+ (ORDER[catSel]||[]).forEach(t=>{if(catSel=='var'&&!varNames().length)return;const b=newBlock(t);if(t=='setvar'||t=='chvar')b.a[0]=varNames()[0];const el=mkEl(b,null,1);el.__pal=b;el.style.margin='1px 0';pl.appendChild(el)})}
+function ensureVarsOK(){return true}
+BD.__var={c:'var',k:'rep',s:'%x',d:[],tk:[],isvar:true};
+/* var reporter render special-case */
+const _mkEl=mkEl;mkEl=function(b,list,pal){if(b.t=='__var'){const el=document.createElement('span');el.className='blk rep';el.style.setProperty('--c',CC.var);el.textContent=b.a[0];el.__b=b;el.__l=list;return el}return _mkEl(b,list,pal)};
+/* ----- drag and drop ----- */
+let drag=null;
+const ind=$('ind');
+function blkOf(e){let t=e.target;while(t&&!(t.classList&&t.classList.contains('blk')))t=t.parentElement;return t}
+document.addEventListener('pointerdown',e=>{
+ if(e.button>0)return;const el=blkOf(e);if(!el||!(el.closest('#ws')||el.closest('#pl')))return;
+ /* take the outermost-hit block: nested reporter inside a stack block should be the grabbed one (blkOf returns innermost) */
+ const inPal=!!el.closest('#pl');
+ drag={el,inPal,sx:e.clientX,sy:e.clientY,on:false,id:e.pointerId};e.preventDefault();
+});
+document.addEventListener('pointermove',e=>{
+ if(!drag)return;
+ if(!drag.on){if(Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)<6)return;startDrag(e)}
+ moveGhost(e)});
+document.addEventListener('pointerup',e=>{if(!drag)return;const d=drag;ind.style.display='none';document.querySelectorAll('.hl').forEach(x=>x.classList.remove('hl'));
+ try{if(!d.on)clickBlock(d);else dropGhost(d,e)}finally{drag=null}});
+document.addEventListener('pointercancel',e=>{if(drag&&drag.on){cancelDrag()}drag=null;ind.style.display='none'});
+function startDrag(e){
+ const el=drag.el,b=el.__b,r=el.getBoundingClientRect();let blocks,rep=null;drag.on=true;
+ if(drag.inPal){const nb=el.__pal.t=='__var'?{t:'__var',a:[el.__pal.a[0]]}:{t:el.__pal.t,a:el.__pal.a.map(x=>x),};const d=BD[nb.t];if(d.k=='c'||d.k=='ce'){nb.c=[];if(d.k=='ce')nb.e=[]}
+  if(d.k=='rep'||d.k=='bol')rep=nb;else blocks=[nb];drag.from='pal'}
+ else if(el.__par){rep=b;const p=el.__par;p.b.a[p.i]=defOf(p.b,p.i);drag.from='slot';renderWS()}
+ else{const l=el.__l,i=l.indexOf(b);blocks=l.splice(i);drag.from='ws';
+  /* script position */
+  const sc=el.closest('.script').__s;drag.orig={s:sc};
+  /* remove empty script */
+  if(!sc.b.length){const sp=S();sp.scripts.splice(sp.scripts.indexOf(sc),1)}
+  renderWS()}
+ drag.blocks=blocks;drag.rep=rep;
+ const g=rep?rScript({id:0,b:[]},1):rScript({id:0,b:blocks},1);
+ if(rep){const x=mkEl(rep,null,1);g.appendChild(x)}
+ g.classList.add('ghost');g.style.left=r.left+'px';g.style.top=r.top+'px';document.body.appendChild(g);drag.g=g;drag.ox=e.clientX-r.left;drag.oy=e.clientY-r.top;
+ if(drag.from=='pal'){drag.ox=Math.min(drag.ox,30);drag.oy=Math.min(drag.oy,12)}
+ g.classList.add('inpal');
+}
+function defOf(b,i){const d=BD[b.t];const tk=d.tk.find(t=>t.i===i);if(tk&&tk.ty=='b')return null;const v=d.d[i];return v==null?'':v}
+function moveGhost(e){
+ if(!drag.on)return;const g=drag.g;g.style.left=(e.clientX-drag.ox)+'px';g.style.top=(e.clientY-drag.oy)+'px';
+ const t=target(e);hilite(t)}
+function cancelDrag(){if(drag&&drag.g)drag.g.remove()}
+function target(e){
+ const ws=$('ws'),wr=ws.getBoundingClientRect();
+ if(!(e.clientX>=wr.left&&e.clientX<=wr.right&&e.clientY>=wr.top&&e.clientY<=wr.bottom))return null;
+ const gr=drag.g.getBoundingClientRect();
+ if(drag.rep){const isBol=BD[drag.rep.t].k=='bol';let best=null;
+  ws.querySelectorAll('.slot,.blk[class*="rep"],.blk.bol').forEach(s=>{if(!s.__par)return;const ty=s.dataset.ty||(s.classList.contains('bol')?'b':'n');
+   if(isBol&&ty!='b')return;if(!isBol&&ty=='b')return;const r=s.getBoundingClientRect();
+   if(e.clientX>=r.left-6&&e.clientX<=r.right+6&&e.clientY>=r.top-6&&e.clientY<=r.bottom+6)best=s});
+  return best?{kind:'slot',el:best}:null}
+ const first=drag.blocks[0],isHat=BD[first.t].k=='hat',last=drag.blocks[drag.blocks.length-1];
+ const cands=[];
+ const gx=gr.left,gy=gr.top,bx=gr.left,by=gr.bottom;
+ ws.querySelectorAll('.script').forEach(sc=>{
+  const s=sc.__s;if(!s)return;
+  const walk=(listEl,list,isTop)=>{
+   const kids=[...listEl.children].filter(k=>k.classList.contains('blk'));
+   kids.forEach((k,idx)=>{const r=k.getBoundingClientRect(),b=k.__b,d=BD[b.t];
+    if(idx==0&&d.k!='hat'&&(isTop||!isHat))cands.push({kind:'ins',list,i:0,x:r.left,y:r.top,dx:bx-r.left,dy:by-r.top});
+    if(!isHat){
+     const k2=k.__hd?k.__hd.getBoundingClientRect():r;
+     if(d.k=='c'||d.k=='ce'){cands.push({kind:'ins',list:b.c,i:0,x:k.__cs.getBoundingClientRect().left,y:k.__cs.getBoundingClientRect().top,dx:gx-k.__cs.getBoundingClientRect().left,dy:gy-k.__cs.getBoundingClientRect().top});if(d.k=='ce')cands.push({kind:'ins',list:b.e,i:0,x:k.__cs2.getBoundingClientRect().left,y:k.__cs2.getBoundingClientRect().top,dx:gx-k.__cs2.getBoundingClientRect().left,dy:gy-k.__cs2.getBoundingClientRect().top})}
+     if(BD[b.t].k!='st'||true)cands.push({kind:'ins',list,i:list.indexOf(b)+1,x:r.left,y:r.bottom,dx:gx-r.left,dy:gy-r.bottom});
+     if(d.k=='c'||d.k=='ce'){walk(k.__cs,b.c,false);if(d.k=='ce')walk(k.__cs2,b.e,false)}
+    }else if(d.k=='c'||d.k=='ce'){/* hats can't go inside */}
+   })};
+  walk(sc,s.b,true);
+ });
+ let best=null,bd=40;cands.forEach(c=>{const dd=Math.hypot(c.dx,c.dy);if(dd<bd){bd=dd;best=c}});
+ return best?Object.assign({},best,{kind:'stack'}):null}
+function hilite(t){document.querySelectorAll('.hl').forEach(x=>x.classList.remove('hl'));ind.style.display='none';if(!t)return;
+ if(t.kind=='slot'){t.el.classList.add('hl');return}
+ ind.style.display='block';ind.style.left=t.x+'px';ind.style.top=(t.y-3)+'px'}
+function dropGhost(d,e){
+ const g=d.g,gr=g.getBoundingClientRect();
+ const t=target(e);g.remove();const ws=$('ws'),wr=ws.getBoundingClientRect(),sp=S();
+ const over=(el)=>{const r=el.getBoundingClientRect();return e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom};
+ if(d.rep){if(t&&t.kind=='slot'){const p=t.el.__par;p.b.a[p.i]=d.rep}
+  renderWS();renderPal();save();return}
+ if(t&&t.kind=='stack'){const ins=t.list;ins.splice(t.i,0,...d.blocks);
+  renderWS();save();return}
+ if(over(document.querySelector('.pal'))){renderWS();renderPal();save();return} /* deleted */
+ if(!over(ws)){/* outside: drop to ws top-left */
+  sp.scripts.push({id:uid++,x:ws.scrollLeft+16,y:ws.scrollTop+16,b:d.blocks});renderWS();save();return}
+ sp.scripts.push({id:uid++,x:Math.max(0,gr.left-wr.left+ws.scrollLeft),y:Math.max(0,gr.top-wr.top+ws.scrollTop),b:d.blocks});renderWS();save()}
+function clickBlock(d){
+ if(d.inPal){/* tap: add block */
+  const pb=d.el.__pal,t=pb.t;if(t=='__var'||BD[t].k=='rep'||BD[t].k=='bol')return;
+  const nb={t,a:pb.a.map(x=>x)};const dd=BD[t];if(dd.k=='c'||dd.k=='ce'){nb.c=[];if(dd.k=='ce')nb.e=[]}
+  const sp=S();let sc=sel&&sp.scripts.find(s=>s.id==sel);
+  if(sc&&dd.k!='hat'){sc.b.push(nb)}else{const n=sp.scripts.length,yy=(n*150)%450;sp.scripts.push({id:uid++,x:20+Math.floor(n*150/450)*270,y:20+yy,b:[nb]});sc=sp.scripts[sp.scripts.length-1]}
+  sel=sc.id;renderWS();save();return}
+ const sc=d.el.closest('.script');if(sc&&sc.__s){sel=sc.__s.id;if(!d.el.__par)startScript(S(),sc.__s)}}
+/* ----- interpreter ----- */
+let threads=[],keys={},mouse={x:0,y:0,down:false},t0=performance.now(),answer='',audio=null;
+const now=()=>performance.now();
+const num=(sp,v)=>{const x=ev(sp,v);const n=parseFloat(x);return isNaN(n)?0:n};
+function ev(sp,v){
+ if(v==null)return 0;if(typeof v!='object')return v;
+ const a=v.a,N=i=>num(sp,a[i]);
+ switch(v.t){
+  case '__var':return vars[a[0]]!=null?vars[a[0]]:0;
+  case 'xpos':return Math.round(sp.x);case 'ypos':return Math.round(sp.y);case 'dirv':return Math.round(sp.dir);case 'sizev':return sp.size;
+  case 'add':return N(0)+N(1);case 'sub':return N(0)-N(1);case 'mul':return N(0)*N(1);case 'div':return N(1)?N(0)/N(1):0;
+  case 'mod':return N(1)?((N(0)%N(1))+N(1))%N(1):0;
+  case 'rand':{let lo=N(0),hi=N(1);if(lo>hi)[lo,hi]=[hi,lo];return Number.isInteger(lo)&&Number.isInteger(hi)?lo+Math.floor(Math.random()*(hi-lo+1)):lo+Math.random()*(hi-lo)}
+  case 'join':return String(ev(sp,a[0]))+String(ev(sp,a[1]));
+  case 'gt':return N(0)>N(1);case 'lt':return N(0)<N(1);case 'eq':{const x=ev(sp,a[0]),y=ev(sp,a[1]);return String(x)==String(y)||(!isNaN(parseFloat(x))&&parseFloat(x)==parseFloat(y))}
+  case 'and':return !!ev(sp,a[0])&&!!ev(sp,a[1]);case 'or':return !!ev(sp,a[0])||!!ev(sp,a[1]);case 'not':return !ev(sp,a[0]);
+  case 'keyp':return keyDown(a[0]);
+  case 'edge':return Math.abs(sp.x)>=240-hs(sp)||Math.abs(sp.y)>=180-hs(sp);
+  case 'touch':return sprites.some(o=>o!==sp&&o.vis&&sp.vis&&Math.hypot(o.x-sp.x,o.y-sp.y)<hs(o)+hs(sp));
+  case 'mdown':return mouse.down;case 'mx':return Math.round(mouse.x);case 'my':return Math.round(mouse.y);
+  case 'answer':return answer;case 'timer':return Math.round((now()-t0)/100)/10;
+ }return 0}
+const hs=sp=>24*sp.size/100;
+function keyDown(n){if(n=='κενό')return !!keys.Space;if(n=='πάνω')return !!keys.ArrowUp;if(n=='κάτω')return !!keys.ArrowDown;if(n=='αριστερά')return !!keys.ArrowLeft;if(n=='δεξιά')return !!keys.ArrowRight;return !!keys['Key'+String(n).toUpperCase()]}
+function keyMatch(n,code){if(n=='κενό')return code=='Space';if(n=='πάνω')return code=='ArrowUp';if(n=='κάτω')return code=='ArrowDown';if(n=='αριστερά')return code=='ArrowLeft';if(n=='δεξιά')return code=='ArrowRight';return code=='Key'+String(n).toUpperCase()}
+function setPos(sp,nx,ny){nx=Math.max(-2000,Math.min(2000,nx));ny=Math.max(-2000,Math.min(2000,ny));if(sp.pen){const c=pen.getContext('2d');c.strokeStyle=pcss(sp);c.lineWidth=sp.ps;c.lineCap='round';c.beginPath();c.moveTo(240+sp.x,180-sp.y);c.lineTo(240+nx,180-ny);c.stroke()}sp.x=nx;sp.y=ny}
+const pcss=sp=>'hsl('+sp.pc[0]+','+sp.pc[1]+'%,'+sp.pc[2]+'%)';
+function* wait(ms){const t=now()+ms;while(now()<t)yield}
+function beep(f,d){try{if(!audio)audio=new (window.AudioContext||window.webkitAudioContext)();const o=audio.createOscillator(),g=audio.createGain();o.type='triangle';o.frequency.value=f;g.gain.value=.25;o.connect(g);g.connect(audio.destination);const t=audio.currentTime;g.gain.setValueAtTime(.25,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.start();o.stop(t+d+.02)}catch(e){}}
+function* exec(sp,list){for(const b of list)yield* step(sp,b)}
+function* step(sp,b){
+ const a=b.a,N=i=>num(sp,a[i]);
+ switch(b.t){
+  case 'move':{const r=(sp.dir-90)*Math.PI/180,n=N(0);setPos(sp,sp.x+n*Math.cos(r),sp.y-n*Math.sin(r));break}
+  case 'turnR':sp.dir=(sp.dir+N(0))%360;break;case 'turnL':sp.dir=(sp.dir-N(0))%360;break;
+  case 'goto':setPos(sp,N(0),N(1));break;
+  case 'gorand':setPos(sp,Math.round(Math.random()*400-200),Math.round(Math.random()*300-150));break;
+  case 'glide':{const d=N(0)*1000,x0=sp.x,y0=sp.y,x1=N(1),y1=N(2),ts=now();while(true){const k=d<=0?1:Math.min(1,(now()-ts)/d);setPos(sp,x0+(x1-x0)*k,y0+(y1-y0)*k);if(k>=1)break;yield}break}
+  case 'point':sp.dir=N(0);break;
+  case 'changex':setPos(sp,sp.x+N(0),sp.y);break;case 'setx':setPos(sp,N(0),sp.y);break;
+  case 'changey':setPos(sp,sp.x,sp.y+N(0));break;case 'sety':setPos(sp,sp.x,N(0));break;
+  case 'bounce':{const m=hs(sp);let nx=sp.x,ny=sp.y,d=sp.dir,hit=false;if(nx>240-m){nx=240-m;d=360-d;hit=true}if(nx<-240+m){nx=-240+m;d=360-d;hit=true}
+   if(ny>180-m){ny=180-m;d=180-d;hit=true}if(ny<-180+m){ny=-180+m;d=180-d;hit=true}if(hit){sp.x=nx;sp.y=ny;sp.dir=((d%360)+360)%360}break}
+  case 'say':sp.say=String(ev(sp,a[0]));break;
+  case 'sayfor':sp.say=String(ev(sp,a[0]));yield* wait(N(1)*1000);sp.say='';break;
+  case 'show':sp.vis=true;break;case 'hide':sp.vis=false;break;
+  case 'nextcos':sp.ki=(sp.ki+1)%sp.cos.length;break;
+  case 'setsize':sp.size=Math.max(5,Math.min(500,N(0)));break;case 'chsize':sp.size=Math.max(5,Math.min(500,sp.size+N(0)));break;
+  case 'chhue':sp.hue=(sp.hue+N(0)*3.6)%360;break;
+  case 'setbg':setBg(a[0]);break;
+  case 'note':{const i=NOTES.indexOf(a[0]),d=Math.max(.05,N(1));beep(NF[i<0?0:i],d);yield* wait(d*1000);break}
+  case 'rest':yield* wait(N(0)*1000);break;
+  case 'bcast':{const m=String(ev(sp,a[0]));sprites.forEach(s=>s.scripts.forEach(sc=>{const h=sc.b[0];if(h&&h.t=='hatMsg'&&String(h.a[0])==m)startScript(s,sc)}));break}
+  case 'wait':yield* wait(N(0)*1000);break;
+  case 'repeat':{const n=Math.floor(N(0));for(let i=0;i<n;i++){yield* exec(sp,b.c);yield}break}
+  case 'forever':while(true){yield* exec(sp,b.c);yield}
+  case 'if':if(ev(sp,a[0]))yield* exec(sp,b.c);break;
+  case 'ifelse':if(ev(sp,a[0]))yield* exec(sp,b.c);else yield* exec(sp,b.e);break;
+  case 'waituntil':while(!ev(sp,a[0]))yield;break;
+  case 'repuntil':while(!ev(sp,a[0])){yield* exec(sp,b.c);yield}break;
+  case 'stopall':stopAll();yield;break;
+  case 'ask':{const r=prompt(String(ev(sp,a[0])));answer=r==null?'':r;yield;break}
+  case 'setvar':vars[a[0]]=ev(sp,a[1]);break;
+  case 'chvar':{const x=parseFloat(vars[a[0]]);vars[a[0]]=(isNaN(x)?0:x)+N(1);break}
+  case 'pendown':sp.pen=true;{const c=pen.getContext('2d');c.fillStyle=pcss(sp);c.beginPath();c.arc(240+sp.x,180-sp.y,sp.ps/2,0,7);c.fill()}break;
+  case 'penup':sp.pen=false;break;
+  case 'penclear':pen.getContext('2d').clearRect(0,0,480,360);break;
+  case 'pencol':sp.pc=(PCOL[a[0]]||PCOL['κόκκινο']).slice();break;
+  case 'penhue':sp.pc[0]=(sp.pc[0]+N(0)*3.6+360)%360;if(sp.pc[1]<20){sp.pc[1]=80;sp.pc[2]=50}break;
+  case 'pensize':sp.ps=Math.max(1,Math.min(60,N(0)));break;
+  case 'stamp':{const c=pen.getContext('2d');c.save();c.translate(240+sp.x,180-sp.y);c.rotate((sp.dir-90)*Math.PI/180);c.font=(48*sp.size/100)+'px serif';c.textAlign='center';c.textBaseline='middle';c.fillText(sp.cos[sp.ki],0,0);c.restore();break}
+ }}
+function startScript(sp,sc){threads=threads.filter(t=>t.sc!==sc);const th={sp,sc,g:exec(sp,sc.b)};threads.push(th);markRun()}
+function stopAll(){threads=[];markRun();sprites.forEach(s=>s.say='')}
+function markRun(){const ids=new Set(threads.map(t=>t.sc.id));document.querySelectorAll('#wsh .script').forEach(e=>e.classList.toggle('run',ids.has(+e.dataset.id)))}
+function runFlag(){stopAll();sprites.forEach(sp=>sp.scripts.forEach(sc=>{if(sc.b[0]&&sc.b[0].t=='hatFlag')startScript(sp,sc)}))}
+function tick(){
+ let changed=false;
+ for(const th of threads.slice()){let r;try{r=th.g.next()}catch(e){r={done:true};console.warn(e)}if(r.done){threads=threads.filter(x=>x!==th);changed=true}}
+ if(changed)markRun();
+ draw();requestAnimationFrame(tick)}
+/* ----- stage ----- */
+const pen=$('pen'),stage=$('st');
+function setBg(n){if(!BGS[n])return;bgName=n;stage.style.background=BGS[n];save()}
+function fitStage(){const w=$('stw').clientWidth;stage.style.transform='scale('+(w/480)+')'}
+window.addEventListener('resize',fitStage);
+const sel_els=new Map();
+function draw(){
+ sprites.forEach(sp=>{let e=sel_els.get(sp.id);if(!e){e=document.createElement('div');e.className='spr';e.innerHTML='<i></i>';e.onpointerdown=ev2=>{ev2.preventDefault();sprites.forEach(s=>{});sp.scripts.forEach(sc=>{if(sc.b[0]&&sc.b[0].t=='hatClick')startScript(sp,sc)});const i=sprites.indexOf(sp);if(i!=cur){cur=i;renderAll()}};
+   const sy=document.createElement('div');sy.className='say';sy.style.display='none';e.__say=sy;stage.appendChild(e);stage.appendChild(sy);sel_els.set(sp.id,e)}
+  const i=e.firstChild;e.style.left=(240+sp.x)+'px';e.style.top=(180-sp.y)+'px';e.style.display=sp.vis?'block':'none';
+  const fs=48*sp.size/100;i.style.fontSize=fs+'px';i.style.transform='translate(-50%,-50%) rotate('+(sp.dir-90)+'deg)';i.style.filter=sp.hue?'hue-rotate('+sp.hue+'deg)':'';i.textContent=sp.cos[sp.ki];
+  const sy=e.__say;if(sp.say&&sp.vis){sy.style.display='block';sy.textContent=sp.say;sy.style.left=(240+sp.x+fs*.35)+'px';sy.style.top=(180-sp.y-fs*.5)+'px'}else sy.style.display='none';
+  e.style.outline=''});
+ for(const [id,e] of sel_els){if(!sprites.some(s=>s.id==id)){e.__say.remove();e.remove();sel_els.delete(id)}}
+ mon()}
+function mon(){const m=$('mon'),ns=varNames();const html=ns.map(n=>'<span>'+n+': '+(typeof vars[n]=='number'?Math.round(vars[n]*100)/100:vars[n])+'</span>').join('');if(m.__h!==html){m.__h=html;m.innerHTML=html}}
+$('stw').addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect();mouse.x=(e.clientX-r.left)/r.width*480-240;mouse.y=180-(e.clientY-r.top)/r.height*360});
+$('stw').addEventListener('pointerdown',e=>{mouse.down=true});window.addEventListener('pointerup',()=>mouse.down=false);
+window.addEventListener('keydown',e=>{const t=e.target;if(t&&/INPUT|SELECT|TEXTAREA/.test(t.tagName))return;keys[e.code]=true;let used=false;
+ sprites.forEach(sp=>sp.scripts.forEach(sc=>{const h=sc.b[0];if(h&&h.t=='hatKey'&&keyMatch(h.a[0],e.code)){used=true;if(!threads.some(x=>x.sc===sc))startScript(sp,sc)}}));if(used)e.preventDefault()});
+window.addEventListener('keyup',e=>{keys[e.code]=false});
+/* ----- sprites UI ----- */
+function renderSprites(){const h=$('sprs');h.innerHTML='';sprites.forEach((sp,i)=>{const b=document.createElement('button');b.className='sp'+(i==cur?' on':'');b.textContent=sp.cos[0];b.title='Είδωλο '+(i+1);
+  b.onclick=()=>{cur=i;sel=null;renderAll()};const x=document.createElement('b');x.textContent='×';x.title='Διαγραφή ειδώλου';x.onclick=e=>{e.stopPropagation();if(sprites.length<2){alert('Χρειάζεται τουλάχιστον ένα είδωλο.');return}if(!confirm('Να σβήσω αυτό το είδωλο;'))return;threads=threads.filter(t=>t.sp!==sp);sprites.splice(i,1);cur=Math.max(0,Math.min(cur,sprites.length-1));renderAll();save()};b.appendChild(x);h.appendChild(b)});
+ const add=document.createElement('button');add.className='bt';add.textContent='➕ Είδωλο';add.onclick=()=>{const p=$('pick');p.style.display=p.style.display=='flex'?'none':'flex'};h.appendChild(add);
+ const p=$('pick');p.innerHTML='';COSTS.forEach((c,i)=>{const b=document.createElement('button');b.textContent=c[0];b.onclick=()=>{sprites.push(mkSprite(i,Math.round(Math.random()*200-100)));cur=sprites.length-1;p.style.display='none';renderAll();save()};p.appendChild(b)})}
+function renderBgs(){const h=$('bgs');h.innerHTML='<span class="cap">Φόντο:</span>';Object.keys(BGS).forEach(n=>{const b=document.createElement('button');b.style.background=BGS[n];b.title=n;b.onclick=()=>setBg(n);h.appendChild(b)})}
+function renderAll(){renderSprites();renderPal();renderWS();$('cap').textContent='Σκηνή · επιλεγμένο είδωλο: '+S().cos[0]}
+/* ----- save/load/examples ----- */
+function ser(){return{v:1,bg:bgName,vars:Object.keys(vars),sprites:sprites.map(s=>({ci:s.ci,scripts:s.scripts.map(c=>({x:c.x,y:c.y,b:c.b}))}))}}
+function des(d){stopAll();vars={};(d.vars||[]).forEach(n=>vars[n]=0);sprites=(d.sprites||[]).map((s,i)=>{const sp=mkSprite(s.ci||0,0);sp.x=(d.sprites.length>1?(i-(d.sprites.length-1)/2)*80:0);sp.scripts=(s.scripts||[]).map(c=>({id:uid++,x:c.x,y:c.y,b:c.b}));return sp});if(!sprites.length)sprites=[mkSprite(0)];cur=0;sel=null;pen.getContext('2d').clearRect(0,0,480,360);setBg(d.bg||'ουρανός');renderAll()}
+let st=null;function save(){clearTimeout(st);st=setTimeout(()=>{try{localStorage.setItem('dk_blocks',JSON.stringify(ser()))}catch(e){}},400)}
+$('bsave').onclick=()=>{const b=new Blob([JSON.stringify(ser())],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='programma-mploks.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+$('bopen').onclick=()=>$('fopen').click();
+$('fopen').onchange=()=>{const f=$('fopen').files[0];$('fopen').value='';if(!f)return;const r=new FileReader();r.onload=()=>{try{des(JSON.parse(r.result))}catch(e){alert('Αυτό το αρχείο δεν είναι πρόγραμμα με μπλοκ.')}};r.readAsText(f)};
+$('bclr').onclick=()=>{if(!confirm('Να σβήσω όλα τα προγράμματα;'))return;stopAll();sprites.forEach(s=>s.scripts=[]);renderWS();save()};
+$('bgo').onclick=runFlag;$('bstop').onclick=stopAll;
+$('brst').onclick=()=>{stopAll();sprites.forEach((s,i)=>{s.x=sprites.length>1?(i-(sprites.length-1)/2)*70:0;s.y=0;s.dir=90;s.size=100;s.vis=true;s.hue=0;s.pen=false;s.ki=0;s.say=''});Object.keys(vars).forEach(k=>vars[k]=0);pen.getContext('2d').clearRect(0,0,480,360)};
+const B=(t,...a)=>({t,a}),C=(t,a,c,e)=>{const b={t,a,c};if(e)b.e=e;return b};
+const EX={
+'Γεια σου! (πες και κινήσου)':{sp:[[0,[[B('hatFlag'),B('goto',0,0),B('sayfor','Γεια σου! Είμαι ο γάτος.',2),B('move',100),B('sayfor','Πάμε βόλτα!',2),B('say','')]]]]},
+'Τετράγωνο με την πένα':{sp:[[0,[[B('hatFlag'),B('penclear'),B('goto',-50,-50),B('point',90),B('pencol','μπλε'),B('pensize',4),B('pendown'),C('repeat',[4],[B('move',100),B('turnR',90)]),B('penup')]]]]},
+'Αστέρι':{sp:[[0,[[B('hatFlag'),B('penclear'),B('goto',-70,30),B('point',90),B('pencol','πορτοκαλί'),B('pensize',4),B('pendown'),C('repeat',[5],[B('move',140),B('turnR',144)]),B('penup')]]]]},
+'Έγχρωμη σπείρα (μεταβλητές)':{vars:['μήκος'],sp:[[0,[[B('hatFlag'),B('penclear'),B('goto',0,0),B('point',90),B('setvar','μήκος',2),B('pensize',3),B('pendown'),C('repeat',[90],[B('move',{t:'__var',a:['μήκος']}),B('turnR',91),B('chvar','μήκος',2),B('penhue',4)]),B('penup')]]]]},
+'Οδήγησε με τα βέλη':{sp:[[0,[[B('hatKey','δεξιά'),B('point',90),B('move',15)],[B('hatKey','αριστερά'),B('point',-90),B('move',15)],[B('hatKey','πάνω'),B('point',0),B('move',15)],[B('hatKey','κάτω'),B('point',180),B('move',15)]]]]},
+'Αναπήδηση στα τοιχώματα':{sp:[[1,[[B('hatFlag'),B('goto',0,0),B('point',45),C('forever',[],[B('move',6),B('bounce')])]]]]},
+'Πιάσε το μήλο (σκορ)':{vars:['σκορ'],bg:'γρασίδι',sp:[[13,[[B('hatFlag'),B('setvar','σκορ',0),B('gorand'),B('say','Πάτα με!')],[B('hatClick'),B('chvar','σκορ',1),B('gorand'),C('if',[B('gt',{t:'__var',a:['σκορ']},4)],[B('say','Μπράβο! Έπιασες 5!')])]]]]},
+'Δύο ειδώλια μιλούν':{bg:'νύχτα',sp:[[0,[[B('hatFlag'),B('goto',-120,0),B('sayfor','Γεια σου φίλε!',2),B('bcast','απάντησε')]]],[1,[[B('hatMsg','απάντησε'),B('goto',120,0),B('sayfor','Γεια σου! Τι κάνεις;',2),B('bcast','τέλος')],[B('hatFlag'),B('goto',120,0)]]]]},
+'Μουσική: Ντο-Ρε-Μι':{sp:[[0,[[B('hatFlag'),C('repeat',[2],[B('note','Ντο',0.4),B('note','Ρε',0.4),B('note','Μι',0.4),B('note','Ντο',0.4)]),B('note','Μι',0.4),B('note','Φα',0.4),B('note','Σολ',0.8)]]]]}};
+Object.keys(EX).forEach(k=>{const o=document.createElement('option');o.textContent=k;o.value=k;$('bex').appendChild(o)});
+$('bex').onchange=()=>{const k=$('bex').value;$('bex').value='';if(!k)return;const e=EX[k];
+ const d={bg:e.bg||'ουρανός',vars:e.vars||[],sprites:e.sp.map(([ci,scs])=>({ci,scripts:scs.map((b,i)=>({x:20+(i%2)*260,y:20+Math.floor(i/2)*170+(i%2?0:0),b:JSON.parse(JSON.stringify(b))}))}))};
+ des(d);if(!window.__ex_noauto){}};
+/* ----- init ----- */
+function boot(){
+ renderBgs();fitStage();
+ let ok=false;try{const d=JSON.parse(localStorage.getItem('dk_blocks')||'null');if(d&&d.sprites&&d.sprites.length){des(d);ok=true}}catch(e){}
+ if(!ok){sprites=[mkSprite(0)];setBg('ουρανός');renderAll()}
+ requestAnimationFrame(tick)}
+boot();
+</script></body></html>
