@@ -39,7 +39,9 @@ function setc(i,v){G[i]=v}
 function place(x,y){const a=Math.min(N-1,Math.floor(x/Z)),b=Math.min(N-1,Math.floor(y/Z));const v=sh=='er'?null:[sh,col];mirrors(a,b,sh).forEach(([x,y,k])=>setc(y*N+x,v?[k,col]:null));render()}
 ptr(cv,{down(x,y){Hs.push(G.slice());if(Hs.length>30)Hs.shift();place(x,y)},move(x,y){place(x,y)}});
 function bar(){$('sh').innerHTML=SH.map(s=>'<button class="b'+(sh==s[0]?' on':'')+'" data-s="'+s[0]+'" style="font-size:18px;padding:6px 12px">'+s[1]+'</button>').join('');$('sh').querySelectorAll('.b').forEach(b=>b.onclick=()=>{sh=b.dataset.s;bar()});$('sy').className='b'+(symV?' on':'');$('sx').className='b'+(symH?' on':'')}
-$('sy').onclick=()=>{symV=!symV;bar();render()};$('sx').onclick=()=>{symH=!symH;bar();render()};$('un').onclick=()=>{const p=Hs.pop();if(p){G=p;render()}};$('cl').onclick=()=>{Hs.push(G.slice());G=Array(N*N).fill(null);render()};
+function applySym(){const S=G.slice();let ch=false;S.forEach((g,i)=>{if(!g)return;const a=i%N,b=Math.floor(i/N);mirrors(a,b,g[0]).slice(1).forEach(([x,y,k])=>{if(!G[y*N+x]){G[y*N+x]=[k,g[1]];ch=true}})});return ch}
+function tg(){const pr=G.slice();if(applySym())Hs.push(pr)}
+$('sy').onclick=()=>{symV=!symV;if(symV)tg();bar();render()};$('sx').onclick=()=>{symH=!symH;if(symH)tg();bar();render()};$('un').onclick=()=>{const p=Hs.pop();if(p){G=p;render()}};$('cl').onclick=()=>{Hs.push(G.slice());G=Array(N*N).fill(null);render()};
 $('rn').onclick=()=>{Hs.push(G.slice());const ks=['sq','t0','t1','t2','t3','ci','di','hc','eq'],cs=shuf(PAL.slice(1,10)).slice(0,4);G=Array(N*N).fill(null);for(let y=0;y<N;y++)for(let x=0;x<N;x++){if(symV&&x>=N/2)continue;if(symH&&y>=N/2)continue;if(Math.random()<.75){const k=ks[Math.floor(Math.random()*ks.length)],c=cs[Math.floor(Math.random()*cs.length)];mirrors(x,y,k).forEach(([a,b,kk])=>G[b*N+a]=[kk,c])}}render()};
 $('sv').onclick=()=>saveC(cv,'sxhmata','#fff');pal('pl',col,c=>{col=c;if(sh=='er'){sh='sq';bar()}});bar();render();
 
