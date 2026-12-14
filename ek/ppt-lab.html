@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Εργαστήριο PowerPoint</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>:root{--hd:linear-gradient(135deg,#c43e1c,#fb923c)}
+:root{--bg:#f0f9ff;--card:#fff;--tx:#1e293b;--mu:#64748b;--bd:#e2e8f0;--blue:#3b82f6;--amber:#f59e0b;--green:#10b981;--red:#ef4444;--soft:#f1f5f9;--hl:#fef9c3;--ac:#2b579a}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b1b2e;--card:#16253d;--tx:#f1f5f9;--mu:#94a3b8;--bd:#2c4466;--soft:#1e3350;--hl:#4a3f10}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;font-family:Fredoka,system-ui,sans-serif;background:var(--bg);color:var(--tx);font-size:18px}
+header{background:var(--hd);color:#fff;padding:12px 16px;text-align:center}header h1{margin:0;font-size:clamp(22px,5vw,32px)}header p{margin:2px 0 0;opacity:.92;font-size:15px}
+#tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:12px 10px 0}
+#tabs button{border:3px solid var(--bd);background:var(--card);color:var(--tx);font:700 15px Fredoka;border-radius:99px;padding:7px 14px;cursor:pointer;position:relative}
+#tabs button.on{background:var(--amber);border-color:#d97706;color:#fff}
+#tabs button.ok::after{content:"✓";position:absolute;right:-4px;top:-8px;background:var(--green);color:#fff;border-radius:50%;width:21px;height:21px;font-size:13px;display:grid;place-items:center}
+main{max-width:1180px;margin:0 auto;padding:12px 12px 40px;display:grid;grid-template-columns:300px minmax(0,1fr);gap:14px;align-items:start}
+@media(max-width:860px){main{grid-template-columns:1fr}}
+.side{background:var(--card);border:3px solid var(--bd);border-radius:22px;padding:14px;box-shadow:0 6px 0 rgba(0,0,0,.07);position:sticky;top:8px}
+@media(max-width:860px){.side{position:static}}
+.side h2{margin:0 0 4px;font-size:22px}.side p.in{margin:0 0 10px;color:var(--mu);font-size:16px}
+.tk{list-style:none;margin:0;padding:0;display:grid;gap:8px}.tk li{display:flex;gap:8px;align-items:flex-start;background:var(--soft);border-radius:14px;padding:8px 10px;font-size:16px;line-height:1.3}
+.tk li b.c{flex:none;width:26px;height:26px;border-radius:50%;border:3px solid var(--bd);display:grid;place-items:center;font-size:15px;color:#fff}
+.tk li.ok{background:#dcfce7;color:#14532d}.tk li.ok b.c{background:var(--green);border-color:var(--green)}
+.hint{margin-top:10px;font-size:14px;color:var(--mu);background:var(--hl);border-radius:12px;padding:8px 10px}
+.btn{border:0;cursor:pointer;font:700 17px Fredoka;color:#fff;background:var(--blue);padding:10px 18px;border-radius:14px;box-shadow:0 4px 0 #1d4ed8;margin:4px 4px 0 0}.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #1d4ed8}.btn[hidden]{display:none}
+.win{margin-top:10px;background:#dcfce7;border:3px solid var(--green);border-radius:16px;padding:10px;text-align:center;color:#14532d;font-weight:700}
+.app{min-width:0;border:3px solid var(--bd);border-radius:14px;overflow:hidden;background:var(--card);box-shadow:0 6px 0 rgba(0,0,0,.07)}
+.q{background:var(--card);border:3px solid var(--bd);border-radius:22px;padding:18px;grid-column:1/-1}.q .opt{display:block;width:100%;text-align:left;margin:8px 0;border:3px solid var(--bd);background:var(--card);color:var(--tx);border-radius:16px;padding:12px;font:600 19px Fredoka;cursor:pointer}
+.q .opt.right{background:#bbf7d0;border-color:var(--green);color:#14532d}.q .opt.wrong{background:#fecaca;border-color:var(--red);color:#7f1d1d}
+.prog{height:12px;border-radius:99px;background:var(--soft);overflow:hidden;margin:6px 0 12px}.prog i{display:block;height:100%;background:var(--green);width:0;transition:width .3s}
+
+.tl{background:#c43e1c;color:#fff;padding:5px 12px;font-weight:600;font-size:15px}
+.tb{background:#f3f4f6;border-bottom:1px solid #d1d5db;padding:6px 8px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;color:#1e293b}
+.tg{display:flex;gap:3px;align-items:center;padding-right:10px;border-right:1px solid #d1d5db;position:relative;flex-wrap:wrap}.tg:last-child{border:0}
+.tb button{font:600 15px Fredoka,Arial;border:1px solid #9ca3af;background:#fff;color:#1e293b;border-radius:6px;padding:3px 8px;cursor:pointer;min-height:30px}
+.tb button:hover{background:#ffedd5}.tb button:disabled{opacity:.4}
+.sw{width:22px;height:22px;border-radius:50%;border:2px solid #fff!important;box-shadow:0 0 0 1px #9ca3af;padding:0!important;min-height:0!important}
+.mn{position:absolute;top:100%;left:0;z-index:30;background:#fff;border:1px solid #9ca3af;border-radius:8px;padding:6px;box-shadow:0 4px 12px rgba(0,0,0,.3);display:flex;flex-direction:column;gap:4px;min-width:190px}.mn[hidden]{display:none}.mn button{text-align:left}
+.mn.gal{flex-direction:row;flex-wrap:wrap;width:280px}.mn.gal button{font-size:26px;padding:2px 6px;min-width:44px}
+.ws{display:flex;background:#d1d5db;min-height:300px}
+#th{width:150px;flex:none;background:#e5e7eb;padding:8px;display:flex;flex-direction:column;gap:8px;overflow:auto;max-height:560px}
+.tn{position:relative;cursor:pointer;border:3px solid #9ca3af;border-radius:4px;background:#fff;overflow:hidden}.tn.on{border-color:#c43e1c}.tn b{position:absolute;left:3px;top:1px;font-size:12px;color:#334155;z-index:5}
+.cn{flex:1;min-width:0;padding:10px;display:flex;justify-content:center;align-items:flex-start}
+#wr{width:100%;max-width:760px;position:relative;box-shadow:0 2px 10px rgba(0,0,0,.35);background:#fff}
+.sl{position:relative;width:960px;height:540px;transform-origin:0 0;overflow:hidden}
+.o{position:absolute;cursor:move;touch-action:none;box-sizing:border-box;display:flex;align-items:center;line-height:1.15;word-break:break-word}
+.o.t{white-space:pre-wrap;padding:4px 8px}.o.ph{border:3px dashed rgba(100,116,139,.55)}.o .hn{color:#94a3b8;font-style:italic;font-size:.6em}
+.o.s{outline:4px solid #3b82f6}.o .rh{position:absolute;right:-10px;bottom:-10px;width:22px;height:22px;background:#3b82f6;border:3px solid #fff;border-radius:50%;cursor:nwse-resize;touch-action:none}
+.o.ed{cursor:text;outline:4px solid #f59e0b}.o.em{justify-content:center;user-select:none}.o img{width:100%;height:100%;object-fit:contain;pointer-events:none}
+.o svg{width:100%;height:100%;pointer-events:none}
+#sh{position:fixed;inset:0;background:#000;z-index:100;display:flex;align-items:center;justify-content:center;cursor:pointer}#sh[hidden]{display:none}
+#sh .box{position:relative}#sh .x{position:absolute;right:10px;top:8px;color:#fff;font:700 15px Fredoka;opacity:.6;z-index:2}
+@keyframes tfade{from{opacity:0}to{opacity:1}}@keyframes tslide{from{transform:translateX(100%)}to{transform:none}}@keyframes tzoom{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}@keyframes tflip{from{transform:rotateY(90deg)}to{transform:none}}
+@keyframes afade{from{opacity:0}to{opacity:1}}@keyframes afly{from{transform:translateX(-120%);opacity:0}to{transform:none;opacity:1}}@keyframes azoom{from{transform:scale(0);opacity:0}to{transform:none;opacity:1}}
+.ctx{position:fixed;z-index:200;background:#fff;border:1px solid #9ca3af;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,.3);padding:4px;color:#1e293b}.ctx button{display:block;width:100%;text-align:left;border:0;background:none;font:600 15px Fredoka;padding:6px 12px;cursor:pointer}.ctx button:hover{background:#ffedd5}
+@media(max-width:600px){#th{width:90px}}
+</style></head><body>
+<header><h1>🎞️ Εργαστήριο PowerPoint</h1><p>Φτιάξε διαφάνειες με κείμενο, εικόνες και σχήματα και παρουσίασέ τες!</p></header>
+<div id="tabs"></div>
+<main>
+<aside class="side"><h2 id="ti"></h2><p class="in" id="in"></p><ul class="tk" id="tk"></ul><div class="hint" id="hint" hidden></div><div class="win" id="win" hidden>🎉 Μπράβο! Τα έκανες όλα!</div><button class="btn" id="nx" hidden>Επόμενο ➜</button></aside>
+<section class="app" id="app">
+<div class="tl">🎞️ Παρουσίαση1 - PowerPoint</div>
+<div class="tb">
+<div class="tg"><button id="bnew">➕ Νέα διαφάνεια ▾</button><div class="mn" id="mnew" hidden></div><button id="bdel">🗑 Διαγραφή</button></div>
+<div class="tg"><button id="bimg">🖼 Εικόνα ▾</button><div class="mn gal" id="mimg" hidden></div><button id="btx">🔤 Πλαίσιο κειμένου</button><button id="bsh">⬛ Σχήμα ▾</button><div class="mn gal" id="msh" hidden></div></div>
+<div class="tg" id="tf"><button id="bm" title="Μικρότερα γράμματα">A−</button><button id="bp" title="Μεγαλύτερα γράμματα">A+</button><button id="bb"><b>B</b></button><span id="cols" style="display:flex;gap:3px"></span></div>
+<div class="tg"><button id="bth">🎨 Θέματα ▾</button><div class="mn" id="mth" hidden></div></div>
+<div class="tg"><button id="btr">✨ Μετάβαση ▾</button><div class="mn" id="mtr" hidden></div><button id="ban">🎬 Κίνηση ▾</button><div class="mn" id="man" hidden></div></div>
+<div class="tg"><button id="bplay" style="background:#fed7aa">▶ Από την αρχή</button></div>
+</div>
+<div class="ws"><div id="th"></div><div class="cn"><div id="wr"></div></div></div>
+<input type="file" id="fi" accept="image/*" hidden>
+</section>
+<section class="q" id="qz" hidden></section>
+</main>
+<div id="sh" hidden><span class="x">Esc = έξοδος</span><div class="box" id="shb"></div></div>
+<script>
+const $=id=>document.getElementById(id);
+function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+let cur=-1,L=null;const doneTabs={};
+function tabs(){$('tabs').innerHTML=LESSONS.map((l,i)=>`<button data-i="${i}" class="${i===cur?'on':''} ${doneTabs[i]?'ok':''}">${l.tab}</button>`).join('');$('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>go(+b.dataset.i))}
+function go(i){cur=i;L=LESSONS[i];L.tasks&&L.tasks.forEach(t=>t.ok=false);
+ $('ti').textContent=L.title;$('in').textContent=L.intro;$('hint').textContent=L.hint||'';$('hint').hidden=!L.hint;$('win').hidden=true;$('nx').hidden=true;
+ $('tk').innerHTML=(L.tasks||[]).map((t,k)=>`<li id="tk${k}"><b class="c"></b><span>${t.t}</span></li>`).join('');
+ const q=L.quiz;$('app').hidden=!!q;$('qz').hidden=!q;document.body.classList.toggle('isq',!!q);
+ if(q)quiz(q);else if(L.setup)L.setup();
+ tabs();check()}
+function check(){if(!L||!L.tasks||!L.tasks.length)return;let all=true;
+ L.tasks.forEach((t,k)=>{if(!t.ok){let r=false;try{r=t.test()}catch(e){r=false}if(r)t.ok=true}
+  const li=$('tk'+k);if(li){li.classList.toggle('ok',!!t.ok);li.querySelector('b').textContent=t.ok?'✓':''}if(!t.ok)all=false});
+ if(all&&!doneTabs[cur]){doneTabs[cur]=1;tabs()}
+ $('win').hidden=!all;$('nx').hidden=!all||cur>=LESSONS.length-1}
+$('nx').onclick=()=>go(cur+1);
+function quiz(Q){const box=$('qz');let i=0,sc=0;
+ function show(){if(i>=Q.length){const st=sc>=Q.length-0?3:sc>=Q.length-1?2:1;box.innerHTML=`<h2>Τέλος! ${sc} στα ${Q.length}</h2><div style="font-size:48px">${'⭐'.repeat(st)}</div><button class="btn" id="qa">Ξανά</button>`;$('qa').onclick=()=>quiz(Q);if(sc>=Q.length-1){doneTabs[cur]=1;tabs()}return}
+  const q=Q[i],o=shuf(q.o.map((t,k)=>[t,k===0]));
+  box.innerHTML=`<div class="prog"><i style="width:${i/Q.length*100}%"></i></div><h2>${esc(q.q)}</h2>`+o.map((x,k)=>`<button class="opt" data-k="${k}">${esc(x[0])}</button>`).join('')+'<div id="qm" style="margin-top:8px;font-weight:700"></div>';
+  box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const ok=o[+b.dataset.k][1];box.querySelectorAll('.opt').forEach((y,k)=>{y.disabled=true;if(o[k][1])y.classList.add('right')});if(!ok)b.classList.add('wrong');else sc++;$('qm').textContent=ok?'✅ Μπράβο!':'❌ Όχι ακριβώς.';setTimeout(()=>{i++;show()},1100)})}
+ show()}
+
+const TH=[{n:'Απλό',bg:'#ffffff',tc:'#1e293b'},{n:'Ουρανός',bg:'linear-gradient(#7dd3fc,#e0f2fe)',tc:'#0c4a6e'},{n:'Ηλιοβασίλεμα',bg:'linear-gradient(135deg,#fdba74,#fb7185)',tc:'#4c0519'},{n:'Σκούρο',bg:'#1e293b',tc:'#f8fafc'},{n:'Λιβάδι',bg:'linear-gradient(#bbf7d0,#86efac)',tc:'#14532d'},{n:'Ροζ',bg:'linear-gradient(#fbcfe8,#f5d0fe)',tc:'#701a75'}];
+const LAY={title:'Διαφάνεια τίτλου',titlecontent:'Τίτλος και περιεχόμενο',titleonly:'Μόνο τίτλος',blank:'Κενή'};
+const COLS=['#1e293b','#ef4444','#f97316','#eab308','#22c55e','#3b82f6','#8b5cf6','#ec4899','#ffffff'];
+const PICS=['🦁','🐘','🐬','🦋','🐶','🐱','🌈','☀️','🌳','🌸','🍎','🚀','🏰','⚽','🏖️','🚲','🎈','⭐','🐢','🦊','🏛️','🚌','🎵','📚'];
+const SHP={rect:'▭ Ορθογώνιο',circle:'⬤ Κύκλος',star:'★ Αστέρι',arrow:'➡ Βέλος',heart:'♥ Καρδιά',tri:'▲ Τρίγωνο'};
+const SVGP={rect:'<rect x="2" y="2" width="96" height="96" rx="6"/>',circle:'<circle cx="50" cy="50" r="48"/>',star:'<path d="M50 3l14 31 34 4-25 23 7 34-30-17-30 17 7-34L2 38l34-4z"/>',arrow:'<path d="M2 35h60V8l36 42-36 42V65H2z"/>',heart:'<path d="M50 92C10 60 2 35 22 17c14-12 26-4 28 8 2-12 14-20 28-8 20 18 12 43-28 75z"/>',tri:'<path d="M50 4l48 92H2z"/>'};
+let S=[],cs=0,sel=null,k=1,_id=0,mv=0;
+const oid=()=>++_id;
+function ph(t,x,y,w,h,sz,al){return{id:oid(),type:'text',ph:t,x,y,w,h,text:'',size:sz,align:al||'left'}}
+function mkSlide(l){const o=[];if(l==='title'){o.push(ph('title',80,150,800,130,60,'center'),ph('sub',160,300,640,90,32,'center'))}else if(l==='titlecontent'){o.push(ph('title',60,30,840,100,48,'center'),ph('body',60,150,840,340,34))}else if(l==='titleonly'){o.push(ph('title',60,30,840,100,48,'center'))}
+ return{layout:l,theme:0,trans:'none',objs:o}}
+function reset(arr){S=arr;cs=0;sel=null;L._del=0;L._mv=0;L._rs=0;L._play=0;draw()}
+function T(){return TH[S[cs].theme]}
+function sh(s){return `<svg viewBox="0 0 100 100" fill="${s.fill||'#3b82f6'}" stroke="#1e293b" stroke-width="3">${SVGP[s.shape]}</svg>`}
+function slideEl(s,opt){const e=document.createElement('div');e.className='sl';const th=TH[s.theme];e.style.background=th.bg;
+ s.objs.forEach(o=>{const d=document.createElement('div');d.className='o '+(o.type==='text'?'t':o.type==='emoji'?'em':'');d.dataset.id=o.id;d.style.cssText+=`left:${o.x}px;top:${o.y}px;width:${o.w}px;height:${o.h}px;`;
+  if(o.type==='text'){d.style.fontSize=o.size+'px';d.style.color=o.color||th.tc;d.style.fontWeight=o.bold||o.ph==='title'?700:400;d.style.justifyContent=o.align==='center'?'center':o.align==='right'?'flex-end':'flex-start';d.style.textAlign=o.align;
+   if(o.ph&&!opt.show)d.classList.add('ph');if(!o.text&&o.ph&&!opt.show)d.innerHTML='<span class="hn">'+({title:'Κάνε κλικ για να γράψεις τίτλο',sub:'Υπότιτλος',body:'Κάνε κλικ για να γράψεις κείμενο'}[o.ph])+'</span>';else d.textContent=o.text}
+  else if(o.type==='emoji'){d.style.fontSize=Math.min(o.w,o.h)*.8+'px';d.textContent=o.e}
+  else if(o.type==='img'){d.innerHTML='<img src="'+o.src+'" alt="">'}
+  else if(o.type==='shape'){d.innerHTML=sh(o)}
+  if(opt.show&&o.anim&&o.anim!=='none')d.style.visibility='hidden';
+  if(!opt.show&&opt.main&&sel===o.id){d.classList.add('s');const r=document.createElement('div');r.className='rh';r.dataset.rh=1;d.appendChild(r)}
+  e.appendChild(d)});return e}
+function fit(){const w=$('wr');if(!w)return;k=w.clientWidth/960;const s=w.firstChild;if(s){s.style.transform='scale('+k+')';w.style.height=540*k+'px'}}
+function draw(){const w=$('wr');w.innerHTML='';w.appendChild(slideEl(S[cs],{main:1}));fit();
+ $('th').innerHTML='';S.forEach((s,i)=>{const t=document.createElement('div');t.className='tn'+(i===cs?' on':'');t.dataset.i=i;t.style.height=(150-22)*.5625+'px';t.innerHTML='<b>'+(i+1)+'</b>';const e=slideEl(s,{});e.style.transform='scale('+(128/960)+')';t.appendChild(e);$('th').appendChild(t)});
+ const o=curO();$('tf').querySelectorAll('button').forEach(b=>b.disabled=b.classList.contains('sw')?!(o&&(o.type==='text'||o.type==='shape')):!(o&&o.type==='text'));$('bdel').disabled=S.length<2;check()}
+function curO(){return S[cs].objs.find(o=>o.id===sel)}
+// αλληλεπίδραση
+$('wr').addEventListener('pointerdown',e=>{const d=e.target.closest('.o');if(!d){if(sel){sel=null;draw()}return}if(d.classList.contains('ed'))return;const o=S[cs].objs.find(x=>x.id==+d.dataset.id);if(sel!==o.id){sel=o.id;draw();return pdown(e,o)}pdown(e,o)});
+function pdown(e,o){const rs=e.target.dataset&&e.target.dataset.rh;const x0=e.clientX,y0=e.clientY,ox=o.x,oy=o.y,ow=o.w,oh=o.h;let moved=false;
+ const mvf=ev=>{const dx=(ev.clientX-x0)/k,dy=(ev.clientY-y0)/k;if(Math.abs(dx)+Math.abs(dy)>3)moved=true;if(rs){o.w=Math.max(50,ow+dx);o.h=Math.max(40,oh+dy)}else{o.x=ox+dx;o.y=oy+dy}const el=$('wr').querySelector(`[data-id="${o.id}"]`);if(el){el.style.left=o.x+'px';el.style.top=o.y+'px';el.style.width=o.w+'px';el.style.height=o.h+'px';if(o.type==='emoji')el.style.fontSize=Math.min(o.w,o.h)*.8+'px'}};
+ const up=()=>{window.removeEventListener('pointermove',mvf);window.removeEventListener('pointerup',up);if(moved){if(rs)L._rs=1;else L._mv=1;draw()}};window.addEventListener('pointermove',mvf);window.addEventListener('pointerup',up)}
+$('wr').addEventListener('dblclick',e=>{const d=e.target.closest('.o.t');if(!d)return;const o=S[cs].objs.find(x=>x.id==+d.dataset.id);edit(d,o)});
+function edit(d,o){d.classList.add('ed');d.classList.remove('ph');d.innerHTML='';d.textContent=o.text;d.contentEditable='true';d.focus();const r=document.createRange();r.selectNodeContents(d);r.collapse(false);const s=getSelection();s.removeAllRanges();s.addRange(r);
+ const done=()=>{o.text=d.innerText.replace(/\n$/,'');d.contentEditable='false';d.removeEventListener('blur',done);draw()};d.addEventListener('blur',done)}
+$('wr').addEventListener('input',()=>{const d=$('wr').querySelector('.ed');if(d){const o=S[cs].objs.find(x=>x.id==+d.dataset.id);o.text=d.innerText;check()}});
+$('th').addEventListener('click',e=>{const t=e.target.closest('.tn');if(t){cs=+t.dataset.i;sel=null;draw()}});
+function ctx(e,i){e.preventDefault();rmCtx();cs=i;sel=null;draw();const c=document.createElement('div');c.className='ctx';c.id='ctx';c.style.left=e.clientX+'px';c.style.top=e.clientY+'px';c.innerHTML='<button data-a="n">➕ Νέα διαφάνεια</button><button data-a="d">🗑 Διαγραφή διαφάνειας</button>';document.body.appendChild(c);c.onclick=ev=>{const a=ev.target.dataset.a;rmCtx();if(a==='d')delSlide();if(a==='n')addSlide('titleonly')}}
+function rmCtx(){const c=$('ctx');if(c)c.remove()}document.addEventListener('click',e=>{rmCtx();if(!e.target.closest('.tg'))document.querySelectorAll('.mn').forEach(m=>m.hidden=true)});
+$('th').addEventListener('contextmenu',e=>{const t=e.target.closest('.tn');if(t)ctx(e,+t.dataset.i)});
+function addSlide(l){S.splice(cs+1,0,mkSlide(l));cs++;sel=null;draw()}
+function delSlide(){if(S.length<2)return;S.splice(cs,1);cs=Math.min(cs,S.length-1);sel=null;L._del=(L._del||0)+1;draw()}
+function menu(id,btn,html){const m=$(id);const was=!m.hidden;document.querySelectorAll('.mn').forEach(x=>x.hidden=true);m.hidden=was;if(html!==undefined)m.innerHTML=html}
+function bind(btnId,mId,html,fn){$(btnId).onclick=e=>{e.stopPropagation();menu(mId,$(btnId),html);};$(mId).onclick=e=>{const b=e.target.closest('button');if(!b)return;e.stopPropagation();fn(b.dataset.v,b);$(mId).hidden=true}}
+bind('bnew','mnew',Object.keys(LAY).map(k=>`<button data-v="${k}">${LAY[k]}</button>`).join(''),v=>addSlide(v));
+$('bdel').onclick=delSlide;
+bind('bimg','mimg',PICS.map(p=>`<button data-v="${p}">${p}</button>`).join('')+'<button data-v="__up" style="font-size:15px;width:100%">📁 Από τον υπολογιστή…</button>',v=>{if(v==='__up'){$('fi').click();return}const o={id:oid(),type:'emoji',e:v,x:380,y:190,w:160,h:160};S[cs].objs.push(o);sel=o.id;draw()});
+$('fi').onchange=()=>{const f=$('fi').files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const sc=Math.min(1,400/im.width,300/im.height);const o={id:oid(),type:'img',src:r.result,x:300,y:150,w:im.width*sc,h:im.height*sc};S[cs].objs.push(o);sel=o.id;draw()};im.src=r.result};r.readAsDataURL(f);$('fi').value=''};
+bind('bsh','msh',Object.keys(SHP).map(k=>`<button data-v="${k}" style="font-size:16px;width:100%">${SHP[k]}</button>`).join(''),v=>{const o={id:oid(),type:'shape',shape:v,fill:'#3b82f6',x:380,y:190,w:200,h:150};S[cs].objs.push(o);sel=o.id;draw()});
+$('btx').onclick=()=>{const o={id:oid(),type:'text',ph:null,x:300,y:230,w:360,h:80,text:'',size:28,align:'left'};S[cs].objs.push(o);sel=o.id;draw();const d=$('wr').querySelector(`[data-id="${o.id}"]`);edit(d,o)};
+$('bm').onclick=()=>{const o=curO();if(o){o.size=Math.max(12,o.size-6);draw()}};$('bp').onclick=()=>{const o=curO();if(o){o.size+=6;draw()}};$('bb').onclick=()=>{const o=curO();if(o){o.bold=!o.bold;draw()}};
+$('cols').innerHTML=COLS.map(c=>`<button class="sw" data-c="${c}" style="background:${c}"></button>`).join('');
+$('cols').onclick=e=>{const c=e.target.dataset&&e.target.dataset.c;const o=curO();if(!c||!o)return;if(o.type==='text')o.color=c;else if(o.type==='shape')o.fill=c;draw()};
+bind('bth','mth',TH.map((t,i)=>`<button data-v="${i}" style="background:${t.bg};color:${t.tc};min-width:150px">${t.n}</button>`).join(''),v=>{S[cs].theme=+v;draw()});
+bind('btr','mtr',[['none','Καμία'],['fade','Σβήσιμο (Fade)'],['slide','Ολίσθηση'],['zoom','Ζουμ'],['flip','Αναστροφή']].map(x=>`<button data-v="${x[0]}">${x[1]}</button>`).join(''),v=>{S[cs].trans=v;draw();if(v!=='none'){const e=$('wr').firstChild;e.style.animation='t'+v+' .7s'}});
+bind('ban','man',[['none','Καμία'],['fade','Εμφάνιση (Fade)'],['fly','Πέταγμα από αριστερά'],['zoom','Ζουμ']].map(x=>`<button data-v="${x[0]}">${x[1]}</button>`).join(''),v=>{const o=curO();if(!o){alert('Πρώτα κάνε κλικ σε ένα αντικείμενο της διαφάνειας!');return}o.anim=v;draw()});
+// παρουσίαση
+let ps=0,pstep=0;
+function showSlide(i,back){ps=i;pstep=0;const b=$('shb');b.innerHTML='';const s=S[i],e=slideEl(s,{show:1});const w=Math.min(innerWidth,innerHeight*16/9),kk=w/960;e.style.transform='scale('+kk+')';b.style.width=w+'px';b.style.height=540*kk+'px';b.appendChild(e);if(!back&&s.trans&&s.trans!=='none')e.style.animation='t'+s.trans+' .7s';e._k=kk}
+function anims(){return S[ps].objs.filter(o=>o.anim&&o.anim!=='none')}
+function adv(){const sl=$('shb').firstChild;if(!sl)return;if(ps>=S.length){exitShow();return}const a=anims();if(pstep<a.length){const d=sl.querySelector(`[data-id="${a[pstep].id}"]`);d.style.visibility='visible';d.style.animation='a'+a[pstep].anim+' .7s';pstep++;return}
+ if(ps<S.length-1)showSlide(ps+1);else{ps=S.length;$('shb').innerHTML='<div style="color:#fff;font:700 36px Fredoka;text-align:center;padding:40px">🎉 Τέλος παρουσίασης<br><small style="font-size:18px;opacity:.7">Κάνε κλικ για έξοδο</small></div>';$('shb').style.width='auto';$('shb').style.height='auto';L._play=1;check()}}
+function back(){if(ps>0&&ps<S.length)showSlide(ps-1,1)}
+function exitShow(){$('sh').hidden=true;if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}
+$('bplay').onclick=()=>{$('sh').hidden=false;showSlide(0);try{$('sh').requestFullscreen&&$('sh').requestFullscreen()}catch(e){}};
+$('sh').onclick=adv;
+document.addEventListener('keydown',e=>{if($('sh').hidden)return;if(e.key==='Escape')exitShow();else if(e.key==='ArrowRight'||e.key===' '||e.key==='Enter'||e.key==='PageDown'){e.preventDefault();adv()}else if(e.key==='ArrowLeft'||e.key==='PageUp')back()});
+window.addEventListener('resize',fit);
+// έλεγχοι
+const hasObj=f=>S.some(s=>s.objs.some(f));
+function seed(){const a=mkSlide('title');a.objs[0].text='Η παρουσίασή μου';a.objs[1].text='Από τον μαθητή / τη μαθήτρια';return a}
+function demo(){const a=seed();a.theme=1;const b=mkSlide('titlecontent');b.objs[0].text='Το αγαπημένο μου ζώο';b.objs[1].text='Το λιοντάρι είναι ο βασιλιάς\nτης ζούγκλας.';b.theme=4;b.objs.push({id:oid(),type:'emoji',e:'🦁',x:700,y:300,w:200,h:200,anim:'zoom'});b.trans='fade';const c=mkSlide('titleonly');c.objs[0].text='Ευχαριστώ!';c.theme=2;c.objs.push({id:oid(),type:'emoji',e:'🎈',x:400,y:200,w:200,h:200,anim:'fly'});c.trans='slide';return[a,b,c]}
+const LESSONS=[
+{tab:'➕ Νέα διαφάνεια',title:'Νέα διαφάνεια',intro:'Η παρουσίαση έχει πολλές διαφάνειες. Κάθε διαφάνεια έχει διάταξη.',hint:'Πάτα «➕ Νέα διαφάνεια» και διάλεξε «Μόνο τίτλος». Για να γράψεις: διπλό κλικ στο πλαίσιο.',
+ setup(){reset([seed()])},tasks:[{t:'Πρόσθεσε νέα διαφάνεια με διάταξη «Μόνο τίτλος».',test:()=>S.some(s=>s.layout==='titleonly')},{t:'Γράψε έναν τίτλο στη νέα διαφάνεια (διπλό κλικ στο πλαίσιο).',test:()=>S.some(s=>s.layout==='titleonly'&&s.objs[0].text.trim())}]},
+{tab:'🖼 Εικόνες',title:'Εικόνες',intro:'Οι εικόνες κάνουν την παρουσίαση πιο ωραία!',hint:'Εισαγωγή → 🖼 Εικόνα. Σύρε για να μετακινήσεις· σύρε τον μπλε κύκλο στη γωνία για να μεγαλώσεις.',
+ setup(){reset([seed()])},tasks:[{t:'Εισήγαγε μια εικόνα (🖼 Εικόνα).',test:()=>hasObj(o=>o.type==='emoji'||o.type==='img')},{t:'Μετακίνησε την εικόνα σέρνοντάς την.',test:()=>L._mv},{t:'Μεγάλωσε ή μίκρυνε την εικόνα με τον μπλε κύκλο στη γωνία.',test:()=>L._rs}]},
+{tab:'🔤 Κείμενο',title:'Πλαίσιο κειμένου',intro:'Μπορούμε να βάλουμε κείμενο όπου θέλουμε στη διαφάνεια.',hint:'Πάτα «🔤 Πλαίσιο κειμένου» και γράψε. Για να αλλάξεις τα γράμματα, κάνε κλικ στο πλαίσιο πρώτα.',
+ setup(){reset([seed()])},tasks:[{t:'Πρόσθεσε πλαίσιο κειμένου και γράψε κάτι.',test:()=>hasObj(o=>o.type==='text'&&!o.ph&&o.text.trim())},{t:'Μεγάλωσε τα γράμματα (A+).',test:()=>hasObj(o=>o.type==='text'&&!o.ph&&o.size>28)},{t:'Άλλαξε το χρώμα του κειμένου.',test:()=>hasObj(o=>o.type==='text'&&!o.ph&&o.color)},{t:'Κάνε το κείμενο έντονο (B).',test:()=>hasObj(o=>o.type==='text'&&!o.ph&&o.bold)}]},
+{tab:'🗑 Διαγραφή',title:'Διαγραφή διαφάνειας',intro:'Αν μια διαφάνεια δεν χρειάζεται, τη διαγράφουμε.',hint:'Δεξί κλικ πάνω στη μικρή διαφάνεια αριστερά → «Διαγραφή διαφάνειας», ή κουμπί 🗑.',
+ setup(){const a=seed(),b=mkSlide('titleonly'),c=mkSlide('titleonly');b.objs[0].text='Λάθος διαφάνεια';c.objs[0].text='Τελευταία';reset([a,b,c]);cs=1;draw()},
+ tasks:[{t:'Διέγραψε τη διαφάνεια 2 («Λάθος διαφάνεια»).',test:()=>L._del>0&&!S.some(s=>s.objs.some(o=>o.text==='Λάθος διαφάνεια'))},{t:'Πρόσθεσε νέα διαφάνεια «Τίτλος και περιεχόμενο».',test:()=>S.some(s=>s.layout==='titlecontent')}]},
+{tab:'🎨 Σχεδίαση',title:'Σχεδίαση και σχήματα',intro:'Διάλεξε θέμα (χρώματα) και πρόσθεσε σχήματα.',hint:'Θέματα: 🎨 Θέματα. Σχήματα: ⬛ Σχήμα. Για να αλλάξεις χρώμα σχήματος, κάνε κλικ πάνω του και διάλεξε χρώμα.',
+ setup(){reset([seed()])},tasks:[{t:'Διάλεξε διαφορετικό θέμα για τη διαφάνεια.',test:()=>S.some(s=>s.theme>0)},{t:'Πρόσθεσε ένα σχήμα (⬛ Σχήμα).',test:()=>hasObj(o=>o.type==='shape')},{t:'Άλλαξε το χρώμα του σχήματος.',test:()=>hasObj(o=>o.type==='shape'&&o.fill&&o.fill!=='#3b82f6')}]},
+{tab:'✨ Κινήσεις',title:'Μεταβάσεις και κινήσεις',intro:'Η μετάβαση είναι ο τρόπος που εμφανίζεται η διαφάνεια. Η κίνηση κάνει ένα αντικείμενο να εμφανίζεται με εφέ.',hint:'Κάνε κλικ στο αντικείμενο και μετά 🎬 Κίνηση. Δοκίμασε το αποτέλεσμα με ▶ Από την αρχή.',
+ setup(){const a=seed();a.objs.push({id:oid(),type:'emoji',e:'🚀',x:380,y:400,w:120,h:120});reset([a])},tasks:[{t:'Βάλε μετάβαση στη διαφάνεια (✨ Μετάβαση).',test:()=>S.some(s=>s.trans&&s.trans!=='none')},{t:'Κάνε κλικ στον πύραυλο και βάλε του κίνηση (🎬).',test:()=>hasObj(o=>o.anim&&o.anim!=='none')}]},
+{tab:'▶ Παρουσίαση',title:'Παρουσιάζω!',intro:'Δες την παρουσίαση σε όλη την οθόνη.',hint:'Αριστερό κλικ, Space ή βελάκι δεξιά = επόμενο. Esc = έξοδος.',
+ setup(){reset(demo())},tasks:[{t:'Πάτα ▶ Από την αρχή και φτάσε μέχρι το τέλος της παρουσίασης.',test:()=>L._play}]},
+{tab:'🎞️ Ελεύθερο',title:'Ελεύθερο PowerPoint',intro:'Φτιάξε τη δική σου παρουσίαση!',hint:'Π.χ. «Το σχολείο μου», «Το αγαπημένο μου ζώο», «Η Κύπρος».',setup(){reset([seed()])},tasks:[]},
+{tab:'❓ Κουίζ',title:'Κουίζ PowerPoint',intro:'Τι έμαθες;',quiz:[
+ {q:'Από τι αποτελείται μια παρουσίαση;',o:['Από διαφάνειες','Από κελιά','Από λέξεις μόνο','Από πίνακες']},
+ {q:'Πώς διαγράφουμε μια διαφάνεια;',o:['Δεξί κλικ και Διαγραφή διαφάνειας','Πατάμε Ctrl+P','Κλείνουμε το πρόγραμμα','Την υπογραμμίζουμε']},
+ {q:'Πού βάζουμε το κείμενο που θέλουμε οπουδήποτε;',o:['Σε πλαίσιο κειμένου','Στον φάκελο','Στο πληκτρολόγιο','Στην οθόνη του υπολογιστή']},
+ {q:'Η μετάβαση είναι…',o:['ο τρόπος που εμφανίζεται η διαφάνεια','το χρώμα του κειμένου','μια εικόνα','ένα κελί']},
+ {q:'Ποιο πλήκτρο κλείνει την παρουσίαση;',o:['Esc','Space','Enter','Tab']},
+ {q:'Πώς μεγαλώνουμε μια εικόνα;',o:['Σύρουμε τη λαβή στη γωνία','Τη σβήνουμε','Πατάμε B','Κλείνουμε τη διαφάνεια']}]}];
+go(0);
+</script></body></html>

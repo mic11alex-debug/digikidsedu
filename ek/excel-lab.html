@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Εργαστήριο Excel</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>:root{--hd:linear-gradient(135deg,#217346,#4ade80)}
+:root{--bg:#f0f9ff;--card:#fff;--tx:#1e293b;--mu:#64748b;--bd:#e2e8f0;--blue:#3b82f6;--amber:#f59e0b;--green:#10b981;--red:#ef4444;--soft:#f1f5f9;--hl:#fef9c3;--ac:#2b579a}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b1b2e;--card:#16253d;--tx:#f1f5f9;--mu:#94a3b8;--bd:#2c4466;--soft:#1e3350;--hl:#4a3f10}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;font-family:Fredoka,system-ui,sans-serif;background:var(--bg);color:var(--tx);font-size:18px}
+header{background:var(--hd);color:#fff;padding:12px 16px;text-align:center}header h1{margin:0;font-size:clamp(22px,5vw,32px)}header p{margin:2px 0 0;opacity:.92;font-size:15px}
+#tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:12px 10px 0}
+#tabs button{border:3px solid var(--bd);background:var(--card);color:var(--tx);font:700 15px Fredoka;border-radius:99px;padding:7px 14px;cursor:pointer;position:relative}
+#tabs button.on{background:var(--amber);border-color:#d97706;color:#fff}
+#tabs button.ok::after{content:"✓";position:absolute;right:-4px;top:-8px;background:var(--green);color:#fff;border-radius:50%;width:21px;height:21px;font-size:13px;display:grid;place-items:center}
+main{max-width:1180px;margin:0 auto;padding:12px 12px 40px;display:grid;grid-template-columns:300px minmax(0,1fr);gap:14px;align-items:start}
+@media(max-width:860px){main{grid-template-columns:1fr}}
+.side{background:var(--card);border:3px solid var(--bd);border-radius:22px;padding:14px;box-shadow:0 6px 0 rgba(0,0,0,.07);position:sticky;top:8px}
+@media(max-width:860px){.side{position:static}}
+.side h2{margin:0 0 4px;font-size:22px}.side p.in{margin:0 0 10px;color:var(--mu);font-size:16px}
+.tk{list-style:none;margin:0;padding:0;display:grid;gap:8px}.tk li{display:flex;gap:8px;align-items:flex-start;background:var(--soft);border-radius:14px;padding:8px 10px;font-size:16px;line-height:1.3}
+.tk li b.c{flex:none;width:26px;height:26px;border-radius:50%;border:3px solid var(--bd);display:grid;place-items:center;font-size:15px;color:#fff}
+.tk li.ok{background:#dcfce7;color:#14532d}.tk li.ok b.c{background:var(--green);border-color:var(--green)}
+.hint{margin-top:10px;font-size:14px;color:var(--mu);background:var(--hl);border-radius:12px;padding:8px 10px}
+.btn{border:0;cursor:pointer;font:700 17px Fredoka;color:#fff;background:var(--blue);padding:10px 18px;border-radius:14px;box-shadow:0 4px 0 #1d4ed8;margin:4px 4px 0 0}.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #1d4ed8}.btn[hidden]{display:none}
+.win{margin-top:10px;background:#dcfce7;border:3px solid var(--green);border-radius:16px;padding:10px;text-align:center;color:#14532d;font-weight:700}
+.app{min-width:0;border:3px solid var(--bd);border-radius:14px;overflow:hidden;background:var(--card);box-shadow:0 6px 0 rgba(0,0,0,.07)}
+.q{background:var(--card);border:3px solid var(--bd);border-radius:22px;padding:18px;grid-column:1/-1}.q .opt{display:block;width:100%;text-align:left;margin:8px 0;border:3px solid var(--bd);background:var(--card);color:var(--tx);border-radius:16px;padding:12px;font:600 19px Fredoka;cursor:pointer}
+.q .opt.right{background:#bbf7d0;border-color:var(--green);color:#14532d}.q .opt.wrong{background:#fecaca;border-color:var(--red);color:#7f1d1d}
+.prog{height:12px;border-radius:99px;background:var(--soft);overflow:hidden;margin:6px 0 12px}.prog i{display:block;height:100%;background:var(--green);width:0;transition:width .3s}
+
+.tl{background:#217346;color:#fff;padding:5px 12px;font-weight:600;font-size:15px}
+.tb{background:#f3f4f6;border-bottom:1px solid #d1d5db;padding:6px 8px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;color:#1e293b}
+.tg{display:flex;gap:3px;align-items:center;padding-right:10px;border-right:1px solid #d1d5db;position:relative}.tg:last-child{border:0}
+.tb button{font:600 15px Fredoka,Arial;border:1px solid #9ca3af;background:#fff;color:#1e293b;border-radius:6px;padding:3px 8px;cursor:pointer;min-height:30px}
+.tb button:hover{background:#dcfce7}.tb button.on{background:#bbf7d0;border-color:#16a34a}
+.sw{width:22px;height:22px;border-radius:50%;border:2px solid #fff!important;box-shadow:0 0 0 1px #9ca3af;padding:0!important;min-height:0!important}
+.fb{display:flex;gap:6px;align-items:center;padding:4px 8px;background:#fff;border-bottom:1px solid #d1d5db;color:#1e293b}
+#nm{width:84px;border:1px solid #9ca3af;padding:3px 6px;font:700 15px Fredoka;text-align:center;border-radius:4px}#fx{flex:1;min-width:0;border:1px solid #9ca3af;padding:3px 8px;font:600 16px Fredoka;border-radius:4px}
+.fn{color:#16a34a;font-style:italic;font-weight:700}
+.gw{overflow:auto;background:#fff;padding:0 0 8px;max-height:520px}
+#g{border-collapse:collapse;table-layout:fixed;touch-action:none;user-select:none;color:#1e293b;font-size:16px}
+#g th{background:#e2e8f0;border:1px solid #cbd5e1;font-weight:700;height:26px;color:#334155;font-size:14px}#g th.rh{width:36px}
+#g th.ch{width:92px}#g th.hl{background:#bbf7d0;color:#14532d}
+#g td{border:1px solid #cbd5e1;height:28px;padding:0 4px;white-space:nowrap;overflow:hidden;cursor:cell;position:relative;background:transparent}
+#g td.ov{overflow:visible}#g td.wr{white-space:normal;word-break:break-word;overflow:hidden;line-height:1.2;padding:3px 4px}
+#g td.s{background:rgba(34,197,94,.18)!important}#g td.a{outline:3px solid #16a34a;outline-offset:-2px;z-index:3}
+#g td.n{text-align:right}#g td span{position:relative;z-index:1}
+.chp{background:#fff;border-top:3px solid #217346;padding:8px;color:#1e293b}.chp .h{display:flex;justify-content:space-between;font-weight:700;margin-bottom:4px}.chp svg{width:100%;max-width:620px;height:auto;display:block;margin:0 auto}
+.mn{position:absolute;top:100%;left:0;z-index:20;background:#fff;border:1px solid #9ca3af;border-radius:8px;padding:6px;box-shadow:0 4px 12px rgba(0,0,0,.3);display:flex;flex-direction:column;gap:4px;min-width:200px}
+.mn button{text-align:left}.mn[hidden]{display:none}
+</style></head><body>
+<header><h1>📊 Εργαστήριο Excel</h1><p>Κελιά, τύποι, συναρτήσεις και γραφήματα με πραγματικό υπολογιστικό φύλλο!</p></header>
+<div id="tabs"></div>
+<main>
+<aside class="side"><h2 id="ti"></h2><p class="in" id="in"></p><ul class="tk" id="tk"></ul><div class="hint" id="hint" hidden></div><div class="win" id="win" hidden>🎉 Μπράβο! Τα έκανες όλα!</div><button class="btn" id="nx" hidden>Επόμενο ➜</button></aside>
+<section class="app" id="app">
+<div class="tl">📊 Βιβλίο1 - Excel</div>
+<div class="tb">
+<div class="tg"><button id="bB"><b>B</b></button><button id="bfill" title="Χρώμα γεμίσματος">🎨 Γέμισμα</button><div class="mn" id="mfill" hidden></div></div>
+<div class="tg"><button id="bL">⬅</button><button id="bC">↔</button><button id="bR">➡</button></div>
+<div class="tg"><button id="bwrap">↩ Αναδίπλωση κειμένου</button><button id="bmerge">⧉ Συγχώνευση</button></div>
+<div class="tg"><button id="bsum">Σ Συναρτήσεις ▾</button><div class="mn" id="msum" hidden><button data-f="SUM">Σ SUM · Άθροισμα</button><button data-f="AVERAGE">x̄ AVERAGE · Μέσος όρος</button><button data-f="MAX">⬆ MAX · Μεγαλύτερος</button><button data-f="MIN">⬇ MIN · Μικρότερος</button></div></div>
+<div class="tg"><button id="bctrl" title="Για κινητό/tablet: πολλαπλή επιλογή (σαν το Ctrl)">✋ Ctrl</button></div>
+<div class="tg" id="chg"><button data-t="col">📊 Στήλες</button><button data-t="bar">📶 Ράβδοι</button><button data-t="pie">🥧 Πίτα</button><button data-t="line">📈 Γραμμή</button></div>
+</div>
+<div class="fb"><input id="nm" readonly value="A1"><span class="fn">fx</span><input id="fx" autocomplete="off" spellcheck="false"></div>
+<div class="gw"><table id="g"></table></div>
+<div class="chp" id="chp" hidden></div>
+</section>
+<section class="q" id="qz" hidden></section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+let cur=-1,L=null;const doneTabs={};
+function tabs(){$('tabs').innerHTML=LESSONS.map((l,i)=>`<button data-i="${i}" class="${i===cur?'on':''} ${doneTabs[i]?'ok':''}">${l.tab}</button>`).join('');$('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>go(+b.dataset.i))}
+function go(i){cur=i;L=LESSONS[i];L.tasks&&L.tasks.forEach(t=>t.ok=false);
+ $('ti').textContent=L.title;$('in').textContent=L.intro;$('hint').textContent=L.hint||'';$('hint').hidden=!L.hint;$('win').hidden=true;$('nx').hidden=true;
+ $('tk').innerHTML=(L.tasks||[]).map((t,k)=>`<li id="tk${k}"><b class="c"></b><span>${t.t}</span></li>`).join('');
+ const q=L.quiz;$('app').hidden=!!q;$('qz').hidden=!q;document.body.classList.toggle('isq',!!q);
+ if(q)quiz(q);else if(L.setup)L.setup();
+ tabs();check()}
+function check(){if(!L||!L.tasks||!L.tasks.length)return;let all=true;
+ L.tasks.forEach((t,k)=>{if(!t.ok){let r=false;try{r=t.test()}catch(e){r=false}if(r)t.ok=true}
+  const li=$('tk'+k);if(li){li.classList.toggle('ok',!!t.ok);li.querySelector('b').textContent=t.ok?'✓':''}if(!t.ok)all=false});
+ if(all&&!doneTabs[cur]){doneTabs[cur]=1;tabs()}
+ $('win').hidden=!all;$('nx').hidden=!all||cur>=LESSONS.length-1}
+$('nx').onclick=()=>go(cur+1);
+function quiz(Q){const box=$('qz');let i=0,sc=0;
+ function show(){if(i>=Q.length){const st=sc>=Q.length-0?3:sc>=Q.length-1?2:1;box.innerHTML=`<h2>Τέλος! ${sc} στα ${Q.length}</h2><div style="font-size:48px">${'⭐'.repeat(st)}</div><button class="btn" id="qa">Ξανά</button>`;$('qa').onclick=()=>quiz(Q);if(sc>=Q.length-1){doneTabs[cur]=1;tabs()}return}
+  const q=Q[i],o=shuf(q.o.map((t,k)=>[t,k===0]));
+  box.innerHTML=`<div class="prog"><i style="width:${i/Q.length*100}%"></i></div><h2>${esc(q.q)}</h2>`+o.map((x,k)=>`<button class="opt" data-k="${k}">${esc(x[0])}</button>`).join('')+'<div id="qm" style="margin-top:8px;font-weight:700"></div>';
+  box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const ok=o[+b.dataset.k][1];box.querySelectorAll('.opt').forEach((y,k)=>{y.disabled=true;if(o[k][1])y.classList.add('right')});if(!ok)b.classList.add('wrong');else sc++;$('qm').textContent=ok?'✅ Μπράβο!':'❌ Όχι ακριβώς.';setTimeout(()=>{i++;show()},1100)})}
+ show()}
+
+const NC=8,NR=14;let cells={},merges=[],sel=[{r1:1,c1:1,r2:1,c2:1}],act={r:1,c:1},drag=false,multi=false,chart=null;
+const CL=c=>String.fromCharCode(64+c),nm=(r,c)=>CL(c)+r;
+function cell(r,c){return cells[nm(r,c)]||{}}
+function set(r,c,o){const k=nm(r,c);cells[k]=Object.assign(cells[k]||{},o)}
+function raw(r,c){return cell(r,c).v||''}
+function isNum(s){return /^-?\d+([.,]\d+)?$/.test(String(s).trim())}
+function F(name,args){const a=[];args.forEach(x=>Array.isArray(x)?a.push(...x):a.push(x));const n=a.filter(x=>typeof x==='number');
+ if(name==='SUM')return n.reduce((p,q)=>p+q,0);if(name==='AVG')return n.length?n.reduce((p,q)=>p+q,0)/n.length:0;if(name==='MAX')return n.length?Math.max(...n):0;if(name==='MIN')return n.length?Math.min(...n):0;return n.length}
+function val(r,c,d=0){const v=raw(r,c);if(v==='')return '';if(v[0]==='='){if(d>20)return '#ΚΥΚΛΟΣ';return evalF(v,d)}if(isNum(v))return parseFloat(String(v).replace(',','.'));return v}
+function evalF(f,d){let s=f.slice(1).toUpperCase().replace(/\s+/g,'').replace(/;/g,',');
+ s=s.replace(/ΑΘΡΟΙΣΜΑ/g,'SUM').replace(/ΜΕΣΗ\.ΤΙΜΗ/g,'AVERAGE').replace(/ΜΕΓΙΣΤΟ/g,'MAX').replace(/ΕΛΑΧΙΣΤΟ/g,'MIN').replace(/\$/g,'');
+ s=s.replace(/AVERAGE/g,'F_AVG').replace(/SUM|MAX|MIN|COUNT/g,m=>'F_'+(m==='COUNT'?'CNT':m));
+ s=s.replace(/([A-Z])(\d+):([A-Z])(\d+)/g,(m,a,b,c,e)=>`R(${a.charCodeAt(0)-64},${b},${c.charCodeAt(0)-64},${e})`).replace(/(?<![A-Z_])([A-H])(\d+)(?![\d(])/g,(m,a,b)=>`C(${a.charCodeAt(0)-64},${b})`);
+ const t=s.replace(/R\(\d+,\d+,\d+,\d+\)|C\(\d+,\d+\)|F_(SUM|AVG|MAX|MIN|CNT)/g,'0');
+ if(!/^[0-9+\-*/().,\s]*$/.test(t))return '#ΟΝΟΜΑ?';
+ const R=(c1,r1,c2,r2)=>{const o=[];for(let r=Math.min(r1,r2);r<=Math.max(r1,r2);r++)for(let c=Math.min(c1,c2);c<=Math.max(c1,c2);c++){const v=val(r,c,d+1);if(typeof v==='number')o.push(v);else if(String(v)[0]==='#')throw 1}return o};
+ const C=(c,r)=>{const v=val(r,c,d+1);if(v==='')return 0;if(typeof v!=='number')throw 1;return v};
+ const fs={};['SUM','AVG','MAX','MIN','CNT'].forEach(n=>fs['F_'+n]=(...a)=>F(n,a));
+ try{const r=Function('R','C','F_SUM','F_AVG','F_MAX','F_MIN','F_CNT','"use strict";return ('+s+')')(R,C,fs.F_SUM,fs.F_AVG,fs.F_MAX,fs.F_MIN,fs.F_CNT);if(!isFinite(r))return '#ΔΙΑΙΡΕΣΗ/0';return Math.round(r*1e6)/1e6}catch(e){return '#ΣΦΑΛΜΑ'}}
+function show(v){if(typeof v==='number')return String(v).replace('.',',');return v}
+function mAt(r,c){return merges.find(m=>r>=m.r1&&r<=m.r2&&c>=m.c1&&c<=m.c2)}
+function inSel(r,c){return sel.some(s=>r>=s.r1&&r<=s.r2&&c>=s.c1&&c<=s.c2)}
+function render(){let h='<tr><th class="rh"></th>'+Array.from({length:NC},(_,i)=>`<th class="ch ${sel.some(s=>i+1>=s.c1&&i+1<=s.c2)?'hl':''}">${CL(i+1)}</th>`).join('')+'</tr>';
+ for(let r=1;r<=NR;r++){h+=`<tr><th class="rh ${sel.some(s=>r>=s.r1&&r<=s.r2)?'hl':''}">${r}</th>`;
+  for(let c=1;c<=NC;c++){const m=mAt(r,c);if(m&&(m.r1!==r||m.c1!==c))continue;const o=cell(r,c),v=val(r,c),sv=show(v);
+   const nxt=c<NC&&!m&&raw(r,c+1)===''&&!mAt(r,c+1);let cls=[];if(inSel(r,c))cls.push('s');if(act.r===r&&act.c===c)cls.push('a');if(typeof v==='number')cls.push('n');
+   if(o.wrap)cls.push('wr');else if(typeof v==='string'&&nxt)cls.push('ov');
+   const st=[o.b?'font-weight:700':'',o.fill?'background:'+o.fill:'',o.al?'text-align:'+o.al:''].filter(Boolean).join(';');
+   h+=`<td data-r="${r}" data-c="${c}" class="${cls.join(' ')}" ${m?`colspan="${m.c2-m.c1+1}" rowspan="${m.r2-m.r1+1}"`:''} style="${st}"><span>${esc(sv)}</span></td>`}
+  h+='</tr>'}
+ $('g').innerHTML=h;const s0=sel[sel.length-1];$('nm').value=(s0.r1===s0.r2&&s0.c1===s0.c2)?nm(act.r,act.c):nm(s0.r1,s0.c1)+':'+nm(s0.r2,s0.c2);
+ if(document.activeElement!==$('fx'))$('fx').value=raw(act.r,act.c);drawChart();check()}
+function rng(a,b){return{r1:Math.min(a.r,b.r),c1:Math.min(a.c,b.c),r2:Math.max(a.r,b.r),c2:Math.max(a.c,b.c)}}
+let anchor=null;
+function tdAt(x,y){const e=document.elementFromPoint(x,y);return e&&e.closest&&e.closest('td[data-r]')}
+$('g').addEventListener('pointerdown',e=>{const t=e.target.closest('td[data-r]');if(!t)return;commit();const p={r:+t.dataset.r,c:+t.dataset.c};
+ const m=mAt(p.r,p.c);const q=m?{r:m.r1,c:m.c1}:p;anchor=q;act=q;const rg=m?{r1:m.r1,c1:m.c1,r2:m.r2,c2:m.c2}:rng(q,q);
+ if(e.ctrlKey||e.metaKey||multi)sel.push(rg);else sel=[rg];drag=true;render()});
+window.addEventListener('pointermove',e=>{if(!drag)return;const t=tdAt(e.clientX,e.clientY);if(!t)return;const p={r:+t.dataset.r,c:+t.dataset.c};const n=rng(anchor,p);const l=sel[sel.length-1];if(l.r1!==n.r1||l.c1!==n.c1||l.r2!==n.r2||l.c2!==n.c2){sel[sel.length-1]=n;render()}});
+window.addEventListener('pointerup',()=>{drag=false});
+function commit(){const fx=$('fx');if(!fx.dataset.dirty)return;delete fx.dataset.dirty;set(act.r,act.c,{v:fx.value})}
+$('fx').addEventListener('input',()=>{$('fx').dataset.dirty=1});
+$('fx').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key==='Tab'){e.preventDefault();commit();$('fx').blur();move(e.key==='Tab'?0:1,e.key==='Tab'?1:0)}if(e.key==='Escape'){delete $('fx').dataset.dirty;$('fx').blur();render()}});
+$('fx').addEventListener('blur',()=>{commit();render()});
+function move(dr,dc){act={r:Math.min(NR,Math.max(1,act.r+dr)),c:Math.min(NC,Math.max(1,act.c+dc))};sel=[rng(act,act)];render()}
+document.addEventListener('keydown',e=>{if(document.activeElement===$('fx')||document.activeElement.tagName==='INPUT'||document.activeElement.tagName==='SELECT')return;if(!$('app').offsetParent)return;
+ if(e.key==='ArrowDown'){e.preventDefault();move(1,0)}else if(e.key==='ArrowUp'){e.preventDefault();move(-1,0)}else if(e.key==='ArrowLeft'){e.preventDefault();move(0,-1)}else if(e.key==='ArrowRight'){e.preventDefault();move(0,1)}
+ else if(e.key==='Delete'||e.key==='Backspace'){sel.forEach(s=>{for(let r=s.r1;r<=s.r2;r++)for(let c=s.c1;c<=s.c2;c++)set(r,c,{v:''})});render()}
+ else if(e.key.length===1&&!e.ctrlKey&&!e.metaKey){$('fx').focus();$('fx').value=e.key;$('fx').dataset.dirty=1;e.preventDefault()}
+ else if(e.key==='Enter'||e.key==='F2'){$('fx').focus()}});
+$('g').addEventListener('dblclick',()=>{$('fx').focus()});
+// κουμπιά
+function eachSel(f){sel.forEach(s=>{for(let r=s.r1;r<=s.r2;r++)for(let c=s.c1;c<=s.c2;c++)f(r,c)})}
+$('bB').onclick=()=>{commit();const on=!cell(act.r,act.c).b;eachSel((r,c)=>set(r,c,{b:on}));render()};
+$('bL').onclick=()=>{eachSel((r,c)=>set(r,c,{al:'left'}));render()};$('bC').onclick=()=>{eachSel((r,c)=>set(r,c,{al:'center'}));render()};$('bR').onclick=()=>{eachSel((r,c)=>set(r,c,{al:'right'}));render()};
+$('bwrap').onclick=()=>{commit();const on=!cell(act.r,act.c).wrap;eachSel((r,c)=>set(r,c,{wrap:on}));render()};
+$('bmerge').onclick=()=>{commit();const s=sel[sel.length-1];const ex=merges.findIndex(m=>m.r1===s.r1&&m.c1===s.c1&&m.r2===s.r2&&m.c2===s.c2);
+ if(ex>=0){merges.splice(ex,1)}else if(s.r1!==s.r2||s.c1!==s.c2){merges=merges.filter(m=>m.r2<s.r1||m.r1>s.r2||m.c2<s.c1||m.c1>s.c2);merges.push(Object.assign({},s));act={r:s.r1,c:s.c1}}render()};
+const FILL=['#fde68a','#fecaca','#bbf7d0','#bfdbfe','#e9d5ff','#fbcfe8','#ffffff'];
+$('mfill').innerHTML='<div style="display:flex;gap:6px;flex-wrap:wrap">'+FILL.map(c=>`<button class="sw" data-c="${c}" style="background:${c}"></button>`).join('')+'</div>';
+$('bfill').onclick=()=>{$('mfill').hidden=!$('mfill').hidden;$('msum').hidden=true};
+$('mfill').onclick=e=>{const c=e.target.dataset&&e.target.dataset.c;if(!c)return;eachSel((r,cc)=>set(r,cc,{fill:c==='#ffffff'?'':c}));$('mfill').hidden=true;render()};
+$('bsum').onclick=()=>{$('msum').hidden=!$('msum').hidden;$('mfill').hidden=true};
+$('msum').onclick=e=>{const f=e.target.dataset&&e.target.dataset.f;if(!f)return;commit();$('msum').hidden=true;const s=sel[sel.length-1];
+ if(s.r1!==s.r2||s.c1!==s.c2){const tr=s.r2+1;if(tr<=NR){for(let c=s.c1;c<=s.c2;c++)set(tr,c,{v:`=${f}(${nm(s.r1,c)}:${nm(s.r2,c)})`});act={r:tr,c:s.c1};sel=[rng(act,act)]}}
+ else{let r=act.r-1;while(r>=1&&typeof val(r,act.c)==='number')r--;if(r<act.r-1)set(act.r,act.c,{v:`=${f}(${nm(r+1,act.c)}:${nm(act.r-1,act.c)})`});else{$('fx').focus();$('fx').value='='+f+'(';$('fx').dataset.dirty=1}}render()};
+$('bctrl').onclick=()=>{multi=!multi;$('bctrl').classList.toggle('on',multi)};
+// γραφήματα
+const PAL=['#3b82f6','#ef4444','#22c55e','#f59e0b','#8b5cf6','#06b6d4','#ec4899','#84cc16'];
+$('chg').onclick=e=>{const t=e.target.dataset&&e.target.dataset.t;if(!t)return;commit();const s=sel[sel.length-1];if(s.r1===s.r2&&s.c1===s.c2){alert('Πρώτα επίλεξε τα δεδομένα (π.χ. A1:B5) με το ποντίκι!');return}chart={type:t,r:Object.assign({},s)};(L._ch=L._ch||{})[t]=1;render()};
+function drawChart(){const p=$('chp');if(!chart){p.hidden=true;return}p.hidden=false;const {r1,c1,r2,c2}=chart.r;
+ let hdr=false;if(c2>c1&&r2>r1){const v=val(r1,c1+1);hdr=typeof v==='string'&&v!==''}
+ const ds=r1+(hdr?1:0),lab=[],ser=[];for(let r=ds;r<=r2;r++)lab.push(String(show(val(r,c1))||r));
+ for(let c=c1+1;c<=c2;c++){ser.push({n:hdr?String(val(r1,c)):'Σειρά '+(c-c1),v:lab.map((_,i)=>{const x=val(ds+i,c);return typeof x==='number'?x:0})})}
+ if(c2===c1){ser.push({n:'Τιμές',v:lab.map((_,i)=>{const x=val(ds+i,c1);return typeof x==='number'?x:0})});lab.forEach((_,i)=>lab[i]=String(i+1))}
+ const W=620,H=270,ml=46,mb=44,mt=16,mr=16,pw=W-ml-mr,ph=H-mt-mb;let mx=Math.max(1,...ser.flatMap(s=>s.v));const top=Math.ceil(mx/5)*5||5;let g='';
+ const T={col:'Στήλες',bar:'Ράβδοι',pie:'Πίτα',line:'Γραμμή'}[chart.type];
+ if(chart.type==='pie'){const v=ser[0].v,sum=v.reduce((a,b)=>a+b,0)||1;let a0=-Math.PI/2;const cx=190,cy=135,R=105;v.forEach((x,i)=>{const a1=a0+x/sum*2*Math.PI;const lg=a1-a0>Math.PI?1:0;
+   g+=`<path d="M${cx} ${cy}L${cx+R*Math.cos(a0)} ${cy+R*Math.sin(a0)}A${R} ${R} 0 ${lg} 1 ${cx+R*Math.cos(a1)} ${cy+R*Math.sin(a1)}z" fill="${PAL[i%8]}" stroke="#fff" stroke-width="2"/>`;
+   const am=(a0+a1)/2;g+=`<text x="${cx+R*.62*Math.cos(am)}" y="${cy+R*.62*Math.sin(am)+5}" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">${Math.round(x/sum*100)}%</text>`;
+   g+=`<rect x="360" y="${30+i*26}" width="16" height="16" fill="${PAL[i%8]}"/><text x="384" y="${43+i*26}" font-size="15" fill="#1e293b">${esc(lab[i])} (${x})</text>`;a0=a1})}
+ else if(chart.type==='bar'){for(let t=0;t<=5;t++){const x=ml+pw*t/5;g+=`<line x1="${x}" x2="${x}" y1="${mt}" y2="${mt+ph}" stroke="#e2e8f0"/><text x="${x}" y="${mt+ph+16}" text-anchor="middle" font-size="12" fill="#475569">${top*t/5}</text>`}
+   const bh=ph/lab.length;lab.forEach((l,i)=>{g+=`<text x="${ml-6}" y="${mt+bh*i+bh/2+4}" text-anchor="end" font-size="13" fill="#1e293b">${esc(l.slice(0,9))}</text>`;ser.forEach((s,k)=>{const h2=bh*.7/ser.length;g+=`<rect x="${ml}" y="${mt+bh*i+bh*.15+h2*k}" width="${pw*s.v[i]/top}" height="${h2}" fill="${PAL[k%8]}"/>`})})}
+ else{for(let t=0;t<=5;t++){const y=mt+ph-ph*t/5;g+=`<line x1="${ml}" x2="${W-mr}" y1="${y}" y2="${y}" stroke="#e2e8f0"/><text x="${ml-6}" y="${y+4}" text-anchor="end" font-size="12" fill="#475569">${top*t/5}</text>`}
+   const bw=pw/lab.length;lab.forEach((l,i)=>{g+=`<text x="${ml+bw*i+bw/2}" y="${mt+ph+18}" text-anchor="middle" font-size="13" fill="#1e293b">${esc(l.slice(0,9))}</text>`});
+   if(chart.type==='col')ser.forEach((s,k)=>s.v.forEach((x,i)=>{const w=bw*.7/ser.length;g+=`<rect x="${ml+bw*i+bw*.15+w*k}" y="${mt+ph-ph*x/top}" width="${w}" height="${ph*x/top}" fill="${PAL[k%8]}"/>`}));
+   else ser.forEach((s,k)=>{const pts=s.v.map((x,i)=>`${ml+bw*i+bw/2},${mt+ph-ph*x/top}`);g+=`<polyline points="${pts.join(' ')}" fill="none" stroke="${PAL[k%8]}" stroke-width="3.5"/>`+pts.map(q=>`<circle cx="${q.split(',')[0]}" cy="${q.split(',')[1]}" r="5" fill="${PAL[k%8]}"/>`).join('')})}
+ if(chart.type!=='pie'&&ser.length>1)ser.forEach((s,k)=>g+=`<rect x="${ml+k*110}" y="${H-14}" width="12" height="12" fill="${PAL[k%8]}"/><text x="${ml+k*110+16}" y="${H-4}" font-size="12">${esc(s.n.slice(0,10))}</text>`);
+ p.innerHTML=`<div class="h"><span>📈 Γράφημα (${T}) · δεδομένα ${nm(r1,c1)}:${nm(r2,c2)}</span><button class="btn" style="padding:4px 10px;font-size:14px;box-shadow:none" id="chx">✖</button></div><svg viewBox="0 0 ${W} ${H}">${g}</svg>`;$('chx').onclick=()=>{chart=null;render()}}
+// έλεγχοι
+function rawU(r,c){return raw(r,c).toUpperCase().replace(/\s/g,'')}
+function sameSel(a,b){return sel.length===1&&sel[0].r1===a[0]&&sel[0].c1===a[1]&&sel[0].r2===b[0]&&sel[0].c2===b[1]}
+function fm(r,c,ops,exp,refs){const u=rawU(r,c);return u[0]==='='&&Math.abs(val(r,c)-exp)<1e-9&&refs.every(x=>u.includes(x))&&ops.test(u)}
+function loadData(o,mg){cells={};merges=mg||[];chart=null;sel=[{r1:1,c1:1,r2:1,c2:1}];act={r:1,c:1};Object.keys(o).forEach(k=>{cells[k]=typeof o[k]==='object'?o[k]:{v:String(o[k])}});$('chp').hidden=true;render()}
+const FN=(r,c,names,exp)=>{const u=rawU(r,c);return u[0]==='='&&names.some(n=>u.includes(n))&&Math.abs(val(r,c)-exp)<1e-9&&/\(B2:B7\)/.test(u)};
+const LESSONS=[
+{tab:'🔍 Κελιά',title:'Στήλες, γραμμές, κελιά',intro:'Το φύλλο έχει στήλες (A, B, C…) και γραμμές (1, 2, 3…). Κάθε κελί έχει όνομα: στήλη + γραμμή, π.χ. C3.',hint:'Το όνομα του κελιού φαίνεται πάνω αριστερά, στο λευκό πλαίσιο.',
+ setup(){loadData({})},tasks:[{t:'Κάνε κλικ στο κελί C3.',test:()=>act.r===3&&act.c===3&&sel.length===1},{t:'Βρες και κάνε κλικ στο κελί E5.',test:()=>act.r===5&&act.c===5},{t:'Στο κελί B2 γράψε τον αριθμό 5 και πάτα Enter.',test:()=>raw(2,2).trim()==='5'}]},
+{tab:'🖱️ Επιλογή',title:'Επιλογή κελιών',intro:'Επιλέγουμε ένα κελί, μια περιοχή, ή κελιά που δεν είναι δίπλα-δίπλα.',hint:'Περιοχή: κράτα πατημένο το ποντίκι και σύρε. Μη γειτονικά: κράτα Ctrl ή πάτα το κουμπί ✋ Ctrl.',
+ setup(){loadData({})},tasks:[{t:'Επίλεξε το κελί D4.',test:()=>sameSel([4,4],[4,4])},{t:'Επίλεξε την περιοχή A1:B3 (σύρε).',test:()=>sameSel([1,1],[3,2])},{t:'Επίλεξε την περιοχή B2:D5.',test:()=>sameSel([2,2],[5,4])},
+ {t:'Επίλεξε τα κελιά A2 και E2 μαζί (με Ctrl ή ✋).',test:()=>sel.length===2&&sel.some(s=>s.r1===2&&s.c1===1&&s.r2===2&&s.c2===1)&&sel.some(s=>s.r1===2&&s.c1===5&&s.r2===2&&s.c2===5)}]},
+{tab:'↩ Μεγάλο κείμενο',title:'Κείμενο που ξεπερνά το κελί',intro:'Όταν το κείμενο είναι μεγάλο, το κελί δεν το χωράει. Δύο λύσεις: αναδίπλωση ή συγχώνευση.',hint:'Αναδίπλωση: το κείμενο πηγαίνει σε 2η γραμμή μέσα στο κελί. Συγχώνευση: ενώνουμε πολλά κελιά σε ένα.',
+ setup(){loadData({A1:'Η αγαπημένη μου εποχή είναι το καλοκαίρι',B1:'ναι',A3:'Ο τίτλος του πίνακά μου είναι εδώ',C5:'x'})},
+ tasks:[{t:'Το κείμενο στο A1 κόβεται. Κάνε αναδίπλωση κειμένου (↩).',test:()=>!!cell(1,1).wrap},{t:'Επίλεξε τα A3:D3 και πάτα Συγχώνευση (⧉).',test:()=>merges.some(m=>m.r1===3&&m.c1===1&&m.r2===3&&m.c2>=3)}]},
+{tab:'➕ Τύποι',title:'Μαθηματικοί τύποι',intro:'Κάθε τύπος αρχίζει με =. Μετά βάζουμε ονόματα κελιών και πράξεις: + − * /',hint:'Παράδειγμα: στο C3 γράψε =A3+B3 και πάτα Enter. Το Excel κάνει τον υπολογισμό!',
+ setup(){loadData({A2:'Α',B2:'Β',C2:'Αποτέλεσμα',A3:8,B3:2,D3:'πρόσθεση +',A4:9,B4:3,D4:'αφαίρεση −',A5:6,B5:3,D5:'πολλαπλασιασμός *',A6:20,B6:4,D6:'διαίρεση /'})},
+ tasks:[{t:'C3: πρόσθεσε το A3 με το B3 (=A3+B3).',test:()=>fm(3,3,/\+/,10,['A3','B3'])},{t:'C4: αφαίρεσε το B4 από το A4.',test:()=>fm(4,3,/-/,6,['A4','B4'])},{t:'C5: πολλαπλασίασε A5 και B5 (με *).',test:()=>fm(5,3,/\*/,18,['A5','B5'])},{t:'C6: διαίρεσε το A6 με το B6 (με /).',test:()=>fm(6,3,/\//,5,['A6','B6'])}]},
+{tab:'Σ Συναρτήσεις',title:'Συναρτήσεις',intro:'Οι συναρτήσεις είναι έτοιμοι τύποι: SUM (άθροισμα), AVERAGE (μέσος όρος), MAX (μεγαλύτερος), MIN (μικρότερος).',hint:'Γράψε π.χ. =SUM(B2:B7) ή επίλεξε τα κελιά και χρησιμοποίησε το κουμπί «Σ Συναρτήσεις».',
+ setup(){loadData({A1:'Μαθητής',B1:'Βαθμός',A2:'Άννα',B2:7,A3:'Βασίλης',B3:9,A4:'Γιάννα',B4:10,A5:'Δημήτρης',B5:6,A6:'Ελένη',B6:8,A7:'Ζήνων',B7:10,A8:'Άθροισμα',A9:'Μέσος όρος',A10:'Μεγαλύτερος',A11:'Μικρότερος'})},
+ tasks:[{t:'B8: βρες το άθροισμα των βαθμών (SUM).',test:()=>FN(8,2,['SUM','ΑΘΡΟΙΣΜΑ'],50)},{t:'B9: βρες τον μέσο όρο (AVERAGE).',test:()=>FN(9,2,['AVERAGE','ΜΕΣΗ'],50/6)},{t:'B10: βρες τον μεγαλύτερο βαθμό (MAX).',test:()=>FN(10,2,['MAX','ΜΕΓΙΣΤΟ'],10)},{t:'B11: βρες τον μικρότερο βαθμό (MIN).',test:()=>FN(11,2,['MIN','ΕΛΑΧΙΣΤΟ'],6)}]},
+{tab:'🎨 Μορφοποιήσεις',title:'Μορφοποιήσεις',intro:'Στολίζουμε τον πίνακα: έντονα γράμματα, χρώμα φόντου, στοίχιση.',hint:'Επίλεξε πρώτα την περιοχή A1:C1 και μετά πάτα τα κουμπιά.',
+ setup(){loadData({A1:'Μάθημα',B1:'Βαθμός',C1:'Σχόλιο',A2:'Μαθηματικά',B2:9,A3:'Γλώσσα',B3:10,A4:'Μουσική',B4:8})},
+ tasks:[{t:'Κάνε την πρώτη γραμμή (A1:C1) έντονη (B).',test:()=>[1,2,3].every(c=>cell(1,c).b)},{t:'Βάλε χρώμα φόντου στην πρώτη γραμμή (🎨 Γέμισμα).',test:()=>[1,2,3].every(c=>cell(1,c).fill)},{t:'Στοίχισε στο κέντρο την πρώτη γραμμή (↔).',test:()=>[1,2,3].every(c=>cell(1,c).al==='center')},{t:'Στο D1 γράψε τη λέξη «Τέλος» και κάνε το κελί κόκκινο-ροζ (🎨).',test:()=>raw(1,4).trim()==='Τέλος'&&!!cell(1,4).fill}]},
+{tab:'📈 Γραφήματα',title:'Γραφήματα',intro:'Το γράφημα δείχνει τους αριθμούς με εικόνα, για να τους καταλαβαίνουμε πιο εύκολα.',hint:'Επίλεξε τα δεδομένα A1:B5 (σύρε) και διάλεξε είδος γραφήματος.',
+ setup(){loadData({A1:'Φρούτο',B1:'Πωλήσεις',A2:'Μήλα',B2:8,A3:'Πορτοκάλια',B3:5,A4:'Μπανάνες',B4:7,A5:'Σταφύλια',B5:3});L._ch={}},
+ tasks:[{t:'Επίλεξε το A1:B5 και φτιάξε γράφημα στηλών (📊).',test:()=>L._ch&&L._ch.col},{t:'Φτιάξε γράφημα πίτας (🥧).',test:()=>L._ch&&L._ch.pie},{t:'Φτιάξε γράφημα γραμμής (📈).',test:()=>L._ch&&L._ch.line},{t:'Φτιάξε γράφημα ράβδων (📶).',test:()=>L._ch&&L._ch.bar}]},
+{tab:'📊 Ελεύθερο',title:'Ελεύθερο Excel',intro:'Φτιάξε τον δικό σου πίνακα, δοκίμασε τύπους, χρώματα και γραφήματα!',hint:'Π.χ. κατάλογος με τα αγαπημένα σου φαγητά και πόσες φορές τα τρως τον μήνα.',setup(){loadData({})},tasks:[]},
+{tab:'❓ Κουίζ',title:'Κουίζ Excel',intro:'Τι έμαθες;',quiz:[
+ {q:'Πώς ονομάζεται το κελί στη στήλη C και τη γραμμή 3;',o:['C3','3C','CC3','C-3']},
+ {q:'Με τι σύμβολο αρχίζει ένας τύπος;',o:['=','+','#','@']},
+ {q:'Ποια συνάρτηση βρίσκει το άθροισμα;',o:['SUM','MAX','MIN','AVERAGE']},
+ {q:'Ποια συνάρτηση βρίσκει τον μεγαλύτερο αριθμό;',o:['MAX','MIN','SUM','AVERAGE']},
+ {q:'Πώς επιλέγουμε κελιά που δεν είναι δίπλα-δίπλα;',o:['Κρατάμε πατημένο το Ctrl','Κρατάμε πατημένο το Enter','Πατάμε το Delete','Δεν γίνεται']},
+ {q:'Ποιο σύμβολο χρησιμοποιούμε για πολλαπλασιασμό;',o:['*','x','+','/']}]}];
+go(0);
+</script></body></html>
