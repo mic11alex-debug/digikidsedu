@@ -47,7 +47,7 @@ main{max-width:1180px;margin:0 auto;padding:12px 12px 40px;display:grid;grid-tem
 .chp{background:#fff;border-top:3px solid #217346;padding:8px;color:#1e293b}.chp .h{display:flex;justify-content:space-between;font-weight:700;margin-bottom:4px}.chp svg{width:100%;max-width:620px;height:auto;display:block;margin:0 auto}
 .mn{position:absolute;top:100%;left:0;z-index:20;background:#fff;border:1px solid #9ca3af;border-radius:8px;padding:6px;box-shadow:0 4px 12px rgba(0,0,0,.3);display:flex;flex-direction:column;gap:4px;min-width:200px}
 .mn button{text-align:left}.mn[hidden]{display:none}
-</style></head><body>
+.emb header,.emb #tabs{display:none}body.emb{background:transparent}.emb main{padding-top:4px}</style></head><body>
 <header><h1>📊 Εργαστήριο Excel</h1><p>Κελιά, τύποι, συναρτήσεις και γραφήματα με πραγματικό υπολογιστικό φύλλο!</p></header>
 <div id="tabs"></div>
 <main>
@@ -217,5 +217,7 @@ const LESSONS=[
  {q:'Ποια συνάρτηση βρίσκει τον μεγαλύτερο αριθμό;',o:['MAX','MIN','SUM','AVERAGE']},
  {q:'Πώς επιλέγουμε κελιά που δεν είναι δίπλα-δίπλα;',o:['Κρατάμε πατημένο το Ctrl','Κρατάμε πατημένο το Enter','Πατάμε το Delete','Δεν γίνεται']},
  {q:'Ποιο σύμβολο χρησιμοποιούμε για πολλαπλασιασμό;',o:['*','x','+','/']}]}];
-go(0);
+const QS=new URLSearchParams(location.search),EMB=QS.get('embed');if(EMB)document.body.classList.add('emb');
+go(+QS.get('l')||0);
+if(EMB){const post=()=>parent.postMessage({lab:1,h:document.documentElement.scrollHeight,done:!!doneTabs[cur]},'*');new ResizeObserver(post).observe(document.body);setInterval(post,600)}
 </script></body></html>
