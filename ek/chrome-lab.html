@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Εργαστήριο Chrome</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>:root{--hd:linear-gradient(135deg,#2563eb,#60a5fa)}
+:root{--bg:#f0f9ff;--card:#fff;--tx:#1e293b;--mu:#64748b;--bd:#e2e8f0;--blue:#3b82f6;--amber:#f59e0b;--green:#10b981;--red:#ef4444;--soft:#f1f5f9;--hl:#fef9c3;--ac:#2b579a}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b1b2e;--card:#16253d;--tx:#f1f5f9;--mu:#94a3b8;--bd:#2c4466;--soft:#1e3350;--hl:#4a3f10}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;font-family:Fredoka,system-ui,sans-serif;background:var(--bg);color:var(--tx);font-size:18px}
+header{background:var(--hd);color:#fff;padding:12px 16px;text-align:center}header h1{margin:0;font-size:clamp(22px,5vw,32px)}header p{margin:2px 0 0;opacity:.92;font-size:15px}
+#tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:12px 10px 0}
+#tabs button{border:3px solid var(--bd);background:var(--card);color:var(--tx);font:700 15px Fredoka;border-radius:99px;padding:7px 14px;cursor:pointer;position:relative}
+#tabs button.on{background:var(--amber);border-color:#d97706;color:#fff}
+#tabs button.ok::after{content:"✓";position:absolute;right:-4px;top:-8px;background:var(--green);color:#fff;border-radius:50%;width:21px;height:21px;font-size:13px;display:grid;place-items:center}
+main{max-width:1180px;margin:0 auto;padding:12px 12px 40px;display:grid;grid-template-columns:300px minmax(0,1fr);gap:14px;align-items:start}
+@media(max-width:860px){main{grid-template-columns:1fr}}
+.side{background:var(--card);border:3px solid var(--bd);border-radius:22px;padding:14px;box-shadow:0 6px 0 rgba(0,0,0,.07);position:sticky;top:8px}
+@media(max-width:860px){.side{position:static}}
+.side h2{margin:0 0 4px;font-size:22px}.side p.in{margin:0 0 10px;color:var(--mu);font-size:16px}
+.tk{list-style:none;margin:0;padding:0;display:grid;gap:8px}.tk li{display:flex;gap:8px;align-items:flex-start;background:var(--soft);border-radius:14px;padding:8px 10px;font-size:16px;line-height:1.3}
+.tk li b.c{flex:none;width:26px;height:26px;border-radius:50%;border:3px solid var(--bd);display:grid;place-items:center;font-size:15px;color:#fff}
+.tk li.ok{background:#dcfce7;color:#14532d}.tk li.ok b.c{background:var(--green);border-color:var(--green)}
+.hint{margin-top:10px;font-size:14px;color:var(--mu);background:var(--hl);border-radius:12px;padding:8px 10px}
+.btn{border:0;cursor:pointer;font:700 17px Fredoka;color:#fff;background:var(--blue);padding:10px 18px;border-radius:14px;box-shadow:0 4px 0 #1d4ed8;margin:4px 4px 0 0}.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #1d4ed8}.btn[hidden]{display:none}
+.win{margin-top:10px;background:#dcfce7;border:3px solid var(--green);border-radius:16px;padding:10px;text-align:center;color:#14532d;font-weight:700}
+.app{min-width:0;border:3px solid var(--bd);border-radius:14px;overflow:hidden;background:var(--card);box-shadow:0 6px 0 rgba(0,0,0,.07)}
+.q{background:var(--card);border:3px solid var(--bd);border-radius:22px;padding:18px;grid-column:1/-1}.q .opt{display:block;width:100%;text-align:left;margin:8px 0;border:3px solid var(--bd);background:var(--card);color:var(--tx);border-radius:16px;padding:12px;font:600 19px Fredoka;cursor:pointer}
+.q .opt.right{background:#bbf7d0;border-color:var(--green);color:#14532d}.q .opt.wrong{background:#fecaca;border-color:var(--red);color:#7f1d1d}
+.prog{height:12px;border-radius:99px;background:var(--soft);overflow:hidden;margin:6px 0 12px}.prog i{display:block;height:100%;background:var(--green);width:0;transition:width .3s}
+
+.emb header,.emb #tabs{display:none}body.emb{background:transparent}.emb main{padding-top:4px}
+.tl{background:var(--ac);color:#fff;padding:5px 12px;font-weight:600;font-size:15px}
+.tb{background:#f3f4f6;border-bottom:1px solid #d1d5db;padding:6px 8px;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;color:#1e293b}
+.tb button,.tb select{font:600 15px Fredoka,Arial;border:1px solid #9ca3af;background:#fff;color:#1e293b;border-radius:6px;padding:3px 8px;cursor:pointer;min-height:30px}
+.tb button:hover{background:#e0f2fe}.tb button:disabled{opacity:.4}.tb button.on{background:#bae6fd;border-color:#0284c7}
+.sep{width:1px;align-self:stretch;background:#d1d5db}
+
+:root{--ac:#2563eb}
+.wb{background:#fff;color:#1e293b}
+.tabs2{display:flex;gap:3px;background:#dbe4f3;padding:6px 6px 0}
+.tabs2 .t{background:#eef2fa;border-radius:8px 8px 0 0;padding:5px 10px;font-size:14px;max-width:170px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;cursor:pointer;display:flex;gap:6px;align-items:center}
+.tabs2 .t.on{background:#fff;font-weight:700}.tabs2 .t b{color:#64748b;cursor:pointer}.tabs2 .plus{padding:5px 10px;cursor:pointer;font-weight:700}
+.nb{display:flex;gap:6px;padding:6px;border-bottom:1px solid #e2e8f0;align-items:center;background:#fff}
+.nb button{border:0;background:#f1f5f9;border-radius:50%;width:34px;height:34px;font-size:16px;cursor:pointer}.nb button:disabled{opacity:.35}.nb button:hover:not(:disabled){background:#dbeafe}
+#url{flex:1;border:2px solid #cbd5e1;border-radius:18px;padding:6px 14px;font:16px Fredoka;min-width:0}
+.bmb{display:flex;gap:8px;padding:4px 8px;background:#f8fafc;border-bottom:1px solid #e2e8f0;font-size:14px;min-height:28px;flex-wrap:wrap}.bmb span{background:#e0f2fe;padding:2px 8px;border-radius:12px;cursor:pointer}
+#pg{padding:16px;min-height:300px;max-height:460px;overflow:auto}
+#pg h2{margin:0 0 8px}#pg .rs{margin:10px 0;padding:8px;border-radius:8px}#pg .rs a{color:#1d4ed8;font-size:18px;font-weight:700;cursor:pointer;text-decoration:underline}#pg .rs small{display:block;color:#15803d}
+#pg .gs{max-width:480px;margin:30px auto;text-align:center}#pg .gs input{width:100%;font:18px Fredoka;border:2px solid #94a3b8;border-radius:24px;padding:10px 16px;box-sizing:border-box}
+#pg .imgs{display:flex;flex-wrap:wrap;gap:8px}#pg .imgs span{font-size:54px;background:#f1f5f9;border-radius:10px;padding:6px 12px;cursor:pointer;border:2px solid transparent}#pg .imgs span.sl{border-color:#2563eb}
+#pg .ad{background:#fef3c7;border:2px dashed #f59e0b;padding:10px;border-radius:8px;cursor:pointer;margin:10px 0}
+#pg p{line-height:1.5;font-size:17px;user-select:text}
+#np{border-top:3px solid #2563eb;background:#fffbeb;padding:8px 12px;color:#1e293b}#np textarea{width:100%;height:70px;font:16px Fredoka;box-sizing:border-box}
+
+</style></head><body>
+<header><h1>🌐 Εργαστήριο Διαδικτύου (Chrome)</h1><p>Περιηγήσου με ασφάλεια: διευθύνσεις, αναζήτηση, καρτέλες και αγαπημένα!</p></header>
+<div id="tabs"></div>
+<main>
+<aside class="side"><h2 id="ti"></h2><p class="in" id="in"></p><ul class="tk" id="tk"></ul><div class="hint" id="hint" hidden></div><div class="win" id="win" hidden>🎉 Μπράβο! Τα έκανες όλα!</div><button class="btn" id="nx" hidden>Επόμενο ➜</button></aside>
+<section class="app" id="app">
+<div class="wb"><div class="tabs2" id="tb2"></div>
+<div class="nb"><button id="bk" title="Πίσω">◀</button><button id="fw" title="Μπροστά">▶</button><button id="rf" title="Ανανέωση">⟳</button><button id="hm" title="Αρχική">🏠</button><input id="url" placeholder="Γράψε εδώ διεύθυνση ή αναζήτηση"><button id="star" title="Αγαπημένα">☆</button></div>
+<div class="bmb" id="bmb"></div><div id="pg"></div>
+<div id="np"><b>📝 Σημειωματάριο</b> (εδώ κάνουμε επικόλληση)<textarea id="npt" placeholder="Επικόλλησε εδώ ό,τι αντιγράψεις…"></textarea><div id="npi" style="font-size:36px"></div></div></div>
+</section>
+<section class="q" id="qz" hidden></section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+let cur=-1,L=null;const doneTabs={};
+function tabs(){$('tabs').innerHTML=LESSONS.map((l,i)=>`<button data-i="${i}" class="${i===cur?'on':''} ${doneTabs[i]?'ok':''}">${l.tab}</button>`).join('');$('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>go(+b.dataset.i))}
+function go(i){cur=i;L=LESSONS[i];L.tasks&&L.tasks.forEach(t=>t.ok=false);
+ $('ti').textContent=L.title;$('in').textContent=L.intro;$('hint').textContent=L.hint||'';$('hint').hidden=!L.hint;$('win').hidden=true;$('nx').hidden=true;
+ $('tk').innerHTML=(L.tasks||[]).map((t,k)=>`<li id="tk${k}"><b class="c"></b><span>${t.t}</span></li>`).join('');
+ const q=L.quiz;$('app').hidden=!!q;$('qz').hidden=!q;document.body.classList.toggle('isq',!!q);
+ if(q)quiz(q);else if(L.setup)L.setup();
+ tabs();check()}
+function check(){if(!L||!L.tasks||!L.tasks.length)return;let all=true;
+ L.tasks.forEach((t,k)=>{if(!t.ok){let r=false;try{r=t.test()}catch(e){r=false}if(r)t.ok=true}
+  const li=$('tk'+k);if(li){li.classList.toggle('ok',!!t.ok);li.querySelector('b').textContent=t.ok?'✓':''}if(!t.ok)all=false});
+ if(all&&!doneTabs[cur]){doneTabs[cur]=1;tabs()}
+ $('win').hidden=!all;$('nx').hidden=!all||cur>=LESSONS.length-1}
+$('nx').onclick=()=>go(cur+1);
+function quiz(Q){const box=$('qz');let i=0,sc=0;
+ function show(){if(i>=Q.length){const st=sc>=Q.length-0?3:sc>=Q.length-1?2:1;box.innerHTML=`<h2>Τέλος! ${sc} στα ${Q.length}</h2><div style="font-size:48px">${'⭐'.repeat(st)}</div><button class="btn" id="qa">Ξανά</button>`;$('qa').onclick=()=>quiz(Q);if(sc>=Q.length-1){doneTabs[cur]=1;tabs()}return}
+  const q=Q[i],o=shuf(q.o.map((t,k)=>[t,k===0]));
+  box.innerHTML=`<div class="prog"><i style="width:${i/Q.length*100}%"></i></div><h2>${esc(q.q)}</h2>`+o.map((x,k)=>`<button class="opt" data-k="${k}">${esc(x[0])}</button>`).join('')+'<div id="qm" style="margin-top:8px;font-weight:700"></div>';
+  box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const ok=o[+b.dataset.k][1];box.querySelectorAll('.opt').forEach((y,k)=>{y.disabled=true;if(o[k][1])y.classList.add('right')});if(!ok)b.classList.add('wrong');else sc++;$('qm').textContent=ok?'✅ Μπράβο!':'❌ Όχι ακριβώς.';setTimeout(()=>{i++;show()},1100)})}
+ show()}
+
+
+const SITES={
+'zoa.gr':{t:'Τα ζώα της Κύπρου',b:'<h2>🦊 Τα ζώα της Κύπρου</h2><p>Το μουφλόν είναι το εθνικό ζώο της Κύπρου. Ζει στο δάσος της Πάφου.</p><p>Η θαλάσσια χελώνα γεννά τα αυγά της στην άμμο.</p><p><a data-go="zoa.gr/moyflon" class="lk">➜ Περισσότερα για το μουφλόν</a></p>'},
+'zoa.gr/moyflon':{t:'Το μουφλόν',b:'<h2>🐏 Το μουφλόν</h2><p>Το μουφλόν είναι άγριο πρόβατο με μεγάλα κέρατα. Ζει στο δάσος της Πάφου.</p>'},
+'kypros.gr':{t:'Η Κύπρος μας',b:'<h2>🇨🇾 Η Κύπρος μας</h2><p>Η Κύπρος είναι νησί στη Μεσόγειο. Πρωτεύουσα είναι η Λευκωσία.</p><p>Η Λάρνακα έχει τη γνωστή Αλυκή με τα ροζ φλαμίνγκο.</p>'},
+'psemata.xyz':{t:'ΜΕΓΑΛΟ ΔΩΡΟ!!!',b:'<h2>🎁 ΚΕΡΔΙΣΕΣ ΕΝΑ ΤΑΜΠΛΕΤ!!!</h2><p>Δώσε τον κωδικό της μαμάς και το τηλέφωνό σου για να το παραλάβεις!</p><div class="ad" data-ad="1">🎁 ΠΑΤΑ ΕΔΩ ΤΩΡΑ!</div>'},
+'google.sim':{t:'Αρχική',b:null}};
+const SEARCH={'ζώα':[['Τα ζώα της Κύπρου','zoa.gr','Ενημερωτική σελίδα για τα ζώα του νησιού'],['ΚΕΡΔΙΣΕ ΔΩΡΟ ΤΩΡΑ!!!','psemata.xyz','Κέρδισε δωρεάν ταμπλέτα, πάτα εδώ']],'κυπρος':[['Η Κύπρος μας','kypros.gr','Πληροφορίες για το νησί μας']],'μουφλον':[['Το μουφλόν','zoa.gr/moyflon','Το εθνικό ζώο της Κύπρου']]};
+const IMGS={'ζώα':['🦊','🐢','🐏','🦩','🐬','🦉']};
+let tabsA,act,bms,np;
+function norm(q){return q.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ς/g,'σ')}
+function SK(q){q=norm(q);return Object.keys(SEARCH).find(k=>norm(k)===q||q.includes(norm(k)))}
+function reset(){tabsA=[{h:['google.sim'],i:0}];act=0;bms=[];np='';L._st={};$('npt').value='';$('npi').textContent='';draw()}
+function T(){return tabsA[act]}function cu(){const t=T();return t.h[t.i]}
+function nav(u,keep){const t=T();u=u.trim();if(!keep){t.h=t.h.slice(0,t.i+1);t.h.push(u);t.i++}L._st.nav=(L._st.nav||0)+1;if(u==='zoa.gr')L._st.zoa=1;if(u==='kypros.gr')L._st.kyp=1;if(u.startsWith('zoa.gr/moyflon'))L._st.mou=1;if(u==='psemata.xyz')L._st.bad=1;draw()}
+function go3(v){v=v.trim().replace(/^https?:\/\//,'').replace(/^www\./,'');if(!v)return;if(SITES[v]||/\.[a-z]{2,}/.test(v)){nav(v)}else{nav('s:'+v);L._st.search=1}}
+function page(){const u=cu(),pg=$('pg');
+ if(u==='google.sim'){pg.innerHTML='<div class="gs"><h1 style="font-size:46px;margin:0"><span style="color:#2563eb">Ψ</span><span style="color:#dc2626">ά</span><span style="color:#f59e0b">χ</span><span style="color:#2563eb">ν</span><span style="color:#16a34a">ω</span></h1><p>Γράψε τι ψάχνεις και πάτα Enter</p><input id="sq" placeholder="π.χ. ζώα"></div>';$('sq').onkeydown=e=>{if(e.key==='Enter')go3($('sq').value)}}
+ else if(u.startsWith('s:')||u.startsWith('i:')){const q=u.slice(2),img=u[0]==='i',k=SK(q);let h=`<div class="tbar" style="margin-bottom:8px"><button class="btn" data-m="s" style="padding:3px 12px;font-size:15px;box-shadow:none;margin:0">🔎 Όλα</button> <button class="btn" data-m="i" style="padding:3px 12px;font-size:15px;box-shadow:none;margin:0">🖼 Εικόνες</button></div><h3>Αποτελέσματα για «${esc(q)}»</h3>`;
+  if(img){h+=(IMGS[k]?'<div class="imgs">'+IMGS[k].map(x=>`<span data-im="${x}">${x}</span>`).join('')+'</div>':'<p>Δεν βρέθηκαν εικόνες.</p>')}
+  else h+=k&&SEARCH[k]?SEARCH[k].map(r=>`<div class="rs"><a data-go="${r[1]}">${r[0]}</a><small>${r[1]}</small>${r[2]}</div>`).join(''):'<p>Δεν βρέθηκε τίποτα. Δοκίμασε «ζώα», «Κύπρος» ή «μουφλόν».</p>';
+  pg.innerHTML=h;pg.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const q2=u.slice(2);nav((b.dataset.m==='i'?'i:':'s:')+q2);if(b.dataset.m==='i')L._st.imgs=1})}
+ else if(SITES[u]){pg.innerHTML=SITES[u].b;pg.querySelectorAll('[data-go]').forEach(a=>a.onclick=()=>nav(a.dataset.go));pg.querySelectorAll('[data-ad]').forEach(a=>a.onclick=()=>{L._st.adclick=1;pg.innerHTML='<h2>⚠️ Ωχ!</h2><p>Αυτή ήταν επικίνδυνη διαφήμιση. Δεν πατάμε ποτέ σε τέτοια και δεν δίνουμε κωδικούς ή τηλέφωνα!</p>'})}
+ else pg.innerHTML='<h2>😕 Η σελίδα δεν βρέθηκε</h2><p>Έλεγξε τη διεύθυνση.</p>';
+ pg.onclick=e=>{const s=e.target.closest('[data-go]');if(s&&e.target.closest('.rs'))nav(s.dataset.go);const im=e.target.closest('[data-im]');if(im){pg.querySelectorAll('[data-im]').forEach(x=>x.classList.remove('sl'));im.classList.add('sl');L._st.imgsel=im.dataset.im;check()}}}
+function draw(){const t=T();$('tb2').innerHTML=tabsA.map((x,i)=>{const u=x.h[x.i];const ti=u.startsWith('s:')?'Αναζήτηση':u.startsWith('i:')?'Εικόνες':(SITES[u]?SITES[u].t:'Σελίδα');return`<div class="t ${i===act?'on':''}" data-i="${i}">${esc(ti)} ${tabsA.length>1?'<b data-x="'+i+'">✕</b>':''}</div>`}).join('')+'<div class="plus" id="np1">＋</div>';
+ const u=cu();$('url').value=u==='google.sim'?'':u.startsWith('s:')||u.startsWith('i:')?'ψάχνω: '+u.slice(2):u;$('bk').disabled=t.i<1;$('fw').disabled=t.i>=t.h.length-1;
+ const bm=bms.includes(u);$('star').textContent=bm?'★':'☆';$('bmb').innerHTML=bms.length?bms.map(b=>`<span data-b="${b}">⭐ ${esc(SITES[b]?SITES[b].t:b)}</span>`).join(''):'<i style="color:#94a3b8">Εδώ θα εμφανίζονται τα αγαπημένα σου</i>';page();check()}
+$('tb2').onclick=e=>{const x=e.target.closest('[data-x]');if(x){tabsA.splice(+x.dataset.x,1);act=Math.min(act,tabsA.length-1);L._st.closed=1;draw();return}if(e.target.id==='np1'){tabsA.push({h:['google.sim'],i:0});act=tabsA.length-1;L._st.newtab=1;draw();return}const t=e.target.closest('.t');if(t){act=+t.dataset.i;L._st.sw=1;draw()}};
+$('bk').onclick=()=>{T().i--;L._st.back=1;draw()};$('fw').onclick=()=>{T().i++;L._st.fwd=1;draw()};$('rf').onclick=()=>{L._st.ref=1;draw()};$('hm').onclick=()=>{L._st.home=1;nav('google.sim')};
+$('url').onkeydown=e=>{if(e.key==='Enter')go3($('url').value.replace(/^ψάχνω:\s*/,''))};$('url').onfocus=e=>e.target.select();
+$('star').onclick=()=>{const u=cu();if(u==='google.sim'||u[1]===':')return;const i=bms.indexOf(u);if(i<0){bms.push(u);L._st.bm=1}else bms.splice(i,1);draw()};
+$('bmb').onclick=e=>{const b=e.target.closest('[data-b]');if(b){L._st.bmopen=1;nav(b.dataset.b)}};
+document.addEventListener('copy',()=>{const s=String(getSelection());if(s&&$('pg').contains(getSelection().anchorNode)){L._st.copied=s;check()}});
+$('npt').addEventListener('paste',()=>setTimeout(()=>{L._st.pasted=$('npt').value;check()},30));
+$('npt').addEventListener('input',()=>{L._st.typed=$('npt').value;check()});
+const stOK=k=>()=>!!L._st[k];
+const LESSONS=[
+{tab:'🧭 Γνωρίζω',title:'Τα κουμπιά του φυλλομετρητή',intro:'Ο φυλλομετρητής (π.χ. Chrome) μας πάει σε σελίδες του Διαδικτύου.',hint:'Το ◀ πάει στην προηγούμενη σελίδα, το ▶ στην επόμενη και το 🏠 στην αρχική.',
+ setup(){reset()},tasks:[{t:'Πήγαινε στη σελίδα «kypros.gr» γράφοντάς την στη γραμμή διευθύνσεων (πάνω) και πάτα Enter.',test:stOK('kyp')},{t:'Πάτησε ◀ για να γυρίσεις πίσω.',test:stOK('back')},{t:'Πάτησε ▶ για να πας ξανά μπροστά.',test:stOK('fwd')},{t:'Πάτησε 🏠 για την αρχική σελίδα.',test:stOK('home')},{t:'Πάτησε ⟳ για να ανανεώσεις τη σελίδα.',test:stOK('ref')}]},
+{tab:'🔎 Αναζήτηση',title:'Ψάχνω πληροφορίες',intro:'Στη μηχανή αναζήτησης γράφουμε λέξεις-κλειδιά και βρίσκουμε σελίδες.',hint:'Γράψε «ζώα» στο πεδίο και πάτα Enter. Μετά πάτα σε ένα αποτέλεσμα.',
+ setup(){reset()},tasks:[{t:'Ψάξε τη λέξη «ζώα».',test:stOK('search')},{t:'Άνοιξε το αποτέλεσμα «Τα ζώα της Κύπρου».',test:stOK('zoa')},{t:'Μέσα στη σελίδα πάτησε «Περισσότερα για το μουφλόν» (σύνδεσμος).',test:stOK('mou')}]},
+{tab:'🗂 Καρτέλες',title:'Καρτέλες',intro:'Με τις καρτέλες έχουμε πολλές σελίδες ανοιχτές μαζί.',hint:'Το ＋ ανοίγει νέα καρτέλα, το ✕ την κλείνει.',
+ setup(){reset()},tasks:[{t:'Άνοιξε νέα καρτέλα με το ＋.',test:stOK('newtab')},{t:'Στη νέα καρτέλα πήγαινε στο «kypros.gr».',test:stOK('kyp')},{t:'Πήγαινε πάλι στην πρώτη καρτέλα (πάτα πάνω της).',test:stOK('sw')},{t:'Κλείσε μια καρτέλα με το ✕.',test:stOK('closed')}]},
+{tab:'⭐ Αγαπημένα',title:'Αγαπημένα (σελιδοδείκτες)',intro:'Τα αγαπημένα μάς βοηθούν να ξαναβρούμε γρήγορα μια σελίδα.',hint:'Πάτα το ☆ δίπλα στη διεύθυνση.',
+ setup(){reset();nav('zoa.gr')},tasks:[{t:'Πρόσθεσε τη σελίδα στα αγαπημένα με το ☆.',test:stOK('bm')},{t:'Πήγαινε στην αρχική (🏠) και άνοιξε τη σελίδα από τη γραμμή αγαπημένων.',test:stOK('bmopen')}]},
+{tab:'📋 Αντιγραφή',title:'Αντιγράφω κείμενο και εικόνες',intro:'Μπορούμε να αντιγράψουμε κείμενο από μια σελίδα και να το επικολλήσουμε στο σημειωματάριο. Πάντα γράφουμε από ποια σελίδα το πήραμε!',hint:'Επίλεξε κείμενο με το ποντίκι, πάτα Ctrl+C, κλικ στο σημειωματάριο και Ctrl+V. Για εικόνα: ψάξε «ζώα», πάτα «Εικόνες» και κλικ σε μία.',
+ setup(){reset();nav('zoa.gr')},tasks:[{t:'Επίλεξε μια πρόταση από τη σελίδα και αντίγραψέ την (Ctrl+C).',test:stOK('copied')},{t:'Επικόλλησέ την στο σημειωματάριο (Ctrl+V).',test:()=>!!(L._st.pasted)},{t:'Πρόσθεσε στο σημειωματάριο και την πηγή, π.χ. «Πηγή: zoa.gr».',test:()=>/zoa\.gr/i.test($('npt').value)&&!!L._st.pasted}]},
+{tab:'🕵 Ασφάλεια',title:'Έξυπνος περιηγητής',intro:'Δεν είναι όλες οι σελίδες αξιόπιστες. Προσοχή σε διαφημίσεις και «δώρα»!',hint:'Ψάξε «ζώα». Ποιο αποτέλεσμα είναι ύποπτο; Δεν το ανοίγουμε!',
+ setup(){reset()},tasks:[{t:'Ψάξε «ζώα» και άνοιξε ΜΟΝΟ την αξιόπιστη σελίδα (zoa.gr). ΜΗΝ ανοίξεις το «ΚΕΡΔΙΣΕ ΔΩΡΟ».',test:()=>!!L._st.zoa&&!L._st.bad},{t:'Βρες μια εικόνα: πάτα «Εικόνες» στα αποτελέσματα και διάλεξε μία.',test:()=>!!L._st.imgsel}]},
+{tab:'🌐 Ελεύθερο',title:'Ελεύθερη περιήγηση',intro:'Ψάξε ό,τι θέλεις! Δοκίμασε «ζώα», «Κύπρος», «μουφλόν».',hint:'Μην πατήσεις στο «δώρο» ;)',setup(){reset()},tasks:[]},
+{tab:'❓ Κουίζ',title:'Κουίζ',intro:'Τι έμαθες;',quiz:[
+ {q:'Πού γράφουμε τη διεύθυνση μιας σελίδας;',o:['Στη γραμμή διευθύνσεων','Στο ποντίκι','Στον εκτυπωτή','Στην οθόνη κάτω']},
+ {q:'Τι κάνει το κουμπί ◀;',o:['Πάει στην προηγούμενη σελίδα','Κλείνει τον υπολογιστή','Αντιγράφει','Τυπώνει']},
+ {q:'Σε ποιο πλήκτρο πατάμε για να ψάξουμε;',o:['Enter','Esc','Caps Lock','Delete']},
+ {q:'Βλέπεις «ΚΕΡΔΙΣΕ ΔΩΡΟ ΤΩΡΑ!!!» και ζητά κωδικούς. Τι κάνεις;',o:['Δεν το πατάω και το λέω σε μεγάλο','Δίνω τον κωδικό','Δίνω το τηλέφωνο','Το στέλνω σε φίλους']},
+ {q:'Όταν παίρνουμε κείμενο από μια σελίδα, τι γράφουμε;',o:['Από πού το πήραμε (πηγή)','Τίποτα','Το όνομα του σκύλου','Την ώρα']},
+ {q:'Τι είναι οι καρτέλες;',o:['Πολλές σελίδες ανοιχτές μαζί','Τα πλήκτρα','Οι εικόνες','Τα παιχνίδια']}]}];
+
+const QS=new URLSearchParams(location.search),EMB=QS.get('embed');if(EMB)document.body.classList.add('emb');
+go(+QS.get('l')||0);
+if(EMB){const post=()=>parent.postMessage({lab:1,h:document.documentElement.scrollHeight,done:!!doneTabs[cur]},'*');new ResizeObserver(post).observe(document.body);setInterval(post,600)}
+</script></body></html>

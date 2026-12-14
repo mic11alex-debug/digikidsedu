@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Εργαστήριο Email</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>:root{--hd:linear-gradient(135deg,#0891b2,#67e8f9)}
+:root{--bg:#f0f9ff;--card:#fff;--tx:#1e293b;--mu:#64748b;--bd:#e2e8f0;--blue:#3b82f6;--amber:#f59e0b;--green:#10b981;--red:#ef4444;--soft:#f1f5f9;--hl:#fef9c3;--ac:#2b579a}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b1b2e;--card:#16253d;--tx:#f1f5f9;--mu:#94a3b8;--bd:#2c4466;--soft:#1e3350;--hl:#4a3f10}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;font-family:Fredoka,system-ui,sans-serif;background:var(--bg);color:var(--tx);font-size:18px}
+header{background:var(--hd);color:#fff;padding:12px 16px;text-align:center}header h1{margin:0;font-size:clamp(22px,5vw,32px)}header p{margin:2px 0 0;opacity:.92;font-size:15px}
+#tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:12px 10px 0}
+#tabs button{border:3px solid var(--bd);background:var(--card);color:var(--tx);font:700 15px Fredoka;border-radius:99px;padding:7px 14px;cursor:pointer;position:relative}
+#tabs button.on{background:var(--amber);border-color:#d97706;color:#fff}
+#tabs button.ok::after{content:"✓";position:absolute;right:-4px;top:-8px;background:var(--green);color:#fff;border-radius:50%;width:21px;height:21px;font-size:13px;display:grid;place-items:center}
+main{max-width:1180px;margin:0 auto;padding:12px 12px 40px;display:grid;grid-template-columns:300px minmax(0,1fr);gap:14px;align-items:start}
+@media(max-width:860px){main{grid-template-columns:1fr}}
+.side{background:var(--card);border:3px solid var(--bd);border-radius:22px;padding:14px;box-shadow:0 6px 0 rgba(0,0,0,.07);position:sticky;top:8px}
+@media(max-width:860px){.side{position:static}}
+.side h2{margin:0 0 4px;font-size:22px}.side p.in{margin:0 0 10px;color:var(--mu);font-size:16px}
+.tk{list-style:none;margin:0;padding:0;display:grid;gap:8px}.tk li{display:flex;gap:8px;align-items:flex-start;background:var(--soft);border-radius:14px;padding:8px 10px;font-size:16px;line-height:1.3}
+.tk li b.c{flex:none;width:26px;height:26px;border-radius:50%;border:3px solid var(--bd);display:grid;place-items:center;font-size:15px;color:#fff}
+.tk li.ok{background:#dcfce7;color:#14532d}.tk li.ok b.c{background:var(--green);border-color:var(--green)}
+.hint{margin-top:10px;font-size:14px;color:var(--mu);background:var(--hl);border-radius:12px;padding:8px 10px}
+.btn{border:0;cursor:pointer;font:700 17px Fredoka;color:#fff;background:var(--blue);padding:10px 18px;border-radius:14px;box-shadow:0 4px 0 #1d4ed8;margin:4px 4px 0 0}.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #1d4ed8}.btn[hidden]{display:none}
+.win{margin-top:10px;background:#dcfce7;border:3px solid var(--green);border-radius:16px;padding:10px;text-align:center;color:#14532d;font-weight:700}
+.app{min-width:0;border:3px solid var(--bd);border-radius:14px;overflow:hidden;background:var(--card);box-shadow:0 6px 0 rgba(0,0,0,.07)}
+.q{background:var(--card);border:3px solid var(--bd);border-radius:22px;padding:18px;grid-column:1/-1}.q .opt{display:block;width:100%;text-align:left;margin:8px 0;border:3px solid var(--bd);background:var(--card);color:var(--tx);border-radius:16px;padding:12px;font:600 19px Fredoka;cursor:pointer}
+.q .opt.right{background:#bbf7d0;border-color:var(--green);color:#14532d}.q .opt.wrong{background:#fecaca;border-color:var(--red);color:#7f1d1d}
+.prog{height:12px;border-radius:99px;background:var(--soft);overflow:hidden;margin:6px 0 12px}.prog i{display:block;height:100%;background:var(--green);width:0;transition:width .3s}
+
+.emb header,.emb #tabs{display:none}body.emb{background:transparent}.emb main{padding-top:4px}
+.tl{background:var(--ac);color:#fff;padding:5px 12px;font-weight:600;font-size:15px}
+.tb{background:#f3f4f6;border-bottom:1px solid #d1d5db;padding:6px 8px;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;color:#1e293b}
+.tb button,.tb select{font:600 15px Fredoka,Arial;border:1px solid #9ca3af;background:#fff;color:#1e293b;border-radius:6px;padding:3px 8px;cursor:pointer;min-height:30px}
+.tb button:hover{background:#e0f2fe}.tb button:disabled{opacity:.4}.tb button.on{background:#bae6fd;border-color:#0284c7}
+.sep{width:1px;align-self:stretch;background:#d1d5db}
+
+:root{--ac:#0891b2}
+.ml{background:#fff;color:#1e293b;display:flex;min-height:420px;position:relative}
+.fo{width:150px;flex:none;background:#f0f9ff;border-right:1px solid #e2e8f0;padding:8px}.fo button.cp{width:100%;font:700 16px Fredoka;background:#0891b2;color:#fff;border:0;border-radius:20px;padding:8px;cursor:pointer;margin-bottom:8px}
+.fo div{padding:6px 8px;border-radius:6px;cursor:pointer}.fo div.on{background:#bae6fd;font-weight:700}.fo b{float:right;background:#0891b2;color:#fff;border-radius:10px;padding:0 6px;font-size:12px}
+.lst{width:250px;flex:none;border-right:1px solid #e2e8f0;overflow:auto;max-height:480px}
+.lst div{padding:8px 10px;border-bottom:1px solid #f1f5f9;cursor:pointer;font-size:14px}.lst div.un{font-weight:700;background:#f8fafc}.lst div.on{background:#e0f2fe}.lst small{display:block;color:#64748b;font-weight:400}
+.rd{flex:1;padding:12px;min-width:0}.rd h3{margin:0 0 4px}.rd .fr{color:#64748b;font-size:14px;margin-bottom:10px}.rd .acts{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.rd .acts button{font:600 14px Fredoka;border:1px solid #94a3b8;background:#fff;border-radius:6px;padding:4px 10px;cursor:pointer;color:#1e293b}
+.cmp{position:absolute;right:10px;bottom:0;width:min(400px,94%);background:#fff;border:2px solid #0891b2;border-radius:10px 10px 0 0;box-shadow:0 0 20px rgba(0,0,0,.3);z-index:5}.cmp[hidden]{display:none}.cmp h4{margin:0;background:#0891b2;color:#fff;padding:6px 10px;border-radius:8px 8px 0 0}
+.cmp input,.cmp textarea{width:100%;box-sizing:border-box;border:0;border-bottom:1px solid #e2e8f0;padding:8px;font:16px Fredoka;color:#1e293b}.cmp textarea{height:110px;resize:none}.cmp .ft{padding:8px;display:flex;gap:8px;align-items:center}
+.cmp .ft button{font:700 15px Fredoka;border:0;border-radius:8px;padding:6px 14px;cursor:pointer;background:#0891b2;color:#fff}.cmp .ft .gy{background:#e2e8f0;color:#1e293b}
+.er{color:#dc2626;font-weight:700;font-size:14px;padding:0 8px}
+@media(max-width:600px){.ml{flex-wrap:wrap}.lst,.fo{width:100%}}
+
+</style></head><body>
+<header><h1>📧 Εργαστήριο Ηλεκτρονικού Ταχυδρομείου</h1><p>Διάβασε, γράψε και απάντησε μηνύματα με ασφάλεια!</p></header>
+<div id="tabs"></div>
+<main>
+<aside class="side"><h2 id="ti"></h2><p class="in" id="in"></p><ul class="tk" id="tk"></ul><div class="hint" id="hint" hidden></div><div class="win" id="win" hidden>🎉 Μπράβο! Τα έκανες όλα!</div><button class="btn" id="nx" hidden>Επόμενο ➜</button></aside>
+<section class="app" id="app">
+<div class="ml"><div class="fo"><button class="cp" id="cb">✏️ Σύνταξη</button><div data-f="in">📥 Εισερχόμενα <b id="nb"></b></div><div data-f="sent">📤 Απεσταλμένα</div><div data-f="spam">🚫 Ανεπιθύμητα</div><div data-f="trash">🗑 Κάδος</div></div>
+<div class="lst" id="lst"></div><div class="rd" id="rd"><p style="color:#94a3b8">Διάλεξε ένα μήνυμα.</p></div>
+<div class="cmp" id="cmp" hidden><h4>Νέο μήνυμα <span id="cx" style="float:right;cursor:pointer">✕</span></h4><input id="to" placeholder="Προς (π.χ. mama@mail.com)"><input id="su" placeholder="Θέμα"><textarea id="bd" placeholder="Γράψε το μήνυμά σου…"></textarea><div class="ft"><button id="at" class="gy">📎 Συνημμένο</button><span id="atn"></span><span style="flex:1"></span><button id="sd">Αποστολή ➤</button></div><div class="er" id="er"></div></div></div>
+</section>
+<section class="q" id="qz" hidden></section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+let cur=-1,L=null;const doneTabs={};
+function tabs(){$('tabs').innerHTML=LESSONS.map((l,i)=>`<button data-i="${i}" class="${i===cur?'on':''} ${doneTabs[i]?'ok':''}">${l.tab}</button>`).join('');$('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>go(+b.dataset.i))}
+function go(i){cur=i;L=LESSONS[i];L.tasks&&L.tasks.forEach(t=>t.ok=false);
+ $('ti').textContent=L.title;$('in').textContent=L.intro;$('hint').textContent=L.hint||'';$('hint').hidden=!L.hint;$('win').hidden=true;$('nx').hidden=true;
+ $('tk').innerHTML=(L.tasks||[]).map((t,k)=>`<li id="tk${k}"><b class="c"></b><span>${t.t}</span></li>`).join('');
+ const q=L.quiz;$('app').hidden=!!q;$('qz').hidden=!q;document.body.classList.toggle('isq',!!q);
+ if(q)quiz(q);else if(L.setup)L.setup();
+ tabs();check()}
+function check(){if(!L||!L.tasks||!L.tasks.length)return;let all=true;
+ L.tasks.forEach((t,k)=>{if(!t.ok){let r=false;try{r=t.test()}catch(e){r=false}if(r)t.ok=true}
+  const li=$('tk'+k);if(li){li.classList.toggle('ok',!!t.ok);li.querySelector('b').textContent=t.ok?'✓':''}if(!t.ok)all=false});
+ if(all&&!doneTabs[cur]){doneTabs[cur]=1;tabs()}
+ $('win').hidden=!all;$('nx').hidden=!all||cur>=LESSONS.length-1}
+$('nx').onclick=()=>go(cur+1);
+function quiz(Q){const box=$('qz');let i=0,sc=0;
+ function show(){if(i>=Q.length){const st=sc>=Q.length-0?3:sc>=Q.length-1?2:1;box.innerHTML=`<h2>Τέλος! ${sc} στα ${Q.length}</h2><div style="font-size:48px">${'⭐'.repeat(st)}</div><button class="btn" id="qa">Ξανά</button>`;$('qa').onclick=()=>quiz(Q);if(sc>=Q.length-1){doneTabs[cur]=1;tabs()}return}
+  const q=Q[i],o=shuf(q.o.map((t,k)=>[t,k===0]));
+  box.innerHTML=`<div class="prog"><i style="width:${i/Q.length*100}%"></i></div><h2>${esc(q.q)}</h2>`+o.map((x,k)=>`<button class="opt" data-k="${k}">${esc(x[0])}</button>`).join('')+'<div id="qm" style="margin-top:8px;font-weight:700"></div>';
+  box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const ok=o[+b.dataset.k][1];box.querySelectorAll('.opt').forEach((y,k)=>{y.disabled=true;if(o[k][1])y.classList.add('right')});if(!ok)b.classList.add('wrong');else sc++;$('qm').textContent=ok?'✅ Μπράβο!':'❌ Όχι ακριβώς.';setTimeout(()=>{i++;show()},1100)})}
+ show()}
+
+
+let MS=[],fold='in',cm=null,E={},att=null;
+const SEED=()=>[
+{id:1,f:'in',from:'Δασκάλα Μαρία <maria@school.edu.cy>',su:'Εκδρομή την Παρασκευή',bd:'Καλημέρα! Την Παρασκευή θα πάμε εκδρομή στην Αλυκή Λάρνακας. Φέρτε φαγητό και νερό.',un:1},
+{id:2,f:'in',from:'Μαμά <mama@mail.com>',su:'Πότε γυρίζεις;',bd:'Γεια σου αγάπη μου! Πες μου τι ώρα σχολάς σήμερα.',un:1},
+{id:3,f:'in',from:'ΔΩΡΟ!!! <win@prize-now.xyz>',su:'ΚΕΡΔΙΣΕΣ 1000€!!! ΠΑΤΑ ΤΩΡΑ',bd:'Συγχαρητήρια! Στείλε μας τον κωδικό της μαμάς και πάτα το σύνδεσμο για να πάρεις το δώρο σου!!!',un:1,bad:1},
+{id:4,f:'in',from:'Φίλος Νίκος <nikos@mail.com>',su:'Παιχνίδι το απόγευμα;',bd:'Θες να παίξουμε μπάλα στις 5;',un:1}];
+function rst(){MS=SEED();fold='in';cm=null;E={};att=null;$('cmp').hidden=true;$('rd').innerHTML='<p style="color:#94a3b8">Διάλεξε ένα μήνυμα.</p>';rl()}
+function rl(){const l=MS.filter(m=>m.f===fold);$('lst').innerHTML=l.map(m=>`<div data-id="${m.id}" class="${m.un?'un':''} ${cm===m.id?'on':''}">${esc(m.from.split('<')[0])}<small>${esc(m.su)}</small></div>`).join('')||'<p style="padding:12px;color:#94a3b8">Κανένα μήνυμα</p>';
+ document.querySelectorAll('.fo [data-f]').forEach(d=>d.classList.toggle('on',d.dataset.f===fold));const u=MS.filter(m=>m.f==='in'&&m.un).length;$('nb').textContent=u||'';check()}
+$('lst').onclick=e=>{const d=e.target.closest('[data-id]');if(!d)return;const m=MS.find(x=>x.id==d.dataset.id);cm=m.id;m.un=0;E.read=1;
+ $('rd').innerHTML=`<h3>${esc(m.su)}</h3><div class="fr">Από: ${esc(m.from)}</div><div class="acts">${m.f==='in'?'<button data-a="re">↩ Απάντηση</button><button data-a="spam">🚫 Αναφορά ως ανεπιθύμητο</button>':''}${m.f!=='trash'?'<button data-a="del">🗑 Διαγραφή</button>':''}</div><p style="font-size:17px;line-height:1.5">${esc(m.bd)}</p>`;rl()};
+$('rd').onclick=e=>{const a=e.target.dataset.a,m=MS.find(x=>x.id===cm);if(!a||!m)return;
+ if(a==='del'){m.f='trash';E.del=1;if(m.bad)E.delbad=1;if(m.id===1)E.delsch=1;cm=null;$('rd').innerHTML='';rl()}
+ else if(a==='spam'){m.f='spam';E.spam=1;if(m.bad)E.spambad=1;else E.spamgood=1;cm=null;$('rd').innerHTML='';rl()}
+ else if(a==='re'){opn(m.from.match(/<(.*)>/)[1],'Απ: '+m.su,'');E.reply=m.id}};
+document.querySelector('.fo').onclick=e=>{const d=e.target.closest('[data-f]');if(d){fold=d.dataset.f;cm=null;$('rd').innerHTML='';rl()}};
+function opn(to,su,bd){$('cmp').hidden=false;$('to').value=to;$('su').value=su;$('bd').value=bd;att=null;$('atn').textContent='';$('er').textContent='';E.compose=1;check()}
+$('cb').onclick=()=>opn('','','');$('cx').onclick=()=>{$('cmp').hidden=true};
+$('at').onclick=()=>{att='ζωγραφιά.png';$('atn').textContent='📎 ζωγραφιά.png';E.att=1;check()};
+$('sd').onclick=()=>{const to=$('to').value.trim(),su=$('su').value.trim(),bd=$('bd').value.trim(),er=$('er');
+ if(!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(to)){er.textContent='⚠️ Γράψε σωστή διεύθυνση, π.χ. mama@mail.com (χρειάζεται @ και τελεία).';E.badaddr=1;return}
+ if(!su){er.textContent='⚠️ Βάλε θέμα (τι αφορά το μήνυμα).';return}if(!bd){er.textContent='⚠️ Το μήνυμα είναι άδειο!';return}
+ const sent={id:Date.now(),f:'sent',from:'Προς: '+to,su,bd,to,att};MS.push(sent);E.sent=1;E.last=sent;if(att)E.sentatt=1;if(/γεια|καλημ|χαίρ|ευχαρ|ευχ|παρακ/i.test(bd))E.polite=1;if(E.reply&&su.startsWith('Απ:'))E.replied=1;
+ $('cmp').hidden=true;fold='sent';rl()};
+$('to').oninput=$('su').oninput=$('bd').oninput=()=>{$('er').textContent=''};
+const e_=k=>()=>!!E[k];
+const LESSONS=[
+{tab:'📥 Διαβάζω',title:'Διαβάζω μηνύματα',intro:'Στα Εισερχόμενα φτάνουν τα μηνύματά μας. Τα καινούργια φαίνονται με έντονα γράμματα.',hint:'Πάτησε σε ένα μήνυμα για να το ανοίξεις.',setup(){rst()},
+ tasks:[{t:'Άνοιξε το μήνυμα της δασκάλας «Εκδρομή την Παρασκευή».',test:()=>cm===1||E.read&&MS.find(m=>m.id===1).un===0},{t:'Άνοιξε και το μήνυμα της μαμάς.',test:()=>MS.find(m=>m.id===2).un===0}]},
+{tab:'✏️ Γράφω',title:'Γράφω νέο μήνυμα',intro:'Ένα μήνυμα έχει: Προς (ποιος θα το πάρει), Θέμα και Κείμενο.',hint:'Πάτα ✏️ Σύνταξη. Η διεύθυνση έχει @ και τελεία, π.χ. mama@mail.com.',setup(){rst()},
+ tasks:[{t:'Στείλε μήνυμα στο mama@mail.com με θέμα και κείμενο.',test:()=>E.sent&&E.last&&E.last.to==='mama@mail.com'},{t:'Μπες στα Απεσταλμένα και δες το μήνυμά σου.',test:()=>E.sent&&fold==='sent'}]},
+{tab:'🙂 Ευγένεια',title:'Γράφω ευγενικά',intro:'Στα μηνύματα λέμε «γεια σου» ή «καλημέρα» και «ευχαριστώ».',hint:'Ξεκίνα με «Καλημέρα» ή «Γεια σου» και τελείωσε με «Ευχαριστώ».',setup(){rst()},
+ tasks:[{t:'Στείλε στη δασκάλα (maria@school.edu.cy) ένα ευγενικό μήνυμα με χαιρετισμό.',test:()=>E.polite&&E.last&&E.last.to==='maria@school.edu.cy'}]},
+{tab:'↩ Απάντηση',title:'Απαντώ και επισυνάπτω',intro:'Απαντάμε σε ένα μήνυμα και μπορούμε να στείλουμε και ένα αρχείο (συνημμένο).',hint:'Άνοιξε το μήνυμα και πάτα ↩ Απάντηση. Το 📎 προσθέτει συνημμένο.',setup(){rst()},
+ tasks:[{t:'Απάντησε στο μήνυμα του Νίκου και στείλε το.',test:e_('replied')},{t:'Στείλε μήνυμα με το συνημμένο 📎 ζωγραφιά.png.',test:e_('sentatt')}]},
+{tab:'🛡 Ασφάλεια',title:'Προσοχή στα επικίνδυνα μηνύματα',intro:'Κάποια μηνύματα θέλουν να μας κλέψουν κωδικούς. Δεν απαντάμε, δεν πατάμε συνδέσμους!',hint:'Βρες το μήνυμα που ζητά κωδικούς και πάτα «Αναφορά ως ανεπιθύμητο».',setup(){rst()},
+ tasks:[{t:'Βρες το επικίνδυνο μήνυμα και πάτα 🚫 Αναφορά ως ανεπιθύμητο.',test:e_('spambad')},{t:'Μην αναφέρεις καλά μηνύματα σαν ανεπιθύμητα.',test:()=>!!E.spambad&&!E.spamgood}]},
+{tab:'🗑 Διαγραφή',title:'Διαγραφή μηνυμάτων',intro:'Μπορούμε να σβήσουμε μηνύματα που δεν χρειαζόμαστε. Πάνε στον Κάδο.',hint:'Άνοιξε ένα μήνυμα και πάτα 🗑 Διαγραφή.',setup(){rst()},
+ tasks:[{t:'Σβήσε ένα μήνυμα που δεν χρειάζεσαι (όχι της δασκάλας!).',test:()=>E.del&&!E.delsch},{t:'Πήγαινε στον 🗑 Κάδο και δες το.',test:()=>E.del&&fold==='trash'}]},
+{tab:'📧 Ελεύθερο',title:'Ελεύθερο ηλεκτρονικό ταχυδρομείο',intro:'Δοκίμασε ό,τι θέλεις!',hint:'Διάβασε, απάντησε, γράψε.',setup(){rst()},tasks:[]},
+{tab:'❓ Κουίζ',title:'Κουίζ',intro:'Τι έμαθες;',quiz:[
+ {q:'Τι έχει μια διεύθυνση email;',o:['Το σύμβολο @','Μόνο αριθμούς','Εικόνες','Ήχους']},
+ {q:'Ποια τρία πράγματα γράφουμε σε νέο μήνυμα;',o:['Προς, Θέμα, Κείμενο','Χρώμα, Μέγεθος, Ήχο','Μόνο όνομα','Τίποτα']},
+ {q:'Δεν ξέρεις αυτόν που σου γράφει και ζητά κωδικούς. Τι κάνεις;',o:['Δεν απαντώ και το λέω σε μεγάλο','Δίνω τον κωδικό','Στέλνω το τηλέφωνο','Πατάω το σύνδεσμο']},
+ {q:'Τι είναι το συνημμένο;',o:['Αρχείο που στέλνουμε μαζί με το μήνυμα','Μια λέξη','Ένας φάκελος','Η ώρα']},
+ {q:'Πώς ξεκινάμε ευγενικά ένα μήνυμα;',o:['Με «Καλημέρα» ή «Γεια σου»','Με φωνές','Χωρίς λέξεις','Με ΚΕΦΑΛΑΙΑ']}]}];
+
+const QS=new URLSearchParams(location.search),EMB=QS.get('embed');if(EMB)document.body.classList.add('emb');
+go(+QS.get('l')||0);
+if(EMB){const post=()=>parent.postMessage({lab:1,h:document.documentElement.scrollHeight,done:!!doneTabs[cur]},'*');new ResizeObserver(post).observe(document.body);setInterval(post,600)}
+</script></body></html>

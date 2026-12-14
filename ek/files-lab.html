@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Εργαστήριο Αρχείων</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>:root{--hd:linear-gradient(135deg,#f59e0b,#fde68a)}
+:root{--bg:#f0f9ff;--card:#fff;--tx:#1e293b;--mu:#64748b;--bd:#e2e8f0;--blue:#3b82f6;--amber:#f59e0b;--green:#10b981;--red:#ef4444;--soft:#f1f5f9;--hl:#fef9c3;--ac:#2b579a}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b1b2e;--card:#16253d;--tx:#f1f5f9;--mu:#94a3b8;--bd:#2c4466;--soft:#1e3350;--hl:#4a3f10}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;font-family:Fredoka,system-ui,sans-serif;background:var(--bg);color:var(--tx);font-size:18px}
+header{background:var(--hd);color:#fff;padding:12px 16px;text-align:center}header h1{margin:0;font-size:clamp(22px,5vw,32px)}header p{margin:2px 0 0;opacity:.92;font-size:15px}
+#tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:12px 10px 0}
+#tabs button{border:3px solid var(--bd);background:var(--card);color:var(--tx);font:700 15px Fredoka;border-radius:99px;padding:7px 14px;cursor:pointer;position:relative}
+#tabs button.on{background:var(--amber);border-color:#d97706;color:#fff}
+#tabs button.ok::after{content:"✓";position:absolute;right:-4px;top:-8px;background:var(--green);color:#fff;border-radius:50%;width:21px;height:21px;font-size:13px;display:grid;place-items:center}
+main{max-width:1180px;margin:0 auto;padding:12px 12px 40px;display:grid;grid-template-columns:300px minmax(0,1fr);gap:14px;align-items:start}
+@media(max-width:860px){main{grid-template-columns:1fr}}
+.side{background:var(--card);border:3px solid var(--bd);border-radius:22px;padding:14px;box-shadow:0 6px 0 rgba(0,0,0,.07);position:sticky;top:8px}
+@media(max-width:860px){.side{position:static}}
+.side h2{margin:0 0 4px;font-size:22px}.side p.in{margin:0 0 10px;color:var(--mu);font-size:16px}
+.tk{list-style:none;margin:0;padding:0;display:grid;gap:8px}.tk li{display:flex;gap:8px;align-items:flex-start;background:var(--soft);border-radius:14px;padding:8px 10px;font-size:16px;line-height:1.3}
+.tk li b.c{flex:none;width:26px;height:26px;border-radius:50%;border:3px solid var(--bd);display:grid;place-items:center;font-size:15px;color:#fff}
+.tk li.ok{background:#dcfce7;color:#14532d}.tk li.ok b.c{background:var(--green);border-color:var(--green)}
+.hint{margin-top:10px;font-size:14px;color:var(--mu);background:var(--hl);border-radius:12px;padding:8px 10px}
+.btn{border:0;cursor:pointer;font:700 17px Fredoka;color:#fff;background:var(--blue);padding:10px 18px;border-radius:14px;box-shadow:0 4px 0 #1d4ed8;margin:4px 4px 0 0}.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #1d4ed8}.btn[hidden]{display:none}
+.win{margin-top:10px;background:#dcfce7;border:3px solid var(--green);border-radius:16px;padding:10px;text-align:center;color:#14532d;font-weight:700}
+.app{min-width:0;border:3px solid var(--bd);border-radius:14px;overflow:hidden;background:var(--card);box-shadow:0 6px 0 rgba(0,0,0,.07)}
+.q{background:var(--card);border:3px solid var(--bd);border-radius:22px;padding:18px;grid-column:1/-1}.q .opt{display:block;width:100%;text-align:left;margin:8px 0;border:3px solid var(--bd);background:var(--card);color:var(--tx);border-radius:16px;padding:12px;font:600 19px Fredoka;cursor:pointer}
+.q .opt.right{background:#bbf7d0;border-color:var(--green);color:#14532d}.q .opt.wrong{background:#fecaca;border-color:var(--red);color:#7f1d1d}
+.prog{height:12px;border-radius:99px;background:var(--soft);overflow:hidden;margin:6px 0 12px}.prog i{display:block;height:100%;background:var(--green);width:0;transition:width .3s}
+
+.emb header,.emb #tabs{display:none}body.emb{background:transparent}.emb main{padding-top:4px}
+.tl{background:var(--ac);color:#fff;padding:5px 12px;font-weight:600;font-size:15px}
+.tb{background:#f3f4f6;border-bottom:1px solid #d1d5db;padding:6px 8px;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;color:#1e293b}
+.tb button,.tb select{font:600 15px Fredoka,Arial;border:1px solid #9ca3af;background:#fff;color:#1e293b;border-radius:6px;padding:3px 8px;cursor:pointer;min-height:30px}
+.tb button:hover{background:#e0f2fe}.tb button:disabled{opacity:.4}.tb button.on{background:#bae6fd;border-color:#0284c7}
+.sep{width:1px;align-self:stretch;background:#d1d5db}
+
+:root{--ac:#d97706}
+#ex{color:#1e293b;background:#fff}
+.ab{display:flex;gap:6px;padding:6px 8px;background:#f8fafc;border-bottom:1px solid #e2e8f0;align-items:center}
+#bc{flex:1;display:flex;gap:2px;flex-wrap:wrap;border:1px solid #9ca3af;border-radius:6px;padding:3px 6px;background:#fff;min-height:32px;align-items:center}
+#bc button{border:0;background:none;font:600 15px Fredoka;cursor:pointer;padding:2px 5px;border-radius:4px;color:#1e293b}#bc button:hover{background:#e0f2fe}
+.xw{display:flex;min-height:330px}
+#nav{width:190px;flex:none;border-right:1px solid #e2e8f0;padding:6px;overflow:auto;font-size:15px;background:#f8fafc}
+#nav div{padding:3px 6px;border-radius:5px;cursor:pointer;white-space:nowrap}#nav div:hover{background:#e0f2fe}#nav div.on{background:#bfdbfe;font-weight:700}
+#fl{flex:1;padding:8px;display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start;min-width:0}
+.fi{width:100px;text-align:center;padding:6px 4px;border:2px solid transparent;border-radius:8px;cursor:default;font-size:14px;word-break:break-word;position:relative}.fi i{font-style:normal;font-size:40px;display:block;line-height:1.1}
+.fi:hover{background:#e0f2fe}.fi.s{background:#bfdbfe;border-color:#3b82f6}.fi.cut{opacity:.45}.fi.dt{background:#bbf7d0;border-color:#16a34a}
+.lv .fi{width:100%;display:flex;gap:8px;align-items:center;text-align:left;padding:3px 8px}.lv .fi i{font-size:22px;display:inline}
+.fi input{width:92px;font:600 14px Fredoka;text-align:center;border:2px solid #3b82f6;border-radius:4px}.lv .fi input{width:200px;text-align:left}
+#st{padding:4px 10px;background:#f1f5f9;border-top:1px solid #e2e8f0;font-size:14px;color:#475569}
+#dlg{position:absolute;inset:0;background:rgba(15,23,42,.5);display:flex;align-items:center;justify-content:center;z-index:20}#dlg[hidden]{display:none}
+#dlg .bx{background:#fff;border-radius:12px;padding:14px;width:min(420px,92%);box-shadow:0 8px 30px rgba(0,0,0,.4)}#dlg .tr{border:1px solid #cbd5e1;border-radius:8px;padding:6px;max-height:170px;overflow:auto;margin:8px 0}
+#dlg .tr div{padding:3px 6px;border-radius:5px;cursor:pointer}#dlg .tr div.on{background:#bfdbfe;font-weight:700}#dlg input{font:600 16px Fredoka;border:2px solid #94a3b8;border-radius:6px;padding:4px 8px;width:100%}
+.app{position:relative}
+
+</style></head><body>
+<header><h1>📁 Εργαστήριο Αρχείων και φακέλων</h1><p>Φτιάξε, μετονόμασε, αντίγραψε και αποθήκευσε σαν στον πραγματικό υπολογιστή!</p></header>
+<div id="tabs"></div>
+<main>
+<aside class="side"><h2 id="ti"></h2><p class="in" id="in"></p><ul class="tk" id="tk"></ul><div class="hint" id="hint" hidden></div><div class="win" id="win" hidden>🎉 Μπράβο! Τα έκανες όλα!</div><button class="btn" id="nx" hidden>Επόμενο ➜</button></aside>
+<section class="app" id="app">
+<div class="tl">📁 Εξερευνητής αρχείων</div>
+<div class="tb" id="ft"><button id="bnew">➕ Νέος φάκελος</button><button id="bcut">✂️ Αποκοπή</button><button id="bcopy">📄 Αντιγραφή</button><button id="bpaste">📋 Επικόλληση</button><button id="bren">✏️ Μετονομασία</button><button id="bdel">🗑 Διαγραφή</button><span class="sep"></span><button id="brest" hidden>↩ Επαναφορά</button><button id="bempty" hidden>🔥 Άδειασμα κάδου</button><button id="bsave" hidden>💾 Αποθήκευση αρχείου…</button><button id="bview">☰ Προβολή</button></div>
+<div class="ab"><button id="bup" class="btn" style="padding:3px 10px;font-size:15px;box-shadow:none;margin:0">⬆ Πάνω</button><div id="bc"></div></div>
+<div class="xw" id="ex"><div id="nav"></div><div id="fl"></div></div><div id="st"></div>
+<div id="dlg" hidden><div class="bx"><b>💾 Αποθήκευση ως</b><div class="tr" id="dtr"></div><label>Όνομα αρχείου:<input id="dnm"></label><div style="margin-top:8px;display:flex;gap:8px;justify-content:flex-end"><button class="btn" id="dok">Αποθήκευση</button><button class="btn" id="dcn" style="background:#94a3b8;box-shadow:0 4px 0 #64748b">Άκυρο</button></div></div></div>
+</section>
+<section class="q" id="qz" hidden></section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+let cur=-1,L=null;const doneTabs={};
+function tabs(){$('tabs').innerHTML=LESSONS.map((l,i)=>`<button data-i="${i}" class="${i===cur?'on':''} ${doneTabs[i]?'ok':''}">${l.tab}</button>`).join('');$('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>go(+b.dataset.i))}
+function go(i){cur=i;L=LESSONS[i];L.tasks&&L.tasks.forEach(t=>t.ok=false);
+ $('ti').textContent=L.title;$('in').textContent=L.intro;$('hint').textContent=L.hint||'';$('hint').hidden=!L.hint;$('win').hidden=true;$('nx').hidden=true;
+ $('tk').innerHTML=(L.tasks||[]).map((t,k)=>`<li id="tk${k}"><b class="c"></b><span>${t.t}</span></li>`).join('');
+ const q=L.quiz;$('app').hidden=!!q;$('qz').hidden=!q;document.body.classList.toggle('isq',!!q);
+ if(q)quiz(q);else if(L.setup)L.setup();
+ tabs();check()}
+function check(){if(!L||!L.tasks||!L.tasks.length)return;let all=true;
+ L.tasks.forEach((t,k)=>{if(!t.ok){let r=false;try{r=t.test()}catch(e){r=false}if(r)t.ok=true}
+  const li=$('tk'+k);if(li){li.classList.toggle('ok',!!t.ok);li.querySelector('b').textContent=t.ok?'✓':''}if(!t.ok)all=false});
+ if(all&&!doneTabs[cur]){doneTabs[cur]=1;tabs()}
+ $('win').hidden=!all;$('nx').hidden=!all||cur>=LESSONS.length-1}
+$('nx').onclick=()=>go(cur+1);
+function quiz(Q){const box=$('qz');let i=0,sc=0;
+ function show(){if(i>=Q.length){const st=sc>=Q.length-0?3:sc>=Q.length-1?2:1;box.innerHTML=`<h2>Τέλος! ${sc} στα ${Q.length}</h2><div style="font-size:48px">${'⭐'.repeat(st)}</div><button class="btn" id="qa">Ξανά</button>`;$('qa').onclick=()=>quiz(Q);if(sc>=Q.length-1){doneTabs[cur]=1;tabs()}return}
+  const q=Q[i],o=shuf(q.o.map((t,k)=>[t,k===0]));
+  box.innerHTML=`<div class="prog"><i style="width:${i/Q.length*100}%"></i></div><h2>${esc(q.q)}</h2>`+o.map((x,k)=>`<button class="opt" data-k="${k}">${esc(x[0])}</button>`).join('')+'<div id="qm" style="margin-top:8px;font-weight:700"></div>';
+  box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const ok=o[+b.dataset.k][1];box.querySelectorAll('.opt').forEach((y,k)=>{y.disabled=true;if(o[k][1])y.classList.add('right')});if(!ok)b.classList.add('wrong');else sc++;$('qm').textContent=ok?'✅ Μπράβο!':'❌ Όχι ακριβώς.';setTimeout(()=>{i++;show()},1100)})}
+ show()}
+
+
+let N={},nid=0,cwd='root',selId=null,clip=null,lv=false,savePend=null,hist=[];
+function mk(name,type,parent,kind){const id='n'+(++nid);N[id]={id,name,type,parent,kind:kind||'file'};return id}
+function kids(p){return Object.values(N).filter(n=>n.parent===p).sort((a,b)=>(a.type===b.type?0:a.type==='folder'?-1:1)||a.name.localeCompare(b.name,'el'))}
+function path(id){const o=[];while(id){o.unshift(id);id=N[id].parent}return o}
+function ico(n){return n.type==='folder'?(n.id==='bin'?'🗑️':'📁'):{img:'🖼️',doc:'📘',sheet:'📗',ppt:'📙',txt:'📄'}[n.kind]||'📄'}
+function byName(name,parent){return Object.values(N).find(n=>n.name===name&&(parent===undefined||n.parent===parent))}
+function init(extra){N={};nid=0;N.root={id:'root',name:'Αυτός ο υπολογιστής',type:'folder',parent:null};
+ [['desk','Επιφάνεια εργασίας'],['docs','Έγγραφα'],['pics','Εικόνες'],['dl','Λήψεις'],['bin','Κάδος ανακύκλωσης']].forEach(([i,n])=>N[i]={id:i,name:n,type:'folder',parent:'root'});
+ cwd='root';selId=null;clip=null;hist=[];['_p1','_p2','_z','_drag','_del','_rest','_moved','_copied'].forEach(k=>L[k]=0);L._saved=[];extra&&extra();render()}
+function render(){const n=N[cwd];$('bc').innerHTML=path(cwd).map((id,i)=>(i?'<span>›</span>':'')+`<button data-id="${id}">${esc(N[id].name)}</button>`).join('');
+ const tree=(id,d)=>kids(id).filter(k=>k.type==='folder'&&k.id!=='bin'||k.id==='bin'&&id==='root').map(k=>`<div data-id="${k.id}" class="${k.id===cwd?'on':''}" style="padding-left:${6+d*14}px">${k.id==='bin'?'🗑️':'📁'} ${esc(k.name)}</div>`+(k.id==='bin'?'':tree(k.id,d+1))).join('');
+ $('nav').innerHTML=`<div data-id="root" class="${cwd==='root'?'on':''}">💻 ${N.root.name}</div>`+tree('root',1);
+ const k=kids(cwd);$('fl').className=lv?'lv':'';$('fl').innerHTML=k.length?k.map(x=>`<div class="fi ${x.id===selId?'s':''} ${clip&&clip.cut&&clip.id===x.id?'cut':''}" data-id="${x.id}" draggable="true"><i>${ico(x)}</i><span>${esc(x.name)}</span></div>`).join(''):'<div style="color:#94a3b8;padding:20px">Αυτός ο φάκελος είναι άδειος.</div>';
+ $('st').textContent=k.length+' στοιχεία'+(selId?' · 1 επιλεγμένο':'');
+ const inBin=cwd==='bin';$('brest').hidden=!inBin;$('bempty').hidden=!inBin;$('bsave').hidden=!(L&&L.save);$('bnew').disabled=inBin;$('bpaste').disabled=!clip||inBin;
+ $('bcut').disabled=$('bcopy').disabled=$('bren').disabled=!selId||inBin;$('bdel').disabled=!selId||inBin;$('brest').disabled=!selId;$('bup').disabled=!N[cwd].parent;check()}
+function go2(id){cwd=id;selId=null;render()}
+$('bc').onclick=e=>{const b=e.target.closest('button');if(b)go2(b.dataset.id)};$('nav').onclick=e=>{const d=e.target.closest('div[data-id]');if(d)go2(d.dataset.id)};
+$('bup').onclick=()=>{const p=N[cwd].parent;if(p)go2(p)};$('bview').onclick=()=>{lv=!lv;render()};
+let lastC=0,lastI=null;$('fl').onclick=e=>{const d=e.target.closest('.fi');if(e.target.tagName==='INPUT')return;const id=d?d.dataset.id:null,now=Date.now();if(id&&id===lastI&&now-lastC<500){lastI=null;if(N[id].type==='folder')go2(id);else{L._open=1;selId=id;render()}return}lastC=now;lastI=id;selId=id;render()};
+$('fl').ondragstart=e=>{const d=e.target.closest('.fi');if(d)e.dataTransfer.setData('text',d.dataset.id)};
+$('fl').ondragover=e=>{if(e.target.closest('.fi'))e.preventDefault()};
+$('fl').ondrop=e=>{e.preventDefault();const d=e.target.closest('.fi'),id=e.dataTransfer.getData('text');if(d&&N[d.dataset.id].type==='folder'&&id&&id!==d.dataset.id&&!path(d.dataset.id).includes(id)){N[id].parent=d.dataset.id;L._drag=1;selId=null;render()}};
+$('nav').ondragover=e=>{if(e.target.closest('div[data-id]'))e.preventDefault()};$('nav').ondrop=e=>{e.preventDefault();const d=e.target.closest('div[data-id]'),id=e.dataTransfer.getData('text');if(d&&id&&id!==d.dataset.id&&!path(d.dataset.id).includes(id)){N[id].parent=d.dataset.id;L._drag=1;render()}};
+function uniq(name,p,self){let n=name,i=2;while(Object.values(N).some(x=>x.parent===p&&x.name===n&&x.id!==self)){n=name+' ('+i++ +')'}return n}
+$('bnew').onclick=()=>{const id=mk(uniq('Νέος φάκελος',cwd),'folder',cwd);selId=id;render();ren()};
+function ren(){const d=$('fl').querySelector(`.fi[data-id="${selId}"]`);if(!d)return;const sp=d.querySelector('span'),inp=document.createElement('input');inp.value=N[selId].name;sp.replaceWith(inp);inp.focus();inp.select();let ok=0;const fin=()=>{if(ok)return;ok=1;const v=inp.value.trim();if(v)N[selId].name=uniq(v,N[selId].parent,selId);render()};inp.onblur=fin;inp.onkeydown=e=>{if(e.key==='Enter')fin();if(e.key==='Escape'){inp.value=N[selId].name;fin()}}}
+$('bren').onclick=ren;
+document.addEventListener('keydown',e=>{if(!selId||e.target.tagName==='INPUT')return;if(e.key==='F2')ren();else if(e.key==='Delete')del();else if(e.ctrlKey&&e.key==='c')cc(false);else if(e.ctrlKey&&e.key==='x')cc(true);else if(e.ctrlKey&&e.key==='v')pst()});
+function cc(cut){if(selId){clip={id:selId,cut};L._clip=1;render()}}
+function pst(){if(!clip||cwd==='bin')return;const s=N[clip.id];if(!s||path(cwd).includes(s.id))return;if(clip.cut){s.parent=cwd;s.name=uniq(s.name,cwd,s.id);clip=null;L._moved=1}else{const copy=(id,p)=>{const o=N[id],nn=mk(uniq(o.name,p),o.type,p,o.kind);if(o.type==='folder')kids(id).forEach(c=>copy(c.id,nn));return nn};copy(clip.id,cwd);L._copied=1}render()}
+$('bcut').onclick=()=>cc(true);$('bcopy').onclick=()=>cc(false);$('bpaste').onclick=pst;
+function del(){if(!selId||cwd==='bin')return;N[selId].prev=N[selId].parent;N[selId].parent='bin';selId=null;L._del=1;render()}
+$('bdel').onclick=del;
+$('brest').onclick=()=>{if(!selId)return;const n=N[selId];n.parent=N[n.prev]?n.prev:'docs';n.name=uniq(n.name,n.parent,n.id);selId=null;L._rest=1;render()};
+$('bempty').onclick=()=>{kids('bin').forEach(k=>{delete N[k.id]});L._empty=1;render()};
+// αποθήκευση
+$('bsave').onclick=()=>{if(!L.save)return;savePend=L.save;let sel='docs';const tr=()=>{const f=(id,d)=>kids(id).filter(k=>k.type==='folder'&&k.id!=='bin').map(k=>`<div data-id="${k.id}" class="${k.id===sel?'on':''}" style="padding-left:${6+d*16}px">📁 ${esc(k.name)}</div>`+f(k.id,d+1)).join('');$('dtr').innerHTML=`<div data-id="root" class="${sel==='root'?'on':''}">💻 Αυτός ο υπολογιστής</div>`+f('root',1)};
+ tr();$('dnm').value=L.save.name;$('dlg').hidden=false;$('dtr').onclick=e=>{const d=e.target.closest('div[data-id]');if(d){sel=d.dataset.id;tr()}};
+ $('dok').onclick=()=>{const nn=$('dnm').value.trim();if(!nn)return;mk(nn,'file',sel,L.save.kind);$('dlg').hidden=true;L._saved=(L._saved||[]);L._saved.push({name:nn,parent:sel});render()};$('dcn').onclick=()=>$('dlg').hidden=true};
+const inF=(name,folder)=>Object.values(N).some(n=>n.name===name&&n.parent===folder);
+const F=(name,p,k)=>mk(name,'file',p,k);
+const LESSONS=[
+{tab:'🧭 Περιήγηση',title:'Περιηγούμαι στους φακέλους',intro:'Οι φάκελοι περιέχουν αρχεία και άλλους φακέλους, σαν ντουλάπια μέσα σε ντουλάπια.',hint:'Διπλό κλικ σε φάκελο = άνοιγμα. Το ⬆ Πάνω ή η διαδρομή (πάνω) σε γυρίζει πίσω.',
+ setup(){init(()=>{const z=mk('Ζώα','folder','pics');F('λιοντάρι.png',z,'img');mk('Φύση','folder','pics');F('αφίσα.png','pics','img')});L.save=0},
+ tasks:[{t:'Άνοιξε τον φάκελο «Εικόνες» (διπλό κλικ ή από αριστερά).',test:()=>N[cwd].name==='Εικόνες'||L._p1,after(){}},{t:'Μέσα στις Εικόνες άνοιξε τον φάκελο «Ζώα».',test:()=>N[cwd].name==='Ζώα'},{t:'Γύρνα πίσω στον «Αυτός ο υπολογιστής» (⬆ Πάνω ή από τη διαδρομή).',test:()=>cwd==='root'&&L._z}]},
+{tab:'➕ Νέος φάκελος',title:'Νέος φάκελος',intro:'Φτιάχνουμε νέους φακέλους για να βάζουμε τα αρχεία μας σε τάξη.',hint:'Άνοιξε τα «Έγγραφα», πάτα «➕ Νέος φάκελος», γράψε το όνομα και πάτα Enter.',
+ setup(){init(()=>{F('εργασία.docx','docs','doc')});L.save=0},
+ tasks:[{t:'Μέσα στα «Έγγραφα» φτιάξε φάκελο με όνομα «Σχολείο».',test:()=>inF('Σχολείο','docs')},{t:'Φτιάξε και έναν φάκελο «Παιχνίδια» στην Επιφάνεια εργασίας.',test:()=>inF('Παιχνίδια','desk')}]},
+{tab:'✏️ Μετονομασία',title:'Μετονομασία',intro:'Αν το όνομα δεν μας αρέσει, το αλλάζουμε!',hint:'Επίλεξε το αρχείο και πάτα «✏️ Μετονομασία» (ή F2), γράψε το νέο όνομα και Enter.',
+ setup(){init(()=>{mk('Νέος φάκελος','folder','desk');F('ζωγραφιά1.png','desk','img')});L.save=0;go2('desk')},
+ tasks:[{t:'Μετονόμασε τον «Νέος φάκελος» σε «Διακοπές».',test:()=>inF('Διακοπές','desk')},{t:'Μετονόμασε το «ζωγραφιά1.png» σε «Ο σκύλος μου.png».',test:()=>inF('Ο σκύλος μου.png','desk')}]},
+{tab:'📋 Αντιγραφή/Μετακίνηση',title:'Αντιγραφή και μετακίνηση',intro:'Αντιγραφή = το αρχείο μένει και φτιάχνεται δεύτερο. Αποκοπή = το αρχείο μετακινείται.',hint:'Μπορείς και να σύρεις ένα αρχείο πάνω σε φάκελο για να το μετακινήσεις.',
+ setup(){init(()=>{F('ζωγραφιά.png','desk','img');F('γράμμα.docx','desk','doc');F('τραγούδι.txt','desk','txt')});L.save=0;go2('desk')},
+ tasks:[{t:'Αντίγραψε το «ζωγραφιά.png» στον φάκελο «Εικόνες» (θα μείνει και στην Επιφάνεια).',test:()=>inF('ζωγραφιά.png','pics')&&inF('ζωγραφιά.png','desk')},{t:'Μετακίνησε το «γράμμα.docx» στα «Έγγραφα» (αποκοπή και επικόλληση).',test:()=>inF('γράμμα.docx','docs')&&!inF('γράμμα.docx','desk')},{t:'Σύρε το «τραγούδι.txt» πάνω στον φάκελο «Λήψεις» (από το αριστερό μενού).',test:()=>inF('τραγούδι.txt','dl')}]},
+{tab:'🗑 Κάδος',title:'Διαγραφή και Κάδος ανακύκλωσης',intro:'Ό,τι σβήνουμε πάει πρώτα στον κάδο. Από εκεί μπορούμε να το φέρουμε πίσω!',hint:'Άνοιξε τον «Κάδο ανακύκλωσης», επίλεξε το αρχείο και πάτα «↩ Επαναφορά».',
+ setup(){init(()=>{F('λάθος.txt','desk','txt');F('σημαντικό.docx','bin','doc');N[Object.keys(N).pop()].prev='docs'});L.save=0;go2('desk')},
+ tasks:[{t:'Σβήσε το «λάθος.txt» από την Επιφάνεια εργασίας (🗑 Διαγραφή).',test:()=>inF('λάθος.txt','bin')},{t:'Το «σημαντικό.docx» σβήστηκε κατά λάθος! Επαναφέρε το από τον Κάδο.',test:()=>!inF('σημαντικό.docx','bin')&&Object.values(N).some(n=>n.name==='σημαντικό.docx')}]},
+{tab:'💾 Αποθήκευση',title:'Αποθηκεύω στον σωστό φάκελο',intro:'Όταν αποθηκεύουμε μια εργασία, διαλέγουμε μόνοι μας τον φάκελο.',hint:'Πάτα «💾 Αποθήκευση αρχείου…», διάλεξε φάκελο από τη λίστα και πάτα «Αποθήκευση».',
+ setup(){init(()=>{const z=mk('Ζώα','folder','pics');mk('Σχολείο','folder','docs')});L.save={name:'η ζωγραφιά μου.png',kind:'img'};L._saved=[];render()},
+ tasks:[{t:'Αποθήκευσε την εικόνα «η ζωγραφιά μου.png» στον φάκελο «Ζώα» (μέσα στις Εικόνες).',test:()=>inF('η ζωγραφιά μου.png',byName('Ζώα')&&byName('Ζώα').id)},{t:'Άλλαξε το όνομα σε «εργασία.docx» και αποθήκευσέ το στον φάκελο «Σχολείο».',test:()=>inF('εργασία.docx',byName('Σχολείο')&&byName('Σχολείο').id)}]},
+{tab:'📁 Ελεύθερο',title:'Ελεύθερος Εξερευνητής',intro:'Οργάνωσε τα αρχεία όπως θέλεις!',hint:'Δοκίμασε φακέλους μέσα σε φακέλους, μετονομασίες και διαγραφές.',setup(){init(()=>{F('φωτογραφία.png','desk','img');F('εργασία.docx','desk','doc');F('πίνακας.xlsx','desk','sheet');F('παρουσίαση.pptx','desk','ppt')});L.save={name:'νέο αρχείο.txt',kind:'txt'};go2('desk')},tasks:[]},
+{tab:'❓ Κουίζ',title:'Κουίζ',intro:'Τι έμαθες;',quiz:[
+ {q:'Πώς ανοίγουμε έναν φάκελο;',o:['Διπλό κλικ πάνω του','Ένα κλικ στο πληκτρολόγιο','Τον σέρνουμε έξω','Πατάμε Esc']},
+ {q:'Τι κάνει η αποκοπή και επικόλληση;',o:['Μετακινεί το αρχείο','Φτιάχνει αντίγραφο και κρατά το παλιό','Σβήνει για πάντα','Αλλάζει χρώμα']},
+ {q:'Πού πηγαίνει ένα αρχείο όταν το σβήνουμε;',o:['Στον Κάδο ανακύκλωσης','Στον ουρανό','Στο Word','Εξαφανίζεται']},
+ {q:'Πώς αλλάζουμε το όνομα ενός αρχείου;',o:['Μετονομασία (F2)','Αντιγραφή','Διαγραφή','Προβολή']},
+ {q:'Όταν αποθηκεύουμε, τι διαλέγουμε;',o:['Τον φάκελο και το όνομα','Μόνο το χρώμα','Τον εκτυπωτή','Το ποντίκι']},
+ {q:'Ποιο πλήκτρο μετονομάζει;',o:['F2','F5','Tab','Shift']}]}];
+// έλεγχοι πλοήγησης με μνήμη
+const _render=render;render=function(){if(L&&L.tab==='🧭 Περιήγηση'){if(N[cwd].name==='Εικόνες')L._p1=1;if(N[cwd].name==='Ζώα')L._p2=1;if(L._p2&&cwd==='root')L._z=1}_render()};
+
+const QS=new URLSearchParams(location.search),EMB=QS.get('embed');if(EMB)document.body.classList.add('emb');
+go(+QS.get('l')||0);
+if(EMB){const post=()=>parent.postMessage({lab:1,h:document.documentElement.scrollHeight,done:!!doneTabs[cur]},'*');new ResizeObserver(post).observe(document.body);setInterval(post,600)}
+</script></body></html>
