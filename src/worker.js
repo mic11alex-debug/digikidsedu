@@ -94,6 +94,7 @@ const ROOM_TTL = 6 * 3600 * 1000;
 export class Room {
   constructor(state) { this.s = state; }
   async fetch(req) {
+    if (req.headers.get('Upgrade') === 'websocket') return this.ws(req);
     const b = await req.json(), op = b.op, t = Date.now();
     let r = await this.s.storage.get('r');
     const pub = () => ({
@@ -148,6 +149,80 @@ export class Room {
       return J(pub());
     }
     return J({ error: 'Δεν βρέθηκε.' }, 404);
+  }
+  // ── Σκουληκομαχίες online: ρελέ μηνυμάτων (WebSocket) για παίκτες της ίδιας τάξης ──
+  async ws(req) {
+    const r = await this.s.storage.get('r');
+    if (!r) return new Response('Δεν βρέθηκε η τάξη', { status: 404 });
+    const [cl, sv] = Object.values(new WebSocketPair());
+    sv.accept();
+    const M = (this.M = this.M || new Map()), G = (this.G = this.G || { phase: 'lobby', carves: [], lf: null, lh: null, start: null });
+    const send = (m, o) => { try { m.ws.send(typeof o === 'string' ? o : JSON.stringify(o)); } catch (e) {} };
+    const lobby = () => {
+      const o = JSON.stringify({ t: 'lobby', phase: G.phase, players: [...M.values()].map((m) => ({ pid: m.pid, n: m.n, h: m.h, on: m.on, play: m.play, team: m.team, host: m.host })) });
+      for (const m of M.values()) if (m.on) send(m, o);
+    };
+    let me = null;
+    sv.addEventListener('message', async (ev) => {
+      try {
+        const d = typeof ev.data === 'string' ? ev.data : '';
+        if (d.length > 60000) return;
+        const b = JSON.parse(d);
+        if (b.t === 'hi') {
+          const pid = String(b.pid || '').replace(/[^a-f0-9]/g, '').slice(0, 16);
+          if (pid.length < 8) return;
+          const host = !!b.key && (await sha(String(b.key))) === r.kh;
+          let m = M.get(pid);
+          if (m) { try { m.ws.close(); } catch (e) {} m.ws = sv; m.on = true; }
+          else {
+            if (M.size >= 40) { sv.send(JSON.stringify({ t: 'err', m: 'Η τάξη γέμισε.' })); return; }
+            m = { pid, team: -1 }; M.set(pid, m);
+          }
+          m.ws = sv; m.on = true; m.host = host || !!m.host;
+          m.n = String(b.n || 'Παίκτης').replace(/\s+/g, ' ').trim().slice(0, 14) || 'Παίκτης';
+          m.h = HEROES.includes(b.h) ? b.h : '🐶';
+          if (G.phase === 'lobby') m.play = b.play !== false;
+          me = m;
+          send(m, { t: 'you', pid, host: m.host, team: m.team });
+          if (G.phase !== 'lobby' && G.start) send(m, { t: 'sync', start: G.start, carves: G.carves, lh: G.lh, lf: G.lf, phase: G.phase });
+          lobby();
+          return;
+        }
+        if (!me) return;
+        if (b.t === 'play') { if (G.phase === 'lobby') { me.play = !!b.v; lobby(); } return; }
+        if (b.t === 'start' && me.host) {
+          const pl = [...M.values()].filter((m) => m.on && m.play).slice(0, 5);
+          if (pl.length < 2) { send(me, { t: 'err', m: 'Χρειάζονται τουλάχιστον 2 παίκτες.' }); return; }
+          for (const m of M.values()) m.team = -1;
+          pl.forEach((m, i) => (m.team = i));
+          const seed = (crypto.getRandomValues(new Uint32Array(1))[0] >>> 0) || 1;
+          G.start = { t: 'start', seed, stage: Math.max(0, Math.min(20, +b.stage | 0)), first: crypto.getRandomValues(new Uint8Array(1))[0] % pl.length, teams: pl.map((m) => ({ pid: m.pid, n: m.n, h: m.h })) };
+          G.phase = 'run'; G.carves = []; G.lf = null; G.lh = null;
+          const o = JSON.stringify(G.start);
+          for (const m of M.values()) if (m.on) send(m, o);
+          lobby();
+          await this.s.storage.setAlarm(Date.now() + ROOM_TTL);
+          return;
+        }
+        if (b.t === 'lobby' && me.host) { G.phase = 'lobby'; G.start = null; for (const m of M.values()) { m.team = -1; if (!m.on) M.delete(m.pid); } lobby(); return; }
+        if (b.t === 'kick' && me.host) { const m = M.get(String(b.pid || '')); if (m && m !== me) { send(m, { t: 'err', m: 'Βγήκες από την τάξη.' }); try { m.ws.close(); } catch (e) {} M.delete(m.pid); lobby(); } return; }
+        if (b.t === 'f' && G.phase === 'run') {
+          if (!(me.host || me.team >= 0)) return;
+          if (b.h) G.lh = b;
+          G.lf = b;
+          if (Array.isArray(b.c) && b.c.length) { G.carves.push(...b.c.slice(0, 200)); if (G.carves.length > 4000) G.carves.splice(0, G.carves.length - 4000); }
+          if (b.st === 'over') G.phase = 'over';
+          for (const m of M.values()) if (m !== me && m.on) send(m, d);
+        }
+      } catch (e) {}
+    });
+    sv.addEventListener('close', () => {
+      if (!me || me.ws !== sv) return;
+      me.on = false;
+      if (G.phase === 'lobby') M.delete(me.pid);
+      lobby();
+    });
+    return new Response(null, { status: 101, webSocket: cl });
   }
   async alarm() { await this.s.storage.deleteAll(); }
 }
@@ -361,6 +436,14 @@ async function api(req, env, url) {
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
+    if (url.pathname === '/api/worms/ws') {
+      if (req.headers.get('Upgrade') !== 'websocket') return new Response('Χρειάζεται WebSocket', { status: 426 });
+      const o = req.headers.get('origin');
+      if (o && new URL(o).host !== url.host) return new Response('Μη επιτρεπτό', { status: 403 });
+      const code = String(url.searchParams.get('code') || '').toUpperCase();
+      if (!/^[A-Z2-9]{4}$/.test(code) || !env.ROOMS) return new Response('Λάθος κωδικός', { status: 400 });
+      return env.ROOMS.get(env.ROOMS.idFromName(code)).fetch(req);
+    }
     if (url.pathname.startsWith('/api/')) {
       try { return await api(req, env, url); } catch (e) { return J({ error: 'Σφάλμα διακομιστή. Δοκίμασε ξανά.' }, 500); }
     }
