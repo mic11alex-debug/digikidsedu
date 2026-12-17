@@ -95,7 +95,7 @@ let gd={},gT,gB,av;
 function draw(){const sv=$('sv');sv.innerHTML='';gd={};
  el('rect',{x:2,y:2,width:RW-4,height:RH-4,rx:14,fill:'#f0fdfa',stroke:'#1a1446','stroke-width':4});
  el('rect',{x:DOOR.x-DOOR.w/2,y:0,width:DOOR.w,height:14,fill:'#f59e0b',stroke:'#1a1446','stroke-width':3});
- el('text',{x:DOOR.x,y:36,'text-anchor':'middle',class:'nm'},null,'🚪 Είσοδος');
+ el('text',{x:DOOR.x,y:38,'text-anchor':'middle',class:'nm',style:'font-size:17px'},null,'🚪 Είσοδος');
  const mk=(id,x,y,w,h,t,em)=>{const g=el('g',{id,class:'desk',transform:`translate(${x},${y})`});el('rect',{x:-w/2,y:-h/2,width:w,height:h,rx:8,fill:'#c7d2fe',stroke:'#1a1446','stroke-width':3,class:'dk'},g);
   el('text',{x:0,y:-4,'text-anchor':'middle','font-size':36},g,em);t.split('\n').forEach((s,i)=>el('text',{x:0,y:22+i*17,'text-anchor':'middle',class:'nm'},g,s));return g};
  gT=mk('teach',LAY.t.x,LAY.t.y,130,120,'Κεντρικός\nΥπολογιστής','🖥️');
@@ -119,7 +119,7 @@ function draw(){const sv=$('sv');sv.innerHTML='';gd={};
   g._t=el('text',{x:bp[0],y:bp[1]+6,'text-anchor':'middle',class:'num',style:'font-size:17px'},g,d.n);
   const np=rotPt({x:0,y:0,r:d.r},0,H/2+50);
   g._n=el('text',{x:np[0],y:np[1]+4,'text-anchor':'middle',class:'nm',style:'paint-order:stroke;stroke:#f0fdfa;stroke-width:4px'},g,'');});
- av=el('text',{'font-size':34,'text-anchor':'middle'},null,'🧒');av.style.pointerEvents='none';setAv(DOOR.x,40);
+ av=el('text',{'font-size':34,'text-anchor':'middle'},null,'🧒');av.style.pointerEvents='none';setAv(DOOR.x,100);
  paint()}
 function paint(){LAY.d.forEach(d=>{const g=gd[d.n];if(!g)return;g._m.setAttribute('fill',on[d.n]?'#3b82f6':'#111');g._i.innerHTML=on[d.n]?'<rect x="-17" y="-27" width="12" height="9" rx="1.5" fill="#fde68a"/><rect x="-2" y="-27" width="12" height="9" rx="1.5" fill="#86efac"/><rect x="-21" y="-12" width="42" height="5" fill="#1e293b"/>':'';{const t=(names[d.n]||'').slice(0,9);g._n.textContent=t;const side=d.r==90||d.r==270,np=rotPt({x:0,y:0,r:d.r},0,H/2+(side?26+13+t.length*3.4+6:50));g._n.setAttribute('x',np[0]);g._n.setAttribute('y',np[1]+4)}g.classList.toggle('sel',d.n==selN)});
  [...$('nums').children].forEach(b=>b.classList.toggle('on',+b.dataset.n==selN))}
@@ -130,7 +130,7 @@ function walk(pts,done){let i=0;const sp=420;const id=++walkId;walking=true;
   (function f(t){if(id!=walkId)return;const k=Math.min(1,(t-t0)/1000*sp/dist);setAv(sx+(tx-sx)*k,sy+(ty-sy)*k+Math.sin(t/60)*2);if(k<1)requestAnimationFrame(f);else step()})(t0)})()}
 let walkId=0;
 const stopWalk=()=>{walkId++;walking=false};
-function goSeat(n,cb){const d=DD(n);if(!d)return;if(!mode2){fly3(n,cb);return}stopWalk();setAv(DOOR.x,40);setTimeout(()=>walk([[DOOR.x,90],chair(d)],cb),20)}
+function goSeat(n,cb){const d=DD(n);if(!d)return;if(!mode2){fly3(n,cb);return}stopWalk();setAv(DOOR.x,100);setTimeout(()=>walk([[DOOR.x,130],chair(d)],cb),20)}
 function info(n){const nm=names[n];$('info').innerHTML=`<b>Θέση ${n}</b>${nm?' · '+esc(nm):''}<br>Υπολογιστής: <b>${on[n]?'αναμμένος 💡':'σβηστός ⚫'}</b><div class="row" style="margin-top:6px"><button class="g" onclick="tg(${n})">${on[n]?'Σβήσε':'Άναψε'}</button><button class="b" onclick="goSeat(${n},()=>sit(${n}))">🚶 Πήγαινε εδώ</button></div>`}
 function tg(n){on[n]=!on[n];paint();upd3();info(n)}
 function pick(n){selN=n;paint();info(n);const g=gd[n];if(g){g.classList.remove('pul');void g.getBoundingClientRect();g.classList.add('pul')}}
@@ -147,7 +147,7 @@ $('sv').addEventListener('pointermove',e=>{if(!drag||!edit)return;if(Math.hypot(
  drag.g.setAttribute('transform',`translate(${o.x},${o.y})`)});
 $('sv').addEventListener('pointerup',e=>{if(!drag)return;const d=drag;drag=null;
  if(edit){if(d.moved){saveLay();draw();rebuild3()}else if(d.o.n){selN=d.o.n;paint()}return}
- const g=d.g;if(g.id=='teach'){stopWalk();$('info').innerHTML='<b>Κεντρικός Υπολογιστής</b><br>Εδώ δουλεύει ο δάσκαλος.';walk([[DOOR.x,90],[LAY.t.x-90,LAY.t.y]])}
+ const g=d.g;if(g.id=='teach'){stopWalk();$('info').innerHTML='<b>Κεντρικός Υπολογιστής</b><br>Εδώ δουλεύει ο δάσκαλος.';walk([[DOOR.x,130],[LAY.t.x-90,LAY.t.y]])}
  else if(g.id=='board'){$('info').innerHTML='<b>Διαδραστικός πίνακας</b><br>Εδώ βλέπουμε μαζί τα μαθήματα. Τον αγγίζουμε μόνο όταν το πει ο δάσκαλος.'}
  else pick(+g.dataset.n)});
 /* εργαλεία δασκάλου */
@@ -171,14 +171,14 @@ $('mod').onclick=e=>{if(e.target.id=='mod')$('mod').hidden=true};
 /* ξενάγηση 2D */
 function hl(a){document.querySelectorAll('.pul').forEach(e=>e.classList.remove('pul'));(a||[]).forEach(x=>{const e=typeof x=='number'?gd[x]:$(x);e&&e.classList.add('pul')})}
 function endTour(){$('tour').hidden=false;$('stop').hidden=true;hl()}
-$('tour').onclick=()=>{if(!mode2){tour3();return}stopWalk();const id=++tourId;$('tour').hidden=true;$('stop').hidden=false;setAv(DOOR.x,40);
+$('tour').onclick=()=>{if(!mode2){tour3();return}stopWalk();const id=++tourId;$('tour').hidden=true;$('stop').hidden=false;setAv(DOOR.x,100);
  const ds=LAY.d.slice().sort((a,b)=>a.n-b.n);
- const S=[{p:[[DOOR.x,60]],t:'🚪 Αυτή είναι η είσοδος, δίπλα στον υπολογιστή 1. Μπαίνουμε ήρεμα, χωρίς τρέξιμο.'},
-  {p:[[DOOR.x,110],[LAY.t.x-90,LAY.t.y]],t:'🖥️ Ο Κεντρικός Υπολογιστής είναι για τον δάσκαλο. Εμείς δεν τον αγγίζουμε.',h:['teach']},
+ const S=[{p:[[DOOR.x,100]],t:'🚪 Αυτή είναι η είσοδος, δίπλα στον υπολογιστή 1. Μπαίνουμε ήρεμα, χωρίς τρέξιμο.'},
+  {p:[[DOOR.x,130],[LAY.t.x-90,LAY.t.y]],t:'🖥️ Ο Κεντρικός Υπολογιστής είναι για τον δάσκαλο. Εμείς δεν τον αγγίζουμε.',h:['teach']},
   {p:[[LAY.b.x-70,LAY.b.y]],t:'📺 Ο Διαδραστικός πίνακας: εδώ βλέπουμε μαζί τα μαθήματα και τα παιχνίδια.',h:['board']},
-  {p:[[DOOR.x,110]],t:`🔢 Στο εργαστήριο έχουμε ${ds.length} υπολογιστές. Ας δούμε τις θέσεις!`}];
+  {p:[[DOOR.x,130]],t:`🔢 Στο εργαστήριο έχουμε ${ds.length} υπολογιστές. Ας δούμε τις θέσεις!`}];
  ds.forEach(d=>S.push({p:[chair(d)],t:`🪑 Θέση ${d.n}${names[d.n]?' — '+names[d.n]:''}`,h:[d.n],q:1}));
- S.push({p:[[DOOR.x,110]],t:'🎉 Τώρα ξέρεις όλο το εργαστήριο! Πάτα έναν αριθμό για να βρεις τη θέση σου.'});
+ S.push({p:[[DOOR.x,130]],t:'🎉 Τώρα ξέρεις όλο το εργαστήριο! Πάτα έναν αριθμό για να βρεις τη θέση σου.'});
  let i=0;const next=()=>{if(id!=tourId)return;if(i>=S.length){endTour();return}const s=S[i++];$('say').textContent=s.t;hl(s.h);walk(s.p,()=>setTimeout(next,s.q?500:2200))};next()};
 $('stop').onclick=()=>{tourId++;stopWalk();stopT3=true;endTour();$('say').textContent='Πάτα «Ξενάγηση» για να ξεκινήσεις ξανά.'};
 /* ---------- 3D ---------- */
