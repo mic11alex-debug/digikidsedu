@@ -257,7 +257,7 @@ function rebuild3(){if(!ready3)return;if(gR)sc.remove(gR);gR=new T.Group();sc.ad
  plane(.9,1.26,post,5.2,1.55,RHm-.01,Math.PI,gR,true);
  // πίνακας
  const b=LAY.b,bz=Math.max(1,Math.min(RHm-1,b.y*M));
- box(.07,1.25,2.0,0x1f2937,RWm-.04,1.45,bz);const bt=ctex(400,220,(x,w,h)=>{const g=x.createLinearGradient(0,0,w,h);g.addColorStop(0,'#1e3a8a');g.addColorStop(1,'#0e7490');x.fillStyle=g;x.fillRect(0,0,w,h);x.fillStyle='#fff';x.font='bold 40px sans-serif';x.textAlign='center';x.fillText('Διαδραστικός πίνακας',w/2,95);x.font='70px sans-serif';x.fillText('📺',w/2,175)});
+ box(.07,1.25,2.0,0x1f2937,RWm-.04,1.45,bz);const bt=ctex(400,220,(x,w,h)=>{const g=x.createLinearGradient(0,0,w,h);g.addColorStop(0,'#1e3a8a');g.addColorStop(1,'#0e7490');x.fillStyle=g;x.fillRect(0,0,w,h);x.fillStyle='#fff';x.font='bold 40px sans-serif';x.textAlign='center';x.fillText('Διαδραστικός',w/2,70,340);x.fillText('πίνακας',w/2,118,340);x.font='64px sans-serif';x.fillText('📺',w/2,196)});
  const bp=plane(1.9,1.1,bt,RWm-.085,1.45,bz,-Math.PI/2,gR,true);
  // κεντρικός
  const t=LAY.t,tg2=new T.Group();tg2.position.set(t.x*M,0,t.y*M);tg2.rotation.y=Math.PI/2;gR.add(tg2);
