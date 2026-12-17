@@ -69,21 +69,21 @@ button.tb{background:#fff}button.tb.on{background:#14b8a6;color:#fff}
 <div class="mod" id="mod" hidden><div class="bx" id="bx"></div></div>
 <script>
 const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg';
-const W=103,H=86,RW=1000,RH=740;
+const W=92,H=74,RW=1000,RH=740;
 const DOOR={x:850,w:100};            // η είσοδος: στον πάνω τοίχο, δίπλα στον υπολογιστή 1
 function pi(){const a=[];
- for(let i=0;i<6;i++)a.push({n:1+i,x:706-i*103,y:57,r:0});
- for(let i=0;i<6;i++)a.push({n:7+i,x:88,y:143+i*86,r:270});
- for(let i=0;i<3;i++)a.push({n:13+i,x:191+i*103,y:659,r:180});
- a.push({n:17,x:706,y:487,r:90},{n:16,x:706,y:573,r:90});return a}
+ for(let i=0;i<6;i++)a.push({n:1+i,x:700-i*92,y:50,r:0});
+ for(let i=0;i<6;i++)a.push({n:7+i,x:150,y:170+i*92,r:270});
+ for(let i=0;i<3;i++)a.push({n:13+i,x:250+i*92,y:690,r:180});
+ a.push({n:17,x:700,y:470,r:90},{n:16,x:700,y:562,r:90});return a}
 function ctr(){const a=[];let n=1;const Y=[[220,180],[320,0],[484,180],[584,0]];
  Y.forEach(([y,r])=>{for(let j=0;j<4;j++)a.push({n:n++,x:260+j*115,y,r})});return a}
 let LAY=null;
-try{LAY=JSON.parse(localStorage.getItem('dk.erg.lay')||'null')}catch(e){}
+try{LAY=JSON.parse(localStorage.getItem('dk.erg.lay2')||'null')}catch(e){}
 if(!LAY||!LAY.d||!LAY.d.length)LAY={d:pi(),t:{x:911,y:602},b:{x:913,y:272}};
 let names={},on={},selN=0,edit=false,mode2=true,walking=false,tourId=0;
 try{names=JSON.parse(localStorage.getItem('dk.erg.names')||'{}')}catch(e){}
-const saveLay=()=>{try{localStorage.setItem('dk.erg.lay',JSON.stringify(LAY))}catch(e){}};
+const saveLay=()=>{try{localStorage.setItem('dk.erg.lay2',JSON.stringify(LAY))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const DD=n=>LAY.d.find(d=>d.n==n);
 function el(t,a,p,txt){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;(p||$('sv')).appendChild(e);return e}
@@ -104,12 +104,24 @@ function draw(){const sv=$('sv');sv.innerHTML='';gd={};
   const c=chair(d);el('circle',{cx:c[0]-d.x,cy:c[1]-d.y,r:13,fill:'#fca5a5',stroke:'#1a1446','stroke-width':2.5},g);
   const r=el('g',{transform:`rotate(${d.r})`},g);
   el('rect',{x:-W/2,y:-H/2,width:W,height:H,rx:6,class:'dk'},r);
-  g._m=el('rect',{x:-26,y:-H/2+6,width:52,height:30,rx:4,fill:'#111',stroke:'#1a1446','stroke-width':3},r);
-  g._t=el('text',{x:0,y:0,'text-anchor':'middle',class:'num'},g,d.n);
-  g._n=el('text',{x:0,y:18,'text-anchor':'middle',class:'nm'},g,'');});
+  // οθόνη υπολογιστή: πλαίσιο, γυαλί, λαιμός, βάση
+  el('rect',{x:-24,y:-H/2+4,width:48,height:30,rx:4,fill:'#1f2937',stroke:'#0b0b0b','stroke-width':1.5},r);
+  g._m=el('rect',{x:-21,y:-H/2+7,width:42,height:23,rx:2,fill:'#111'},r);
+  g._i=el('g',{},r);
+  el('rect',{x:-3,y:-H/2+34,width:6,height:5,fill:'#374151'},r);el('rect',{x:-12,y:-H/2+38,width:24,height:4,rx:2,fill:'#374151'},r);
+  // πληκτρολόγιο και ποντίκι
+  el('rect',{x:-26,y:4,width:40,height:13,rx:3,fill:'#e5e7eb',stroke:'#475569','stroke-width':1.5},r);
+  for(let k=0;k<4;k++)for(let q=0;q<2;q++)el('rect',{x:-23+k*9.5,y:6.5+q*5,width:7,height:3.5,rx:1,fill:'#94a3b8'},r);
+  el('ellipse',{cx:24,cy:11,rx:5,ry:7,fill:'#e5e7eb',stroke:'#475569','stroke-width':1.5},r);
+  // αριθμός: πάντα όρθιος, σε κύκλο, κοντά στη θέση του παιδιού
+  const bp=rotPt({x:0,y:0,r:d.r},0,H/2-12);
+  el('circle',{cx:bp[0],cy:bp[1],r:12,fill:'#fff',stroke:'#1a1446','stroke-width':2.5},g);
+  g._t=el('text',{x:bp[0],y:bp[1]+6,'text-anchor':'middle',class:'num',style:'font-size:17px'},g,d.n);
+  const np=rotPt({x:0,y:0,r:d.r},0,H/2+50);
+  g._n=el('text',{x:np[0],y:np[1]+4,'text-anchor':'middle',class:'nm',style:'paint-order:stroke;stroke:#f0fdfa;stroke-width:4px'},g,'');});
  av=el('text',{'font-size':34,'text-anchor':'middle'},null,'🧒');av.style.pointerEvents='none';setAv(DOOR.x,40);
  paint()}
-function paint(){LAY.d.forEach(d=>{const g=gd[d.n];if(!g)return;g._m.setAttribute('fill',on[d.n]?'#38bdf8':'#111');g._n.textContent=(names[d.n]||'').slice(0,9);g.classList.toggle('sel',d.n==selN)});
+function paint(){LAY.d.forEach(d=>{const g=gd[d.n];if(!g)return;g._m.setAttribute('fill',on[d.n]?'#3b82f6':'#111');g._i.innerHTML=on[d.n]?'<rect x="-17" y="-27" width="12" height="9" rx="1.5" fill="#fde68a"/><rect x="-2" y="-27" width="12" height="9" rx="1.5" fill="#86efac"/><rect x="-21" y="-12" width="42" height="5" fill="#1e293b"/>':'';{const t=(names[d.n]||'').slice(0,9);g._n.textContent=t;const side=d.r==90||d.r==270,np=rotPt({x:0,y:0,r:d.r},0,H/2+(side?26+13+t.length*3.4+6:50));g._n.setAttribute('x',np[0]);g._n.setAttribute('y',np[1]+4)}g.classList.toggle('sel',d.n==selN)});
  [...$('nums').children].forEach(b=>b.classList.toggle('on',+b.dataset.n==selN))}
 function nums(){$('nums').innerHTML=LAY.d.slice().sort((a,b)=>a.n-b.n).map(d=>`<button data-n="${d.n}">${d.n}</button>`).join('');paint()}
 let avx=0,avy=0;function setAv(x,y){avx=x;avy=y;av.setAttribute('x',x);av.setAttribute('y',y+10)}
