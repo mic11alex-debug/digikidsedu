@@ -4,7 +4,7 @@
 <script src="arc.js"></script>
 <script src="m3.js?v=3"></script>
 <script>
-/* Ο βασιλιάς Μίλης (το δικό μας μασκώτ, με στέμμα) */
+/* Ο βασιλιάς Μπάιτ (το δικό μας μασκώτ, με στέμμα) */
 const KING=new Image();KING.src='../logo/milis_body.webp?v=4';
 function crown(c,x,y,w){c.save();c.translate(x,y);c.fillStyle='#ffd23f';c.strokeStyle='#7a4b00';c.lineWidth=Math.max(1.5,w*.05);c.beginPath();c.moveTo(-w/2,0);c.lineTo(-w/2,-w*.55);c.lineTo(-w*.25,-w*.25);c.lineTo(0,-w*.62);c.lineTo(w*.25,-w*.25);c.lineTo(w/2,-w*.55);c.lineTo(w/2,0);c.closePath();c.fill();c.stroke();
  c.fillStyle='#e0245e';for(const px of [-.5,0,.5]){c.beginPath();c.arc(px*w,(px==0?-.62:-.55)*w,w*.07,0,7);c.fill()}c.fillStyle='#4cc9f0';c.beginPath();c.arc(0,-w*.13,w*.07,0,7);c.fill();c.restore()}
@@ -24,7 +24,7 @@ function drawBg(c,W,H,t){const g=c.createLinearGradient(0,0,0,H);g.addColorStop(
  for(let i=0;i<16;i++){c.fillStyle=`rgba(255,220,120,${.12+.12*Math.sin(t*1.5+i)})`;c.beginPath();c.arc((i*131)%W,(H-(i*83+t*14*(1+i%3))%H),1.5+i%3,0,7);c.fill()}}
 M3.start({id:'royal',theme:'royal',seed:77,NX:7,NY:9,boosters:true,cost:{hammer:30,shuffle:20,moves:40},startCoins:80,
  title:'Το Βασίλειο των Κύβων',emoji:'👑🧱🏰',title2:'linear-gradient(180deg,#ffe27a,#ff8a3d)',cardBg:'#ffe9c7',
- desc:'Βοήθησε τον Βασιλιά Μίλη να ξαναχτίσει το κάστρο! Ταίριαξε 3 ίδιους κύβους, σπάσε κιβώτια, ξέλυσε το βασιλικό χαλί και μάζεψε νομίσματα. Φτιάξε ρουκέτες, βόμβες TNT, έλικες και μαγικές μπάλες!',
+ desc:'Βοήθησε τον Βασιλιά Μπάιτ να ξαναχτίσει το κάστρο! Ταίριαξε 3 ίδιους κύβους, σπάσε κιβώτια, ξέλυσε το βασιλικό χαλί και μάζεψε νομίσματα. Φτιάξε ρουκέτες, βόμβες TNT, έλικες και μαγικές μπάλες!',
  help:'🖱️ σύρε ή πάτα δύο διπλανούς κύβους · 4 ίδιοι = ρουκέτα · Γ/Τ = TNT · 2×2 = έλικας · 5 ίδιοι = μαγική μπάλα · πάτα ένα ειδικό για να το χρησιμοποιήσεις · βάλε δύο ειδικά δίπλα-δίπλα για συνδυασμό',
  colorNames:['κόκκινους κύβους','πράσινους κύβους','μπλε κύβους','κίτρινους κύβους','μωβ κύβους','πορτοκαλί κύβους'],
  crateName:'κιβώτια',carpetVerb:'Καθάρισε',carpetName:'πλακάκια με χαλί',
