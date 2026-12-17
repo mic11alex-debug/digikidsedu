@@ -4,23 +4,30 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:'Fredoka','Anek Greek',system-ui,sans-serif;background:#eaf6ff;color:#1a1446}
-header{background:linear-gradient(135deg,#14b8a6,#3b82f6);color:#fff;text-align:center;padding:10px 12px}
-header h1{margin:0;font-size:clamp(22px,4vw,32px)}header p{margin:2px 0 0;opacity:.95}
-.wrap{display:flex;gap:12px;padding:12px;max-width:1280px;margin:auto;flex-wrap:wrap;align-items:flex-start}
-.plan{flex:1 1 640px;background:#fff;border:4px solid #1a1446;border-radius:18px;padding:6px;box-shadow:0 5px 0 #1a1446}
-svg{width:100%;height:auto;display:block;touch-action:manipulation}
-.side{flex:0 0 300px;display:flex;flex-direction:column;gap:10px;min-width:260px}
+header{background:linear-gradient(135deg,#14b8a6,#3b82f6);color:#fff;text-align:center;padding:8px 12px}
+header h1{margin:0;font-size:clamp(20px,4vw,30px)}header p{margin:2px 0 0;opacity:.95;font-size:15px}
+.tabs{display:flex;gap:8px;justify-content:center;padding:10px 10px 0}
+.wrap{display:flex;gap:12px;padding:10px 12px 14px;max-width:1300px;margin:auto;flex-wrap:wrap;align-items:flex-start}
+.plan{flex:1 1 640px;background:#fff;border:4px solid #1a1446;border-radius:18px;padding:6px;box-shadow:0 5px 0 #1a1446;position:relative}
+svg{width:100%;height:auto;display:block;touch-action:none;user-select:none}
+#v3{display:none;position:relative}
+#cv{width:100%;height:min(66vh,620px);display:block;border-radius:12px;touch-action:none;background:#bfe3ff;cursor:grab}
+#hud{position:absolute;left:10px;bottom:10px;display:grid;grid-template-columns:repeat(3,44px);gap:4px}
+#hud button{padding:0;height:40px;font-size:20px;opacity:.9}
+#say3{position:absolute;left:10px;right:10px;top:10px;background:rgba(255,255,255,.93);border:3px solid #1a1446;border-radius:12px;padding:6px 10px;font-size:16px;display:none}
+.side{flex:0 0 310px;display:flex;flex-direction:column;gap:10px;min-width:260px}
 .card{background:#fff;border:3px solid #1a1446;border-radius:14px;padding:10px;box-shadow:0 4px 0 #1a1446}
 .card h3{margin:0 0 6px;font-size:18px}
 button{font:inherit;font-weight:700;border:3px solid #1a1446;border-radius:12px;background:#ffd23f;padding:6px 10px;cursor:pointer;box-shadow:0 3px 0 #1a1446;color:#1a1446}
 button:active{transform:translateY(2px);box-shadow:0 1px 0 #1a1446}
-button.g{background:#86efac}button.b{background:#93c5fd}button.p{background:#f9a8d4}button.w{background:#fff}
+button.g{background:#86efac}button.b{background:#93c5fd}button.p{background:#f9a8d4}button.w{background:#fff}button.r{background:#fca5a5}
+button.tb{background:#fff}button.tb.on{background:#14b8a6;color:#fff}
 .nums{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
 .nums button{padding:4px 0;font-size:16px}.nums button.on{background:#14b8a6;color:#fff}
 .row{display:flex;gap:6px;flex-wrap:wrap}
-#info{min-height:92px;font-size:16px;line-height:1.35}
-#say{font-size:17px;line-height:1.4;min-height:70px}
-.desk{cursor:pointer}.desk:hover .dk{fill:#fef9c3}
+#info{min-height:86px;font-size:16px;line-height:1.35}
+#say{font-size:17px;line-height:1.4;min-height:60px}
+.desk{cursor:pointer}.edit .desk{cursor:move}
 .dk{fill:#fde68a;stroke:#1a1446;stroke-width:3}
 .sel .dk{fill:#fde047;stroke:#e11d48;stroke-width:5}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}.pul{animation:pulse .7s 4}
@@ -31,102 +38,221 @@ button.g{background:#86efac}button.b{background:#93c5fd}button.p{background:#f9a
 .names{display:grid;grid-template-columns:auto 1fr;gap:5px 8px;align-items:center;margin:8px 0}
 .names input{font:inherit;border:2px solid #94a3b8;border-radius:8px;padding:3px 8px;width:100%}
 .scr{background:#0b3d91;border-radius:10px;height:230px;position:relative;overflow:hidden;color:#fff;border:6px solid #1a1446}
-.scr.off{background:#111}.scr .ic{position:absolute;font-size:36px;text-align:center;font-size:34px}.scr .ic small{display:block;font-size:11px}
-.scr .tb{position:absolute;left:0;right:0;bottom:0;height:26px;background:#1e293b;display:flex;justify-content:space-between;padding:3px 10px;font-size:13px}
+.scr .ic{position:absolute;text-align:center;font-size:34px}.scr .ic small{display:block;font-size:11px}
+.scr .tbar{position:absolute;left:0;right:0;bottom:0;height:26px;background:#1e293b;display:flex;justify-content:space-between;padding:3px 10px;font-size:13px}
+[hidden]{display:none!important}
 @media(max-width:700px){.side{flex:1 1 100%}}
 </style></head><body>
-<header><h1>🖥️ Το εικονικό εργαστήριο</h1><p>17 υπολογιστές, ο Κεντρικός υπολογιστής και ο Διαδραστικός πίνακας. Βρες τη θέση σου!</p></header>
+<header><h1>🖥️ Το εικονικό εργαστήριο</h1><p>Βρες τη θέση σου και περπάτησε στο εργαστήριο!</p></header>
+<div class="tabs"><button class="tb on" id="t2">🗺️ Κάτοψη</button><button class="tb" id="t3">🧊 3D περιήγηση</button></div>
 <div class="wrap">
- <div class="plan"><svg id="sv" viewBox="0 0 1000 740" role="img" aria-label="Κάτοψη του εργαστηρίου"></svg></div>
+ <div class="plan" id="plan">
+  <svg id="sv" viewBox="0 0 1000 740" role="img" aria-label="Κάτοψη του εργαστηρίου"></svg>
+  <div id="v3"><canvas id="cv"></canvas><div id="say3"></div>
+   <div id="hud"><span></span><button class="w" data-k="f">▲</button><span></span><button class="w" data-k="l">◀</button><button class="w" data-k="b">▼</button><button class="w" data-k="r">▶</button></div></div>
+ </div>
  <div class="side">
   <div class="card"><h3>📍 Βρες τη θέση σου</h3><div class="nums" id="nums"></div></div>
   <div class="card" id="info"><b>Πάτα έναν υπολογιστή</b> ή έναν αριθμό για να δεις τη θέση.</div>
   <div class="card"><h3>🧭 Ξενάγηση</h3><div id="say">Πάτα «Ξενάγηση» και ο μαθητής θα σε πάει βόλτα στο εργαστήριο.</div><div class="row"><button class="g" id="tour">▶ Ξενάγηση</button><button class="w" id="stop" hidden>⏹ Στοπ</button></div></div>
   <div class="card"><h3>🔌 Υπολογιστές</h3><div class="row"><button class="g" id="allon">💡 Άναψε όλους</button><button class="w" id="alloff">⚫ Σβήσε όλους</button></div>
    <div class="row" style="margin-top:8px"><button class="b" id="seat">📋 Θέσεις παιδιών</button></div></div>
+  <div class="card"><h3>🛠️ Για τον εκπαιδευτικό</h3>
+   <div class="row"><button class="tb" id="ed">✏️ Αλλαγή διάταξης</button></div>
+   <div id="edtools" hidden style="margin-top:8px">
+    <div class="row"><button class="g" id="add">➕ Υπολογιστής</button><button class="r" id="del">➖ Αφαίρεση</button><button class="b" id="rot">⟳ Γύρνα</button></div>
+    <div class="row" style="margin-top:6px"><button class="w" id="renum">🔢 Ξαναρίθμηση</button><button class="w" id="pre1">Π (17)</button><button class="w" id="pre2">Κέντρο</button></div>
+    <p style="font-size:14px;margin:8px 0 0">Σύρε τους υπολογιστές, τον Κεντρικό και τον πίνακα όπου θέλεις. Διάλεξε έναν υπολογιστή και πάτα «Γύρνα» για να αλλάξει προς τα πού κοιτάει η οθόνη. Η διάταξη αποθηκεύεται σε αυτόν τον υπολογιστή.</p>
+   </div></div>
  </div>
 </div>
 <div class="mod" id="mod" hidden><div class="bx" id="bx"></div></div>
 <script>
 const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg';
-const W=103,H=86;
-// θέσεις: [αριθμός, x, y, πλευρά (ποια πλευρά έχει την οθόνη)]
-const D=[];
-for(let i=0;i<6;i++)D.push([1+i,655-i*103,14,'t']);
-for(let i=0;i<6;i++)D.push([7+i,37,100+i*86,'l']);
-for(let i=0;i<3;i++)D.push([13+i,140+i*103,616,'b']);
-D.push([17,655,444,'r'],[16,655,530,'r']);
-D.sort((a,b)=>a[0]-b[0]);
-let on={},names={},selN=0,av=null,tourOn=false;
+const W=103,H=86,RW=1000,RH=740;
+const DOOR={x:850,w:100};            // η είσοδος: στον πάνω τοίχο, δίπλα στον υπολογιστή 1
+function pi(){const a=[];
+ for(let i=0;i<6;i++)a.push({n:1+i,x:706-i*103,y:57,r:0});
+ for(let i=0;i<6;i++)a.push({n:7+i,x:88,y:143+i*86,r:270});
+ for(let i=0;i<3;i++)a.push({n:13+i,x:191+i*103,y:659,r:180});
+ a.push({n:17,x:706,y:487,r:90},{n:16,x:706,y:573,r:90});return a}
+function ctr(){const a=[];let n=1;const Y=[[220,180],[320,0],[484,180],[584,0]];
+ Y.forEach(([y,r])=>{for(let j=0;j<4;j++)a.push({n:n++,x:260+j*115,y,r})});return a}
+let LAY=null;
+try{LAY=JSON.parse(localStorage.getItem('dk.erg.lay')||'null')}catch(e){}
+if(!LAY||!LAY.d||!LAY.d.length)LAY={d:pi(),t:{x:911,y:602},b:{x:913,y:272}};
+let names={},on={},selN=0,edit=false,mode2=true,walking=false,tourId=0;
 try{names=JSON.parse(localStorage.getItem('dk.erg.names')||'{}')}catch(e){}
+const saveLay=()=>{try{localStorage.setItem('dk.erg.lay',JSON.stringify(LAY))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DD=n=>LAY.d.find(d=>d.n==n);
 function el(t,a,p,txt){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;(p||$('sv')).appendChild(e);return e}
-function chair(d){const [n,x,y,s]=d;return s=='t'?[x+51,y+H+24]:s=='b'?[x+51,y-24]:s=='l'?[x+W+24,y+43]:[x-24,y+43]}
-const g0=el('g',{});
-el('rect',{x:2,y:2,width:996,height:736,rx:14,fill:'#f0fdfa',stroke:'#1a1446','stroke-width':4},g0);
-el('rect',{x:140,y:100,width:515,height:516,fill:'#e0f2fe',opacity:.6},g0);
-// είσοδος
-el('rect',{x:460,y:700,width:190,height:14,fill:'#f59e0b',stroke:'#1a1446','stroke-width':3},g0);
-el('text',{x:555,y:731,'text-anchor':'middle',class:'nm'},g0,'🚪 Είσοδος');
-// κεντρικός υπολογιστής & πίνακας
-function special(id,x,y,w,h,title,emoji){const gg=el('g',{id,class:'desk'});el('rect',{x,y,width:w,height:h,rx:8,fill:'#c7d2fe',stroke:'#1a1446','stroke-width':3,class:'dk'},gg);
- el('text',{x:x+w/2,y:y+h/2-8,'text-anchor':'middle','font-size':38},gg,emoji);
- title.split('\n').forEach((t,i)=>el('text',{x:x+w/2,y:y+h/2+22+i*18,'text-anchor':'middle',class:'nm'},gg,t));return gg}
-const gT=special('teach',844,517,134,170,'Κεντρικός\nΥπολογιστής','🖥️');
-const gB=special('board',860,186,106,172,'Διαδραστικός\nπίνακας','📺');
-// θρανία
-const gd={};
-D.forEach(d=>{const [n,x,y,s]=d,gg=el('g',{class:'desk','data-n':n});gd[n]=gg;
- el('rect',{x,y,width:W,height:H,rx:6,class:'dk'},gg);
- // οθόνη (μικρό ορθογώνιο προς τον τοίχο)
- let mx,my,mw,mh;if(s=='t'){mx=x+26;my=y+6;mw=51;mh=30}else if(s=='b'){mx=x+26;my=y+H-36;mw=51;mh=30}else if(s=='l'){mx=x+6;my=y+28;mw=30;mh=30}else{mx=x+W-36;my=y+28;mw=30;mh=30}
- gg._m=el('rect',{x:mx,y:my,width:mw,height:mh,rx:4,fill:'#111',stroke:'#1a1446','stroke-width':3},gg);
- const tx=s=='t'?x+W/2:s=='b'?x+W/2:s=='l'?x+W/2+14:x+W/2-14,ty=s=='t'?y+H-20:s=='b'?y+24:y+H/2+5;
- el('text',{x:tx,y:s=='t'?y+H-34:s=='b'?y+32:y+H/2-2,'text-anchor':'middle',class:'num'},gg,n);
- gg._n=el('text',{x:tx,y:s=='t'?y+H-14:s=='b'?y+52:y+H/2+16,'text-anchor':'middle',class:'nm'},gg,'');
- const c=chair(d);el('circle',{cx:c[0],cy:c[1],r:13,fill:'#fca5a5',stroke:'#1a1446','stroke-width':2.5},g0);
- gg.addEventListener('click',()=>pick(n));});
-function paint(){D.forEach(d=>{const n=d[0],g=gd[n];g._m.setAttribute('fill',on[n]?'#38bdf8':'#111');const nm=(names[n]||'').slice(0,9);g._n.textContent=nm;g.classList.toggle('sel',n==selN)})}
-// ο μαθητής
-av=el('text',{x:550,y:700,'font-size':34,'text-anchor':'middle',id:'av'},null,'🧒');av.style.pointerEvents='none';
-let avx=550,avy=690;function setAv(x,y){avx=x;avy=y;av.setAttribute('x',x);av.setAttribute('y',y+10)}setAv(550,690);
-function walk(pts,done){let i=0;const sp=380;function step(){if(i>=pts.length){done&&done();return}const [tx,ty]=pts[i],sx=avx,sy=avy,dist=Math.hypot(tx-sx,ty-sy)||1,t0=performance.now();
- function f(t){const k=Math.min(1,(t-t0)/1000*sp/dist);setAv(sx+(tx-sx)*k,sy+(ty-sy)*k+Math.sin(t/60)*2);if(k<1&&walking)requestAnimationFrame(f);else if(walking){i++;step()}}requestAnimationFrame(f)}
- walking=true;step()}
-let walking=false;
-function goSeat(n,cb){const d=D.find(x=>x[0]==n),c=chair(d);walking=false;setTimeout(()=>walk([[550,590],c],()=>{walking=false;setAv(c[0],c[1]);cb&&cb()}),30)}
-function info(n){const d=D.find(x=>x[0]==n),nm=names[n];$('info').innerHTML=`<b>Θέση ${n}</b>${nm?' · '+esc(nm):''}<br>Υπολογιστής: <b>${on[n]?'αναμμένος 💡':'σβηστός ⚫'}</b><div class="row" style="margin-top:6px"><button class="g" onclick="tg(${n})">${on[n]?'Σβήσε':'Άναψε'}</button><button class="b" onclick="goSeat(${n},()=>sit(${n}))">🚶 Πήγαινε εδώ</button></div>`}
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function tg(n){on[n]=!on[n];paint();info(n)}
-function pick(n){selN=n;paint();info(n);document.querySelectorAll('.nums button').forEach(b=>b.classList.toggle('on',+b.dataset.n==n));gd[n].classList.remove('pul');void gd[n].getBoundingClientRect();gd[n].classList.add('pul')}
-function sit(n){on[n]=true;paint();info(n);scr(n)}
-function scr(n){const nm=names[n]||('Θέση '+n);$('bx').innerHTML=`<h3>🖥️ Ο υπολογιστής ${n}${names[n]?' · '+esc(names[n]):''}</h3><div class="scr"><div class="ic" style="left:18px;top:14px">🗑️<small>Κάδος</small></div><div class="ic" style="left:18px;top:84px">📁<small>Αρχεία</small></div><div class="ic" style="left:90px;top:14px">🌐<small>Chrome</small></div><div class="ic" style="left:90px;top:84px">🎨<small>Paint</small></div><div class="ic" style="left:162px;top:14px">📘<small>Word</small></div><div style="position:absolute;right:16px;top:14px;font-size:15px">Γεια σου, ${esc(nm)}! 👋</div><div class="tb"><span>⊞ Έναρξη</span><span>${new Date().toLocaleTimeString('el-GR',{hour:'2-digit',minute:'2-digit'})}</span></div></div><p>Κάθισες στη θέση ${n}. Κάθεσαι σωστά και κοιτάς την οθόνη!</p><div class="row"><button class="w" onclick="$('mod').hidden=true">Κλείσιμο</button></div>`;$('mod').hidden=false}
-$('nums').innerHTML=D.map(d=>`<button data-n="${d[0]}">${d[0]}</button>`).join('');
-$('nums').onclick=e=>{const b=e.target.closest('button');if(!b)return;const n=+b.dataset.n;pick(n);goSeat(n)};
-$('allon').onclick=()=>{D.forEach(d=>on[d[0]]=true);paint();selN&&info(selN)};$('alloff').onclick=()=>{on={};paint();selN&&info(selN)};
-gT.onclick=()=>{walking=false;$('info').innerHTML='<b>Κεντρικός Υπολογιστής</b><br>Εδώ δουλεύει ο δάσκαλος.';setTimeout(()=>walk([[550,590],[760,600]],()=>{walking=false}),30)};
-gB.onclick=()=>{walking=false;$('info').innerHTML='<b>Διαδραστικός πίνακας</b><br>Εδώ βλέπουμε μαζί τα μαθήματα. Τον αγγίζουμε μόνο όταν το πει ο δάσκαλος.'};
-// θέσεις παιδιών
-$('seat').onclick=()=>{$('bx').innerHTML=`<h3>📋 Θέσεις παιδιών</h3><p>Γράψε το όνομα του παιδιού σε κάθε θέση. Αποθηκεύεται σε αυτόν τον υπολογιστή.</p><div class="names">${D.map(d=>`<b>${d[0]}</b><input data-n="${d[0]}" maxlength="14" value="${esc(names[d[0]]||'')}">`).join('')}</div><div class="row"><button class="g" id="sv1">💾 Αποθήκευση</button><button class="p" id="shuf">🎲 Ανακάτεμα</button><button class="w" id="clr">🧹 Καθάρισμα</button><button class="w" id="cl1">Κλείσιμο</button></div>`;$('mod').hidden=false;
- const save=()=>{names={};$('bx').querySelectorAll('input').forEach(i=>{if(i.value.trim())names[i.dataset.n]=i.value.trim()});try{localStorage.setItem('dk.erg.names',JSON.stringify(names))}catch(e){}paint()};
+// θέση καρέκλας στο επίπεδο (κέντρο x,y). Η οθόνη είναι στο "βόρειο" άκρο πριν την περιστροφή.
+function rotPt(d,lx,ly){const a=d.r*Math.PI/180;return [d.x+lx*Math.cos(a)-ly*Math.sin(a),d.y+lx*Math.sin(a)+ly*Math.cos(a)]}
+const chair=d=>rotPt(d,0,H/2+26);
+/* ---------- 2D ---------- */
+let gd={},gT,gB,av;
+function draw(){const sv=$('sv');sv.innerHTML='';gd={};
+ el('rect',{x:2,y:2,width:RW-4,height:RH-4,rx:14,fill:'#f0fdfa',stroke:'#1a1446','stroke-width':4});
+ el('rect',{x:DOOR.x-DOOR.w/2,y:0,width:DOOR.w,height:14,fill:'#f59e0b',stroke:'#1a1446','stroke-width':3});
+ el('text',{x:DOOR.x,y:36,'text-anchor':'middle',class:'nm'},null,'🚪 Είσοδος');
+ const mk=(id,x,y,w,h,t,em)=>{const g=el('g',{id,class:'desk',transform:`translate(${x},${y})`});el('rect',{x:-w/2,y:-h/2,width:w,height:h,rx:8,fill:'#c7d2fe',stroke:'#1a1446','stroke-width':3,class:'dk'},g);
+  el('text',{x:0,y:-4,'text-anchor':'middle','font-size':36},g,em);t.split('\n').forEach((s,i)=>el('text',{x:0,y:22+i*17,'text-anchor':'middle',class:'nm'},g,s));return g};
+ gT=mk('teach',LAY.t.x,LAY.t.y,130,120,'Κεντρικός\nΥπολογιστής','🖥️');
+ gB=mk('board',LAY.b.x,LAY.b.y,100,170,'Διαδραστικός\nπίνακας','📺');
+ LAY.d.forEach(d=>{const g=el('g',{class:'desk','data-n':d.n,transform:`translate(${d.x},${d.y})`});gd[d.n]=g;
+  const c=chair(d);el('circle',{cx:c[0]-d.x,cy:c[1]-d.y,r:13,fill:'#fca5a5',stroke:'#1a1446','stroke-width':2.5},g);
+  const r=el('g',{transform:`rotate(${d.r})`},g);
+  el('rect',{x:-W/2,y:-H/2,width:W,height:H,rx:6,class:'dk'},r);
+  g._m=el('rect',{x:-26,y:-H/2+6,width:52,height:30,rx:4,fill:'#111',stroke:'#1a1446','stroke-width':3},r);
+  g._t=el('text',{x:0,y:0,'text-anchor':'middle',class:'num'},g,d.n);
+  g._n=el('text',{x:0,y:18,'text-anchor':'middle',class:'nm'},g,'');});
+ av=el('text',{'font-size':34,'text-anchor':'middle'},null,'🧒');av.style.pointerEvents='none';setAv(DOOR.x,40);
+ paint()}
+function paint(){LAY.d.forEach(d=>{const g=gd[d.n];if(!g)return;g._m.setAttribute('fill',on[d.n]?'#38bdf8':'#111');g._n.textContent=(names[d.n]||'').slice(0,9);g.classList.toggle('sel',d.n==selN)});
+ [...$('nums').children].forEach(b=>b.classList.toggle('on',+b.dataset.n==selN))}
+function nums(){$('nums').innerHTML=LAY.d.slice().sort((a,b)=>a.n-b.n).map(d=>`<button data-n="${d.n}">${d.n}</button>`).join('');paint()}
+let avx=0,avy=0;function setAv(x,y){avx=x;avy=y;av.setAttribute('x',x);av.setAttribute('y',y+10)}
+function walk(pts,done){let i=0;const sp=420;const id=++walkId;walking=true;
+ (function step(){if(id!=walkId)return;if(i>=pts.length){walking=false;done&&done();return}const [tx,ty]=pts[i++],sx=avx,sy=avy,dist=Math.hypot(tx-sx,ty-sy)||1,t0=performance.now();
+  (function f(t){if(id!=walkId)return;const k=Math.min(1,(t-t0)/1000*sp/dist);setAv(sx+(tx-sx)*k,sy+(ty-sy)*k+Math.sin(t/60)*2);if(k<1)requestAnimationFrame(f);else step()})(t0)})()}
+let walkId=0;
+const stopWalk=()=>{walkId++;walking=false};
+function goSeat(n,cb){const d=DD(n);if(!d)return;if(!mode2){fly3(n,cb);return}stopWalk();setAv(DOOR.x,40);setTimeout(()=>walk([[DOOR.x,90],chair(d)],cb),20)}
+function info(n){const nm=names[n];$('info').innerHTML=`<b>Θέση ${n}</b>${nm?' · '+esc(nm):''}<br>Υπολογιστής: <b>${on[n]?'αναμμένος 💡':'σβηστός ⚫'}</b><div class="row" style="margin-top:6px"><button class="g" onclick="tg(${n})">${on[n]?'Σβήσε':'Άναψε'}</button><button class="b" onclick="goSeat(${n},()=>sit(${n}))">🚶 Πήγαινε εδώ</button></div>`}
+function tg(n){on[n]=!on[n];paint();upd3();info(n)}
+function pick(n){selN=n;paint();info(n);const g=gd[n];if(g){g.classList.remove('pul');void g.getBoundingClientRect();g.classList.add('pul')}}
+function sit(n){on[n]=true;paint();upd3();info(n);scr(n)}
+function scr(n){const nm=names[n]||('Θέση '+n);$('bx').innerHTML=`<h3>🖥️ Ο υπολογιστής ${n}${names[n]?' · '+esc(names[n]):''}</h3><div class="scr"><div class="ic" style="left:18px;top:14px">🗑️<small>Κάδος</small></div><div class="ic" style="left:18px;top:84px">📁<small>Αρχεία</small></div><div class="ic" style="left:90px;top:14px">🌐<small>Chrome</small></div><div class="ic" style="left:90px;top:84px">🎨<small>Paint</small></div><div class="ic" style="left:162px;top:14px">📘<small>Word</small></div><div style="position:absolute;right:16px;top:14px;font-size:15px">Γεια σου, ${esc(nm)}! 👋</div><div class="tbar"><span>⊞ Έναρξη</span><span>${new Date().toLocaleTimeString('el-GR',{hour:'2-digit',minute:'2-digit'})}</span></div></div><p>Κάθισες στη θέση ${n}. Κάθεσαι σωστά και κοιτάς την οθόνη!</p><div class="row"><button class="w" onclick="$('mod').hidden=true">Κλείσιμο</button></div>`;$('mod').hidden=false}
+/* σύρσιμο & επιλογή στην κάτοψη */
+let drag=null;
+function svgPt(e){const sv=$('sv'),p=sv.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(sv.getScreenCTM().inverse())}
+$('sv').addEventListener('pointerdown',e=>{const g=e.target.closest('.desk');if(!g)return;const p=svgPt(e);
+ const o=g.id=='teach'?LAY.t:g.id=='board'?LAY.b:DD(+g.dataset.n);if(!o)return;
+ drag={g,o,dx:p.x-o.x,dy:p.y-o.y,moved:false,sx:e.clientX,sy:e.clientY};if(edit){g.setPointerCapture(e.pointerId);if(o.n){selN=o.n;paint()}}});
+$('sv').addEventListener('pointermove',e=>{if(!drag||!edit)return;if(Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)<4&&!drag.moved)return;drag.moved=true;const p=svgPt(e),o=drag.o;
+ o.x=Math.max(60,Math.min(RW-60,Math.round((p.x-drag.dx)/5)*5));o.y=Math.max(60,Math.min(RH-60,Math.round((p.y-drag.dy)/5)*5));
+ drag.g.setAttribute('transform',`translate(${o.x},${o.y})`)});
+$('sv').addEventListener('pointerup',e=>{if(!drag)return;const d=drag;drag=null;
+ if(edit){if(d.moved){saveLay();draw();rebuild3()}else if(d.o.n){selN=d.o.n;paint()}return}
+ const g=d.g;if(g.id=='teach'){stopWalk();$('info').innerHTML='<b>Κεντρικός Υπολογιστής</b><br>Εδώ δουλεύει ο δάσκαλος.';walk([[DOOR.x,90],[LAY.t.x-90,LAY.t.y]])}
+ else if(g.id=='board'){$('info').innerHTML='<b>Διαδραστικός πίνακας</b><br>Εδώ βλέπουμε μαζί τα μαθήματα. Τον αγγίζουμε μόνο όταν το πει ο δάσκαλος.'}
+ else pick(+g.dataset.n)});
+/* εργαλεία δασκάλου */
+$('ed').onclick=()=>{edit=!edit;$('ed').classList.toggle('on',edit);$('edtools').hidden=!edit;$('sv').classList.toggle('edit',edit);$('ed').textContent=edit?'✅ Τέλος αλλαγών':'✏️ Αλλαγή διάταξης'};
+function freeN(){const s=new Set(LAY.d.map(d=>d.n));let n=1;while(s.has(n))n++;return n}
+$('add').onclick=()=>{if(LAY.d.length>=40){return}const n=freeN();let x=500,y=370;while(LAY.d.some(d=>Math.abs(d.x-x)<60&&Math.abs(d.y-y)<50)){x+=30;y+=30}LAY.d.push({n,x,y,r:0});selN=n;saveLay();draw();nums();rebuild3()};
+$('del').onclick=()=>{if(!selN||LAY.d.length<=1)return;LAY.d=LAY.d.filter(d=>d.n!=selN);delete on[selN];selN=0;saveLay();draw();nums();rebuild3()};
+$('rot').onclick=()=>{const d=DD(selN);if(!d)return;d.r=(d.r+90)%360;saveLay();draw();rebuild3()};
+$('renum').onclick=()=>{const old=LAY.d.slice().sort((a,b)=>a.n-b.n),mp={};LAY.d.slice().sort((a,b)=>a.n-b.n).forEach((d,i)=>{mp[d.n]=i+1});const nn={},oo={};for(const k in names)if(mp[k])nn[mp[k]]=names[k];for(const k in on)if(mp[k])oo[mp[k]]=on[k];
+ LAY.d.forEach(d=>d.n=mp[d.n]);names=nn;on=oo;selN=0;try{localStorage.setItem('dk.erg.names',JSON.stringify(names))}catch(e){}saveLay();draw();nums();rebuild3()};
+const preset=f=>{LAY.d=f();LAY.t={x:911,y:602};LAY.b={x:913,y:272};names={};on={};selN=0;saveLay();draw();nums();rebuild3()};
+$('pre1').onclick=()=>preset(pi);$('pre2').onclick=()=>preset(ctr);
+$('nums').onclick=e=>{const b=e.target.closest('button');if(!b)return;const n=+b.dataset.n;pick(n);if(!edit)goSeat(n)};
+$('allon').onclick=()=>{LAY.d.forEach(d=>on[d.n]=true);paint();upd3();selN&&info(selN)};$('alloff').onclick=()=>{on={};paint();upd3();selN&&info(selN)};
+$('seat').onclick=()=>{const ds=LAY.d.slice().sort((a,b)=>a.n-b.n);$('bx').innerHTML=`<h3>📋 Θέσεις παιδιών</h3><p>Γράψε το όνομα του παιδιού σε κάθε θέση. Αποθηκεύεται σε αυτόν τον υπολογιστή.</p><div class="names">${ds.map(d=>`<b>${d.n}</b><input data-n="${d.n}" maxlength="14" value="${esc(names[d.n]||'')}">`).join('')}</div><div class="row"><button class="g" id="sv1">💾 Αποθήκευση</button><button class="p" id="shuf">🎲 Ανακάτεμα</button><button class="w" id="clr">🧹 Καθάρισμα</button><button class="w" id="cl1">Κλείσιμο</button></div>`;$('mod').hidden=false;
+ const save=()=>{names={};$('bx').querySelectorAll('input').forEach(i=>{if(i.value.trim())names[i.dataset.n]=i.value.trim()});try{localStorage.setItem('dk.erg.names',JSON.stringify(names))}catch(e){}paint();rebuild3()};
  $('sv1').onclick=()=>{save();$('mod').hidden=true};$('cl1').onclick=()=>$('mod').hidden=true;
  $('shuf').onclick=()=>{const v=[...$('bx').querySelectorAll('input')].map(i=>i.value).filter(x=>x.trim());for(let i=v.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[v[i],v[j]]=[v[j],v[i]]}$('bx').querySelectorAll('input').forEach((inp,i)=>inp.value=v[i]||'')};
  $('clr').onclick=()=>$('bx').querySelectorAll('input').forEach(i=>i.value='')};
 $('mod').onclick=e=>{if(e.target.id=='mod')$('mod').hidden=true};
-// ξενάγηση
-const TOUR=[
- {p:[[550,690]],t:'🚪 Αυτή είναι η είσοδος. Μπαίνουμε ήρεμα, χωρίς τρέξιμο, και πηγαίνουμε στη θέση μας.'},
- {p:[[550,590],[760,600]],t:'🖥️ Ο Κεντρικός Υπολογιστής είναι για τον δάσκαλο. Εμείς δεν τον αγγίζουμε.',h:'teach'},
- {p:[[760,420],[790,270]],t:'📺 Ο Διαδραστικός πίνακας: εδώ βλέπουμε μαζί τα μαθήματα και τα παιχνίδια.',h:'board'},
- {p:[[560,150],[250,150]],t:'🔢 Οι θέσεις 1 έως 6 είναι στην πάνω σειρά. Ξεκινάμε από δεξιά και μετράμε προς τα αριστερά!',h:[1,2,3,4,5,6]},
- {p:[[210,200],[210,560]],t:'🔢 Οι θέσεις 7 έως 12 είναι στην αριστερή σειρά, από πάνω προς τα κάτω.',h:[7,8,9,10,11,12]},
- {p:[[250,596],[400,596]],t:'🔢 Οι θέσεις 13, 14 και 15 είναι κάτω.',h:[13,14,15]},
- {p:[[600,570],[600,470]],t:'🔢 Οι θέσεις 16 και 17 είναι δεξιά, κοντά στην είσοδο.',h:[16,17]},
- {p:[[550,420]],t:'🎉 Τώρα ξέρεις όλο το εργαστήριο! Πάτα έναν αριθμό για να βρεις τη θέση σου.'}];
-let tourId=0;
-function hl(h){D.forEach(d=>gd[d[0]].classList.remove('pul'));gT.classList.remove('pul');gB.classList.remove('pul');if(!h)return;const a=[].concat(h);a.forEach(x=>{const e=typeof x=='number'?gd[x]:$(x);e.classList.add('pul')})}
-$('tour').onclick=()=>{walking=false;tourOn=true;const id=++tourId;$('tour').hidden=true;$('stop').hidden=false;setAv(550,690);let i=0;
- const next=()=>{if(id!=tourId)return;if(i>=TOUR.length){end();return}const s=TOUR[i++];$('say').textContent=s.t;hl(s.h);walk(s.p,()=>setTimeout(next,s.h?2600:1800))};next()};
-function end(){tourOn=false;$('tour').hidden=false;$('stop').hidden=true;hl(null)}
-$('stop').onclick=()=>{tourId++;walking=false;end();$('say').textContent='Πάτα «Ξενάγηση» για να ξεκινήσεις ξανά.'};
-paint();
+/* ξενάγηση 2D */
+function hl(a){document.querySelectorAll('.pul').forEach(e=>e.classList.remove('pul'));(a||[]).forEach(x=>{const e=typeof x=='number'?gd[x]:$(x);e&&e.classList.add('pul')})}
+function endTour(){$('tour').hidden=false;$('stop').hidden=true;hl()}
+$('tour').onclick=()=>{if(!mode2){tour3();return}stopWalk();const id=++tourId;$('tour').hidden=true;$('stop').hidden=false;setAv(DOOR.x,40);
+ const ds=LAY.d.slice().sort((a,b)=>a.n-b.n);
+ const S=[{p:[[DOOR.x,60]],t:'🚪 Αυτή είναι η είσοδος, δίπλα στον υπολογιστή 1. Μπαίνουμε ήρεμα, χωρίς τρέξιμο.'},
+  {p:[[DOOR.x,110],[LAY.t.x-90,LAY.t.y]],t:'🖥️ Ο Κεντρικός Υπολογιστής είναι για τον δάσκαλο. Εμείς δεν τον αγγίζουμε.',h:['teach']},
+  {p:[[LAY.b.x-70,LAY.b.y]],t:'📺 Ο Διαδραστικός πίνακας: εδώ βλέπουμε μαζί τα μαθήματα και τα παιχνίδια.',h:['board']},
+  {p:[[DOOR.x,110]],t:`🔢 Στο εργαστήριο έχουμε ${ds.length} υπολογιστές. Ας δούμε τις θέσεις!`}];
+ ds.forEach(d=>S.push({p:[chair(d)],t:`🪑 Θέση ${d.n}${names[d.n]?' — '+names[d.n]:''}`,h:[d.n],q:1}));
+ S.push({p:[[DOOR.x,110]],t:'🎉 Τώρα ξέρεις όλο το εργαστήριο! Πάτα έναν αριθμό για να βρεις τη θέση σου.'});
+ let i=0;const next=()=>{if(id!=tourId)return;if(i>=S.length){endTour();return}const s=S[i++];$('say').textContent=s.t;hl(s.h);walk(s.p,()=>setTimeout(next,s.q?500:2200))};next()};
+$('stop').onclick=()=>{tourId++;stopWalk();stopT3=true;endTour();$('say').textContent='Πάτα «Ξενάγηση» για να ξεκινήσεις ξανά.'};
+/* ---------- 3D ---------- */
+let T=null,sc,cam,rend,gR,screens=[],yaw=0,pitch=0,cp={x:DOOR.x/100,z:.9},keys={},stopT3=false,ready3=false,anim=null,raf=0;
+const M=0.01;
+async function init3(){if(ready3)return;T=await import('./vendor/three.module.min.js?v=1');
+ const cv=$('cv');rend=new T.WebGLRenderer({canvas:cv,antialias:true});rend.setPixelRatio(Math.min(2,devicePixelRatio));
+ sc=new T.Scene();sc.background=new T.Color(0xbfe3ff);cam=new T.PerspectiveCamera(70,1,.05,60);cam.rotation.order='YXZ';
+ sc.add(new T.HemisphereLight(0xffffff,0x8899aa,1.1));const dl=new T.DirectionalLight(0xffffff,.8);dl.position.set(3,8,2);sc.add(dl);
+ ready3=true;rebuild3();size3();addEventListener('resize',size3);
+ let ds=null;cv.addEventListener('pointerdown',e=>{ds={x:e.clientX,y:e.clientY,yaw,pitch,m:false};cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing'});
+ cv.addEventListener('pointermove',e=>{if(!ds)return;const dx=e.clientX-ds.x,dy=e.clientY-ds.y;if(Math.abs(dx)+Math.abs(dy)>4)ds.m=true;if(ds.m){anim=null;yaw=ds.yaw+dx*.005;pitch=Math.max(-1.2,Math.min(1.2,ds.pitch+dy*.004))}});
+ cv.addEventListener('pointerup',e=>{cv.style.cursor='grab';if(ds&&!ds.m)click3(e);ds=null});
+ addEventListener('keydown',e=>{if(mode2)return;const k=e.key.toLowerCase();if(['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright'].includes(k)&&!/INPUT|TEXTAREA/.test(e.target.tagName)){keys[k]=1;anim=null;e.preventDefault()}});
+ addEventListener('keyup',e=>{delete keys[e.key.toLowerCase()]});
+ document.querySelectorAll('#hud button').forEach(b=>{const k=b.dataset.k,m={f:'w',b:'s',l:'arrowleft',r:'arrowright'}[k];const dn=e=>{e.preventDefault();anim=null;keys[m]=1},up=()=>delete keys[m];b.addEventListener('pointerdown',dn);b.addEventListener('pointerup',up);b.addEventListener('pointerleave',up)});
+ loop()}
+function size3(){if(!ready3||mode2)return;const c=$('cv'),w=c.clientWidth,h=c.clientHeight;rend.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+function box(w,h,d,col,x,y,z,p){const m=new T.Mesh(new T.BoxGeometry(w,h,d),new T.MeshLambertMaterial({color:col}));m.position.set(x,y,z);(p||gR).add(m);return m}
+function label(txt,sub,w,h,bg){const c=document.createElement('canvas');c.width=256;c.height=128;const x=c.getContext('2d');x.fillStyle=bg||'#fff';x.fillRect(0,0,256,128);x.fillStyle='#1a1446';x.textAlign='center';x.font='bold 64px sans-serif';x.fillText(txt,128,sub?62:82);if(sub){x.font='bold 34px sans-serif';x.fillText(sub,128,110)}return new T.MeshBasicMaterial({map:new T.CanvasTexture(c)})}
+function screenTex(onn,n){const c=document.createElement('canvas');c.width=256;c.height=160;const x=c.getContext('2d');
+ if(!onn){x.fillStyle='#0b0b0b';x.fillRect(0,0,256,160)}else{x.fillStyle='#1d5fd1';x.fillRect(0,0,256,160);x.font='38px sans-serif';x.fillText('🗑️',12,46);x.fillText('📁',12,110);x.fillText('🌐',72,46);x.fillText('🎨',72,110);x.fillStyle='#1e293b';x.fillRect(0,138,256,22);x.fillStyle='#fff';x.font='bold 18px sans-serif';x.fillText('Γεια σου'+(names[n]?', '+names[n]:'')+'!',100,28)}
+ return new T.CanvasTexture(c)}
+function mkDesk(d){const g=new T.Group();g.position.set(d.x*M,0,d.y*M);g.rotation.y=-d.r*Math.PI/180;gR.add(g);
+ const w=W*M,dd=H*M;box(w,.05,dd,0xe9c46a,0,.73,0,g);[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b])=>box(.05,.7,.05,0x6b7280,a*(w/2-.05),.35,b*(dd/2-.05),g));
+ box(.14,.03,.12,0x374151,0,.77,-dd/2+.2,g);box(.05,.17,.05,0x374151,0,.85,-dd/2+.2,g);
+ box(.56,.36,.04,0x1f2937,0,1.07,-dd/2+.18,g);
+ const sm=new T.Mesh(new T.PlaneGeometry(.5,.3),new T.MeshBasicMaterial({map:screenTex(!!on[d.n],d.n)}));sm.position.set(0,1.07,-dd/2+.2);sm.userData.n=d.n;g.add(sm);screens.push(sm);sm.userData.g=g;
+ box(.4,.02,.13,0xd1d5db,0,.765,-dd/2+.5,g);box(.1,.02,.06,0x9ca3af,.32,.765,-dd/2+.5,g);
+ const pl=new T.Mesh(new T.PlaneGeometry(.3,.15),label(String(d.n),(names[d.n]||'').slice(0,9),0,0,'#fff7d6'));pl.rotation.x=-Math.PI/2;pl.position.set(-.33,.756,dd/2-.14);g.add(pl);
+ const cc=new T.Group();cc.position.set(0,0,dd/2+.3);g.add(cc);box(.42,.06,.42,0x3b82f6,0,.45,0,cc);box(.42,.45,.05,0x2563eb,0,.7,.2,cc);box(.05,.44,.05,0x6b7280,0,.22,0,cc);}
+function rebuild3(){if(!ready3)return;if(gR)sc.remove(gR);gR=new T.Group();sc.add(gR);screens=[];const RWm=RW*M,RHm=RH*M;
+ box(RWm,.1,RHm,0xd9e7f5,RWm/2,-.05,RHm/2);
+ const wc=0xf8fafc,wh=2.8;
+ box(RWm,wh,.1,wc,RWm/2,wh/2,-.05).visible=false;
+ const dl=DOOR.x*M-DOOR.w*M/2,dr=DOOR.x*M+DOOR.w*M/2;
+ box(dl,wh,.1,wc,dl/2,wh/2,-.05);box(RWm-dr,wh,.1,wc,dr+(RWm-dr)/2,wh/2,-.05);box(dr-dl,wh-2.1,.1,wc,(dl+dr)/2,2.1+(wh-2.1)/2,-.05);
+ box(dr-dl,.04,.12,0xf59e0b,(dl+dr)/2,2.05,-.05);box(.05,2.1,.1,0xb45309,dl,1.05,-.05);box(.05,2.1,.1,0xb45309,dr,1.05,-.05);
+ box(RWm,wh,.1,wc,RWm/2,wh/2,RHm+.05);box(.1,wh,RHm,wc,-.05,wh/2,RHm/2);box(.1,wh,RHm,wc,RWm+.05,wh/2,RHm/2);
+ const dp=new T.Mesh(new T.PlaneGeometry(1,1),label('Είσοδος','',0,0,'#fde68a'));dp.scale.set(.9,.45,1);dp.position.set((dl+dr)/2,2.45,.02);gR.add(dp);
+ // πίνακας
+ const b=LAY.b;const bp=new T.Mesh(new T.PlaneGeometry(1.7,1.0),label('Πίνακας','Διαδραστικός',0,0,'#e0f2fe'));bp.position.set(RWm-.065,1.4,Math.max(1,Math.min(RHm-1,b.y*M)));bp.rotation.y=-Math.PI/2;gR.add(bp);
+ box(.04,1.1,1.8,0x1f2937,RWm-.03,1.4,bp.position.z);
+ // κεντρικός
+ const t=LAY.t,tg2=new T.Group();tg2.position.set(t.x*M,0,t.y*M);tg2.rotation.y=Math.PI/2;gR.add(tg2);
+ box(1.3,.05,.8,0x94a3b8,0,.73,0,tg2);[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,c])=>box(.05,.7,.05,0x475569,a*.6,.35,c*.35,tg2));
+ box(.6,.38,.04,0x111827,0,1.1,-.25,tg2);box(.4,.02,.13,0xd1d5db,0,.765,0,tg2);box(.2,.4,.4,0x374151,.45,.95,-.1,tg2);
+ const tl=new T.Mesh(new T.PlaneGeometry(.9,.3),label('Κεντρικός','Υπολογιστής',0,0,'#c7d2fe'));tl.position.set(0,.25,.41);tg2.add(tl);
+ LAY.d.forEach(mkDesk)}
+function upd3(){if(!ready3)return;screens.forEach(s=>{s.material.map=screenTex(!!on[s.userData.n],s.userData.n);s.material.needsUpdate=true})}
+function click3(e){const r=$('cv').getBoundingClientRect(),m=new T.Vector2((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1),rc=new T.Raycaster();rc.setFromCamera(m,cam);
+ const h=rc.intersectObjects(screens)[0];if(h){const n=h.object.userData.n;selN=n;on[n]=!on[n];paint();upd3();info(n)}}
+function view(x,z,tx,tz,ty=1.1){const eye=1.55;cp={x,z};yaw=Math.atan2(-(tx-x),-(tz-z));pitch=Math.atan2(ty-eye,Math.hypot(tx-x,tz-z))}
+function fly3(n,cb){const d=DD(n);if(!d)return;const c=chair(d),a=-d.r*Math.PI/180;const sx=cp.x,sz=cp.z,sy=yaw,sp=pitch;
+ const ex=c[0]*M,ez=c[1]*M,tx=d.x*M+Math.sin(-a)*0,tz=d.y*M;
+ const t={...{}};const save=[cp.x,cp.z,yaw,pitch];view(ex,ez,rotPt(d,0,-H/2)[0]*M,rotPt(d,0,-H/2)[1]*M,1.05);const ey=yaw,ep=pitch;
+ cp={x:sx,z:sz};yaw=sy;pitch=sp;
+ let dy=ey-sy;while(dy>Math.PI)dy-=2*Math.PI;while(dy<-Math.PI)dy+=2*Math.PI;
+ anim={t0:performance.now(),dur:1800,f:k=>{k=k*k*(3-2*k);cp.x=sx+(ex-sx)*k;cp.z=sz+(ez-sz)*k;yaw=sy+dy*k;pitch=sp+(ep-sp)*k},end:()=>{info(n);cb&&cb()}}}
+function walls(){cp.x=Math.max(.4,Math.min(RW*M-.4,cp.x));cp.z=Math.max(.4,Math.min(RH*M-.4,cp.z))}
+function collide2(){LAY.d.forEach(d=>{const th=d.r*Math.PI/180,dx=cp.x-d.x*M,dz=cp.z-d.y*M;
+ const lx=dx*Math.cos(th)+dz*Math.sin(th),lz=-dx*Math.sin(th)+dz*Math.cos(th),hx=W*M/2+.25,hz=H*M/2+.25;
+ if(Math.abs(lx)<hx&&Math.abs(lz)<hz){const px=hx-Math.abs(lx),pz=hz-Math.abs(lz);let nx=lx,nz=lz;if(px<pz)nx=Math.sign(lx||1)*hx;else nz=Math.sign(lz||1)*hz;
+  cp.x=d.x*M+nx*Math.cos(th)-nz*Math.sin(th);cp.z=d.y*M+nx*Math.sin(th)+nz*Math.cos(th)}})}
+let last=0;
+function loop(t=0){raf=requestAnimationFrame(loop);if(mode2)return;const dt=Math.min(.05,(t-last)/1000||0);last=t;
+ if(anim){const k=Math.min(1,(t-anim.t0)/anim.dur);anim.f(k);if(k>=1){const e=anim.end;anim=null;e&&e()}}
+ else{const sp=2.2*dt;let f=(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0);if(keys.a)yaw+=1.8*dt;if(keys.d)yaw-=1.8*dt;if(keys.arrowleft)yaw+=1.8*dt;if(keys.arrowright)yaw-=1.8*dt;
+  if(f){cp.x+=-Math.sin(yaw)*f*sp;cp.z+=-Math.cos(yaw)*f*sp;walls();collide2();walls()}}
+ cam.position.set(cp.x,1.55,cp.z);cam.rotation.set(pitch,yaw,0);rend.render(sc,cam)}
+function say3(t){const s=$('say3');s.style.display=t?'block':'none';s.textContent=t||''}
+async function tour3(){stopT3=false;const id=++tourId;$('tour').hidden=true;$('stop').hidden=false;
+ const ds=LAY.d.slice().sort((a,b)=>a.n-b.n);
+ const mv=(x,z,tx,tz,ms,txt,ty=1.1)=>new Promise(res=>{if(id!=tourId)return res();say3(txt);$('say').textContent=txt;const sx=cp.x,sz=cp.z,sy=yaw,sp=pitch;view(x,z,tx,tz,ty);const ex=cp.x,ez=cp.z,ey=yaw,ep=pitch;let dy=ey-sy;while(dy>Math.PI)dy-=2*Math.PI;while(dy<-Math.PI)dy+=2*Math.PI;cp.x=sx;cp.z=sz;yaw=sy;pitch=sp;
+  anim={t0:performance.now(),dur:ms,f:k=>{k=k*k*(3-2*k);cp.x=sx+(ex-sx)*k;cp.z=sz+(ez-sz)*k;yaw=sy+dy*k;pitch=sp+(ep-sp)*k},end:()=>setTimeout(res,1400)}});
+ const dx=DOOR.x*M,tc=LAY.t,bc=LAY.b;
+ await mv(dx,.9,dx-3,3,1200,'🚪 Αυτή είναι η είσοδος, δίπλα στον υπολογιστή 1. Μπαίνουμε ήρεμα.');
+ await mv(dx,2.2,tc.x*M,tc.y*M,2200,'🖥️ Ο Κεντρικός Υπολογιστής είναι για τον δάσκαλο. Εμείς δεν τον αγγίζουμε.',.9);
+ await mv(Math.max(1,RW*M-3.5),bc.y*M,RW*M,bc.y*M,2200,'📺 Ο Διαδραστικός πίνακας: εδώ βλέπουμε μαζί τα μαθήματα.',1.4);
+ await mv(5,RH*M/2,5,0,2200,`🔢 Στο εργαστήριο έχουμε ${ds.length} υπολογιστές. Ας τους δούμε!`);
+ for(const d of ds){if(id!=tourId)break;const c=chair(d);await mv(c[0]*M,c[1]*M,rotPt(d,0,-H/2)[0]*M,rotPt(d,0,-H/2)[1]*M,1100,`🪑 Θέση ${d.n}${names[d.n]?' — '+names[d.n]:''}`,1.05)}
+ if(id==tourId){say3('🎉 Τώρα ξέρεις όλο το εργαστήριο!');$('say').textContent='🎉 Τώρα ξέρεις όλο το εργαστήριο! Πάτα έναν αριθμό για να βρεις τη θέση σου.';setTimeout(()=>say3(''),2500);endTour()}}
+/* εναλλαγή προβολής */
+async function setMode(m2){mode2=m2;$('t2').classList.toggle('on',m2);$('t3').classList.toggle('on',!m2);$('sv').style.display=m2?'':'none';$('v3').style.display=m2?'none':'block';tourId++;anim=null;stopWalk();endTour();say3('');
+ if(!m2){try{await init3()}catch(e){$('v3').innerHTML='<p style="padding:20px">Δεν μπορεί να ανοίξει το 3D σε αυτή τη συσκευή.</p>';return}view(DOOR.x*M,.9,DOOR.x*M-2,4,1.2);size3();$('say').textContent='Περπάτα με τα βελάκια ή τα W A S D, γύρνα σέρνοντας με το ποντίκι ή το δάχτυλο, και πάτα μια οθόνη για να την ανάψεις.'}
+ $('ed').parentElement.parentElement.style.display=''}
+$('t2').onclick=()=>setMode(true);$('t3').onclick=()=>setMode(false);
+draw();nums();
 </script></body></html>
