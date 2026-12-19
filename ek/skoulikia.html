@@ -45,7 +45,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
  <h1>Σκουληκομαχίες</h1>
  <p>Δύο ομάδες σκουληκάκια σε ένα νησί! Σημάδεψε, πρόσεξε τον <b>αέρα</b> 🌬️ και ρίξε. Με το <b>Tab</b> διαλέγεις ποιο σκουλήκι θα παίξει. Νικάει η ομάδα που θα μείνει τελευταία.</p>
  <div class="grid2"><button class="bt b1" onclick="start(1)">🤖 Με τον υπολογιστή<small>εσύ: Κόκκινοι</small></button><button class="bt b2" onclick="start(2)">👫 Παίκτες μαζί<small>στον ίδιο υπολογιστή</small></button></div>
- <button class="bt b3" style="width:100%;margin-top:10px" onclick="onlOpen()">🌐 Online με κωδικό τάξης<small>ο καθένας από τον δικό του υπολογιστή</small></button>
+ <button class="bt b3" style="width:100%;margin-top:10px" onclick="onlOpen()">🌐 Online με κωδικό<small>ο καθένας από τον δικό του υπολογιστή</small></button>
  <div class="dif">Πόσοι παίκτες (μαζί): <button id="np2" onclick="setNP(2)">2</button><button id="np3" onclick="setNP(3)">3</button><button id="np4" onclick="setNP(4)">4</button><button id="np5" onclick="setNP(5)">5</button></div>
  <div class="dif">Στάδιο: <span id="stg"></span></div>
  <details id="nm" open><summary>✏️ Γράψε τα ονόματα των παικτών σου</summary><div style="font-weight:600;font-size:12px;margin-top:2px">Πάτα πάνω σε ένα όνομα και γράψε το δικό σου</div><div id="nmb"></div></details>
@@ -54,12 +54,12 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
  <div class="keys">🖱️ Σύρε από το σκουληκάκι για να σημαδέψεις και άφησε για βολή<br><b>←</b><b>→</b> περπάτημα · <b>↑</b><b>↓</b> σημάδι · <b>Enter</b> άλμα · <b>Space</b> (κράτα) βολή · <b>1</b><b>2</b><b>3</b> όπλα</div>
 </div></div>
 <div class="ov h" id="onl"><div class="card">
- <h1 style="font-size:clamp(28px,6vw,40px)">🌐 Online τάξη</h1>
+ <h1 style="font-size:clamp(28px,6vw,40px)">🌐 Online με κωδικό</h1>
  <div id="onA"><p>Παίξτε μαζί, ο καθένας από τον δικό του υπολογιστή!</p>
-  <div class="grid2"><button class="bt b3" onclick="onlHost()">👩‍🏫 Δάσκαλος<small>φτιάξε νέα τάξη</small></button><button class="bt b2" onclick="onlJoinUI()">🧒 Μαθητής<small>μπες με κωδικό</small></button></div>
-  <button class="bt b4" id="onBack" style="width:100%;margin-top:10px;display:none" onclick="onlResume()">↩ Επιστροφή στην τάξη</button>
+  <div class="grid2"><button class="bt b3" onclick="onlHost()">🛠️ Διαχειριστής<small>φτιάξε νέο παιχνίδι</small></button><button class="bt b2" onclick="onlJoinUI()">🎮 Παίκτης<small>μπες με κωδικό</small></button></div>
+  <button class="bt b4" id="onBack" style="width:100%;margin-top:10px;display:none" onclick="onlResume()">↩ Επιστροφή στο παιχνίδι</button>
   <button class="bt" style="width:100%;margin-top:10px;background:#fff" onclick="onlClose()">⬅ Πίσω στο μενού</button></div>
- <div id="onJ" style="display:none"><p>Γράψε τον κωδικό που σου έδωσε ο δάσκαλος</p>
+ <div id="onJ" style="display:none"><p>Γράψε τον κωδικό που σου έδωσε ο διαχειριστής</p>
   <input id="ocode" maxlength="4" placeholder="ΚΩΔΙΚΟΣ" style="font:800 34px 'Anek Greek';text-align:center;text-transform:uppercase;width:200px;border:4px solid #1a1446;border-radius:14px;padding:6px">
   <div style="margin:10px 0"><input id="oname" maxlength="14" placeholder="Το όνομά σου" style="font:700 18px 'Anek Greek';text-align:center;width:240px;border:4px solid #1a1446;border-radius:14px;padding:6px"></div>
   <div id="ohero" style="font-size:30px;line-height:1.5"></div>
@@ -72,7 +72,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
    <div class="dif">Στάδιο: <span id="ostg"></span></div>
    <button class="bt b4" style="width:100%;margin-top:8px" onclick="net.send({t:'start',stage:STAGE})">▶ Έναρξη παιχνιδιού</button></div>
   <div id="oerr2" style="color:#c0123a;font-weight:800;min-height:22px"></div>
-  <button class="bt" style="width:100%;margin-top:8px;background:#fff" onclick="onlLeave()">🚪 Έξοδος από την τάξη</button></div>
+  <button class="bt" style="width:100%;margin-top:8px;background:#fff" onclick="onlLeave()">🚪 Έξοδος από το παιχνίδι</button></div>
 </div></div>
 <div class="ov h" id="over"><div class="card"><h1 id="oT"></h1><p id="oM"></p><div class="grid2"><button class="bt b4" onclick="again()">🔁 Ξανά</button><button class="bt b3" onclick="toMenu()">🏠 Μενού</button><button class="bt b1" id="nxt" style="grid-column:1/-1;display:none" onclick="nextStage()">➡️ Επόμενο στάδιο</button></div></div></div>
 <script>
@@ -162,7 +162,7 @@ function dTheme(){setStage((STAGE+1)%STG.length);paintTerrain();tip(TM.ic+' '+TM
 function setNP(n){NP=n;try{localStorage.setItem('skoul.np',n)}catch(e){}for(let i=2;i<=5;i++){const b=$('np'+i);if(b)b.classList.toggle('on',i==n)}document.querySelectorAll('#nmb>div').forEach((d,t)=>d.style.display=t<Math.max(2,NP)?'':'none')}
 function setDiff(d){DIFF=d;try{localStorage.setItem('skoul.diff',d)}catch(e){}for(let i=0;i<3;i++)$('df'+i).classList.toggle('on',i==d)}
 setDiff(DIFF);setStage(STAGE);
-function again(){if(MODE==3){if(HOST&&net)net.send({t:'start',stage:STAGE});else tip('Περίμενε τον δάσκαλο για νέο παιχνίδι');return}if(CUS)start(MODE,2);else start(MODE)}
+function again(){if(MODE==3){if(HOST&&net)net.send({t:'start',stage:STAGE});else tip('Περίμενε τον διαχειριστή για νέο παιχνίδι');return}if(CUS)start(MODE,2);else start(MODE)}
 function restoreCus(){mask.set(CUS.mask);tx.putImageData(CUS.img,0,0);bk.putImageData(CUS.bk,0,0)}
 let dMode=0,dSz=1,dLast=null;const DS=[14,30,52];
 function startDraw(){genTerrain();worms=[];proj=[];parts=[];texts=[];graves=[];curW=null;state='draw';$('menu').classList.add('h');$('over').classList.add('h');$('ctl').style.display='none';$('dtool').style.display='flex';$('mb').style.display='block';tip('🖌️ Ζωγράφισε το έδαφος με το ποντίκι ή το δάχτυλο!');ac()}
@@ -264,7 +264,7 @@ function update(dt){gT+=dt;
  for(const p of parts){p.t+=dt;if(p.vx!=null){p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.g)p.vy+=G*dt;if(p.smoke){p.vx*=.98}}}parts=parts.filter(p=>p.t<p.l);
  for(const t of texts)t.t+=dt;texts=texts.filter(t=>t.t<1.6)}
 function endTurnSoon(){if(state!='aim')return;state='endsoon';waitT=0;$('ctl').style.display='none';charging=false}
-function gameOver(t){if(MODE==3&&net&&AUTH())net.over(t);state='over';winTeam=t;winAnim=0;$('ctl').style.display='none';setTimeout(()=>{$('oT').textContent=t<0?'Ισοπαλία!':`Νίκησαν οι ${TEAMS[t].name}! 🏆`;$('oT').style.background=t<0?'':`linear-gradient(180deg,${TEAMS[t].c},${TEAMS[t].c2})`;$('oT').style.webkitBackgroundClip='text';$('oM').textContent=MODE==1?(t==0?'Μπράβο! Νίκησες τον υπολογιστή!':'Ο υπολογιστής κέρδισε αυτή τη φορά. Ξαναδοκίμασε!'):'Συγχαρητήρια στη νικήτρια ομάδα!';$('nxt').style.display=(MODE!=3&&STAGE<STG.length-1&&(MODE==2||t==0))?'block':'none';if(MODE==3){$('oM').textContent=HOST?'Συγχαρητήρια! Πάτα «Ξανά» για νέο παιχνίδι.':'Συγχαρητήρια στη νικήτρια ομάδα! Περίμενε τον δάσκαλο για νέο παιχνίδι.'}$('over').classList.remove('h');[0,4,7,12].forEach((s,i)=>setTimeout(()=>tone(523*Math.pow(2,s/12),.25,'square',.07),i*120));try{if(MODE==1)parent.postMessage({sgame:1,n:t==0?1:0,t:1},'*')}catch(e){}},t>=0?3600:700)}
+function gameOver(t){if(MODE==3&&net&&AUTH())net.over(t);state='over';winTeam=t;winAnim=0;$('ctl').style.display='none';setTimeout(()=>{$('oT').textContent=t<0?'Ισοπαλία!':`Νίκησαν οι ${TEAMS[t].name}! 🏆`;$('oT').style.background=t<0?'':`linear-gradient(180deg,${TEAMS[t].c},${TEAMS[t].c2})`;$('oT').style.webkitBackgroundClip='text';$('oM').textContent=MODE==1?(t==0?'Μπράβο! Νίκησες τον υπολογιστή!':'Ο υπολογιστής κέρδισε αυτή τη φορά. Ξαναδοκίμασε!'):'Συγχαρητήρια στη νικήτρια ομάδα!';$('nxt').style.display=(MODE!=3&&STAGE<STG.length-1&&(MODE==2||t==0))?'block':'none';if(MODE==3){$('oM').textContent=HOST?'Συγχαρητήρια! Πάτα «Ξανά» για νέο παιχνίδι.':'Συγχαρητήρια στη νικήτρια ομάδα! Περίμενε τον διαχειριστή για νέο παιχνίδι.'}$('over').classList.remove('h');[0,4,7,12].forEach((s,i)=>setTimeout(()=>tone(523*Math.pow(2,s/12),.25,'square',.07),i*120));try{if(MODE==1)parent.postMessage({sgame:1,n:t==0?1:0,t:1},'*')}catch(e){}},t>=0?3600:700)}
 // ---------- AI ----------
 function simShot(x,y,a,dir,pw,wid){let vx=Math.cos(a)*dir*pw*SPD,vy=Math.sin(a)*pw*SPD;x+=Math.cos(a)*dir*20;y+=Math.sin(a)*20-4;const d=1/120;for(let i=0;i<120*5;i++){vy+=G*d;if(wid==0)vx+=wind*170*d;x+=vx*d;y+=vy*d;if(y>WATER||x<-50||x>TW+50)return null;if(solid(x,y))return {x,y,t:i*d};for(const w of worms)if(!w.dead&&w!==curW&&Math.hypot(w.x-x,w.y-y)<WR+3)return {x,y,t:i*d}}return null}
 function runAI(dt){ai.t+=dt;if(ai.phase==0&&ai.t>1){const en=alive(1-turnTeam);let best=null;for(const tg of en){const dir=tg.x>curW.x?1:-1;for(let a=-1.45;a<=.5;a+=.05)for(let pw=.25;pw<=1;pw+=.03){const r=simShot(curW.x,curW.y,a,dir,pw,0);if(!r)continue;const d=Math.hypot(r.x-tg.x,r.y-tg.y);let selfD=Math.hypot(r.x-curW.x,r.y-curW.y);let sc=d+(selfD<70?400:0);for(const fr of alive(turnTeam))if(fr!==curW&&Math.hypot(r.x-fr.x,r.y-fr.y)<70)sc+=200;if(!best||sc<best.sc)best={sc,a,pw,dir,tg}}}
@@ -358,7 +358,7 @@ const HEROES=['🐶','🐱','🦊','🐼','🐸','🦁','🐵','🐯','🐰','�
 let ORIGN=null,oHero='🐶',MODES=['','rope','jet','bung'];
 const r1=v=>Math.round(v*10)/10;
 function onlShow(id){for(const k of['onA','onJ','onL'])$(k).style.display=k==id?'block':'none'}
-function onlOpen(){$('menu').classList.add('h');$('onl').classList.remove('h');let ss=null;try{ss=JSON.parse(sessionStorage.getItem('skoul.onl'))}catch(e){}$('onBack').style.display=ss&&ss.code?'block':'none';if(ss&&ss.code)$('onBack').textContent='↩ Επιστροφή στην τάξη '+ss.code;onlShow('onA')}
+function onlOpen(){$('menu').classList.add('h');$('onl').classList.remove('h');let ss=null;try{ss=JSON.parse(sessionStorage.getItem('skoul.onl'))}catch(e){}$('onBack').style.display=ss&&ss.code?'block':'none';if(ss&&ss.code)$('onBack').textContent='↩ Επιστροφή στο παιχνίδι '+ss.code;onlShow('onA')}
 function onlClose(){$('onl').classList.add('h');$('menu').classList.remove('h')}
 function onlBack(){onlShow('onA')}
 function heroUI(){$('ohero').innerHTML=HEROES.map(h=>`<span onclick="oHero='${h}';heroUI()" style="cursor:pointer;padding:0 3px;border-radius:10px;${h==oHero?'background:#ffd23f;outline:3px solid #1a1446':''}">${h}</span>`).join('')}
@@ -366,10 +366,10 @@ function onlJoinUI(){onlShow('onJ');heroUI();$('oerr').textContent='';try{$('ona
 function sess(o){try{if(o)sessionStorage.setItem('skoul.onl',JSON.stringify(o));else sessionStorage.removeItem('skoul.onl')}catch(e){}}
 function newPid(){return[...crypto.getRandomValues(new Uint8Array(8))].map(x=>x.toString(16).padStart(2,'0')).join('')}
 async function onlHost(){
- const nm=prompt('Πώς σε λένε; (θα φαίνεται αν παίξεις κι εσύ)','Δάσκαλος');if(nm===null)return;
+ const nm=prompt('Πώς σε λένε; (θα φαίνεται αν παίξεις κι εσύ)','Διαχειριστής');if(nm===null)return;
  try{const r=await fetch('/api/room/create',{method:'POST',headers:{'content-type':'application/json'},body:'{}'}).then(r=>r.json());
-  if(!r.ok){alert(r.error||'Δεν δημιουργήθηκε η τάξη.');return}
-  netStart({code:r.code,key:r.key,pid:newPid(),n:(nm||'Δάσκαλος').slice(0,14),h:'🐧',host:true})}catch(e){alert('Δεν υπάρχει σύνδεση στο διαδίκτυο.')}}
+  if(!r.ok){alert(r.error||'Δεν δημιουργήθηκε το παιχνίδι.');return}
+  netStart({code:r.code,key:r.key,pid:newPid(),n:(nm||'Διαχειριστής').slice(0,14),h:'🐧',host:true})}catch(e){alert('Δεν υπάρχει σύνδεση στο διαδίκτυο.')}}
 function onlJoin(){const code=$('ocode').value.toUpperCase().trim(),n=$('oname').value.trim();
  if(!/^[A-Z2-9]{4}$/.test(code)){$('oerr').textContent='Ο κωδικός έχει 4 γράμματα ή αριθμούς.';return}
  if(n.length<2){$('oerr').textContent='Γράψε ένα όνομα ή παρατσούκλι.';return}
@@ -400,10 +400,10 @@ function netStart(o){
   const ws=N.ws=new WebSocket((location.protocol=='https:'?'wss:':'ws:')+'//'+location.host+'/api/worms/ws?code='+o.code);
   ws.onopen=()=>{N.rt=0;N.send({t:'hi',pid:o.pid,n:o.n,h:o.h,key:o.key,play:true})};
   ws.onmessage=ev=>{let m;try{m=JSON.parse(ev.data)}catch(e){return}netMsg(N,m)};
-  ws.onclose=()=>{if(N.gone)return;if(N.rt++>6){$('oerr2').textContent='Χάθηκε η σύνδεση.';tip('Χάθηκε η σύνδεση με την τάξη');return}setTimeout(()=>{if(!N.gone)N.connect()},1500)};
+  ws.onclose=()=>{if(N.gone)return;if(N.rt++>6){$('oerr2').textContent='Χάθηκε η σύνδεση.';tip('Χάθηκε η σύνδεση με το παιχνίδι');return}setTimeout(()=>{if(!N.gone)N.connect()},1500)};
   ws.onerror=()=>{}};
  net=N;HOST=!!o.host;sess(o);onlShow('onL');$('onl').classList.remove('h');$('menu').classList.add('h');
- $('ocd').textContent=o.code;$('oinfo').textContent=o.host?'Δώσε αυτόν τον κωδικό στα παιδιά:':'Μπήκες! Περιμένουμε τον δάσκαλο…';$('ohostb').style.display=o.host?'block':'none';
+ $('ocd').textContent=o.code;$('oinfo').textContent=o.host?'Δώσε αυτόν τον κωδικό στους παίκτες:':'Μπήκες! Περιμένουμε τον διαχειριστή…';$('ohostb').style.display=o.host?'block':'none';
  ostg();N.connect();N.iv=setInterval(N.tick,50)}
 function ostg(){$('ostg').innerHTML=STG.map((g,i)=>`<button onclick="setStage(${i});ostg()" style="font:inherit;border:3px solid #1a1446;border-radius:10px;background:${i==STAGE?'#ffd23f':'#fff'};margin:0 2px;cursor:pointer">${g.ic}</button>`).join('')}
 function netMsg(N,m){
@@ -411,7 +411,7 @@ function netMsg(N,m){
  if(m.t=='you'){N.joined=true;if(m.host)HOST=true;return}
  if(m.t=='lobby'){N.players=m.players;N.phase=m.phase;
   $('opl').innerHTML=m.players.map(p=>`<div style="opacity:${p.on?1:.4}">${p.h} ${esc2(p.n)}${p.host?' 👩‍🏫':''}${p.play?'':' 👀'}${HOST&&!p.host?` <span style="cursor:pointer" onclick="net.send({t:'kick',pid:'${p.pid}'})" title="Αφαίρεση">✖</span>`:''}</div>`).join('')||'<div>—</div>';
-  $('oinfo').textContent=HOST?`Δώσε αυτόν τον κωδικό στα παιδιά (${m.players.filter(p=>p.on&&p.play).length} παίκτες, μέχρι 5):`:'Μπήκες! Περιμένουμε τον δάσκαλο…';return}
+  $('oinfo').textContent=HOST?`Δώσε αυτόν τον κωδικό στους παίκτες (${m.players.filter(p=>p.on&&p.play).length} παίκτες, μέχρι 5):`:'Μπήκες! Περιμένουμε τον διαχειριστή…';return}
  if(m.t=='start'){N.started=true;startNet(N,m);return}
  if(m.t=='sync'){N.started=true;startNet(N,m.start);INAPPLY=true;for(const c of m.carves)carve(c[0],c[1],c[2]);INAPPLY=false;if(m.lh)applyFrame(N,m.lh,true);if(m.lf)applyFrame(N,m.lf,true);if(m.phase=='over'&&state!='over'&&m.lf&&m.lf.st=='over')gameOver(m.lf.wt);return}
  if(m.t=='f'){applyFrame(N,m)}}
