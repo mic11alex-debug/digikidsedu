@@ -101,7 +101,7 @@ input[type=range]{vertical-align:middle;max-width:160px}
 <div class="panel"><h4>2️⃣ Σελίδα και φόντο</h4><div class="row"><label>Σελίδα:</label><select id="pg"></select></div><div class="row" id="bgs"></div><div class="row"><label>Σχέδιο:</label><select id="pat"><option value="none">Κανένα</option><option value="dots">Βούλες</option><option value="stripes">Ρίγες</option><option value="confetti">Κομφετί</option><option value="stars">Αστεράκια</option></select></div><div class="row"><label>Πλαίσιο:</label><select id="bd"><option value="none">Κανένα</option><option value="solid">Απλό</option><option value="dashed">Διακεκομμένο</option><option value="double">Διπλό</option><option value="round">Στρογγυλό</option></select><input type="color" id="bdc" value="#ffffff"></div></div>
 <div class="panel"><h4>3️⃣ Πρόσθεσε</h4><div class="row"><button class="bt" id="addt">🔤 Κείμενο</button><button class="bt" id="addp">📷 Φωτογραφία</button></div><div class="stk" id="stk"></div><input type="file" id="fi" accept="image/*" hidden></div>
 <div class="panel" id="selp" style="display:none"><h4>✏️ Το επιλεγμένο</h4><div id="stxw"><textarea id="stx" rows="3"></textarea></div><div class="row" id="sfw"><label>Γραμματοσειρά:</label><select id="sff"></select><label><input type="checkbox" id="sbo"> Έντονα</label></div><div class="row" id="scw"><label>Χρώμα:</label><span id="scol" style="display:flex;gap:6px;flex-wrap:wrap"></span></div><div class="row"><label>Μέγεθος:</label><input type="range" id="ssz"></div><div class="row"><button class="bt" id="dup">⧉ Αντίγραφο</button><button class="bt" id="front">⬆ Μπροστά</button><button class="bt" id="del">🗑️ Σβήσε</button></div></div>
-<div class="row" style="justify-content:center"><button class="btn" id="png">💾 Σώσε ως εικόνα</button><button class="btn g" id="prn">🖨️ Εκτύπωση</button></div>
+<div class="row" style="justify-content:center"><button class="btn" id="png">💾 Σώσε ως εικόνα</button><button class="btn" id="pdfb">📄 Σώσε ως PDF</button><button class="btn" id="docb">📝 Σώσε ως Word</button><button class="btn g" id="prn">🖨️ Εκτύπωση</button></div>
 </div></div><p class="hint2">👆 Πάτησε πάνω σε κάτι στη σελίδα για να το επιλέξεις και σύρε για να το μετακινήσεις. Άλλαξε το κείμενο, το χρώμα και το μέγεθος από το πλαίσιο «Το επιλεγμένο».</p><div id="msg"></div></div></main>
 <script>
 
@@ -212,5 +212,5 @@ function prnOut(title,html,o){o=o||{};
   setTimeout(()=>{if(!started){const inner=p.innerHTML;end();prPop(title,inner)}else if(!ended){addEventListener('pointerdown',end,{once:true,capture:true});setTimeout(end,120000)}},500)},60)}
 
 function prDip(what,name){return '<div class="dip"><div style="font-size:60pt">🎓</div><div class="dt">Δίπλωμα</div><div class="dx">Απονέμεται στον/στην</div><div class="dn">'+(name?escP(name):'&nbsp;'.repeat(24))+'</div><div class="dx">'+escP(what)+'</div></div>'}
-</script><script src="imgsearch.js"></script>
+</script><script src="imgsearch.js"></script><script src="kexp.js?v=1"></script>
 </body></html>
