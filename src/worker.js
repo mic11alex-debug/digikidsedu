@@ -433,6 +433,21 @@ async function api(req, env, url) {
   return J({ error: 'Δεν βρέθηκε.' }, 404);
 }
 
+// Βίντεο με υποστήριξη Range (για να δουλεύει η μπάρα μετακίνησης)
+async function serveVideo(req, env, url) {
+  const r = await env.ASSETS.fetch(new Request(url.toString(), { method: 'GET' }));
+  if (!r.ok) return r;
+  const buf = await r.arrayBuffer(), total = buf.byteLength;
+  const h = { 'content-type': r.headers.get('content-type') || 'video/mp4', 'accept-ranges': 'bytes', 'cache-control': 'public, max-age=3600' };
+  const m = /^bytes=(\d*)-(\d*)$/.exec(req.headers.get('range') || '');
+  if (!m || (m[1] === '' && m[2] === '')) return new Response(req.method === 'HEAD' ? null : buf, { headers: { ...h, 'content-length': String(total) } });
+  let s, e;
+  if (m[1] === '') { s = Math.max(0, total - Number(m[2])); e = total - 1; }
+  else { s = Number(m[1]); e = m[2] === '' ? total - 1 : Math.min(Number(m[2]), total - 1); }
+  if (s >= total || s > e) return new Response(null, { status: 416, headers: { 'content-range': 'bytes */' + total } });
+  return new Response(req.method === 'HEAD' ? null : buf.slice(s, e + 1), { status: 206, headers: { ...h, 'content-range': `bytes ${s}-${e}/${total}`, 'content-length': String(e - s + 1) } });
+}
+
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
@@ -447,6 +462,7 @@ export default {
     if (url.pathname.startsWith('/api/')) {
       try { return await api(req, env, url); } catch (e) { return J({ error: 'Σφάλμα διακομιστή. Δοκίμασε ξανά.' }, 500); }
     }
+    if (/\.(mp4|webm)$/i.test(url.pathname) && (req.method === 'GET' || req.method === 'HEAD')) return serveVideo(req, env, url);
     return env.ASSETS.fetch(req);
   },
 };
