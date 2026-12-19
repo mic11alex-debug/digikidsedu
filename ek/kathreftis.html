@@ -34,4 +34,4 @@ function seg(x0,y0,x1,y1){cx.lineCap='round';cx.lineJoin='round';cx.strokeStyle=
 ptr(cv,{down(x,y){H.push();last=[x,y];seg(x,y,x+.01,y)},move(x,y){seg(last[0],last[1],x,y);last=[x,y]}});
 bg();modes();axes();pal('pl',col,c=>col=c);$('un').onclick=()=>H.undo();$('cl').onclick=()=>{H.push();bg()};$('sv').onclick=()=>saveC(cv,'kathreftis');
 
-</script></body></html>
+</script><script src="kx.js?v=1"></script><script>KX.attach("#sv")</script></body></html>

@@ -41,4 +41,4 @@ ptr(cv,{down(x,y){H.push();last=[x,y];acc=0;act(x,y,0,0);if(st=='vg')swirl(x,y,'
 function bar(){$('st').innerHTML=Object.keys(ST).map(k=>'<button class="b'+(k==st?' on':'')+'" data-k="'+k+'">'+ST[k].n+'</button>').join('');$('st').querySelectorAll('.b').forEach(b=>b.onclick=()=>{st=b.dataset.k;H.push();base();bar()});$('nt').textContent=ST[st].d}
 $('un').onclick=()=>H.undo();$('cl').onclick=()=>{H.push();base()};$('sv').onclick=()=>saveC(cv,'zografoi');base();bar();
 
-</script></body></html>
+</script><script src="kx.js?v=1"></script><script>KX.attach("#sv")</script></body></html>

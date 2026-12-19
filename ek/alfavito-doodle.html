@@ -32,4 +32,4 @@ function bar(){$('ab').innerHTML=L.map((l,i)=>'<button class="b'+(i==cur?' on':'
 ptr(cv,{down(x,y){H.push();last=[x,y];cx.strokeStyle=col;cx.lineWidth=9;cx.lineCap='round';cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+.1,y);cx.stroke()},move(x,y){cx.strokeStyle=col;cx.lineWidth=9;cx.lineCap='round';cx.beginPath();cx.moveTo(last[0],last[1]);cx.lineTo(x,y);cx.stroke();last=[x,y]}});
 pal('pl',col,c=>col=c);$('un').onclick=()=>H.undo();$('cl').onclick=()=>{H.push();base()};$('sv').onclick=()=>saveC(cv,'gramma-'+L[cur][0],'#fff');sel(0);
 
-</script></body></html>
+</script><script src="kx.js?v=1"></script><script>KX.attach("#sv")</script></body></html>

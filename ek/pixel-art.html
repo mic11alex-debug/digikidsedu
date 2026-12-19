@@ -38,4 +38,4 @@ ptr(cv,{down(x,y){H.push(G.slice());if(H.length>30)H.shift();if(tool=='f')fill(x
 pal('pl',col,c=>{col=c;if(tool=='e'){tool='d';bar()}});$('un').onclick=()=>{const p=H.pop();if(p){G=p;draw()}};$('cl').onclick=()=>{H.push(G.slice());G=Array(N*N).fill(null);draw()};$('sv').onclick=()=>saveC(cv,'pixel-art','#fff');
 init(16);
 
-</script></body></html>
+</script><script src="kx.js?v=1"></script><script>KX.attach("#sv")</script></body></html>

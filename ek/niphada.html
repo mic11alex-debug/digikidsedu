@@ -35,4 +35,4 @@ $('ad').onclick=()=>{keep.push(flake());$('th').innerHTML=keep.map((c,i)=>'<span
 function bgClear(){H.push();bg()}
 $('sn').onclick=()=>{if(!keep.length)keep.push(flake());const f=$('fall'),fx=f.getContext('2d');let P=[];for(let i=0;i<40;i++)P.push({x:Math.random()*S,y:-Math.random()*S,v:1+Math.random()*2,s:30+Math.random()*50,r:Math.random()*6,w:(Math.random()-.5)*.03,k:keep[i%keep.length]});let t=0;(function an(){fx.clearRect(0,0,S,S);P.forEach(p=>{p.y+=p.v;p.r+=p.w;fx.save();fx.translate(p.x,p.y);fx.rotate(p.r);fx.drawImage(p.k,-p.s/2,-p.s/2,p.s,p.s);fx.restore();if(p.y>S+60){p.y=-60;p.x=Math.random()*S}});if(++t<420)requestAnimationFrame(an);else fx.clearRect(0,0,S,S)})()};
 
-</script></body></html>
+</script><script src="kx.js?v=1"></script><script>KX.attach("#sv")</script></body></html>

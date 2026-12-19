@@ -39,4 +39,4 @@ $('rt').onclick=()=>rot=(rot+1)%4;$('sy').onclick=()=>{sym=!sym;bar()};$('cl').o
 $('rn').onclick=()=>{const cs=shuf(PAL.slice(1,10)).slice(0,5);G=Array(N*N).fill(null);for(let i=0;i<N*N;i++){if(sym&&i%N>=N/2)continue;const k=Math.floor(Math.random()*6),r=Math.floor(Math.random()*4),a=cs[Math.floor(Math.random()*5)],b=cs[Math.floor(Math.random()*5)];G[i]={k,r,a,b};if(sym)G[i-i%N+(N-1-i%N)]={k,r:(4-r+1)%4,a,b}}render()};
 $('sv').onclick=()=>saveC(cv,'quilt','#fff');pal('p1',c1,c=>c1=c,PAL.slice(1,10));pal('p2',c2,c=>c2=c,['#fde68a','#ffffff','#bae6fd','#bbf7d0','#fbcfe8','#111827']);bar();render();
 
-</script></body></html>
+</script><script src="kx.js?v=1"></script><script>KX.attach("#sv")</script></body></html>

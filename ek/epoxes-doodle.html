@@ -38,4 +38,4 @@ function bar(){$('sc').innerHTML=Object.keys(SC).map(k=>'<button class="b'+(k==s
 ptr(cv,{down(x,y){H.push();if(tool=='stk'){cx.font='64px serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillText(stk,x,y)}else{last=[x,y];cx.strokeStyle=col;cx.lineWidth=8;cx.lineCap='round';cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+.1,y);cx.stroke()}},move(x,y){if(tool=='pen'){cx.strokeStyle=col;cx.lineWidth=8;cx.lineCap='round';cx.beginPath();cx.moveTo(last[0],last[1]);cx.lineTo(x,y);cx.stroke();last=[x,y]}}});
 pal('pl',col,c=>{col=c;tool='pen';bar()});$('un').onclick=()=>H.undo();$('cl').onclick=()=>{H.push();base()};$('sv').onclick=()=>saveC(cv,'karta-epoxis');base();bar();
 
-</script></body></html>
+</script><script src="kx.js?v=1"></script><script>KX.attach("#sv")</script></body></html>
