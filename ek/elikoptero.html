@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Ελικόπτερο</title><link href="https://fonts.googleapis.com/css2?family=Anek+Greek:wght@600;800&display=swap" rel="stylesheet"></head><body>
+<script src="arc.js?v=1"></script>
+<script>
+
+const A=ARC,cx=A.cx;let hy,hv,scroll,cols,dist,up=false,dead,obs=[],tr=[],gapMid,gapH,speed,rot;
+const CW=14;
+function ncol(i){return cols[i]}
+function reset(){hy=A.H/2;hv=0;scroll=0;dist=0;dead=false;obs=[];tr=[];speed=210;rot=0;cols=[];gapMid=A.H/2;gapH=A.H*.62;const n=Math.ceil(A.W/CW)+6;for(let i=0;i<n;i++)addCol(true)}
+let target=0;function addCol(init){const k=cols.length+(init?0:0);gapH=Math.max(A.H*.3,A.H*.62-dist/40);if(Math.random()<.04||!target)target=A.rnd(gapH/2+20,A.H-gapH/2-20);gapMid+=A.clamp(target-gapMid,-3.2,3.2);cols.push({t:gapMid-gapH/2,b:gapMid+gapH/2})}
+A.setup({id:'heli',title:'Ελικόπτερο',emoji:'🚁⛰️',title2:'linear-gradient(180deg,#ffd76a,#e8742a)',cardBg:'#fff0d6',desc:'Κράτα πατημένο για να ανεβαίνεις και άφησε για να κατεβαίνεις. Πέτα μέσα στη σπηλιά χωρίς να αγγίξεις τους βράχους!',
+ modes:[{label:'🚁 Πτήση',small:'όσο πιο μακριά γίνεται',fn:()=>{reset();A.tip('Κράτα πατημένο για να ανέβεις 🚁')}}],help:'<b>Κράτα</b> πατημένο (ποντίκι, δάχτυλο, <b>Space</b> ή <b>↑</b>)',bestText:()=>'🏆 Ρεκόρ: '+A.get('best.m0',0)+' μέτρα'});
+A.cv.addEventListener('pointerdown',()=>{up=true});addEventListener('pointerup',()=>up=false);
+A.onResize=()=>{if(cols&&A.running)reset()};
+function hold(){return up||A.keys[' ']||A.keys.ArrowUp||A.keys.w}
+function die(){dead=true;A.boom(.5);A.burst(A.W*.25,hy,40,['#ff7a3d','#ffd23f','#555'],300,1,6);const [b,nb]=A.best('m0',Math.floor(dist/10));A.gameOver({title:'Μπαμ! 💥',score:Math.floor(dist/10),msg:(nb?'🏆 Νέο ρεκόρ! ':'Ρεκόρ: '+b+' · ')+'μέτρα',stars:dist>3000?3:dist>1500?2:dist>500?1:0,delay:1000});A.post(Math.min(30,Math.floor(dist/200)),30)}
+A.loop((dt,t)=>{const W=A.W,H=A.H;
+ if(cols&&A.running&&!dead){hv+=(hold()?-1050:800)*dt;hv=A.clamp(hv,-380,430);hy+=hv*dt;rot=hv*.0009;dist+=speed*dt;speed=Math.min(420,210+dist/60);scroll+=speed*dt;while(scroll>=CW){scroll-=CW;cols.shift();addCol();for(const o of obs)o.x-=CW;obs=obs.filter(o=>o.x>-80)}
+  if(Math.random()<.01&&!obs.length||(obs.length&&obs[obs.length-1].x<W-380&&Math.random()<.02)){const c=cols[cols.length-1];const h=(c.b-c.t)*A.rnd(.22,.3);obs.push({x:W+20,y:A.rnd(c.t+20,c.b-h-20),w:24,h})}
+  const hx=W*.25,i=Math.floor((hx+scroll)/CW),c=cols[Math.min(i,cols.length-1)];if(hy-14<c.t||hy+14>c.b)die();
+  for(const o of obs)if(hx+26>o.x&&hx-26<o.x+o.w&&hy+12>o.y&&hy-12<o.y+o.h)die();
+  if(A.running&&Math.random()<.5)tr.push({x:hx-22,y:hy+2,t:0});}
+ for(const p of tr){p.t+=dt;p.x-=speed*dt}tr=tr.filter(p=>p.t<.6);A.stepFX(dt);
+ const g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#9fd8ff');g.addColorStop(1,'#ffe9b3');cx.fillStyle=g;cx.fillRect(0,0,W,H);
+ if(!cols)return;cx.fillStyle='#6b4f3a';for(let k=0;k<cols.length;k++){const x=k*CW-scroll,c=cols[k];cx.fillRect(x,0,CW+1,c.t);cx.fillRect(x,c.b,CW+1,H-c.b)}
+ cx.fillStyle='#8a6a4f';for(let k=0;k<cols.length;k++){const x=k*CW-scroll,c=cols[k];cx.fillRect(x,c.t-5,CW+1,5);cx.fillRect(x,c.b,CW+1,5)}
+ cx.fillStyle='#4a3626';for(const o of obs){A.rr(cx,o.x,o.y,o.w,o.h,6);cx.fill();cx.fillStyle='#6b4f3a';cx.fillRect(o.x+4,o.y+4,5,o.h-8);cx.fillStyle='#4a3626'}
+ for(const p of tr){cx.fillStyle='rgba(120,120,120,'+(.4*(1-p.t/.6))+')';cx.beginPath();cx.arc(p.x,p.y,6*(1+p.t*2),0,7);cx.fill()}
+ if(!dead){const hx=W*.25;cx.save();cx.translate(hx,hy);cx.rotate(rot);cx.fillStyle='#ef4444';A.rr(cx,-24,-12,44,26,12);cx.fill();cx.fillStyle='#ef4444';cx.fillRect(18,-6,24,8);cx.fillStyle='#bae6fd';A.rr(cx,-10,-9,22,14,6);cx.fill();cx.strokeStyle='#1a1446';cx.lineWidth=3;A.rr(cx,-24,-12,44,26,12);cx.stroke();cx.beginPath();cx.moveTo(-4,-14);cx.lineTo(-4,-20);cx.stroke();cx.fillStyle='#1a1446';const ph=t*40;cx.fillRect(-4-30*Math.cos(ph),-22,60*Math.abs(Math.cos(ph)),3);cx.beginPath();cx.moveTo(-14,17);cx.lineTo(14,17);cx.stroke();cx.restore()}
+ A.drawFX();if(A.running||dead)A.hud(['📏 '+Math.floor(dist/10)+' μ'])});
+
+</script></body></html>

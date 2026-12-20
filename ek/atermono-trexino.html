@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Ατέρμονο Τρέξιμο</title><link href="https://fonts.googleapis.com/css2?family=Anek+Greek:wght@600;800&display=swap" rel="stylesheet"></head><body>
+<script src="arc.js?v=1"></script>
+<script>
+
+const A=ARC,cx=A.cx;let py,pv,jumps,obs=[],coins=[],dist,speed,dead,gy,sc,coinN,hills=[];
+A.onResize=()=>{gy=A.H*.78};A.onResize();
+function reset(){py=gy;pv=0;jumps=0;obs=[];coins=[];dist=0;speed=300;dead=false;coinN=0;hills=[];for(let i=0;i<8;i++)hills.push({x:i*180,h:A.rnd(60,140),w:A.rnd(160,260)})}
+A.setup({id:'runner',title:'Ατέρμονο Τρέξιμο',emoji:'🏃🪙🌵',title2:'linear-gradient(180deg,#ffd23f,#e8742a)',cardBg:'#fff4d6',desc:'Τρέξε όσο πιο μακριά γίνεται! Πήδα πάνω από τα εμπόδια (μπορείς και διπλό άλμα) και μάζεψε νομίσματα. Όσο προχωράς, τρέχεις πιο γρήγορα.',
+ modes:[{label:'🏃 Τρέξιμο',small:'πήδα με άγγιγμα ή Space',fn:()=>{reset()}}],help:'<b>Space</b> / <b>↑</b> / κλικ / άγγιγμα = άλμα (δύο φορές στον αέρα)',bestText:()=>'🏆 Ρεκόρ: '+A.get('best.m0',0)});
+function jump(){if(!A.running||dead||A.paused)return;if(jumps<2){pv=jumps?-620:-700;jumps++;A.tone(jumps==1?420:560,.1,'square',.06,800)}}
+A.cv.addEventListener('pointerdown',jump);A.onKey=k=>{if(k==' '||k=='ArrowUp'||k=='w')jump()};
+function die(){dead=true;A.lose();A.boom(.3);const s=Math.floor(dist/10)+coinN*10;const [b,nb]=A.best('m0',s);A.gameOver({title:'Ουπς! 🌵',score:s,msg:(nb?'🏆 Νέο ρεκόρ! ':'Ρεκόρ: '+b+' · ')+coinN+' νομίσματα',stars:s>1500?3:s>700?2:s>250?1:0,delay:900});A.post(Math.min(30,Math.floor(s/80)),30)}
+A.loop((dt,t)=>{const W=A.W,H=A.H,px=W*.2;
+ if(A.running&&!dead){dist+=speed*dt;speed=Math.min(720,300+dist/50);pv+=1900*dt;py+=pv*dt;if(py>=gy){py=gy;pv=0;jumps=0}
+  const last=obs.length?obs[obs.length-1].x:0;if(last<W-A.rnd(280,520)-speed*.25){const h=A.rnd(38,84);obs.push({x:W+40,w:A.rnd(30,50),h,k:Math.random()<.5?0:1});if(Math.random()<.6){for(let i=0;i<4;i++)coins.push({x:W+30+i*34,y:gy-h-70-Math.sin(i/3*3.14)*60,t:0})}}
+  if(Math.random()<.01)coins.push({x:W+30,y:gy-40,t:0});
+  for(const o of obs){o.x-=speed*dt;if(px+16>o.x+4&&px-16<o.x+o.w-4&&py>gy-o.h+6)die()}
+  for(const c of coins){c.x-=speed*dt;if(!c.d&&Math.hypot(c.x-px,c.y-(py-24))<26){c.d=1;coinN++;A.coin();A.text(c.x,c.y,'+10','#ffd23f',22)}}
+  obs=obs.filter(o=>o.x>-80);coins=coins.filter(c=>c.x>-30&&!c.d)}
+ A.stepFX(dt);for(const h of hills){if(A.running&&!dead)h.x-=speed*dt*.25;if(h.x+h.w<0){h.x=W+A.rnd(0,60);h.h=A.rnd(60,140)}}
+ const g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#7ec8ff');g.addColorStop(1,'#ffe9b3');cx.fillStyle=g;cx.fillRect(0,0,W,H);
+ cx.fillStyle='#ffd23f';cx.beginPath();cx.arc(W*.8,H*.18,34,0,7);cx.fill();
+ cx.fillStyle='#8fd18a';for(const h of hills){cx.beginPath();cx.ellipse(h.x+h.w/2,gy,h.w/2,h.h,0,Math.PI,0);cx.fill()}
+ cx.fillStyle='#c98f4e';cx.fillRect(0,gy,W,H-gy);cx.fillStyle='#6fbf5a';cx.fillRect(0,gy,W,8);cx.fillStyle='#b27a3f';for(let i=0;i<W/40+2;i++)cx.fillRect(i*40-((dist*.9)%40),gy+30,18,5);
+ for(const o of obs){if(o.k){cx.fillStyle='#6b7280';cx.beginPath();cx.moveTo(o.x,gy);cx.lineTo(o.x+o.w/2,gy-o.h);cx.lineTo(o.x+o.w,gy);cx.fill();cx.strokeStyle='#1a1446';cx.lineWidth=3;cx.stroke()}else{cx.fillStyle='#2f9e44';A.rr(cx,o.x+o.w*.3,gy-o.h,o.w*.4,o.h,8);cx.fill();A.rr(cx,o.x,gy-o.h*.7,o.w*.35,o.h*.14,5);cx.fill();A.rr(cx,o.x+o.w*.65,gy-o.h*.55,o.w*.35,o.h*.14,5);cx.fill();cx.strokeStyle='#1a1446';cx.lineWidth=2.5;A.rr(cx,o.x+o.w*.3,gy-o.h,o.w*.4,o.h,8);cx.stroke()}}
+ for(const c of coins){cx.fillStyle='#ffd23f';cx.beginPath();cx.ellipse(c.x,c.y,10*Math.abs(Math.cos(t*4+c.x*.02))+3,11,0,0,7);cx.fill();cx.strokeStyle='#b8860b';cx.lineWidth=2;cx.stroke()}
+ const px2=px,run=Math.sin(t*20)*(py>=gy?1:0);cx.save();cx.translate(px2,py);cx.fillStyle='#1a1446';cx.fillRect(-10+run*6,-12,8,12);cx.fillRect(2-run*6,-12,8,12);cx.fillStyle='#ff7a3d';cx.beginPath();cx.arc(0,-28,19,0,7);cx.fill();cx.strokeStyle='#1a1446';cx.lineWidth=3;cx.stroke();cx.fillStyle='#fff';cx.beginPath();cx.arc(7,-33,6,0,7);cx.fill();cx.fillStyle='#1a1446';cx.beginPath();cx.arc(9,-33,3,0,7);cx.fill();cx.fillStyle='#ffd23f';cx.fillRect(-14,-46,28,6);cx.restore();
+ A.drawFX();if(A.running||dead)A.hud(['📏 '+Math.floor(dist/10),'🪙 '+coinN])});
+
+</script></body></html>

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Αστεροειδείς</title><link href="https://fonts.googleapis.com/css2?family=Anek+Greek:wght@600;800&display=swap" rel="stylesheet"></head><body>
+<script src="arc.js?v=1"></script>
+<script>
+
+const A=ARC,cx=A.cx;let sh,bl,rk,lives,sc,wave,fireT,inv,dead,ufo;
+function mkRock(x,y,sz){const n=9,pts=[];for(let i=0;i<n;i++)pts.push(A.rnd(.7,1.1));const a=A.rnd(0,6.28),sp=A.rnd(30,90)*(4-sz)*.6+25;return {x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,sz,r:[0,16,30,48][sz],pts,rot:0,vr:A.rnd(-1,1)}}
+function spawnWave(){rk=[];const n=2+wave;for(let i=0;i<n;i++){let x,y;do{x=A.rnd(0,A.W);y=A.rnd(0,A.H)}while(Math.hypot(x-sh.x,y-sh.y)<180);rk.push(mkRock(x,y,3))}}
+function reset(){sh={x:A.W/2,y:A.H/2,a:-Math.PI/2,vx:0,vy:0};bl=[];lives=3;sc=0;wave=1;fireT=0;inv=2;dead=false;spawnWave()}
+A.setup({id:'asteroids',title:'Αστεροειδείς',emoji:'🚀☄️⭐',title2:'linear-gradient(180deg,#9db4ff,#4b3fd6)',cardBg:'#e6e9ff',desc:'Πέτα με το διαστημόπλοιό σου και χτύπα τους αστεροειδείς. Κάθε βράχος σπάει σε μικρότερα κομμάτια! Έχεις 3 ζωές.',
+ modes:[{label:'🚀 Παίξε',small:'3 ζωές',fn:()=>reset()}],help:'<b>←</b><b>→</b> στρίβεις · <b>↑</b> πρόωση · <b>Space</b> φωτιά',bestText:()=>'🏆 Ρεκόρ: '+A.get('best.m0',0)});
+A.pad({left:{btns:[{k:'L',t:'◀'},{k:'R',t:'▶'}]},right:{btns:[{k:'T',t:'▲'},{k:'F',t:'🔥',big:1}]}});
+const hk=n=>A.keys[n]||A.held[{ArrowLeft:'L',ArrowRight:'R',ArrowUp:'T',' ':'F'}[n]];
+function die(){if(inv>0)return;lives--;A.boom(.6);A.burst(sh.x,sh.y,30,['#fff','#9db4ff','#ffd23f'],250,.9,4,0);if(lives<=0){dead=true;const [b,nb]=A.best('m0',sc);A.gameOver({title:'Τέλος αποστολής 🚀',score:sc,msg:(nb?'🏆 Νέο ρεκόρ! ':'Ρεκόρ: '+b+' · ')+'Κύμα '+wave,stars:sc>3000?3:sc>1200?2:sc>400?1:0,delay:900});A.post(Math.min(30,wave*3),30)}else{sh.x=A.W/2;sh.y=A.H/2;sh.vx=sh.vy=0;inv=2.5}}
+A.loop((dt,t)=>{const W=A.W,H=A.H;cx.fillStyle='#0a0a2a';cx.fillRect(0,0,W,H);cx.fillStyle='#fff';for(let i=0;i<60;i++){cx.globalAlpha=.3+.3*Math.sin(t+i);cx.fillRect((i*137)%W,(i*71)%H,2,2)}cx.globalAlpha=1;
+ if(!sh)return;
+ if(A.running&&!dead){if(hk('ArrowLeft')||A.keys.a)sh.a-=4*dt;if(hk('ArrowRight')||A.keys.d)sh.a+=4*dt;if(hk('ArrowUp')||A.keys.w){sh.vx+=Math.cos(sh.a)*280*dt;sh.vy+=Math.sin(sh.a)*280*dt;if(Math.random()<.5)A.P.push({x:sh.x-Math.cos(sh.a)*14,y:sh.y-Math.sin(sh.a)*14,vx:-Math.cos(sh.a)*90+A.rnd(-30,30),vy:-Math.sin(sh.a)*90+A.rnd(-30,30),r:3,c:'#ffb347',t:0,l:.3,g:0})}
+  sh.vx*=1-.4*dt;sh.vy*=1-.4*dt;sh.x=(sh.x+sh.vx*dt+W)%W;sh.y=(sh.y+sh.vy*dt+H)%H;inv-=dt;fireT-=dt;
+  if((hk(' ')||hk('F'))&&fireT<=0&&bl.length<6){fireT=.22;bl.push({x:sh.x+Math.cos(sh.a)*16,y:sh.y+Math.sin(sh.a)*16,vx:sh.vx+Math.cos(sh.a)*520,vy:sh.vy+Math.sin(sh.a)*520,t:0});A.tone(900,.08,'square',.05,300)}
+  for(const b of bl){b.x=(b.x+b.vx*dt+W)%W;b.y=(b.y+b.vy*dt+H)%H;b.t+=dt}bl=bl.filter(b=>b.t<1.1&&!b.d);
+  for(const r of rk){r.x=(r.x+r.vx*dt+W)%W;r.y=(r.y+r.vy*dt+H)%H;r.rot+=r.vr*dt}
+  const nr=[];for(const r of rk){let hit=false;for(const b of bl)if(!b.d&&Math.hypot(b.x-r.x,b.y-r.y)<r.r){b.d=1;hit=true;break}
+   if(hit){sc+=[0,100,50,20][r.sz];A.boom(.25);A.burst(r.x,r.y,10,['#c9c9d9','#8a8aa5'],140,.6,3,0);if(r.sz>1){nr.push(mkRock(r.x,r.y,r.sz-1),mkRock(r.x,r.y,r.sz-1))}}else nr.push(r)}rk=nr;
+  for(const r of rk)if(inv<=0&&Math.hypot(sh.x-r.x,sh.y-r.y)<r.r+10){die();break}
+  if(!rk.length){wave++;A.tip('Κύμα '+wave+'!');A.win();inv=2;spawnWave()}}
+ A.stepFX(dt);cx.strokeStyle='#cfd2ff';cx.lineWidth=2.5;cx.fillStyle='#1a1a4a';
+ for(const r of rk){cx.save();cx.translate(r.x,r.y);cx.rotate(r.rot);cx.beginPath();r.pts.forEach((p,i)=>{const a=i/r.pts.length*6.283;const x=Math.cos(a)*r.r*p,y=Math.sin(a)*r.r*p;i?cx.lineTo(x,y):cx.moveTo(x,y)});cx.closePath();cx.fill();cx.stroke();cx.restore()}
+ cx.fillStyle='#ffd23f';for(const b of bl){cx.beginPath();cx.arc(b.x,b.y,3.5,0,7);cx.fill()}
+ if(!dead&&(inv<=0||Math.floor(t*10)%2)){cx.save();cx.translate(sh.x,sh.y);cx.rotate(sh.a);cx.fillStyle='#9db4ff';cx.strokeStyle='#fff';cx.lineWidth=2.5;cx.beginPath();cx.moveTo(18,0);cx.lineTo(-12,-12);cx.lineTo(-6,0);cx.lineTo(-12,12);cx.closePath();cx.fill();cx.stroke();cx.restore()}
+ A.drawFX();if(A.running||dead)A.hud(['⭐ '+sc,'❤️ '+Math.max(0,lives),'🌊 '+wave])});
+
+</script></body></html>
