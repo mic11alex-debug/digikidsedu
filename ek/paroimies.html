@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Παροιμίες</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>:root{--line:#334155;--g:#22c55e;--sun:#fbbf24;--tx:#1e293b;--mu:#64748b;--paper:#f0f9ff;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{max-width:100%;overflow-x:hidden}body{margin:0;font-family:Fredoka,system-ui,sans-serif;background:var(--paper);color:var(--tx);font-size:19px;min-height:100vh}
+header{background:linear-gradient(135deg,#0ea5e9,#7c3aed);color:#fff;padding:12px 16px;text-align:center}header h1{margin:0;font-size:clamp(24px,5vw,34px)}header p{margin:2px 0 0;opacity:.95;font-size:16px}
+main{max-width:760px;margin:0 auto;padding:10px 12px 34px}.hint{color:var(--mu);font-size:15px;margin:8px 4px;line-height:1.4}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0}
+.b{border:3px solid var(--line);background:#fff;font:700 17px Fredoka;border-radius:99px;padding:8px 16px;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.15);color:var(--tx)}.b:active{transform:translateY(2px)}.b.on{background:#fde68a}.b:disabled{opacity:.4;cursor:default}
+.msg{text-align:center;font-weight:700;min-height:28px;margin:6px 0;font-size:19px}
+.menu{text-align:center;padding:14px 4px}.menu h2{margin:6px 0}.menu p{color:var(--mu);margin:4px 0 12px}
+.opt{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.opt button{font:700 28px Fredoka;border:3px solid var(--line);background:#fff;border-radius:16px;padding:14px;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.15)}.opt button:active{transform:translateY(3px)}
+.big{font:700 clamp(40px,12vw,72px) Fredoka;text-align:center;margin:14px 0}.st{display:flex;justify-content:center;gap:14px;font-weight:700;flex-wrap:wrap}.st span{background:#fff;border:2px solid var(--line);border-radius:99px;padding:3px 14px}.pb{height:10px;background:#cbd5e1;border-radius:99px;overflow:hidden;margin:8px 0}.pb i{display:block;height:100%;background:#14b8a6;width:100%}
+.sh{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}.sh button{background:#fff;border:3px solid var(--line);border-radius:18px;padding:8px;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.15);aspect-ratio:1}.sh button svg{width:100%;height:100%}.sh button:active{transform:translateY(3px)}
+.pr{font:700 clamp(22px,6vw,30px) Fredoka;text-align:center;background:#fff;border:3px solid var(--line);border-radius:18px;padding:18px 12px;margin:14px 0;line-height:1.4}.pr b{color:#7c3aed}
+.ol button{display:block;width:100%;font:600 clamp(18px,4.6vw,22px) Fredoka;border:3px solid var(--line);background:#fff;border-radius:14px;padding:12px;margin:8px 0;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.15)}
+.ol button.ok{background:#bbf7d0}.ol button.no{background:#fecaca}
+.pairs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:10px 0}.pairs button{font-size:clamp(34px,11vw,56px);border:3px solid var(--line);background:#fff;border-radius:16px;aspect-ratio:1;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.15);padding:0}.pairs button.sel{background:#fde68a;transform:scale(1.07)}.pairs button.done{background:#bbf7d0;opacity:.55;cursor:default}
+.cnt{display:grid;grid-template-columns:repeat(8,1fr);gap:2px;font-size:clamp(22px,7vw,40px);text-align:center;margin:12px 0;min-height:170px;align-content:center}
+</style></head><body>
+<header><h1>📜 Παροιμίες</h1><p>Συμπλήρωσε τη λαϊκή σοφία!</p></header>
+<main>
+<div id="menu" class="menu"><h2>Παροιμίες</h2><p>Διάβασε την αρχή της παροιμίας και διάλεξε πώς συνεχίζεται. Κάθε γύρος έχει 10 παροιμίες.</p>
+<div class="row"><button class="b" id="st">▶️ Παίξε</button></div><div class="hint" id="bt"></div></div>
+<div id="game" hidden><div class="st"><span id="no">1/10</span><span id="sc">⭐ 0</span></div><div class="pr" id="q"></div><div class="ol" id="op"></div><div class="msg" id="m"></div></div>
+</main>
+
+<script>
+const PV=[["Όποιος σπέρνει ανέμους,","θερίζει θύελλες","θερίζει λουλούδια","πουλά αέρα"],["Η καλή μέρα","από το πρωί φαίνεται","δεν έρχεται ποτέ","φέρνει βροχή"],["Η γλώσσα κόκκαλα δεν έχει","και κόκκαλα τσακίζει","αλλά πονάει","και πετάει μακριά"],["Τα πολλά τα λόγια","είναι φτώχεια","είναι χρυσάφι","κάνουν καλό φίλο"],["Μάτια που δεν βλέπονται","γρήγορα λησμονιούνται","δεν χάνουν ποτέ","γίνονται φίλοι"],["Ό,τι λάμπει","δεν είναι χρυσός","είναι πάντα πολύτιμο","το βλέπουμε πρώτο"],["Φασούλι το φασούλι","γεμίζει το σακούλι","γίνεται φασόλι","μένει άδειο το πιάτο"],["Δείξε μου τον φίλο σου","να σου πω ποιος είσαι","να σου πω τι θα γίνεις","να σου δώσω ρούχα"],["Άλλαξε ο Μανωλιός","και έβαλε τα ρούχα του αλλιώς","και φόρεσε το καπέλο του","και πήγε στη δουλειά του"],["Η αρχή","είναι το ήμισυ του παντός","δεν έχει τέλος","γίνεται πάντα από το τέλος"],["Η ανάγκη","μαθαίνει τέχνες","γεμίζει την κοιλιά","κάνει τον πλούσιο"],["Ένα χελιδόνι","δεν φέρνει την άνοιξη","φέρνει καλή μέρα","κάνει φωλιά στα σύννεφα"],["Καλύτερα αργά","παρά ποτέ","και καλά","παρά γρήγορα"],["Όταν λείπει η γάτα","χορεύουν τα ποντίκια","κοιμούνται οι σκύλοι","πεινάνε τα πουλιά"],["Δάσκαλε που δίδασκες","και νόμο δεν εκράταγες","και παιδιά δεν είχες","όλα τα ήξερες"],["Ο σκύλος που γαβγίζει","δεν δαγκώνει","κάνει καλή παρέα","δεν τον φοβάται κανείς"],["Όπως στρώσεις","έτσι θα κοιμηθείς","θα ξυπνήσεις νωρίς","θα δεις όνειρα"],["Κάλλιο πέντε και στο χέρι","παρά δέκα και καρτέρι","και ένα στην τσέπη","και δύο στο ράφι"],["Οι καλοί λογαριασμοί","κάνουν τους καλούς φίλους","είναι για τους μεγάλους","τελειώνουν γρήγορα"],["Όποιος ξυπνά πρωί","κερδίζει ένα φλουρί","κοιμάται το μεσημέρι","ξεχνά το όνειρό του"],["Μην αφήνεις για αύριο","ό,τι μπορείς να κάνεις σήμερα","τη δουλειά που δεν θες","το φαγητό στο τραπέζι"],["Ένωση","κάνει τη δύναμη","κάνει τον θόρυβο","φέρνει βροχή"],["Κάθε πέρσι","και καλύτερα","και χειρότερα","και πιο κρύο"],["Μάθε τέχνη","κι ας είναι και του κλέφτη","και κράτα την κρυφά","και πούλησέ την"],["Όποιος δεν έχει μυαλό","έχει πόδια","έχει χρήματα","έχει καλούς φίλους"],["Το καλό πράγμα","αργεί να γίνει","γίνεται γρήγορα","δεν κοστίζει"],["Η φτώχεια","θέλει καλοπέραση","θέλει μάστορες","είναι πάντα τιμή"]];
+const $=i=>document.getElementById(i);let n=0,sc=0,run=false,list,ans,B=JSON.parse(localStorage.dkPR||'0');
+const sh=a=>a.slice().sort(()=>Math.random()-.5);
+function next(){const p=list[n];ans=p[1];$('q').innerHTML=p[0]+' <b>…</b>';$('op').innerHTML=sh([p[1],p[2],p[3]]).map(t=>'<button>'+t+'</button>').join('');document.querySelectorAll('#op button').forEach(b=>b.onclick=()=>pick(b))}
+function pick(b){if(!run)return;run=false;const ok=b.textContent==ans;if(ok){sc++;b.classList.add('ok');$('m').textContent='✅ Σωστά!'}else{b.classList.add('no');document.querySelectorAll('#op button').forEach(x=>{if(x.textContent==ans)x.classList.add('ok')});$('m').textContent='❌ Η σωστή είναι η πράσινη'}
+ $('q').innerHTML=list[n][0]+' <b>'+ans+'</b>';$('sc').textContent='⭐ '+sc;setTimeout(()=>{n++;if(n>=10)end();else{run=true;$('no').textContent=(n+1)+'/10';$('m').textContent='';next()}},ok?1100:2200)}
+function end(){let nb='';if(sc>B){B=sc;localStorage.dkPR=JSON.stringify(B);nb=' 🏆 Νέο ρεκόρ!'}$('q').innerHTML='Τέλος! '+sc+' στις 10 '+(sc>=9?'🌟🌟🌟':sc>=7?'🌟🌟':'🌟')+nb;$('op').innerHTML='<button id="ag">🔁 Ξανά</button><button id="bk">🏠 Μενού</button>';$('ag').onclick=start;$('bk').onclick=menu;$('m').textContent='';try{parent.postMessage({sgame:1,n:sc*3,t:30},'*')}catch(e){}}
+function start(){list=sh(PV).slice(0,10);n=0;sc=0;run=true;$('menu').hidden=true;$('game').hidden=false;$('no').textContent='1/10';$('sc').textContent='⭐ 0';$('m').textContent='';next()}
+function menu(){$('menu').hidden=false;$('game').hidden=true;$('bt').textContent='🏆 Ρεκόρ: '+B+'/10'}
+$('st').onclick=start;menu();
+
+</script></body></html>

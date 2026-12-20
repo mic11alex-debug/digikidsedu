@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ταίριαξε τα Ζώα</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>:root{--line:#334155;--g:#22c55e;--sun:#fbbf24;--tx:#1e293b;--mu:#64748b;--paper:#f0f9ff;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{max-width:100%;overflow-x:hidden}body{margin:0;font-family:Fredoka,system-ui,sans-serif;background:var(--paper);color:var(--tx);font-size:19px;min-height:100vh}
+header{background:linear-gradient(135deg,#ec4899,#f59e0b);color:#fff;padding:12px 16px;text-align:center}header h1{margin:0;font-size:clamp(24px,5vw,34px)}header p{margin:2px 0 0;opacity:.95;font-size:16px}
+main{max-width:760px;margin:0 auto;padding:10px 12px 34px}.hint{color:var(--mu);font-size:15px;margin:8px 4px;line-height:1.4}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0}
+.b{border:3px solid var(--line);background:#fff;font:700 17px Fredoka;border-radius:99px;padding:8px 16px;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.15);color:var(--tx)}.b:active{transform:translateY(2px)}.b.on{background:#fde68a}.b:disabled{opacity:.4;cursor:default}
+.msg{text-align:center;font-weight:700;min-height:28px;margin:6px 0;font-size:19px}
+.menu{text-align:center;padding:14px 4px}.menu h2{margin:6px 0}.menu p{color:var(--mu);margin:4px 0 12px}
+.opt{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.opt button{font:700 28px Fredoka;border:3px solid var(--line);background:#fff;border-radius:16px;padding:14px;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.15)}.opt button:active{transform:translateY(3px)}
+.big{font:700 clamp(40px,12vw,72px) Fredoka;text-align:center;margin:14px 0}.st{display:flex;justify-content:center;gap:14px;font-weight:700;flex-wrap:wrap}.st span{background:#fff;border:2px solid var(--line);border-radius:99px;padding:3px 14px}.pb{height:10px;background:#cbd5e1;border-radius:99px;overflow:hidden;margin:8px 0}.pb i{display:block;height:100%;background:#14b8a6;width:100%}
+.sh{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}.sh button{background:#fff;border:3px solid var(--line);border-radius:18px;padding:8px;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.15);aspect-ratio:1}.sh button svg{width:100%;height:100%}.sh button:active{transform:translateY(3px)}
+.pr{font:700 clamp(22px,6vw,30px) Fredoka;text-align:center;background:#fff;border:3px solid var(--line);border-radius:18px;padding:18px 12px;margin:14px 0;line-height:1.4}.pr b{color:#7c3aed}
+.ol button{display:block;width:100%;font:600 clamp(18px,4.6vw,22px) Fredoka;border:3px solid var(--line);background:#fff;border-radius:14px;padding:12px;margin:8px 0;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.15)}
+.ol button.ok{background:#bbf7d0}.ol button.no{background:#fecaca}
+.pairs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:10px 0}.pairs button{font-size:clamp(34px,11vw,56px);border:3px solid var(--line);background:#fff;border-radius:16px;aspect-ratio:1;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.15);padding:0}.pairs button.sel{background:#fde68a;transform:scale(1.07)}.pairs button.done{background:#bbf7d0;opacity:.55;cursor:default}
+.cnt{display:grid;grid-template-columns:repeat(8,1fr);gap:2px;font-size:clamp(22px,7vw,40px);text-align:center;margin:12px 0;min-height:170px;align-content:center}
+</style></head><body>
+<header><h1>🐾 Ταίριαξε τα Ζώα</h1><p>Βρες το ζευγάρι κάθε ζώου!</p></header>
+<main>
+<div id="menu" class="menu"><h2>Ταίριαξε τα Ζώα</h2><p>Κάθε ζώο έχει το αγαπημένο του φαγητό ή το μωρό του. Πάτα ένα ζώο και μετά αυτό που του ταιριάζει!</p>
+<div class="row"><button class="b" data-m="0">🍌 Ζώο και φαγητό</button><button class="b" data-m="1">🐣 Ζώο και μωρό</button></div><div class="hint" id="bt"></div></div>
+<div id="game" hidden><div class="st"><span id="no">Γύρος 1/5</span><span id="er">❌ 0</span></div><div class="pairs" id="g"></div><div class="msg" id="m"></div></div>
+</main>
+
+<script>
+
+const $=i=>document.getElementById(i);
+const P=[[['🐰','🥕'],['🐒','🍌'],['🐶','🦴'],['🐱','🐟'],['🐻','🍯'],['🐄','🌾'],['🐭','🧀'],['🐼','🎋'],['🐴','🍎'],['🐔','🌽'],['🐝','🌸'],['🐸','🪰']],[['🐔','🐣'],['🐶','🐕'],['🐱','🐈'],['🐄','🐮'],['🐑','🐏'],['🦆','🐥'],['🐴','🐎'],['🐷','🐽'],['🦁','🐱'],['🐸','🐛'],['🦋','🐛'],['🐧','🐤']]];
+let M=0,rd=0,err=0,sel=null,left=0,B=JSON.parse(localStorage.dkTZ||'[99,99]');
+const sh=a=>a.slice().sort(()=>Math.random()-.5);
+function round(){const set=P[M];let pk;if(M==1)pk=sh(set.slice(0,6)).slice(0,4);else pk=sh(set).slice(0,4);const cards=[];pk.forEach((p,i)=>{cards.push({e:p[0],id:i});cards.push({e:p[1],id:i})});sh(cards);left=4;sel=null;
+ $('g').innerHTML=cards.map((c,i)=>'<button data-id="'+c.id+'" data-i="'+i+'">'+c.e+'</button>').join('');
+ document.querySelectorAll('#g button').forEach(b=>b.onclick=()=>tap(b))}
+function tap(b){if(b.classList.contains('done'))return;if(!sel){sel=b;b.classList.add('sel');return}if(sel===b){b.classList.remove('sel');sel=null;return}
+ const a=sel;sel=null;if(a.dataset.id==b.dataset.id&&a.textContent!=b.textContent){a.classList.remove('sel');a.classList.add('done');b.classList.add('done');left--;$('m').textContent='✅';if(!left){rd++;if(rd>=5)return end();setTimeout(()=>{$('no').textContent='Γύρος '+(rd+1)+'/5';$('m').textContent='';round()},700)}}
+ else{err++;$('er').textContent='❌ '+err;a.classList.remove('sel');a.style.background='#fecaca';b.style.background='#fecaca';$('m').textContent='Όχι αυτό, δοκίμασε πάλι';setTimeout(()=>{a.style.background='';b.style.background=''},500)}}
+function end(){let nb='';if(err<B[M]){B[M]=err;localStorage.dkTZ=JSON.stringify(B);nb=' 🏆 Νέο ρεκόρ!'}$('g').innerHTML='<div style="grid-column:1/5;text-align:center;font:700 28px Fredoka">Μπράβο! '+err+' λάθη '+(err<=2?'🌟🌟🌟':err<=5?'🌟🌟':'🌟')+nb+'</div><button id="ag" style="grid-column:1/3;font:700 22px Fredoka;aspect-ratio:auto;padding:14px">🔁 Ξανά</button><button id="bk" style="grid-column:3/5;font:700 22px Fredoka;aspect-ratio:auto;padding:14px">🏠 Μενού</button>';$('ag').onclick=()=>start(M);$('bk').onclick=menu;try{parent.postMessage({sgame:1,n:Math.max(0,30-err*3),t:30},'*')}catch(e){}}
+function start(m){M=m;rd=0;err=0;$('menu').hidden=true;$('game').hidden=false;$('no').textContent='Γύρος 1/5';$('er').textContent='❌ 0';$('m').textContent='';round()}
+function menu(){$('menu').hidden=false;$('game').hidden=true;$('bt').textContent='🏆 Λιγότερα λάθη: φαγητό '+(B[0]>90?'—':B[0])+' · μωρό '+(B[1]>90?'—':B[1])}
+document.querySelectorAll('#menu [data-m]').forEach(b=>b.onclick=()=>start(+b.dataset.m));menu();
+
+</script></body></html>

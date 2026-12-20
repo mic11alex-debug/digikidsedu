@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Κεφαλιές</title><link href="https://fonts.googleapis.com/css2?family=Anek+Greek:wght@600;800&display=swap" rel="stylesheet"></head><body>
+<script src="/ek/arc.js?v=1"></script>
+<script>
+
+const A=ARC,cx=A.cx;let b,hx,tx,sc,combo,dead,hd,lives,t0,gx;
+function reset(){hx=A.W/2;tx=hx;b={x:A.W/2,y:A.H*.2,vx:0,vy:0,r:20,rot:0};sc=0;combo=0;dead=false;hd=0;lives=3;gx=0}
+A.setup({id:'heading',title:'Κεφαλιές',emoji:'⚽🗣️🏟️',title2:'linear-gradient(180deg,#6ee7a0,#16a34a)',cardBg:'#e2f9e8',desc:'Κράτα τη μπάλα στον αέρα με το κεφάλι του παίκτη! Κούνα τον αριστερά-δεξιά και χτύπα τη μπάλα με το σωστό σημείο του κεφαλιού.',
+ modes:[{label:'⚽ Παίξε',small:'3 ζωές',fn:()=>reset()}],help:'<b>Ποντίκι / δάχτυλο</b> ή <b>←→</b> κινούν τον παίκτη',bestText:()=>'🏆 Ρεκόρ: '+A.get('best.m0',0)+' κεφαλιές'});
+A.cv.addEventListener('pointermove',e=>{const r=A.cv.getBoundingClientRect();tx=(e.clientX-r.left)*A.W/r.width});A.cv.addEventListener('pointerdown',e=>{const r=A.cv.getBoundingClientRect();tx=(e.clientX-r.left)*A.W/r.width});
+function fin(){dead=true;A.lose();const [bb,nb]=A.best('m0',sc);A.gameOver({title:'Έπεσε η μπάλα! ⚽',score:sc,msg:(nb?'🏆 Νέο ρεκόρ! ':'Ρεκόρ: '+bb+' · ')+'κεφαλιές στη σειρά',stars:sc>=40?3:sc>=20?2:sc>=8?1:0,delay:800});A.post(Math.min(30,sc),30)}
+A.loop((dt,t)=>{const W=A.W,H=A.H,gy=H*.9,hy=H*.8;
+ if(b&&A.running&&!dead){if(A.keys.ArrowLeft||A.keys.a)tx-=520*dt;if(A.keys.ArrowRight||A.keys.d)tx+=520*dt;tx=A.clamp(tx,30,W-30);hx+=(tx-hx)*Math.min(1,dt*14);
+  b.vy+=900*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;b.rot+=b.vx*dt*.02;if(b.x<b.r){b.x=b.r;b.vx=Math.abs(b.vx)}if(b.x>W-b.r){b.x=W-b.r;b.vx=-Math.abs(b.vx)}
+  if(b.y<b.r){b.y=b.r;b.vy=Math.abs(b.vy)*.6}
+  const hr=30;if(b.vy>0&&b.y+b.r>hy-hr+6&&b.y<hy&&Math.abs(b.x-hx)<hr+b.r-4){const off=(b.x-hx)/(hr+b.r);b.vy=-(560+Math.min(sc,40)*4);b.vx=off*380+(hx-hd)/dt*.12;b.y=hy-hr+6-b.r;sc++;hd=hx;A.tone(300+Math.min(sc,30)*18,.1,'triangle',.07,100);A.burst(b.x,b.y+b.r,6,['#fff','#86efac'],110,.4,3);if(sc%10==0)A.text(b.x,b.y-30,'🔥 '+sc,'#fff',28)}
+  hd=hx;if(b.y>gy-b.r){lives--;A.boom(.2);if(lives<=0)fin();else{b.x=W/2+A.rnd(-60,60);b.y=H*.2;b.vx=A.rnd(-80,80);b.vy=0;A.tip('Ζωές: '+lives)}}}
+ A.stepFX(dt);const g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#7dd3fc');g.addColorStop(.7,'#e0f2fe');g.addColorStop(1,'#bbf7d0');cx.fillStyle=g;cx.fillRect(0,0,W,H);
+ cx.fillStyle='#16a34a';cx.fillRect(0,gy,W,H-gy);cx.fillStyle='#22c55e';for(let i=0;i<W/60+1;i+=2)cx.fillRect(i*60,gy,60,H-gy);
+ cx.fillStyle='#fff';cx.fillRect(W*.1,gy-60,5,60);cx.fillRect(W*.9,gy-60,5,60);
+ if(!b)return;const hy2=hy;cx.fillStyle='#1d4ed8';A.rr(cx,hx-22,hy2+12,44,H*.1+4,10);cx.fill();cx.fillStyle='#fcd9b6';cx.strokeStyle='#1a1446';cx.lineWidth=3;cx.beginPath();cx.arc(hx,hy2-4,30,0,7);cx.fill();cx.stroke();cx.fillStyle='#4b2e1b';cx.beginPath();cx.arc(hx,hy2-16,30,Math.PI,0);cx.fill();cx.fillStyle='#1a1446';cx.beginPath();cx.arc(hx-10,hy2-2,3.5,0,7);cx.arc(hx+10,hy2-2,3.5,0,7);cx.fill();cx.beginPath();cx.arc(hx,hy2+6,7,.2,Math.PI-.2);cx.stroke();
+ cx.save();cx.translate(b.x,b.y);cx.rotate(b.rot);cx.fillStyle='#fff';cx.strokeStyle='#1a1446';cx.lineWidth=3;cx.beginPath();cx.arc(0,0,b.r,0,7);cx.fill();cx.stroke();cx.fillStyle='#1a1446';cx.beginPath();for(let i=0;i<5;i++){const a=i/5*6.283-1.57;cx.lineTo(Math.cos(a)*9,Math.sin(a)*9)}cx.fill();for(let i=0;i<5;i++){const a=i/5*6.283-1.57;cx.fillRect(Math.cos(a)*14-2,Math.sin(a)*14-2,4,4)}cx.restore();
+ A.drawFX();if(A.running||dead)A.hud(['⚽ '+sc,'❤️ '+lives])});
+
+</script></body></html>

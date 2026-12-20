@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Σχήματα και Χρώματα</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>:root{--line:#334155;--g:#22c55e;--sun:#fbbf24;--tx:#1e293b;--mu:#64748b;--paper:#f0f9ff;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{max-width:100%;overflow-x:hidden}body{margin:0;font-family:Fredoka,system-ui,sans-serif;background:var(--paper);color:var(--tx);font-size:19px;min-height:100vh}
+header{background:linear-gradient(135deg,#ec4899,#f59e0b);color:#fff;padding:12px 16px;text-align:center}header h1{margin:0;font-size:clamp(24px,5vw,34px)}header p{margin:2px 0 0;opacity:.95;font-size:16px}
+main{max-width:760px;margin:0 auto;padding:10px 12px 34px}.hint{color:var(--mu);font-size:15px;margin:8px 4px;line-height:1.4}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0}
+.b{border:3px solid var(--line);background:#fff;font:700 17px Fredoka;border-radius:99px;padding:8px 16px;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.15);color:var(--tx)}.b:active{transform:translateY(2px)}.b.on{background:#fde68a}.b:disabled{opacity:.4;cursor:default}
+.msg{text-align:center;font-weight:700;min-height:28px;margin:6px 0;font-size:19px}
+.menu{text-align:center;padding:14px 4px}.menu h2{margin:6px 0}.menu p{color:var(--mu);margin:4px 0 12px}
+.opt{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.opt button{font:700 28px Fredoka;border:3px solid var(--line);background:#fff;border-radius:16px;padding:14px;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.15)}.opt button:active{transform:translateY(3px)}
+.big{font:700 clamp(40px,12vw,72px) Fredoka;text-align:center;margin:14px 0}.st{display:flex;justify-content:center;gap:14px;font-weight:700;flex-wrap:wrap}.st span{background:#fff;border:2px solid var(--line);border-radius:99px;padding:3px 14px}.pb{height:10px;background:#cbd5e1;border-radius:99px;overflow:hidden;margin:8px 0}.pb i{display:block;height:100%;background:#14b8a6;width:100%}
+.sh{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}.sh button{background:#fff;border:3px solid var(--line);border-radius:18px;padding:8px;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.15);aspect-ratio:1}.sh button svg{width:100%;height:100%}.sh button:active{transform:translateY(3px)}
+.pr{font:700 clamp(22px,6vw,30px) Fredoka;text-align:center;background:#fff;border:3px solid var(--line);border-radius:18px;padding:18px 12px;margin:14px 0;line-height:1.4}.pr b{color:#7c3aed}
+.ol button{display:block;width:100%;font:600 clamp(18px,4.6vw,22px) Fredoka;border:3px solid var(--line);background:#fff;border-radius:14px;padding:12px;margin:8px 0;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.15)}
+.ol button.ok{background:#bbf7d0}.ol button.no{background:#fecaca}
+.pairs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:10px 0}.pairs button{font-size:clamp(34px,11vw,56px);border:3px solid var(--line);background:#fff;border-radius:16px;aspect-ratio:1;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.15);padding:0}.pairs button.sel{background:#fde68a;transform:scale(1.07)}.pairs button.done{background:#bbf7d0;opacity:.55;cursor:default}
+.cnt{display:grid;grid-template-columns:repeat(8,1fr);gap:2px;font-size:clamp(22px,7vw,40px);text-align:center;margin:12px 0;min-height:170px;align-content:center}
+</style></head><body>
+<header><h1>🔺 Σχήματα και Χρώματα</h1><p>Βρες το σχήμα ή το χρώμα που ζητάει το παιχνίδι!</p></header>
+<main>
+<div id="menu" class="menu"><h2>Σχήματα και Χρώματα</h2><p>Βρες το σχήμα που ζητάει το παιχνίδι! Διάλεξε τι θέλεις να εξασκήσεις.</p>
+<div class="row"><button class="b" data-m="0">🔺 Σχήματα</button><button class="b" data-m="1">🎨 Χρώματα</button><button class="b" data-m="2">🌈 Και τα δύο</button></div><div class="hint" id="bt"></div></div>
+<div id="game" hidden><div class="st"><span id="no">1/10</span><span id="sc">⭐ 0</span></div><div class="pr" id="q"></div><div class="sh" id="g"></div><div class="msg" id="m"></div></div>
+</main>
+
+<script>
+
+const $=i=>document.getElementById(i);
+const SH=[['κύκλος','ο','c'],['τετράγωνο','το','s'],['τρίγωνο','το','t'],['ορθογώνιο','το','r'],['αστέρι','το','a'],['καρδιά','η','h']];
+const CO=[['κόκκινο','#ef4444'],['μπλε','#3b82f6'],['πράσινο','#22c55e'],['κίτρινο','#facc15'],['πορτοκαλί','#f97316'],['μωβ','#a855f7']];
+const CF={'κόκκινο':'κόκκινος','μπλε':'μπλε','πράσινο':'πράσινος','κίτρινο':'κίτρινος','πορτοκαλί':'πορτοκαλί','μωβ':'μωβ'};
+function svg(k,c){const p={c:'<circle cx="50" cy="50" r="38"/>',s:'<rect x="14" y="14" width="72" height="72"/>',t:'<path d="M50 10 L92 88 H8Z"/>',r:'<rect x="8" y="24" width="84" height="52"/>',a:'<path d="M50 8 L62 38 L94 40 L69 60 L78 92 L50 74 L22 92 L31 60 L6 40 L38 38Z"/>',h:'<path d="M50 88 C10 56 6 28 28 20 C40 16 48 24 50 32 C52 24 60 16 72 20 C94 28 90 56 50 88Z"/>'}[k];return '<svg viewBox="0 0 100 100" fill="'+c+'" stroke="#1a1446" stroke-width="5" stroke-linejoin="round">'+p+'</svg>'}
+let M=0,n=0,sc=0,ans,run=false,B=JSON.parse(localStorage.dkSC||'0'),fixed=0;
+const R=a=>a[Math.floor(Math.random()*a.length)];
+function next(){const grey='#9ca3af';let tgt,items=[];const mode=M==2?(Math.random()<.5?0:1):M;
+ if(mode==0){const t=R(SH);const col=R(CO);tgt=t;const others=SH.filter(x=>x!=t).sort(()=>Math.random()-.5).slice(0,5);const arr=[t,...others].sort(()=>Math.random()-.5);$('q').innerHTML='Βρες ποιο είναι '+(t[1]=='η'?'η ':t[1]=='ο'?'ο ':'το ')+'<b>'+t[0]+'</b>';
+  items=arr.map(x=>({h:svg(x[2],col[1]),ok:x==t}))}
+ else{const c=R(CO);const t=R(SH);const others=CO.filter(x=>x!=c).sort(()=>Math.random()-.5).slice(0,5);const arr=[c,...others].sort(()=>Math.random()-.5);$('q').innerHTML='Βρες το <b style="color:'+(c[1]=='#facc15'?'#ca8a04':c[1])+'">'+c[0]+'</b> '+(t[1]=='ο'?'':'')+'σχήμα';
+  items=arr.map(x=>({h:svg(t[2],x[1]),ok:x==c}))}
+ $('g').innerHTML=items.map((x,i)=>'<button data-i="'+i+'">'+x.h+'</button>').join('');ans=items;
+ document.querySelectorAll('#g button').forEach(b=>b.onclick=()=>pick(+b.dataset.i,b))}
+function pick(i,b){if(!run)return;run=false;const ok=ans[i].ok;if(ok){sc++;$('m').textContent='✅ Μπράβο!'}else{$('m').textContent='❌ Δοκίμασε την επόμενη φορά'}
+ b.style.background=ok?'#bbf7d0':'#fecaca';document.querySelectorAll('#g button').forEach((x,k)=>{if(ans[k].ok)x.style.background='#bbf7d0'});$('sc').textContent='⭐ '+sc;
+ setTimeout(()=>{n++;if(n>=10)end();else{run=true;$('no').textContent=(n+1)+'/10';$('m').textContent='';next()}},ok?600:1200)}
+function end(){let nb='';if(sc>B){B=sc;localStorage.dkSC=JSON.stringify(B);nb=' 🏆 Νέο ρεκόρ!'}$('q').innerHTML='Τέλος! '+sc+' στα 10 '+(sc>=9?'🌟🌟🌟':sc>=7?'🌟🌟':'🌟')+nb;$('g').innerHTML='<button id="ag" style="font:700 22px Fredoka;aspect-ratio:auto;padding:16px">🔁 Ξανά</button><button id="bk" style="font:700 22px Fredoka;aspect-ratio:auto;padding:16px">🏠 Μενού</button>';$('ag').onclick=()=>start(M);$('bk').onclick=menu;try{parent.postMessage({sgame:1,n:sc*3,t:30},'*')}catch(e){}}
+function start(m){M=m;n=0;sc=0;run=true;$('menu').hidden=true;$('game').hidden=false;$('no').textContent='1/10';$('sc').textContent='⭐ 0';$('m').textContent='';next()}
+function menu(){$('menu').hidden=false;$('game').hidden=true;$('bt').textContent='🏆 Ρεκόρ: '+B+'/10'}
+document.querySelectorAll('#menu [data-m]').forEach(b=>b.onclick=()=>start(+b.dataset.m));menu();
+
+</script></body></html>
