@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Οκτάρια</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>:root{--line:#334155;--g:#22c55e;--sun:#fbbf24;--tx:#1e293b;--mu:#64748b;--paper:#f0f9ff;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{max-width:100%;overflow-x:hidden}body{margin:0;font-family:Fredoka,system-ui,sans-serif;background:var(--paper);color:var(--tx);font-size:19px;min-height:100vh}
+header{background:linear-gradient(135deg,#166534,#0f766e);color:#fff;padding:12px 16px;text-align:center}header h1{margin:0;font-size:clamp(24px,5vw,34px)}header p{margin:2px 0 0;opacity:.95;font-size:16px}
+main{max-width:760px;margin:0 auto;padding:10px 12px 34px}.hint{color:var(--mu);font-size:15px;margin:8px 4px;line-height:1.4}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0}
+.b{border:3px solid var(--line);background:#fff;font:700 17px Fredoka;border-radius:99px;padding:8px 16px;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.15);color:var(--tx)}.b:active{transform:translateY(2px)}.b.on{background:#fde68a}.b:disabled{opacity:.4;cursor:default}
+.msg{text-align:center;font-weight:700;min-height:28px;margin:6px 0;font-size:19px}
+.menu{text-align:center;padding:14px 4px}.menu h2{margin:6px 0}.menu p{color:var(--mu);margin:4px 0 12px}
+</style></head><body>
+<header><h1>8️⃣ Οκτάρια</h1><p>Ίδιο σχήμα ή ίδιος αριθμός — οι οκτάρες είναι πάντα τζόκερ!</p></header>
+<main>
+<div id="menu" class="menu"><h2>Πόσοι παίκτες;</h2><p>Ρίξε φύλλο με <b>ίδιο σχήμα</b> ή <b>ίδιο αριθμό</b> με το πάνω φύλλο. Οι <b>Οκτάρες (8)</b> παίζουν πάντα και διαλέγεις νέο σχήμα. Όποιος αδειάσει πρώτος το χέρι του κερδίζει!</p>
+<div class="row"><button class="b" data-n="2">👥 Δύο παίκτες</button><button class="b" data-n="3">👥 Τρεις παίκτες</button><button class="b" data-n="4">👥 Τέσσερις παίκτες</button></div></div>
+<div id="game" hidden><div class="msg" id="sc"></div>
+<div class="felt"><div id="opp" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;color:#fff;font-weight:700"></div>
+<div id="mid" style="display:flex;gap:16px;justify-content:center;align-items:center;padding:14px 0"></div>
+<div id="me" style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center"></div></div>
+<div class="msg" id="m"></div>
+<div id="suit" class="row" hidden></div>
+<div class="row"><button class="b" id="mn">🏠 Μενού</button></div></div>
+</main>
+<script src="cards.js?v=1"></script>
+<script>
+
+K.fit(document.querySelector('main'),7,8,70);
+const $=i=>document.getElementById(i);
+let D,PL,PI,PILE,TURN,N,SUIT,busy,over,drew;
+const nm=['Εσύ','Μάρω','Νίκος','Ελένη'];
+function start(n){N=n;D=K.deck();PL=[];for(let p=0;p<n;p++){PL.push(D.splice(0,n==2?7:5));}PL.forEach((h,p)=>h.forEach(c=>c.up=p==0));PILE=[D.pop()];while(PILE[0].r==8){D.unshift(PILE[0]);PILE=[D.pop()]}PILE[0].up=true;SUIT=PILE[0].s;TURN=0;busy=false;over=false;drew=false;$('menu').hidden=true;$('game').hidden=false;draw();$('m').textContent='Παίζεις πρώτος!'}
+const topc=()=>PILE[PILE.length-1];
+const can=c=>c.r==8||c.s==SUIT||c.r==topc().r;
+function draw(){$('sc').textContent='Τράπουλα: '+D.length+' φύλλα';
+ $('opp').innerHTML=PL.slice(1).map((h,i)=>'<div style="text-align:center'+(TURN==i+1?';text-decoration:underline':'')+'">🤖 '+nm[i+1]+'<br>'+h.map(()=>'<span class="cd dn" style="--cw:20px;width:20px;height:28px;margin:0 -6px 0 0;display:inline-block"></span>').join('')+'<br>'+h.length+' φύλλα</div>').join('');
+ $('mid').innerHTML=(D.length?K.html({s:0,r:1},false,'','id="stk"'):'<div class="slot">∅</div>')+K.html(topc(),true)+'<div style="color:#fff;font-weight:700;font-size:28px">'+K.SU[SUIT]+'</div>';
+ $('me').innerHTML=PL[0].map((c,i)=>K.html(c,true,TURN==0&&!busy&&can(c)?'hint':'','data-h="'+i+'"')).join('');
+ document.querySelectorAll('[data-h]').forEach(e=>e.onclick=()=>humanPlay(+e.dataset.h));
+ const s=$('stk');if(s)s.onclick=humanDraw}
+function say(t){$('m').textContent=t}
+function refill(){if(!D.length&&PILE.length>1){const t=PILE.pop();D=K.shuf(PILE);D.forEach(c=>c.up=false);PILE=[t]}}
+function drawCard(p){refill();if(!D.length)return null;const c=D.pop();c.up=p==0;PL[p].push(c);return c}
+function humanPlay(i){if(over||busy||TURN!=0)return;const c=PL[0][i];if(!can(c)){say('Αυτό το φύλλο δεν παίζει — ίδιο σχήμα '+K.SU[SUIT]+' ή ίδιος αριθμός '+K.RK[topc().r]);return}
+ PL[0].splice(i,1);PILE.push(c);if(c.r==8){if(!PL[0].length){win(0);return}busy=true;draw();$('suit').hidden=false;$('suit').innerHTML='<b>Διάλεξε σχήμα:</b>'+[0,1,2,3].map(s=>'<button class="b" data-s="'+s+'" style="'+(s==1||s==2?'color:#dc2626':'')+'">'+K.SU[s]+'</button>').join('');document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{SUIT=+b.dataset.s;$('suit').hidden=true;busy=false;say('Διάλεξες '+K.SU[SUIT]);endTurn()});return}
+ SUIT=c.s;endTurn()}
+function humanDraw(){if(over||busy||TURN!=0)return;if(PL[0].some(can)){say('Έχεις φύλλο που παίζει!');return}const c=drawCard(0);if(!c){say('Δεν έχει άλλα φύλλα — περνάς');endTurn();return}draw();if(!can(c)){say('Τράβηξες '+K.name(c)+' — δεν παίζει');if(!PL[0].some(can)&&!D.length)endTurn()}else say('Τράβηξες '+K.name(c)+' — παίζει!')}
+function win(p){over=true;draw();say(p==0?'🎉 Μπράβο! Κέρδισες!':'Κέρδισε ο/η '+nm[p]+' — ξαναδοκίμασε!')}
+function endTurn(){if(!PL[TURN].length){win(TURN);return}TURN=(TURN+1)%N;draw();if(TURN!=0){busy=true;setTimeout(cpu,900)}else{busy=false;draw()}}
+function cpu(){const p=TURN,h=PL[p];let i=h.findIndex(c=>can(c)&&c.r!=8);if(i<0)i=h.findIndex(c=>c.r==8);
+ let tries=0;while(i<0&&tries<30){const c=drawCard(p);tries++;if(!c)break;if(can(c)){i=h.length-1;break}}
+ if(i<0){say(nm[p]+' δεν έχει φύλλο και περνά');endTurn();return}
+ const c=h.splice(i,1)[0];c.up=true;PILE.push(c);if(c.r==8){const cnt=[0,0,0,0];h.forEach(x=>cnt[x.s]++);SUIT=cnt.indexOf(Math.max(...cnt));say(nm[p]+' έριξε 8 και διάλεξε '+K.SU[SUIT])}else{SUIT=c.s;say(nm[p]+' έριξε '+K.name(c))}endTurn()}
+document.querySelectorAll('#menu [data-n]').forEach(b=>b.onclick=()=>start(+b.dataset.n));
+$('mn').onclick=()=>{$('menu').hidden=false;$('game').hidden=true;over=true};
+
+</script></body></html>

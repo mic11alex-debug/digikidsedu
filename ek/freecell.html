@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FreeCell</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>:root{--line:#334155;--g:#22c55e;--sun:#fbbf24;--tx:#1e293b;--mu:#64748b;--paper:#f0f9ff;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{max-width:100%;overflow-x:hidden}body{margin:0;font-family:Fredoka,system-ui,sans-serif;background:var(--paper);color:var(--tx);font-size:19px;min-height:100vh}
+header{background:linear-gradient(135deg,#166534,#0f766e);color:#fff;padding:12px 16px;text-align:center}header h1{margin:0;font-size:clamp(24px,5vw,34px)}header p{margin:2px 0 0;opacity:.95;font-size:16px}
+main{max-width:760px;margin:0 auto;padding:10px 12px 34px}.hint{color:var(--mu);font-size:15px;margin:8px 4px;line-height:1.4}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0}
+.b{border:3px solid var(--line);background:#fff;font:700 17px Fredoka;border-radius:99px;padding:8px 16px;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.15);color:var(--tx)}.b:active{transform:translateY(2px)}.b.on{background:#fde68a}.b:disabled{opacity:.4;cursor:default}
+.msg{text-align:center;font-weight:700;min-height:28px;margin:6px 0;font-size:19px}
+.menu{text-align:center;padding:14px 4px}.menu h2{margin:6px 0}.menu p{color:var(--mu);margin:4px 0 12px}
+</style></head><body>
+<header><h1>🃏 FreeCell</h1><p>Βάλε όλα τα φύλλα στις 4 βάσεις!</p></header>
+<main>
+<div class="msg" id="m"></div>
+<div class="felt" id="bd"><div id="top" style="display:flex;justify-content:space-between;margin-bottom:10px"></div><div id="tab" style="display:flex;justify-content:space-between;align-items:flex-start"></div></div>
+<div class="row"><button class="b" id="un">↩️ Πίσω</button><button class="b" id="ht">💡 Βοήθεια</button><button class="b" id="nw">🔄 Νέο παιχνίδι</button></div>
+<p class="hint">Πάτα ένα φύλλο και μετά τον προορισμό του. Στις στήλες μπαίνουν φύλλα σε φθίνουσα σειρά και εναλλάξ χρώμα. Πάτα ξανά το επιλεγμένο φύλλο για να πάει μόνο του στη βάση (ή σε ελεύθερη θέση). Στόχος: όλα τα φύλλα στις 4 βάσεις από τον Άσσο ως τον Ρήγα.</p>
+</main>
+<script src="cards.js?v=1"></script>
+<script>
+
+const $=i=>document.getElementById(i);
+K.fit($('bd'),8,6,74);K.onfit=()=>draw();
+let cols,cells,fnd,sel,H=[],won=false;
+function init(){const d=K.deck();cols=[[],[],[],[],[],[],[],[]];d.forEach((c,i)=>{c.up=true;cols[i%8].push(c)});cells=[null,null,null,null];fnd=[[],[],[],[]];sel=null;H=[];won=false;draw()}
+const snap=()=>JSON.stringify({cols,cells,fnd});function save(){H.push(snap());if(H.length>300)H.shift()}
+function restore(s){const o=JSON.parse(s);cols=o.cols;cells=o.cells;fnd=o.fnd}
+function seq(col,i){const p=cols[col];for(let k=i;k<p.length-1;k++){const a=p[k],b=p[k+1];if(!(K.red(a)!=K.red(b)&&a.r==b.r+1))return false}return true}
+function maxMove(dst){const fc=cells.filter(x=>!x).length;let ec=cols.filter((p,i)=>!p.length&&i!=dst).length;return (fc+1)*Math.pow(2,ec)}
+function getCards(s){if(s.t=='c')return cols[s.c].slice(s.i);return [cells[s.k]]}
+function canCol(cs,c){const p=cols[c];if(!p.length)return cs.length<=maxMove(c);const t=p[p.length-1];return K.red(t)!=K.red(cs[0])&&t.r==cs[0].r+1&&cs.length<=maxMove(c)}
+function canF(cs){if(cs.length!=1)return -1;const c=cs[0];return fnd[c.s].length+1==c.r?c.s:-1}
+function removeSel(){if(sel.t=='c')cols[sel.c].splice(sel.i);else cells[sel.k]=null}
+function move(dst){const cs=getCards(sel);if(!cs.length||!cs[0])return false;let ok=false;
+ if(dst.t=='c'&&!(sel.t=='c'&&sel.c==dst.c)&&canCol(cs,dst.c)){save();removeSel();cols[dst.c].push(...cs);ok=true}
+ else if(dst.t=='k'&&cs.length==1&&!cells[dst.k]&&sel.t=='c'){save();removeSel();cells[dst.k]=cs[0];ok=true}
+ else if(dst.t=='f'&&canF(cs)>=0){save();removeSel();fnd[cs[0].s].push(cs[0]);ok=true}
+ if(ok){sel=null;auto()}return ok}
+function auto(){/* δεν κάνουμε αυτόματες κινήσεις: ο παίκτης μαθαίνει */}
+function draw(){const cw=parseInt(getComputedStyle(document.documentElement).getPropertyValue('--cw'))||60;
+ let h='';for(let k=0;k<4;k++)h+=cells[k]?K.html(cells[k],true,sel&&sel.t=='k'&&sel.k==k?'sel':'','data-a="k" data-k="'+k+'"'):'<div class="slot" data-a="k" data-k="'+k+'" ></div>';
+ h+='<div style="width:8px"></div>';for(let s=0;s<4;s++){const p=fnd[s];h+=p.length?K.html(p[p.length-1],true,'','data-a="f"'):'<div class="slot" data-a="f">'+K.SU[s]+'</div>'}
+ $('top').innerHTML=h;
+ let t='';for(let c=0;c<8;c++){const p=cols[c];let y=0,cs='';p.forEach((x,i)=>{const s=sel&&sel.t=='c'&&sel.c==c&&i>=sel.i;cs+=K.html(x,true,s?'sel':'','data-a="c" data-c="'+c+'" data-i="'+i+'"','position:absolute;left:0;top:'+y+'px');y+=cw*.36});
+  t+='<div data-a="c" data-c="'+c+'" style="position:relative;width:var(--cw);height:'+(p.length?y-cw*.36+cw*1.4:cw*1.4)+'px"><div class="slot" style="position:absolute;left:0;top:0"></div>'+cs+'</div>'}
+ $('tab').innerHTML=t;
+ document.querySelectorAll('[data-a]').forEach(e=>e.onclick=ev=>{ev.stopPropagation();act(e)});
+ const n=fnd.reduce((a,p)=>a+p.length,0);won=n==52;$('m').textContent=won?'🎉 Μπράβο! Τα έβαλες όλα στις βάσεις!':'Στις βάσεις: '+n+' / 52 · Ελεύθερες θέσεις: '+cells.filter(x=>!x).length}
+function act(e){if(won)return;const a=e.dataset.a;let tgt=null,src=null;
+ if(a=='k'){const k=+e.dataset.k;tgt={t:'k',k};if(cells[k])src={t:'k',k}}
+ else if(a=='f'){tgt={t:'f'}}
+ else{const c=+e.dataset.c;tgt={t:'c',c};const i=e.dataset.i;if(i!==undefined&&seq(c,+i))src={t:'c',c,i:+i}}
+ if(sel){if(src&&sel.t==src.t&&sel.c==src.c&&sel.i==src.i&&sel.k==src.k){const cs=getCards(sel);if(canF(cs)>=0){move({t:'f'})}else{const k=cells.findIndex(x=>!x);if(sel.t=='c'&&k>=0&&cs.length==1)move({t:'k',k});else sel=null}draw();return}
+  if(tgt&&move(tgt)){draw();return}}
+ sel=src;draw()}
+$('un').onclick=()=>{if(H.length){restore(H.pop());sel=null;draw()}};$('nw').onclick=init;
+$('ht').onclick=()=>{/* βρες μια κίνηση προς τη βάση */for(let c=0;c<8;c++){const p=cols[c];if(p.length&&canF([p[p.length-1]])>=0){sel={t:'c',c,i:p.length-1};draw();$('m').textContent='💡 Αυτό το φύλλο πάει στη βάση!';return}}for(let k=0;k<4;k++)if(cells[k]&&canF([cells[k]])>=0){sel={t:'k',k};draw();$('m').textContent='💡 Αυτό το φύλλο πάει στη βάση!';return}
+ for(let c=0;c<8;c++){const p=cols[c];for(let i=p.length-1;i>=0&&seq(c,i);i--){const cs=p.slice(i);for(let d=0;d<8;d++)if(d!=c&&cols[d].length&&canCol(cs,d)){sel={t:'c',c,i};draw();$('m').textContent='💡 Δοκίμασε να το βάλεις στην πράσινη στήλη';return}}}
+ $('m').textContent='💡 Δοκίμασε να βάλεις ένα φύλλο σε ελεύθερη θέση'};
+init();
+
+</script></body></html>

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Κολτσίνα</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>:root{--line:#334155;--g:#22c55e;--sun:#fbbf24;--tx:#1e293b;--mu:#64748b;--paper:#f0f9ff;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{max-width:100%;overflow-x:hidden}body{margin:0;font-family:Fredoka,system-ui,sans-serif;background:var(--paper);color:var(--tx);font-size:19px;min-height:100vh}
+header{background:linear-gradient(135deg,#166534,#0f766e);color:#fff;padding:12px 16px;text-align:center}header h1{margin:0;font-size:clamp(24px,5vw,34px)}header p{margin:2px 0 0;opacity:.95;font-size:16px}
+main{max-width:760px;margin:0 auto;padding:10px 12px 34px}.hint{color:var(--mu);font-size:15px;margin:8px 4px;line-height:1.4}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0}
+.b{border:3px solid var(--line);background:#fff;font:700 17px Fredoka;border-radius:99px;padding:8px 16px;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.15);color:var(--tx)}.b:active{transform:translateY(2px)}.b.on{background:#fde68a}.b:disabled{opacity:.4;cursor:default}
+.msg{text-align:center;font-weight:700;min-height:28px;margin:6px 0;font-size:19px}
+.menu{text-align:center;padding:14px 4px}.menu h2{margin:6px 0}.menu p{color:var(--mu);margin:4px 0 12px}
+</style></head><body>
+<header><h1>🃏 Κολτσίνα</h1><p>Μάζεψε φύλλα με ίδιο φύλλο ή άθροισμα!</p></header>
+<main>
+<div id="menu" class="menu"><h2>Διάλεξε παιχνίδι</h2><p>Μάζεψε φύλλα από το τραπέζι με <b>ίδιο φύλλο</b> ή με <b>άθροισμα</b>. Οι φιγούρες (J, Q, K) μαζεύονται μόνο με την ίδια φιγούρα.</p>
+<div class="row"><button class="b" data-t="11">🎯 Έως 11</button><button class="b" data-t="21">🏆 Έως 21</button><button class="b" data-t="0">🃏 Μία μοιρασιά</button></div>
+<p class="hint">Πόντοι κάθε μοιρασιάς: περισσότερα φύλλα 3 · περισσότερα ♣ 1 · 2♣ 1 · 10♦ 2 · κάθε Άσσος 1 · κάθε «παστρά» (αδειάζεις το τραπέζι) 1.</p></div>
+<div id="game" hidden>
+<div class="msg" id="sc"></div>
+<div class="felt"><div id="opp" style="text-align:center;min-height:50px"></div><div id="tbl" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;min-height:calc(var(--cw)*1.4 + 20px);padding:10px 0"></div><div id="myl" style="color:#fff;font-weight:700;text-align:center;margin:4px 0"></div><div id="me" style="display:flex;gap:10px;justify-content:center;padding-top:6px"></div></div>
+<div class="msg" id="m"></div>
+<div class="row"><button class="b" id="take">✅ Μάζεψε</button><button class="b" id="drop">⬇️ Άφησε στο τραπέζι</button><button class="b" id="help">💡 Βοήθεια</button><button class="b" id="mn">🏠 Μενού</button></div>
+<p class="hint">Πάτα ένα φύλλο σου και μετά τα φύλλα του τραπεζιού που θέλεις να μαζέψεις (ίδιο φύλλο ή άθροισμα). Αν δεν διαλέξεις τίποτα, το «Μάζεψε» παίρνει τα ίδια φύλλα.</p></div>
+</main>
+<script src="cards.js?v=1"></script>
+<script>
+
+K.fit(document.querySelector('main'),6,10,76);
+const $=i=>document.getElementById(i);
+let D=[],TB=[],HD=[[],[]],CP=[[],[]],SW=[0,0],SC=[0,0],TURN=0,FIRST=0,RND=1,LASTCAP=-1,TARGET=0,SEL=null,TSEL=[],busy=false,over=false,DEALN=1;
+const names=['Εσύ','Υπολογιστής'];
+function part(arr,v){if(!arr.length)return true;const a=arr[0],rest=arr.slice(1),n=rest.length;for(let m=0;m<(1<<n);m++){let s=a.r,left=[];for(let i=0;i<n;i++){if(m>>i&1)s+=rest[i].r;else left.push(rest[i])}if(s==v&&part(left,v))return true}return false}
+function valid(c,sel){if(!sel.length)return false;if(c.r>10)return sel.every(x=>x.r==c.r);if(sel.some(x=>x.r>10))return false;if(sel.reduce((a,x)=>a+x.r,0)%c.r)return false;return part(sel,c.r)}
+const wt=x=>(x.s==3?1.5:0)+(x.r==1?2:0)+(x.s==3&&x.r==2?3:0)+(x.s==2&&x.r==10?4:0);
+function best(c,tbl){if(c.r>10){const s=tbl.filter(x=>x.r==c.r);return s.length?s:null}
+ const cand=tbl.filter(x=>x.r<=10),k=cand.length;if(k>13){const s=cand.filter(x=>x.r==c.r);return s.length?s:null}
+ let bs=null,bv=-1;for(let m=1;m<(1<<k);m++){const sel=[];for(let i=0;i<k;i++)if(m>>i&1)sel.push(cand[i]);if(valid(c,sel)){const v=sel.length+sel.reduce((a,x)=>a+wt(x),0)+(sel.length==tbl.length?6:0);if(v>bv){bv=v;bs=sel}}}return bs}
+function deal4(){for(let p=0;p<2;p++)for(let i=0;i<4;i++){const c=D.pop();c.up=p==0;HD[p].push(c)}}
+function newDeal(){D=K.deck();TB=D.splice(0,4).map(c=>(c.up=true,c));HD=[[],[]];CP=[[],[]];SW=[0,0];RND=1;LASTCAP=-1;deal4();TURN=FIRST;SEL=null;TSEL=[];busy=TURN==1;draw();say('Μοιρασιά '+DEALN+(TURN==0?' · παίζεις πρώτος':' · παίζει πρώτος ο υπολογιστής'));if(TURN==1)setTimeout(cpu,900)}
+function say(t){$('m').textContent=t}
+function draw(){$('sc').textContent='Εσύ '+SC[0]+' · Υπολογιστής '+SC[1]+(TARGET?' · Στόχος '+TARGET:'')+' · Γύρος '+RND+'/6 · Τράπουλα '+D.length;
+ $('opp').innerHTML='<div style="color:#fff;font-weight:700;margin-bottom:4px">🤖 Υπολογιστής · φύλλα '+CP[1].length+' · παστρές '+SW[1]+'</div>'+HD[1].map(c=>K.html(c,false,'','','width:calc(var(--cw)*.6);height:calc(var(--cw)*.84);margin:0 2px')).join('');
+ $('tbl').innerHTML=TB.length?TB.map((c,i)=>K.html(c,true,TSEL.includes(i)?'sel':'','data-t="'+i+'"')).join(''):'<div style="color:#fff;opacity:.7">Το τραπέζι είναι άδειο</div>';
+ $('myl').textContent='🙂 Εσύ · φύλλα '+CP[0].length+' · παστρές '+SW[0];
+ $('me').innerHTML=HD[0].map((c,i)=>K.html(c,true,SEL===i?'sel':'','data-h="'+i+'"')).join('');
+ document.querySelectorAll('[data-h]').forEach(e=>e.onclick=()=>{if(busy||TURN!=0)return;SEL=+e.dataset.h==SEL?null:+e.dataset.h;TSEL=[];draw()});
+ document.querySelectorAll('[data-t]').forEach(e=>e.onclick=()=>{if(busy||TURN!=0||SEL==null)return;const i=+e.dataset.t,k=TSEL.indexOf(i);k<0?TSEL.push(i):TSEL.splice(k,1);draw()});
+ if(!ENDW){$('take').disabled=$('drop').disabled=$('help').disabled=busy||TURN!=0}}
+let ENDW=false;
+function play(p,hi,sel){const c=HD[p].splice(hi,1)[0];c.up=true;let msg;
+ if(sel&&sel.length){const got=sel.map(i=>TB[i]);TB=TB.filter((x,i)=>!sel.includes(i));CP[p].push(c,...got);LASTCAP=p;msg=names[p]+' μάζεψε '+got.length+' φύλλ'+(got.length>1?'α':'ο')+' με '+K.name(c);if(!TB.length&&(D.length||HD[0].length||HD[1].length)){SW[p]++;msg+=' — ΠΑΣΤΡΑ! 🎉'}}
+ else{TB.push(c);msg=names[p]+' άφησε '+K.name(c)}
+ SEL=null;TSEL=[];say(msg);next()}
+function next(){if(!HD[0].length&&!HD[1].length){if(D.length){RND++;deal4();TURN=FIRST;busy=TURN==1;draw();if(TURN==1)setTimeout(cpu,900);return}endDeal();return}
+ TURN=1-TURN;busy=TURN==1;draw();if(TURN==1)setTimeout(cpu,900)}
+function cpu(){let pick=null,bv=-1;HD[1].forEach((c,i)=>{const s=best(c,TB);if(s){const v=s.length+s.reduce((a,x)=>a+wt(x),0)+(s.length==TB.length?6:0)-(c.s==3&&c.r==2?1:0);if(v>bv){bv=v;pick={i,s}}}});
+ if(pick){play(1,pick.i,pick.s.map(x=>TB.indexOf(x)));return}
+ let bi=0,bs=99;HD[1].forEach((c,i)=>{let w=c.r>10?c.r*.1+5:c.r*.1;if(c.s==3)w+=3;if(c.r==1)w+=4;if(c.s==2&&c.r==10)w+=9;if(c.s==3&&c.r==2)w+=9;if(w<bs){bs=w;bi=i}});play(1,bi,null)}
+function takeFn(){if(busy||TURN!=0||SEL==null){say('Διάλεξε πρώτα ένα φύλλο σου');return}const c=HD[0][SEL];let sel=TSEL.slice();if(!sel.length)sel=TB.map((x,i)=>x.r==c.r?i:-1).filter(i=>i>=0);
+ if(!sel.length||!valid(c,sel.map(i=>TB[i]))){say('Αυτά τα φύλλα δεν κάνουν '+K.name(c)+' — ίδιο φύλλο ή άθροισμα');return}play(0,SEL,sel)}
+$('take').onclick=takeFn;
+$('drop').onclick=()=>{if(busy||TURN!=0||SEL==null){say('Διάλεξε πρώτα ένα φύλλο σου');return}play(0,SEL,null)};
+$('help').onclick=()=>{if(SEL==null){say('Διάλεξε πρώτα ένα φύλλο σου');return}const s=best(HD[0][SEL],TB);if(!s){say('Με αυτό το φύλλο δεν μαζεύεις τίποτα — μπορείς να το αφήσεις');return}TSEL=s.map(x=>TB.indexOf(x));draw();say('Δοκίμασε αυτά!')};
+function endDeal(){if(TB.length&&LASTCAP>=0)CP[LASTCAP].push(...TB);TB=[];
+ const L=[];const add=(p,n,t)=>{SC[p]+=n;L.push(names[p]+' +'+n+' '+t)};
+ const a=CP[0].length,b=CP[1].length;if(a>b)add(0,3,'(περισσότερα φύλλα '+a+'–'+b+')');else if(b>a)add(1,3,'(περισσότερα φύλλα '+b+'–'+a+')');
+ const ca=CP[0].filter(c=>c.s==3).length,cb=CP[1].filter(c=>c.s==3).length;if(ca>cb)add(0,1,'(περισσότερα ♣)');else if(cb>ca)add(1,1,'(περισσότερα ♣)');
+ for(let p=0;p<2;p++){if(CP[p].some(c=>c.s==3&&c.r==2))add(p,1,'(2♣)');if(CP[p].some(c=>c.s==2&&c.r==10))add(p,2,'(10♦)');const ac=CP[p].filter(c=>c.r==1).length;if(ac)add(p,ac,'(Άσσοι)');if(SW[p])add(p,SW[p],'(παστρές)')}
+ busy=true;draw();const fin=TARGET?(SC[0]>=TARGET||SC[1]>=TARGET)&&SC[0]!=SC[1]:true;ENDW=true;$('drop').disabled=$('help').disabled=true;
+ if(fin){const w=SC[0]>SC[1]?'🎉 Κέρδισες!':SC[0]<SC[1]?'Κέρδισε ο υπολογιστής — ξαναδοκίμασε!':'Ισοπαλία!';say(w+' ('+SC[0]+'–'+SC[1]+') · '+L.join(' · '));over=true;$('take').disabled=true}
+ else{say('Τέλος μοιρασιάς! '+L.join(' · '));$('take').textContent='▶ Επόμενη μοιρασιά';$('take').disabled=false;$('take').onclick=()=>{$('take').textContent='✅ Μάζεψε';$('take').onclick=takeFn;ENDW=false;DEALN++;FIRST=1-FIRST;busy=false;newDeal()}}}
+document.querySelectorAll('#menu [data-t]').forEach(b=>b.onclick=()=>{TARGET=+b.dataset.t;SC=[0,0];FIRST=0;DEALN=1;ENDW=false;over=false;$('menu').hidden=true;$('game').hidden=false;$('take').textContent='✅ Μάζεψε';$('take').onclick=takeFn;newDeal()});
+$('mn').onclick=()=>{$('menu').hidden=false;$('game').hidden=true};
+
+</script></body></html>

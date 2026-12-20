@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Αράχνη</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>:root{--line:#334155;--g:#22c55e;--sun:#fbbf24;--tx:#1e293b;--mu:#64748b;--paper:#f0f9ff;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{max-width:100%;overflow-x:hidden}body{margin:0;font-family:Fredoka,system-ui,sans-serif;background:var(--paper);color:var(--tx);font-size:19px;min-height:100vh}
+header{background:linear-gradient(135deg,#166534,#0f766e);color:#fff;padding:12px 16px;text-align:center}header h1{margin:0;font-size:clamp(24px,5vw,34px)}header p{margin:2px 0 0;opacity:.95;font-size:16px}
+main{max-width:760px;margin:0 auto;padding:10px 12px 34px}.hint{color:var(--mu);font-size:15px;margin:8px 4px;line-height:1.4}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0}
+.b{border:3px solid var(--line);background:#fff;font:700 17px Fredoka;border-radius:99px;padding:8px 16px;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.15);color:var(--tx)}.b:active{transform:translateY(2px)}.b.on{background:#fde68a}.b:disabled{opacity:.4;cursor:default}
+.msg{text-align:center;font-weight:700;min-height:28px;margin:6px 0;font-size:19px}
+.menu{text-align:center;padding:14px 4px}.menu h2{margin:6px 0}.menu p{color:var(--mu);margin:4px 0 12px}
+</style></head><body>
+<header><h1>🕷️ Αράχνη</h1><p>Φτιάξε στήλες από τον Ρήγα ως τον Άσσο!</p></header>
+<main>
+<div id="menu" class="menu"><h2>Αράχνη</h2><p>Φτιάξε στήλες από τον Ρήγα ως τον Άσσο στο ίδιο σχήμα. Κάθε ολοκληρωμένη στήλη φεύγει από το τραπέζι.</p>
+<div class="row"><button class="b" data-n="1">♠ Ένα σχήμα (εύκολο)</button><button class="b" data-n="2">♠♥ Δύο σχήματα</button><button class="b" data-n="4">♠♥♦♣ Τέσσερα σχήματα</button></div></div>
+<div id="game" hidden><div class="msg" id="m"></div>
+<div class="felt" id="bd"><div id="tab" style="display:flex;justify-content:space-between;align-items:flex-start"></div></div>
+<div class="row"><button class="b" id="dl">🂠 Μοίρασε νέα φύλλα (<span id="sk">5</span>)</button><button class="b" id="un">↩️ Πίσω</button><button class="b" id="mn">🏠 Μενού</button></div>
+<p class="hint">Πάτα μια σειρά φύλλων και μετά τη στήλη προορισμού. Μπορείς να βάλεις ένα φύλλο πάνω σε φύλλο κατά ένα μεγαλύτερο (οποιοδήποτε σχήμα), αλλά μετακινούνται μαζί μόνο φύλλα του ίδιου σχήματος. Για νέα φύλλα δεν πρέπει να υπάρχει άδεια στήλη.</p></div>
+</main>
+<script src="cards.js?v=1"></script>
+<script>
+
+const $=i=>document.getElementById(i);
+K.fit($('bd'),10,4,74);K.onfit=()=>draw();
+let cols,stock,done,sel,H=[],won=false,NS=1;
+function init(n){NS=n;const suits=n==1?[0]:n==2?[0,1]:[0,1,2,3];const d=[];const reps=8/suits.length;for(let k=0;k<reps;k++)for(const s of suits)for(let r=1;r<=13;r++)d.push({s,r,up:false});const sh=K.shuf(d);
+ cols=[];for(let i=0;i<10;i++)cols.push(sh.splice(0,i<4?6:5));cols.forEach(p=>p[p.length-1].up=true);stock=sh;done=0;sel=null;H=[];won=false;$('menu').hidden=true;$('game').hidden=false;draw();dispatchEvent(new Event('resize'))}
+const snap=()=>JSON.stringify({cols,stock,done});
+function run(c,i){const p=cols[c];for(let k=i;k<p.length;k++){if(!p[k].up)return false;if(k<p.length-1&&!(p[k].s==p[k+1].s&&p[k].r==p[k+1].r+1))return false}return true}
+function clean(){let ch=false;cols.forEach(p=>{if(p.length>=13){const t=p.slice(-13);if(t.every((c,i)=>c.up&&c.s==t[0].s&&c.r==13-i)){p.splice(-13);done++;ch=true}}if(p.length&&!p[p.length-1].up)p[p.length-1].up=true})}
+function draw(){const cw=parseInt(getComputedStyle(document.documentElement).getPropertyValue('--cw'))||40;let t='';
+ for(let c=0;c<10;c++){const p=cols[c];let y=0,cs='';p.forEach((x,i)=>{const s=sel&&sel.c==c&&i>=sel.i;cs+=K.html(x,x.up,s?'sel':'','data-c="'+c+'" data-i="'+i+'"','position:absolute;left:0;top:'+y+'px');y+=x.up?cw*.34:cw*.14});
+  t+='<div data-c="'+c+'" style="position:relative;width:var(--cw);height:'+(p.length?y-(p[p.length-1].up?cw*.34:cw*.14)+cw*1.4:cw*1.4)+'px"><div class="slot" style="position:absolute;left:0;top:0"></div>'+cs+'</div>'}
+ $('tab').innerHTML=t;document.querySelectorAll('[data-c]').forEach(e=>e.onclick=ev=>{ev.stopPropagation();act(e)});
+ $('sk').textContent=stock.length/10;$('dl').disabled=!stock.length;won=done==8;$('m').textContent=won?'🎉 Μπράβο! Ολοκλήρωσες και τις 8 στήλες!':'Ολοκληρωμένες στήλες: '+done+' / 8'}
+function act(e){if(won)return;const c=+e.dataset.c,i=e.dataset.i;
+ if(sel){if(sel.c==c){sel=null;draw();return}const mv=cols[sel.c].slice(sel.i),p=cols[c];if(!p.length||p[p.length-1].up&&p[p.length-1].r==mv[0].r+1){H.push(snap());cols[sel.c].splice(sel.i);p.push(...mv);sel=null;clean();draw();return}}
+ if(i!==undefined&&run(c,+i)){sel={c,i:+i}}else sel=null;draw()}
+$('dl').onclick=()=>{if(cols.some(p=>!p.length)){$('m').textContent='Γέμισε πρώτα τις άδειες στήλες!';return}H.push(snap());for(let c=0;c<10;c++){const x=stock.pop();x.up=true;cols[c].push(x)}sel=null;clean();draw()};
+$('un').onclick=()=>{if(H.length){const o=JSON.parse(H.pop());cols=o.cols;stock=o.stock;done=o.done;sel=null;draw()}};
+$('mn').onclick=()=>{$('menu').hidden=false;$('game').hidden=true};
+document.querySelectorAll('#menu [data-n]').forEach(b=>b.onclick=()=>init(+b.dataset.n));
+
+</script></body></html>

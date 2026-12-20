@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Μπλακτζάκ</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>:root{--line:#334155;--g:#22c55e;--sun:#fbbf24;--tx:#1e293b;--mu:#64748b;--paper:#f0f9ff;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{max-width:100%;overflow-x:hidden}body{margin:0;font-family:Fredoka,system-ui,sans-serif;background:var(--paper);color:var(--tx);font-size:19px;min-height:100vh}
+header{background:linear-gradient(135deg,#166534,#0f766e);color:#fff;padding:12px 16px;text-align:center}header h1{margin:0;font-size:clamp(24px,5vw,34px)}header p{margin:2px 0 0;opacity:.95;font-size:16px}
+main{max-width:760px;margin:0 auto;padding:10px 12px 34px}.hint{color:var(--mu);font-size:15px;margin:8px 4px;line-height:1.4}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0}
+.b{border:3px solid var(--line);background:#fff;font:700 17px Fredoka;border-radius:99px;padding:8px 16px;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.15);color:var(--tx)}.b:active{transform:translateY(2px)}.b.on{background:#fde68a}.b:disabled{opacity:.4;cursor:default}
+.msg{text-align:center;font-weight:700;min-height:28px;margin:6px 0;font-size:19px}
+.menu{text-align:center;padding:14px 4px}.menu h2{margin:6px 0}.menu p{color:var(--mu);margin:4px 0 12px}
+</style></head><body>
+<header><h1>🂡 Μπλακτζάκ</h1><p>Φτάσε το 21 — με πόντους, όχι χρήματα!</p></header>
+<main>
+<div class="msg" id="sc"></div>
+<div class="felt"><div style="color:#fff;font-weight:700;text-align:center" id="dl"></div><div id="dh" style="display:flex;justify-content:center;min-height:calc(var(--cw)*1.4 + 6px);padding:6px 0"></div><div style="color:#fff;font-weight:700;text-align:center" id="pl"></div><div id="ph" style="display:flex;justify-content:center;min-height:calc(var(--cw)*1.4 + 6px);padding:6px 0"></div></div>
+<div class="msg" id="m"></div>
+<div id="bets" class="row"></div>
+<div id="acts" class="row" hidden><button class="b" id="hit">➕ Φύλλο</button><button class="b" id="stand">✋ Στοπ</button><button class="b" id="dbl">✖️2 Διπλασιασμός</button></div>
+<div class="row"><button class="b" id="rs">🔄 Ξανά από την αρχή</button></div>
+<p class="hint">Φτάσε όσο πιο κοντά στο 21 χωρίς να το περάσεις. Οι φιγούρες αξίζουν 10, ο Άσσος 1 ή 11. Ο έμπορος τραβάει μέχρι το 17. Εδώ παίζουμε μόνο με πόντους, όχι με χρήματα.</p>
+</main>
+<script src="cards.js?v=1"></script>
+<script>
+
+K.fit(document.querySelector('main'),6,10,70);
+const $=i=>document.getElementById(i);
+let D,P,Dl,pts=100,bet=0,phase='bet',best=100;
+function val(h){let s=0,a=0;for(const c of h){s+=c.r>10?10:c.r;if(c.r==1)a++}if(a&&s+10<=21)s+=10;return s}
+function soft(h){let s=0,a=0;for(const c of h){s+=c.r>10?10:c.r;if(c.r==1)a++}return a&&s+10<=21}
+function draw(hideDealer){$('sc').textContent='Πόντοι: '+pts+' · Ρεκόρ: '+best+(bet?' · Στοίχημα: '+bet:'');
+ $('dh').innerHTML=Dl?Dl.map((c,i)=>K.html(c,!(hideDealer&&i==1),'','','margin:0 3px')).join(''):'';
+ $('ph').innerHTML=P?P.map(c=>K.html(c,true,'','','margin:0 3px')).join(''):'';
+ $('dl').textContent=Dl?'🎩 Έμπορος '+(hideDealer?'':val(Dl)):'';$('pl').textContent=P?'🙂 Εσύ '+val(P)+(soft(P)?' (μαλακό)':''):'';
+ $('bets').hidden=phase!='bet';$('acts').hidden=phase!='play';$('dbl').disabled=!(P&&P.length==2&&pts>=bet)}
+function bets(){const o=[10,25,50].filter(x=>x<=pts);if(pts>0&&!o.includes(pts)&&pts<50)o.push(pts);$('bets').innerHTML='<span style="align-self:center;font-weight:700">Στοίχημα:</span>'+o.map(x=>'<button class="b" data-b="'+x+'">'+x+'</button>').join('');document.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>start(+b.dataset.b))}
+function start(b){bet=b;pts-=b;if(D.length<15)D=K.deck(2);P=[D.pop(),D.pop()];Dl=[D.pop(),D.pop()];phase='play';$('m').textContent='';
+ if(val(P)==21||val(Dl)==21){phase='end';draw(false);finish()}else draw(true)}
+function finish(){let r,m;const pv=val(P),dv=val(Dl),pb=P.length==2&&pv==21,db=Dl.length==2&&dv==21;
+ if(pv>21){r=0;m='Ξεπέρασες το 21 — έχασες '+bet+' πόντους'}else if(pb&&!db){r=bet*2.5;m='🎉 Μπλακτζάκ! Κέρδισες '+(bet*1.5)+' πόντους'}else if(db&&!pb){r=0;m='Ο έμπορος έχει μπλακτζάκ'}else if(dv>21){r=bet*2;m='🎉 Ο έμπορος ξεπέρασε το 21 — κέρδισες '+bet}else if(pv>dv){r=bet*2;m='🎉 Κέρδισες '+bet+' πόντους'}else if(pv==dv){r=bet;m='Ισοπαλία — παίρνεις πίσω το στοίχημα'}else{r=0;m='Έχασες '+bet+' πόντους'}
+ pts+=r;bet=0;best=Math.max(best,pts);phase='bet';draw(false);if(pts<=0){m+=' — τέλος πόντων! Πάτα «Ξανά από την αρχή».';$('bets').innerHTML=''}else bets();$('m').textContent=m}
+function dealer(){phase='end';draw(false);const step=()=>{if(val(Dl)<17){Dl.push(D.pop());draw(false);setTimeout(step,600)}else finish()};setTimeout(step,600)}
+$('hit').onclick=()=>{P.push(D.pop());if(val(P)>21){phase='end';draw(false);finish()}else draw(true)};
+$('stand').onclick=()=>dealer();
+$('dbl').onclick=()=>{pts-=bet;bet*=2;P.push(D.pop());if(val(P)>21){phase='end';draw(false);finish()}else dealer()};
+$('rs').onclick=()=>{pts=100;bet=0;P=Dl=null;phase='bet';D=K.deck(2);$('m').textContent='Βάλε στοίχημα με πόντους!';draw();bets()};
+$('rs').click();
+
+</script></body></html>
