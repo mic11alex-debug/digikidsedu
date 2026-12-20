@@ -53,17 +53,39 @@ main{max-width:1180px;margin:0 auto;padding:12px 12px 40px;display:grid;grid-tem
 #dlg .tr div{padding:3px 6px;border-radius:5px;cursor:pointer}#dlg .tr div.on{background:#bfdbfe;font-weight:700}#dlg input{font:600 16px Fredoka;border:2px solid #94a3b8;border-radius:6px;padding:4px 8px;width:100%}
 .app{position:relative}
 
+
+.dsk{position:relative;min-width:0;height:min(660px,calc(100vh - 150px));min-height:520px;border:3px solid var(--bd);border-radius:14px;overflow:hidden;box-shadow:0 6px 0 rgba(0,0,0,.07);background:linear-gradient(#5bb6f5 0%,#9fd8ff 48%,#c8ecff 58%,#4caf50 58.2%,#2e8b3d 100%)}
+.dsk::before{content:"";position:absolute;left:-10%;right:-10%;top:52%;height:40%;background:radial-gradient(ellipse at 30% 0,#5fcf62 0 55%,transparent 56%),radial-gradient(ellipse at 80% 0,#3fae48 0 50%,transparent 51%);opacity:.9;pointer-events:none}
+.dsk::after{content:"☁️";position:absolute;left:55%;top:10%;font-size:56px;opacity:.9;pointer-events:none}
+#dic{position:absolute;left:8px;top:8px;bottom:50px;display:flex;flex-direction:column;flex-wrap:wrap;align-content:flex-start;gap:4px;width:calc(100% - 16px);pointer-events:none;z-index:1}
+#dic .di{pointer-events:auto;width:92px;text-align:center;padding:6px 2px;border-radius:8px;cursor:pointer;color:#fff;font-size:13px;line-height:1.15;text-shadow:0 1px 3px rgba(0,0,0,.8);user-select:none;border:2px solid transparent}
+#dic .di i{display:block;font-style:normal;font-size:38px;line-height:1.1;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
+#dic .di.s{background:rgba(30,100,220,.45);border-color:rgba(255,255,255,.6)}
+#dsk #app{position:absolute;z-index:2;left:112px;right:14px;top:12px;bottom:50px;display:flex;flex-direction:column;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+#dsk #app.min{display:none}
+#dsk #app .xw{flex:1;min-height:0}#dsk #app .xw>div{min-height:0}
+.tl{display:flex;align-items:center;gap:6px}.tl span{flex:1}.tl button{border:0;background:rgba(255,255,255,.25);color:#fff;font-weight:800;border-radius:6px;width:28px;height:22px;cursor:pointer;line-height:1}.tl button.x:hover{background:#e11d48}
+#tbar{position:absolute;left:0;right:0;bottom:0;height:42px;z-index:3;background:linear-gradient(#1e3a8a,#172554);display:flex;align-items:center;gap:8px;padding:0 8px;color:#fff}
+#tbar .st{background:linear-gradient(#22c55e,#15803d);border:0;color:#fff;font-weight:800;border-radius:16px;padding:5px 14px;cursor:default;font-size:15px}
+#tbar .tw{background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.4);color:#fff;border-radius:8px;padding:4px 12px;font-size:14px;cursor:pointer;max-width:230px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tbar .tw.on{background:rgba(255,255,255,.38)}
+#tbar .ck{margin-left:auto;font-size:14px;font-weight:600}
+@media(max-width:860px){#dsk{height:auto;min-height:0;height:640px}#dsk #app{left:8px;top:84px}#dic{width:calc(100% - 16px);height:84px;flex-direction:row;bottom:auto}#dic .di{width:74px}#dic .di i{font-size:28px}}
+.emb .dsk{height:calc(100vh - 20px)}
 </style></head><body>
 <header><h1>📁 Εργαστήριο Αρχείων και φακέλων</h1><p>Φτιάξε, μετονόμασε, αντίγραψε και αποθήκευσε σαν στον πραγματικό υπολογιστή!</p></header>
 <div id="tabs"></div>
 <main>
 <aside class="side"><h2 id="ti"></h2><p class="in" id="in"></p><ul class="tk" id="tk"></ul><div class="hint" id="hint" hidden></div><div class="win" id="win" hidden>🎉 Μπράβο! Τα έκανες όλα!</div><button class="btn" id="nx" hidden>Επόμενο ➜</button></aside>
-<section class="app" id="app">
-<div class="tl">📁 Εξερευνητής αρχείων</div>
+<section class="dsk" id="dsk"><div id="dic"></div>
+<div class="app" id="app">
+<div class="tl"><span>📁 Εξερευνητής αρχείων</span><button id="wmin" title="Ελαχιστοποίηση">–</button><button id="wx" class="x" title="Κλείσιμο">✕</button></div>
 <div class="tb" id="ft"><button id="bnew">➕ Νέος φάκελος</button><button id="bcut">✂️ Αποκοπή</button><button id="bcopy">📄 Αντιγραφή</button><button id="bpaste">📋 Επικόλληση</button><button id="bren">✏️ Μετονομασία</button><button id="bdel">🗑 Διαγραφή</button><span class="sep"></span><button id="brest" hidden>↩ Επαναφορά</button><button id="bempty" hidden>🔥 Άδειασμα κάδου</button><button id="bsave" hidden>💾 Αποθήκευση αρχείου…</button><button id="bview">☰ Προβολή</button></div>
 <div class="ab"><button id="bup" class="btn" style="padding:3px 10px;font-size:15px;box-shadow:none;margin:0">⬆ Πάνω</button><div id="bc"></div></div>
 <div class="xw" id="ex"><div id="nav"></div><div id="fl"></div></div><div id="st"></div>
 <div id="dlg" hidden><div class="bx"><b>💾 Αποθήκευση ως</b><div class="tr" id="dtr"></div><label>Όνομα αρχείου:<input id="dnm"></label><div style="margin-top:8px;display:flex;gap:8px;justify-content:flex-end"><button class="btn" id="dok">Αποθήκευση</button><button class="btn" id="dcn" style="background:#94a3b8;box-shadow:0 4px 0 #64748b">Άκυρο</button></div></div></div>
+</div>
+<div id="tbar"><button class="st">⊞ Έναρξη</button><button class="tw on" id="tw">📁 Εξερευνητής αρχείων</button><span class="ck" id="ck"></span></div>
 </section>
 <section class="q" id="qz" hidden></section>
 </main>
@@ -76,7 +98,7 @@ function tabs(){$('tabs').innerHTML=LESSONS.map((l,i)=>`<button data-i="${i}" cl
 function go(i){cur=i;L=LESSONS[i];L.tasks&&L.tasks.forEach(t=>t.ok=false);
  $('ti').textContent=L.title;$('in').textContent=L.intro;$('hint').textContent=L.hint||'';$('hint').hidden=!L.hint;$('win').hidden=true;$('nx').hidden=true;
  $('tk').innerHTML=(L.tasks||[]).map((t,k)=>`<li id="tk${k}"><b class="c"></b><span>${t.t}</span></li>`).join('');
- const q=L.quiz;$('app').hidden=!!q;$('qz').hidden=!q;document.body.classList.toggle('isq',!!q);
+ const q=L.quiz;$('dsk').hidden=!!q;$('qz').hidden=!q;document.body.classList.toggle('isq',!!q);
  if(q)quiz(q);else if(L.setup)L.setup();
  tabs();check()}
 function check(){if(!L||!L.tasks||!L.tasks.length)return;let all=true;
@@ -101,14 +123,25 @@ function ico(n){return n.type==='folder'?(n.id==='bin'?'🗑️':'📁'):{img:'�
 function byName(name,parent){return Object.values(N).find(n=>n.name===name&&(parent===undefined||n.parent===parent))}
 function init(extra){N={};nid=0;N.root={id:'root',name:'Αυτός ο υπολογιστής',type:'folder',parent:null};
  [['desk','Επιφάνεια εργασίας'],['docs','Έγγραφα'],['pics','Εικόνες'],['dl','Λήψεις'],['bin','Κάδος ανακύκλωσης']].forEach(([i,n])=>N[i]={id:i,name:n,type:'folder',parent:'root'});
- cwd='root';selId=null;clip=null;hist=[];['_p1','_p2','_z','_drag','_del','_rest','_moved','_copied'].forEach(k=>L[k]=0);L._saved=[];extra&&extra();render()}
+ $('app').classList.remove('min');dsel=null;cwd='root';selId=null;clip=null;hist=[];['_p1','_p2','_z','_drag','_del','_rest','_moved','_copied'].forEach(k=>L[k]=0);L._saved=[];extra&&extra();render()}
 function render(){const n=N[cwd];$('bc').innerHTML=path(cwd).map((id,i)=>(i?'<span>›</span>':'')+`<button data-id="${id}">${esc(N[id].name)}</button>`).join('');
  const tree=(id,d)=>kids(id).filter(k=>k.type==='folder'&&k.id!=='bin'||k.id==='bin'&&id==='root').map(k=>`<div data-id="${k.id}" class="${k.id===cwd?'on':''}" style="padding-left:${6+d*14}px">${k.id==='bin'?'🗑️':'📁'} ${esc(k.name)}</div>`+(k.id==='bin'?'':tree(k.id,d+1))).join('');
  $('nav').innerHTML=`<div data-id="root" class="${cwd==='root'?'on':''}">💻 ${N.root.name}</div>`+tree('root',1);
  const k=kids(cwd);$('fl').className=lv?'lv':'';$('fl').innerHTML=k.length?k.map(x=>`<div class="fi ${x.id===selId?'s':''} ${clip&&clip.cut&&clip.id===x.id?'cut':''}" data-id="${x.id}" draggable="true"><i>${ico(x)}</i><span>${esc(x.name)}</span></div>`).join(''):'<div style="color:#94a3b8;padding:20px">Αυτός ο φάκελος είναι άδειος.</div>';
  $('st').textContent=k.length+' στοιχεία'+(selId?' · 1 επιλεγμένο':'');
  const inBin=cwd==='bin';$('brest').hidden=!inBin;$('bempty').hidden=!inBin;$('bsave').hidden=!(L&&L.save);$('bnew').disabled=inBin;$('bpaste').disabled=!clip||inBin;
- $('bcut').disabled=$('bcopy').disabled=$('bren').disabled=!selId||inBin;$('bdel').disabled=!selId||inBin;$('brest').disabled=!selId;$('bup').disabled=!N[cwd].parent;check()}
+ $('bcut').disabled=$('bcopy').disabled=$('bren').disabled=!selId||inBin;$('bdel').disabled=!selId||inBin;$('brest').disabled=!selId;$('bup').disabled=!N[cwd].parent;drawDesk();check()}
+
+let dsel=null;
+function drawDesk(){const it=[{id:'root',name:'Αυτός ο υπολογιστής',i:'💻',sys:1},{id:'docs',name:'Έγγραφα',i:'📁',sys:1},{id:'bin',name:'Κάδος ανακύκλωσης',i:'🗑️',sys:1}].concat(kids('desk').map(n=>({id:n.id,name:n.name,i:ico(n),sys:0})));
+ $('dic').innerHTML=it.map(x=>`<div class="di ${x.id===dsel?'s':''}" data-id="${x.id}"><i>${x.i}</i>${esc(x.name)}</div>`).join('')}
+function openWin(){$('app').classList.remove('min');$('tw').classList.add('on')}
+$('dic').onclick=e=>{const d=e.target.closest('.di');if(!d)return;const id=d.dataset.id,now=Date.now();if(dsel===id&&now-(drawDesk.t||0)<500){dsel=null;if(N[id].type==='folder'){openWin();go2(id)}else{openWin();cwd='desk';selId=id;L._open=1;render()}return}drawDesk.t=now;dsel=id;drawDesk()};
+$('dsk').addEventListener('click',e=>{if(e.target===$('dsk')){dsel=null;drawDesk()}});
+$('wmin').onclick=()=>{$('app').classList.add('min');$('tw').classList.remove('on')};
+$('wx').onclick=$('wmin').onclick;
+$('tw').onclick=()=>{if($('app').classList.contains('min'))openWin();else $('wmin').onclick()};
+setInterval(()=>{$('ck').textContent=new Date().toLocaleTimeString('el-GR',{hour:'2-digit',minute:'2-digit'})},1000);$('ck').textContent=new Date().toLocaleTimeString('el-GR',{hour:'2-digit',minute:'2-digit'});
 function go2(id){cwd=id;selId=null;render()}
 $('bc').onclick=e=>{const b=e.target.closest('button');if(b)go2(b.dataset.id)};$('nav').onclick=e=>{const d=e.target.closest('div[data-id]');if(d)go2(d.dataset.id)};
 $('bup').onclick=()=>{const p=N[cwd].parent;if(p)go2(p)};$('bview').onclick=()=>{lv=!lv;render()};
