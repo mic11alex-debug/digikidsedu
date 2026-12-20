@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ζάρια</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>:root{--line:#334155;--g:#22c55e;--sun:#fbbf24;--tx:#1e293b;--mu:#64748b;--paper:#f0f9ff;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{max-width:100%;overflow-x:hidden}body{margin:0;font-family:Fredoka,system-ui,sans-serif;background:var(--paper);color:var(--tx);font-size:19px;min-height:100vh}
+header{background:linear-gradient(135deg,#f59e0b,#dc2626);color:#fff;padding:12px 16px;text-align:center}header h1{margin:0;font-size:clamp(24px,5vw,34px)}header p{margin:2px 0 0;opacity:.95;font-size:16px}
+main{max-width:760px;margin:0 auto;padding:10px 12px 34px}.hint{color:var(--mu);font-size:15px;margin:8px 4px;line-height:1.4}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0}
+.b{border:3px solid var(--line);background:#fff;font:700 17px Fredoka;border-radius:99px;padding:8px 16px;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.15);color:var(--tx)}.b:active{transform:translateY(2px)}.b.on{background:#fde68a}.b:disabled{opacity:.4;cursor:default}
+.msg{text-align:center;font-weight:700;min-height:28px;margin:6px 0;font-size:19px}
+.menu{text-align:center;padding:14px 4px}.menu h2{margin:6px 0}.menu p{color:var(--mu);margin:4px 0 12px}
+.opt{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.opt button{font:700 28px Fredoka;border:3px solid var(--line);background:#fff;border-radius:16px;padding:14px;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.15)}.opt button:active{transform:translateY(3px)}
+.big{font:700 clamp(40px,12vw,72px) Fredoka;text-align:center;margin:14px 0}.st{display:flex;justify-content:center;gap:14px;font-weight:700;flex-wrap:wrap}.st span{background:#fff;border:2px solid var(--line);border-radius:99px;padding:3px 14px}.pb{height:10px;background:#cbd5e1;border-radius:99px;overflow:hidden;margin:8px 0}.pb i{display:block;height:100%;background:#14b8a6;width:100%}
+.sh{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}.sh button{background:#fff;border:3px solid var(--line);border-radius:18px;padding:8px;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.15);aspect-ratio:1}.sh button svg{width:100%;height:100%}.sh button:active{transform:translateY(3px)}
+.pr{font:700 clamp(22px,6vw,30px) Fredoka;text-align:center;background:#fff;border:3px solid var(--line);border-radius:18px;padding:18px 12px;margin:14px 0;line-height:1.4}.pr b{color:#7c3aed}
+.ol button{display:block;width:100%;font:600 clamp(18px,4.6vw,22px) Fredoka;border:3px solid var(--line);background:#fff;border-radius:14px;padding:12px;margin:8px 0;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.15)}
+.ol button.ok{background:#bbf7d0}.ol button.no{background:#fecaca}
+.pairs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:10px 0}.pairs button{font-size:clamp(34px,11vw,56px);border:3px solid var(--line);background:#fff;border-radius:16px;aspect-ratio:1;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.15);padding:0}.pairs button.sel{background:#fde68a;transform:scale(1.07)}.pairs button.done{background:#bbf7d0;opacity:.55;cursor:default}
+.cnt{display:grid;grid-template-columns:repeat(8,1fr);gap:2px;font-size:clamp(22px,7vw,40px);text-align:center;margin:12px 0;min-height:170px;align-content:center}
+</style></head><body>
+<header><h1>🎲 Ζάρια</h1><p>Ρίξε τα ζάρια και νίκησε!</p></header>
+<main>
+<div id="menu" class="menu"><h2>Ζάρια</h2><p>Ρίξε τα ζάρια! Κάθε γύρος έχει 2 ζάρια — νικά όποιος κάνει το μεγαλύτερο σκορ. Μπόνους για διπλές!</p>
+<div class="row"><button class="b" data-m="0">🤖 Εναντίον υπολογιστή</button><button class="b" data-m="1">👥 Δύο παίκτες</button></div><div class="hint" id="bt"></div></div>
+<div id="game" hidden><div class="st"><span id="rd">Γύρος 1/5</span><span id="s1">🔵 0</span><span id="s2">🟠 0</span></div><div class="msg" id="who" style="font-size:22px;font-weight:700;margin:10px 0"></div><div id="dice" style="display:flex;gap:18px;justify-content:center;margin:18px 0"></div><div class="row"><button class="b" id="roll" style="font-size:24px;padding:12px 28px">🎲 Ρίξε!</button></div><div class="msg" id="m"></div></div>
+</main>
+
+<script>
+
+const $=i=>document.getElementById(i);let M=0,rd=1,turn=0,s=[0,0],busy=false,B=JSON.parse(localStorage.dkZR||'0');
+const F='⚀⚁⚂⚃⚄⚅';const nm=()=>M==0?['Εσύ','Υπολογιστής']:['Παίκτης 1','Παίκτης 2'];
+function dieHTML(v,spin){return '<div style="font-size:90px;line-height:1;background:#fff;border:4px solid var(--line);border-radius:18px;padding:6px 10px;box-shadow:0 5px 0 rgba(0,0,0,.2);'+(spin?'transform:rotate('+(Math.random()*40-20)+'deg)':'')+'">'+F[v-1]+'</div>'}
+function upd(){$('rd').textContent='Γύρος '+Math.min(5,rd)+'/5';$('s1').textContent='🔵 '+s[0];$('s2').textContent='🟠 '+s[1];$('who').textContent='Σειρά: '+nm()[turn]}
+function roll(){if(busy)return;busy=true;$('roll').disabled=true;let k=0;const iv=setInterval(()=>{$('dice').innerHTML=dieHTML(1+Math.floor(Math.random()*6),1)+dieHTML(1+Math.floor(Math.random()*6),1);if(++k>10){clearInterval(iv);fin()}},70)}
+function fin(){const a=1+Math.floor(Math.random()*6),b=1+Math.floor(Math.random()*6);$('dice').innerHTML=dieHTML(a)+dieHTML(b);let pts=a+b;let t=nm()[turn]+': '+a+' + '+b+' = '+pts;if(a==b){pts+=5;t+=' · διπλά! +5 🎉'}$('m').textContent=t;s[turn]+=pts;upd();
+ setTimeout(()=>{if(turn==0){turn=1;busy=false;$('roll').disabled=false;upd();$('m').textContent='';if(M==0){busy=true;$('roll').disabled=true;setTimeout(()=>{busy=false;roll()},500)}}else{rd++;if(rd>5)return end();turn=0;busy=false;$('roll').disabled=false;upd();$('m').textContent=''}},1400)}
+function end(){const w=s[0]>s[1]?0:s[1]>s[0]?1:-1;$('who').textContent=w<0?'Ισοπαλία! 🤝':(M==0?(w==0?'Κέρδισες! 🏆':'Κέρδισε ο υπολογιστής'):'Κέρδισε ο '+nm()[w]+'! 🏆');$('m').innerHTML='<button class="b" id="ag">🔁 Ξανά</button> <button class="b" id="bk">🏠 Μενού</button>';$('roll').hidden=true;$('ag').onclick=()=>start(M);$('bk').onclick=menu;if(M==0&&s[0]>B){B=s[0];localStorage.dkZR=JSON.stringify(B)}try{parent.postMessage({sgame:1,n:w==0?30:w<0?20:10,t:30},'*')}catch(e){}}
+function start(m){M=m;rd=1;turn=0;s=[0,0];busy=false;$('menu').hidden=true;$('game').hidden=false;$('roll').hidden=false;$('roll').disabled=false;$('dice').innerHTML=dieHTML(1)+dieHTML(1);$('m').textContent='';upd()}
+function menu(){$('menu').hidden=false;$('game').hidden=true;$('bt').textContent='🏆 Καλύτερο σκορ εναντίον υπολογιστή: '+B}
+$('roll').onclick=roll;document.querySelectorAll('#menu [data-m]').forEach(b=>b.onclick=()=>start(+b.dataset.m));menu();
+
+</script></body></html>

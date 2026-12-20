@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Πλίνκο</title><link href="https://fonts.googleapis.com/css2?family=Anek+Greek:wght@600;800&display=swap" rel="stylesheet"></head><body>
+<script src="arc.js?v=1"></script>
+<script>
+
+const A=ARC,cx=A.cx;let pegs,balls,sc,left,sl,slots,mx,state,drops;
+const VAL=[1,2,5,10,50,10,5,2,1];
+function layout(){const W=A.W,H=A.H;pegs=[];const rows=9,top=H*.18,bot=H*.74,dx=Math.min(54,(W-30)/10);for(let r=0;r<rows;r++){const n=r%2?9:10,off=r%2?dx/2:0;for(let i=0;i<n;i++)pegs.push({x:W/2-(n-1)*dx/2+i*dx,y:top+(bot-top)*r/(rows-1)})}sl=dx;slots=VAL.map((v,i)=>({v,x:W/2-4*sl+i*sl,w:sl}))}
+function reset(){layout();balls=[];sc=0;left=10;state='play';mx=A.W/2}
+A.onResize=()=>{if(pegs)layout()};
+A.setup({id:'plinko',title:'Πλίνκο',emoji:'🔴📍💰',title2:'linear-gradient(180deg,#fbbf24,#ef4444)',cardBg:'#ffe9c7',desc:'Άφησε μια μπάλα από ψηλά και δες πού θα καταλήξει ανάμεσα στα καρφιά. Στο κέντρο είναι το μεγάλο έπαθλο! Έχεις 10 μπάλες.',
+ modes:[{label:'🔴 10 μπάλες',small:'ποιο θα είναι το σκορ;',fn:()=>reset()}],help:'<b>Κούνησε</b> το δάχτυλο/ποντίκι για να διαλέξεις θέση και <b>άφησε/κλικ</b> για να ρίξεις',bestText:()=>'🏆 Ρεκόρ: '+A.get('best.m0',0)});
+function pt(e){const r=A.cv.getBoundingClientRect();return (e.clientX-r.left)*A.W/r.width}
+A.cv.addEventListener('pointermove',e=>{mx=pt(e)});A.cv.addEventListener('pointerdown',e=>{mx=pt(e);drop()});A.onKey=k=>{if(k=='ArrowLeft')mx-=14;if(k=='ArrowRight')mx+=14;if(k==' ')drop()};
+function drop(){if(!A.running||state!='play'||left<=0||A.paused||balls.some(b=>!b.done&&b.y<A.H*.16))return;left--;balls.push({x:A.clamp(mx,A.W/2-3.5*sl,A.W/2+3.5*sl)+A.rnd(-1,1),y:A.H*.1,vx:0,vy:0});A.tone(500,.06,'triangle',.06,200)}
+A.loop((dt,t)=>{const W=A.W,H=A.H;
+ if(pegs&&A.running){for(const b of balls){if(b.done)continue;for(let s=0;s<3;s++){const d=dt/3;b.vy+=900*d;b.x+=b.vx*d;b.y+=b.vy*d;
+   for(const p of pegs){const dx=b.x-p.x,dy=b.y-p.y,dd=Math.hypot(dx,dy);if(dd<15&&dd>0){const nx=dx/dd,ny=dy/dd;const vn=b.vx*nx+b.vy*ny;if(vn<0){b.vx-=1.55*vn*nx;b.vy-=1.55*vn*ny;b.vx+=A.rnd(-12,12)}b.x=p.x+nx*15;b.y=p.y+ny*15;if(Math.abs(vn)>120)A.tone(300+Math.random()*400,.04,'sine',.03)}}
+   if(b.x<W/2-4.5*sl+8){b.x=W/2-4.5*sl+8;b.vx=Math.abs(b.vx)*.5}if(b.x>W/2+4.5*sl-8){b.x=W/2+4.5*sl-8;b.vx=-Math.abs(b.vx)*.5}}
+  if(b.y>H*.8){b.done=1;const k=A.clamp(Math.floor((b.x-(W/2-4.5*sl))/sl),0,8);const v=VAL[k];sc+=v;A.text(b.x,H*.78,'+'+v,v>=10?'#fde047':'#fff',v>=10?34:24);if(v>=10){A.win();A.burst(b.x,H*.8,20,['#fde047','#fff','#f97316'],220,.7,4)}else A.coin();slots[k].flash=1}}
+  if(left<=0&&balls.every(b=>b.done)&&state=='play'){state='end';const [bb,nb]=A.best('m0',sc);A.gameOver({title:'Τέλος! 🔴',score:sc,msg:(nb?'🏆 Νέο ρεκόρ! ':'Ρεκόρ: '+bb+' · ')+'πόντοι από 10 μπάλες',stars:sc>=110?3:sc>=60?2:sc>=30?1:0,delay:700});A.post(Math.min(30,Math.round(sc/6)),30)}}
+ A.stepFX(dt);const g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#312e81');g.addColorStop(1,'#1e1b4b');cx.fillStyle=g;cx.fillRect(0,0,W,H);if(!pegs)return;
+ slots.forEach((s,i)=>{const hot=s.v>=10;cx.fillStyle=s.flash?'#fff':(s.v==50?'#ef4444':hot?'#f59e0b':s.v==5?'#22c55e':'#3b82f6');cx.globalAlpha=s.flash?1:.9;A.rr(cx,s.x+3,H*.8,s.w-6,H*.11,10);cx.fill();cx.globalAlpha=1;if(s.flash)s.flash=Math.max(0,s.flash-dt*3);cx.fillStyle='#1a1446';cx.font='800 '+Math.min(22,s.w*.45)+'px Anek Greek';cx.textAlign='center';cx.fillText(s.v,s.x+s.w/2,H*.8+H*.07);});cx.textAlign='left';
+ cx.fillStyle='#e2e8f0';for(const p of pegs){cx.beginPath();cx.arc(p.x,p.y,5,0,7);cx.fill()}
+ if(A.running&&state=='play'&&left>0){cx.fillStyle='#ef444488';cx.beginPath();cx.arc(A.clamp(mx,W/2-3.5*sl,W/2+3.5*sl),H*.1,12,0,7);cx.fill()}
+ for(const b of balls){if(b.done)continue;cx.fillStyle='#ef4444';cx.strokeStyle='#fff';cx.lineWidth=2.5;cx.beginPath();cx.arc(b.x,b.y,10,0,7);cx.fill();cx.stroke()}
+ A.drawFX();if(A.running)A.hud(['⭐ '+sc,'🔴 '+left])});
+
+</script></body></html>
