@@ -21,7 +21,7 @@ main{max-width:760px;margin:0 auto;padding:10px 12px 34px}.hint{color:var(--mu);
 <div class="msg" id="sc"></div>
 <div class="felt"><div id="opp" style="text-align:center;min-height:50px"></div><div id="tbl" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;min-height:calc(var(--cw)*1.4 + 20px);padding:10px 0"></div><div id="myl" style="color:#fff;font-weight:700;text-align:center;margin:4px 0"></div><div id="me" style="display:flex;gap:10px;justify-content:center;padding-top:6px"></div></div>
 <div class="msg" id="m"></div>
-<div class="row"><button class="b" id="take">✅ Μάζεψε</button><button class="b" id="drop">⬇️ Άφησε στο τραπέζι</button><button class="b" id="help">💡 Βοήθεια</button><button class="b" id="mn">🏠 Μενού</button></div>
+<div class="row"><button class="b" id="take">✅ Μάζεψε</button><button class="b" id="drop">⬇️ Άφησε στο τραπέζι</button><button class="b" id="help">💡 Βοήθεια</button><button class="b" id="mn">🏠 Παιχνίδια</button></div>
 <p class="hint">Πάτα ένα φύλλο σου και μετά τα φύλλα του τραπεζιού που θέλεις να μαζέψεις (ίδιο φύλλο ή άθροισμα). Αν δεν διαλέξεις τίποτα, το «Μάζεψε» παίρνει τα ίδια φύλλα.</p></div>
 </main>
 <script src="cards.js?v=1"></script>
@@ -74,4 +74,6 @@ function endDeal(){if(TB.length&&LASTCAP>=0)CP[LASTCAP].push(...TB);TB=[];
 document.querySelectorAll('#menu [data-t]').forEach(b=>b.onclick=()=>{TARGET=+b.dataset.t;SC=[0,0];FIRST=0;DEALN=1;ENDW=false;over=false;$('menu').hidden=true;$('game').hidden=false;$('take').textContent='✅ Μάζεψε';$('take').onclick=takeFn;newDeal()});
 $('mn').onclick=()=>{$('menu').hidden=false;$('game').hidden=true};
 
+function dkLeave(){try{if(window.parent!==window){parent.postMessage({dkLeave:1},'*');return}}catch(e){}if(/^\/drastiriotites\//.test(location.pathname)){location.href='/drastiriotites.html';return}if(history.length>1)history.back();else location.href='/'}
+document.getElementById('mn').onclick=dkLeave;
 </script></body></html>

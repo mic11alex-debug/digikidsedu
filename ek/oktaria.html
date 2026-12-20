@@ -22,7 +22,7 @@ main{max-width:760px;margin:0 auto;padding:10px 12px 34px}.hint{color:var(--mu);
 <div id="me" style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center"></div></div>
 <div class="msg" id="m"></div>
 <div id="suit" class="row" hidden></div>
-<div class="row"><button class="b" id="mn">🏠 Μενού</button></div></div>
+<div class="row"><button class="b" id="mn">🏠 Παιχνίδια</button></div></div>
 </main>
 <script src="cards.js?v=1"></script>
 <script>
@@ -56,4 +56,6 @@ function cpu(){const p=TURN,h=PL[p];let i=h.findIndex(c=>can(c)&&c.r!=8);if(i<0)
 document.querySelectorAll('#menu [data-n]').forEach(b=>b.onclick=()=>start(+b.dataset.n));
 $('mn').onclick=()=>{$('menu').hidden=false;$('game').hidden=true;over=true};
 
+function dkLeave(){try{if(window.parent!==window){parent.postMessage({dkLeave:1},'*');return}}catch(e){}if(/^\/drastiriotites\//.test(location.pathname)){location.href='/drastiriotites.html';return}if(history.length>1)history.back();else location.href='/'}
+document.getElementById('mn').onclick=dkLeave;
 </script></body></html>

@@ -18,7 +18,7 @@ main{max-width:760px;margin:0 auto;padding:10px 12px 34px}.hint{color:var(--mu);
 <div class="row"><button class="b" data-n="2">👥 Εσύ + 1 αντίπαλος</button><button class="b" data-n="3">👥 Εσύ + 2 αντίπαλοι</button><button class="b" data-n="4">👥 Εσύ + 3 αντίπαλοι</button></div></div>
 <div id="game" hidden><div class="msg" id="m"></div><canvas id="cv" style="width:100%;max-width:520px;display:block;margin:0 auto;touch-action:manipulation"></canvas>
 <div class="row"><button class="b" id="roll" style="font-size:22px;padding:10px 26px">🎲 Ρίξε το ζάρι</button><span id="dv" style="font-size:58px;line-height:1;min-width:60px"></span></div>
-<div class="row"><button class="b" id="nw">🔄 Νέο παιχνίδι</button><button class="b" id="mn">🏠 Μενού</button></div>
+<div class="row"><button class="b" id="nw">🔄 Νέο παιχνίδι</button><button class="b" id="mn">🏠 Παιχνίδια</button></div>
 <p class="hint">Είσαι ο κόκκινος. Άσπρα αστεράκια = ασφαλή τετράγωνα (δεν σε πετάνε εκεί). Με 6 ξαναπαίζεις. Για να μπεις στο κέντρο χρειάζεσαι ακριβώς τον αριθμό που λείπει.</p></div>
 </main>
 
@@ -71,4 +71,6 @@ cv.addEventListener('click',e=>{if(phase!='move'||seats[turn]!=0||busy||over)ret
 $('roll').onclick=roll;$('nw').onclick=()=>init(seats.length);$('mn').onclick=()=>{$('menu').hidden=false;$('game').hidden=true;over=true};addEventListener('resize',()=>seats&&fit());
 document.querySelectorAll('#menu [data-n]').forEach(b=>b.onclick=()=>init(+b.dataset.n));
 
+function dkLeave(){try{if(window.parent!==window){parent.postMessage({dkLeave:1},'*');return}}catch(e){}if(/^\/drastiriotites\//.test(location.pathname)){location.href='/drastiriotites.html';return}if(history.length>1)history.back();else location.href='/'}
+document.getElementById('mn').onclick=dkLeave;
 </script></body></html>

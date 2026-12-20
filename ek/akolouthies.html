@@ -20,6 +20,7 @@ main{max-width:760px;margin:0 auto;padding:10px 12px 34px}.hint{color:var(--mu);
 </main>
 
 <script>
+function dkLeave(){try{if(window.parent!==window){parent.postMessage({dkLeave:1},'*');return}}catch(e){}if(/^\/drastiriotites\//.test(location.pathname)){location.href='/drastiriotites.html';return}if(history.length>1)history.back();else location.href='/'}
 
 const $=i=>document.getElementById(i);const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));let n,sc,tm,iv,ans,run=false,best=+localStorage.dkSeq||0;
 function mk(l){const k=R(0,Math.min(6,l+2));let s=[],a,d;
@@ -35,7 +36,7 @@ function next(){if(n>=10){end();return}n++;const q=mk(Math.floor(n/2));ans=q.t;t
 function upd(){$('sc').textContent='⭐ '+sc;$('tm').textContent='⏱️ '+tm;$('bar').style.width=(tm/20*100)+'%'}
 function pick(v){if(!run)return;if(v==ans){sc+=10+tm;$('m').textContent='✅ Σωστό!'}else{$('m').textContent='❌ Ήταν '+ans}next()}
 function start(){n=0;sc=0;run=true;$('menu').hidden=true;$('game').hidden=false;$('m').textContent='';clearInterval(iv);iv=setInterval(()=>{if(!run)return;tm--;upd();if(tm<=0){$('m').textContent='⏱️ Ο χρόνος τελείωσε — ήταν '+ans;next()}},1000);next()}
-function end(){run=false;clearInterval(iv);let nb='';if(sc>best){best=sc;localStorage.dkSeq=sc;nb=' 🏆 Νέο ρεκόρ!'}$('q').textContent='Τέλος! '+sc+' πόντοι';$('op').innerHTML='<button id="ag">🔁 Ξανά</button><button id="bk">🏠 Μενού</button>';$('m').textContent=nb;$('ag').onclick=start;$('bk').onclick=()=>{$('menu').hidden=false;$('game').hidden=true;$('bt').textContent='🏆 Ρεκόρ: '+best}}
+function end(){run=false;clearInterval(iv);let nb='';if(sc>best){best=sc;localStorage.dkSeq=sc;nb=' 🏆 Νέο ρεκόρ!'}$('q').textContent='Τέλος! '+sc+' πόντοι';$('op').innerHTML='<button id="ag">🔁 Ξανά</button><button id="bk">🏠 Παιχνίδια</button>';$('m').textContent=nb;$('ag').onclick=start;$('bk').onclick=dkLeave{$('menu').hidden=false;$('game').hidden=true;$('bt').textContent='🏆 Ρεκόρ: '+best}}
 $('go').onclick=start;$('bt').textContent=best?'🏆 Ρεκόρ: '+best:'';
 
 </script></body></html>

@@ -28,6 +28,7 @@ main{max-width:760px;margin:0 auto;padding:10px 12px 34px}.hint{color:var(--mu);
 </main>
 
 <script>
+function dkLeave(){try{if(window.parent!==window){parent.postMessage({dkLeave:1},'*');return}}catch(e){}if(/^\/drastiriotites\//.test(location.pathname)){location.href='/drastiriotites.html';return}if(history.length>1)history.back();else location.href='/'}
 
 const $=i=>document.getElementById(i);const SU=['♠','♥','♦','♣'];const RN=[null,'Α','2','3','4','5','6','7','8','9','10','J','Q','K'];
 let cur,nxt,sc,lv,busy,B=JSON.parse(localStorage.dkPK||'0');
@@ -38,7 +39,7 @@ function show(hide){$('c1').innerHTML=card(cur);$('c2').innerHTML=card(nxt,hide)
 function newRound(){cur=nxt||rc();do{nxt=rc()}while(nxt.r==cur.r&&Math.random()<.7);show(true);busy=false}
 function guess(up){if(busy)return;busy=true;show(false);const same=nxt.r==cur.r;const ok=same||(up?nxt.r>cur.r:nxt.r<cur.r);if(ok){sc++;$('m').textContent=same?'Ίδια αξία — μετράει! ✅':'✅ Σωστά!'}else{lv--;sc=sc;$('m').textContent='❌ Λάθος'}
  $('sc').textContent='🔥 '+sc;$('lv').textContent='❤️ '+lv;setTimeout(()=>{if(lv<=0)return end();$('m').textContent='';newRound()},1100)}
-function end(){let nb='';if(sc>B){B=sc;localStorage.dkPK=JSON.stringify(B);nb=' 🏆 Νέο ρεκόρ!'}$('m').innerHTML='Τέλος! Σωστές εκτιμήσεις: '+sc+nb+'<br><button class="b" id="ag">🔁 Ξανά</button> <button class="b" id="bk">🏠 Μενού</button>';$('ag').onclick=start;$('bk').onclick=menu;busy=true;try{parent.postMessage({sgame:1,n:Math.min(30,sc*2),t:30},'*')}catch(e){}}
+function end(){let nb='';if(sc>B){B=sc;localStorage.dkPK=JSON.stringify(B);nb=' 🏆 Νέο ρεκόρ!'}$('m').innerHTML='Τέλος! Σωστές εκτιμήσεις: '+sc+nb+'<br><button class="b" id="ag">🔁 Ξανά</button> <button class="b" id="bk">🏠 Παιχνίδια</button>';$('ag').onclick=start;$('bk').onclick=dkLeave;busy=true;try{parent.postMessage({sgame:1,n:Math.min(30,sc*2),t:30},'*')}catch(e){}}
 function start(){sc=0;lv=3;nxt=null;$('menu').hidden=true;$('game').hidden=false;$('sc').textContent='🔥 0';$('lv').textContent='❤️ 3';$('m').textContent='';newRound()}
 function menu(){$('menu').hidden=false;$('game').hidden=true;$('bt').textContent='🏆 Ρεκόρ: '+B}
 $('up').onclick=()=>guess(1);$('dn').onclick=()=>guess(0);$('st').onclick=start;menu();

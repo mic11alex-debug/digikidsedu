@@ -18,7 +18,7 @@ main{max-width:760px;margin:0 auto;padding:10px 12px 34px}.hint{color:var(--mu);
 <div class="row"><button class="b" data-n="1">♠ Ένα σχήμα (εύκολο)</button><button class="b" data-n="2">♠♥ Δύο σχήματα</button><button class="b" data-n="4">♠♥♦♣ Τέσσερα σχήματα</button></div></div>
 <div id="game" hidden><div class="msg" id="m"></div>
 <div class="felt" id="bd"><div id="tab" style="display:flex;justify-content:space-between;align-items:flex-start"></div></div>
-<div class="row"><button class="b" id="dl">🂠 Μοίρασε νέα φύλλα (<span id="sk">5</span>)</button><button class="b" id="un">↩️ Πίσω</button><button class="b" id="mn">🏠 Μενού</button></div>
+<div class="row"><button class="b" id="dl">🂠 Μοίρασε νέα φύλλα (<span id="sk">5</span>)</button><button class="b" id="un">↩️ Πίσω</button><button class="b" id="mn">🏠 Παιχνίδια</button></div>
 <p class="hint">Πάτα μια σειρά φύλλων και μετά τη στήλη προορισμού. Μπορείς να βάλεις ένα φύλλο πάνω σε φύλλο κατά ένα μεγαλύτερο (οποιοδήποτε σχήμα), αλλά μετακινούνται μαζί μόνο φύλλα του ίδιου σχήματος. Για νέα φύλλα δεν πρέπει να υπάρχει άδεια στήλη.</p></div>
 </main>
 <script src="cards.js?v=1"></script>
@@ -45,4 +45,6 @@ $('un').onclick=()=>{if(H.length){const o=JSON.parse(H.pop());cols=o.cols;stock=
 $('mn').onclick=()=>{$('menu').hidden=false;$('game').hidden=true};
 document.querySelectorAll('#menu [data-n]').forEach(b=>b.onclick=()=>init(+b.dataset.n));
 
+function dkLeave(){try{if(window.parent!==window){parent.postMessage({dkLeave:1},'*');return}}catch(e){}if(/^\/drastiriotites\//.test(location.pathname)){location.href='/drastiriotites.html';return}if(history.length>1)history.back();else location.href='/'}
+document.getElementById('mn').onclick=dkLeave;
 </script></body></html>

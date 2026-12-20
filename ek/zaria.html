@@ -28,6 +28,7 @@ main{max-width:760px;margin:0 auto;padding:10px 12px 34px}.hint{color:var(--mu);
 </main>
 
 <script>
+function dkLeave(){try{if(window.parent!==window){parent.postMessage({dkLeave:1},'*');return}}catch(e){}if(/^\/drastiriotites\//.test(location.pathname)){location.href='/drastiriotites.html';return}if(history.length>1)history.back();else location.href='/'}
 
 const $=i=>document.getElementById(i);let M=0,rd=1,turn=0,s=[0,0],busy=false,B=JSON.parse(localStorage.dkZR||'0');
 const F='⚀⚁⚂⚃⚄⚅';const nm=()=>M==0?['Εσύ','Υπολογιστής']:['Παίκτης 1','Παίκτης 2'];
@@ -36,7 +37,7 @@ function upd(){$('rd').textContent='Γύρος '+Math.min(5,rd)+'/5';$('s1').tex
 function roll(){if(busy)return;busy=true;$('roll').disabled=true;let k=0;const iv=setInterval(()=>{$('dice').innerHTML=dieHTML(1+Math.floor(Math.random()*6),1)+dieHTML(1+Math.floor(Math.random()*6),1);if(++k>10){clearInterval(iv);fin()}},70)}
 function fin(){const a=1+Math.floor(Math.random()*6),b=1+Math.floor(Math.random()*6);$('dice').innerHTML=dieHTML(a)+dieHTML(b);let pts=a+b;let t=nm()[turn]+': '+a+' + '+b+' = '+pts;if(a==b){pts+=5;t+=' · διπλά! +5 🎉'}$('m').textContent=t;s[turn]+=pts;upd();
  setTimeout(()=>{if(turn==0){turn=1;busy=false;$('roll').disabled=false;upd();$('m').textContent='';if(M==0){busy=true;$('roll').disabled=true;setTimeout(()=>{busy=false;roll()},500)}}else{rd++;if(rd>5)return end();turn=0;busy=false;$('roll').disabled=false;upd();$('m').textContent=''}},1400)}
-function end(){const w=s[0]>s[1]?0:s[1]>s[0]?1:-1;$('who').textContent=w<0?'Ισοπαλία! 🤝':(M==0?(w==0?'Κέρδισες! 🏆':'Κέρδισε ο υπολογιστής'):'Κέρδισε ο '+nm()[w]+'! 🏆');$('m').innerHTML='<button class="b" id="ag">🔁 Ξανά</button> <button class="b" id="bk">🏠 Μενού</button>';$('roll').hidden=true;$('ag').onclick=()=>start(M);$('bk').onclick=menu;if(M==0&&s[0]>B){B=s[0];localStorage.dkZR=JSON.stringify(B)}try{parent.postMessage({sgame:1,n:w==0?30:w<0?20:10,t:30},'*')}catch(e){}}
+function end(){const w=s[0]>s[1]?0:s[1]>s[0]?1:-1;$('who').textContent=w<0?'Ισοπαλία! 🤝':(M==0?(w==0?'Κέρδισες! 🏆':'Κέρδισε ο υπολογιστής'):'Κέρδισε ο '+nm()[w]+'! 🏆');$('m').innerHTML='<button class="b" id="ag">🔁 Ξανά</button> <button class="b" id="bk">🏠 Παιχνίδια</button>';$('roll').hidden=true;$('ag').onclick=()=>start(M);$('bk').onclick=dkLeave;if(M==0&&s[0]>B){B=s[0];localStorage.dkZR=JSON.stringify(B)}try{parent.postMessage({sgame:1,n:w==0?30:w<0?20:10,t:30},'*')}catch(e){}}
 function start(m){M=m;rd=1;turn=0;s=[0,0];busy=false;$('menu').hidden=true;$('game').hidden=false;$('roll').hidden=false;$('roll').disabled=false;$('dice').innerHTML=dieHTML(1)+dieHTML(1);$('m').textContent='';upd()}
 function menu(){$('menu').hidden=false;$('game').hidden=true;$('bt').textContent='🏆 Καλύτερο σκορ εναντίον υπολογιστή: '+B}
 $('roll').onclick=roll;document.querySelectorAll('#menu [data-m]').forEach(b=>b.onclick=()=>start(+b.dataset.m));menu();

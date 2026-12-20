@@ -21,6 +21,7 @@ main{max-width:760px;margin:0 auto;padding:10px 12px 34px}.hint{color:var(--mu);
 </main>
 
 <script>
+function dkLeave(){try{if(window.parent!==window){parent.postMessage({dkLeave:1},'*');return}}catch(e){}if(/^\/drastiriotites\//.test(location.pathname)){location.href='/drastiriotites.html';return}if(history.length>1)history.back();else location.href='/'}
 
 const $=i=>document.getElementById(i);let L=0,sc=0,sk=0,tm,iv,ans,run=false,BEST=JSON.parse(localStorage.dkMS||'[0,0,0]');
 const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
@@ -32,7 +33,7 @@ function next(){const q=qn();ans=q.t;$('q').textContent=q.txt+' = ?';$('op').inn
 function pick(v){if(!run)return;if(v==ans){sk++;sc+=10+Math.min(sk,10)*2;$('m').textContent='✅';}else{sk=0;sc=Math.max(0,sc-5);$('m').textContent='❌ Ήταν '+ans}upd();next()}
 function upd(){$('sc').textContent='⭐ '+sc;$('sk').textContent='🔥 '+sk;$('tm').textContent='⏱️ '+tm;$('bar').style.width=(tm/60*100)+'%'}
 function start(l){L=l;sc=0;sk=0;tm=60;run=true;$('menu').hidden=true;$('game').hidden=false;$('m').textContent='';upd();next();iv=setInterval(()=>{tm--;upd();if(tm<=0){clearInterval(iv);end()}},1000)}
-function end(){run=false;let nb='';if(sc>BEST[L]){BEST[L]=sc;localStorage.dkMS=JSON.stringify(BEST);nb=' 🏆 Νέο ρεκόρ!'}$('q').textContent='Τέλος! '+sc+' πόντοι';$('op').innerHTML='<button id="ag">🔁 Ξανά</button><button id="bk">🏠 Επίπεδα</button>';$('m').textContent=nb;$('ag').onclick=()=>start(L);$('bk').onclick=menu}
+function end(){run=false;let nb='';if(sc>BEST[L]){BEST[L]=sc;localStorage.dkMS=JSON.stringify(BEST);nb=' 🏆 Νέο ρεκόρ!'}$('q').textContent='Τέλος! '+sc+' πόντοι';$('op').innerHTML='<button id="ag">🔁 Ξανά</button><button id="bk">🏠 Επίπεδα</button>';$('m').textContent=nb;$('ag').onclick=()=>start(L);$('bk').onclick=dkLeave}
 function menu(){clearInterval(iv);$('menu').hidden=false;$('game').hidden=true;$('bt').textContent='🏆 Ρεκόρ: Εύκολο '+BEST[0]+' · Μέτριο '+BEST[1]+' · Δύσκολο '+BEST[2]}
 document.querySelectorAll('#menu [data-l]').forEach(b=>b.onclick=()=>start(+b.dataset.l));document.addEventListener('keydown',e=>{if(run&&'1234'.includes(e.key)){const b=document.querySelectorAll('#op button')[+e.key-1];b&&b.click()}});menu();
 

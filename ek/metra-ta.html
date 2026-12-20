@@ -28,6 +28,7 @@ main{max-width:760px;margin:0 auto;padding:10px 12px 34px}.hint{color:var(--mu);
 </main>
 
 <script>
+function dkLeave(){try{if(window.parent!==window){parent.postMessage({dkLeave:1},'*');return}}catch(e){}if(/^\/drastiriotites\//.test(location.pathname)){location.href='/drastiriotites.html';return}if(history.length>1)history.back();else location.href='/'}
 
 const $=i=>document.getElementById(i);const E=['🍎','⭐','🐟','🎈','🌸','🐞','🚗','🍪','🦋','⚽'];
 let M=0,n=0,sc=0,ans,run=false,B=JSON.parse(localStorage.dkMT||'[0,0]');const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
@@ -36,7 +37,7 @@ function next(){const mx=M?20:10;const hi=Math.min(mx,3+n*(mx==10?.8:1.7)|0);ans
  $('op').innerHTML=[...o].sort((a,b)=>a-b).map(v=>'<button data-v="'+v+'">'+v+'</button>').join('');document.querySelectorAll('#op button').forEach(b=>b.onclick=()=>pick(+b.dataset.v,b))}
 function pick(v,b){if(!run)return;run=false;const ok=v==ans;if(ok){sc++;$('m').textContent='✅ Μπράβο!'}else $('m').textContent='❌ Ήταν '+ans;b.style.background=ok?'#bbf7d0':'#fecaca';$('sc').textContent='⭐ '+sc;
  setTimeout(()=>{n++;if(n>=10)end();else{run=true;$('no').textContent=(n+1)+'/10';$('m').textContent='';next()}},ok?600:1400)}
-function end(){let nb='';if(sc>B[M]){B[M]=sc;localStorage.dkMT=JSON.stringify(B);nb=' 🏆 Νέο ρεκόρ!'}$('q').textContent='Τέλος! '+sc+' στα 10 '+(sc>=9?'🌟🌟🌟':sc>=7?'🌟🌟':'🌟')+nb;$('c').innerHTML='';$('op').innerHTML='<button id="ag">🔁 Ξανά</button><button id="bk">🏠 Μενού</button>';$('ag').onclick=()=>start(M);$('bk').onclick=menu;try{parent.postMessage({sgame:1,n:sc*3,t:30},'*')}catch(e){}}
+function end(){let nb='';if(sc>B[M]){B[M]=sc;localStorage.dkMT=JSON.stringify(B);nb=' 🏆 Νέο ρεκόρ!'}$('q').textContent='Τέλος! '+sc+' στα 10 '+(sc>=9?'🌟🌟🌟':sc>=7?'🌟🌟':'🌟')+nb;$('c').innerHTML='';$('op').innerHTML='<button id="ag">🔁 Ξανά</button><button id="bk">🏠 Παιχνίδια</button>';$('ag').onclick=()=>start(M);$('bk').onclick=dkLeave;try{parent.postMessage({sgame:1,n:sc*3,t:30},'*')}catch(e){}}
 function start(m){M=m;n=0;sc=0;run=true;$('menu').hidden=true;$('game').hidden=false;$('q').textContent='Πόσα είναι;';$('no').textContent='1/10';$('sc').textContent='⭐ 0';$('m').textContent='';next()}
 function menu(){$('menu').hidden=false;$('game').hidden=true;$('bt').textContent='🏆 Ρεκόρ: μέχρι 10 → '+B[0]+'/10 · μέχρι 20 → '+B[1]+'/10'}
 document.querySelectorAll('#menu [data-m]').forEach(b=>b.onclick=()=>start(+b.dataset.m));menu();
