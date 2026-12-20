@@ -17,7 +17,7 @@ A.cv.addEventListener('pointerdown',e=>{if(!A.running)return;const [x,y]=pt(e);i
 A.cv.addEventListener('pointermove',e=>{if(!A.running||!e.buttons)return;const [x,y]=pt(e);if(!onBtn(x,y))tx=x});
 function jump(){if(!A.running||state!='cross'||hy>0||A.paused)return;hv=780;A.tone(380,.08,'triangle',.06,500)}
 A.onKey=k=>{if(k==' '||k=='ArrowUp')jump()};
-function doHeader(q){state='shot';const g=gp();const side=keeper.x<(g.l+g.r)/2?1:-1;const wide=Math.random()<(q<.4?.25:.04);const tgx=wide?(Math.random()<.5?g.l-40:g.r+40):(g.l+g.w*(side>0?A.rnd(.68,.92):A.rnd(.08,.32)));const tgy=A.rnd(g.t+(g.b-g.t)*.25,g.b-12);const dive=Math.random()<.18?tgx:(Math.random()<.5?g.l+g.w*.22:g.l+g.w*.78);keeper.tx=dive;shot={x0:ball.x,y0:ball.y,x1:tgx,y1:tgy,t:0,wide,save:!wide&&Math.abs(dive-tgx)<g.w*.12};A.tone(260,.12,'square',.08,120);A.burst(ball.x,ball.y,10,['#fff','#fde047'],160,.4,3)}
+function doHeader(q){state='shot';const g=gp();const side=keeper.x<(g.l+g.r)/2?1:-1;const wide=Math.random()<(q<.4?.12:.02);const tgx=wide?(Math.random()<.5?g.l-40:g.r+40):(g.l+g.w*(side>0?A.rnd(.68,.92):A.rnd(.08,.32)));const tgy=A.rnd(g.t+(g.b-g.t)*.25,g.b-12);const dive=Math.random()<.1?tgx:(Math.random()<.5?g.l+g.w*.22:g.l+g.w*.78);keeper.tx=dive;shot={x0:ball.x,y0:ball.y,x1:tgx,y1:tgy,t:0,wide,save:!wide&&Math.abs(dive-tgx)<g.w*.12};A.tone(260,.12,'square',.08,120);A.burst(ball.x,ball.y,10,['#fff','#fde047'],160,.4,3)}
 A.loop((dt,t)=>{const W=A.W,H=A.H,gy=H*.78,g=gp();
  if(ball&&A.running&&!A.paused){
   if(A.keys.ArrowLeft||A.keys.a)tx-=520*dt;if(A.keys.ArrowRight||A.keys.d)tx+=520*dt;tx=A.clamp(tx,34,W-34);const ox=hx;hx+=(tx-hx)*Math.min(1,dt*9);if(Math.abs(hx-ox)>.5)face=hx>ox?1:-1;
