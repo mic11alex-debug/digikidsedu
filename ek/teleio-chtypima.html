@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Τέλειο Χτύπημα</title><link href="https://fonts.googleapis.com/css2?family=Anek+Greek:wght@600;800&display=swap" rel="stylesheet"></head><body>
+<script src="arc.js?v=1"></script>
+<script>
+
+const A=ARC,cx=A.cx;let n,sc,m,dir,zone,zw,state,ball,res,tot,swing,pitch;
+function newPitch(){zw=Math.max(.06,.2-n*.012);zone=A.rnd(.2,.8);m=0;dir=1;state='aim';ball=null;swing=0;pitch=0}
+function reset(){n=0;sc=0;tot=[];res=null;newPitch()}
+A.setup({id:'perfecthit',title:'Τέλειο Χτύπημα',emoji:'🏏⚾🎯',title2:'linear-gradient(180deg,#facc15,#16a34a)',cardBg:'#fff9d6',desc:'Ο δείκτης κινείται πέρα δώθε. Πάτα στη στιγμή που βρίσκεται μέσα στην πράσινη ζώνη για να στείλεις τη μπάλα όσο πιο μακριά γίνεται. Η ζώνη στενεύει!',
+ modes:[{label:'⚾ 10 χτυπήματα',small:'η ζώνη στενεύει',fn:()=>reset()}],help:'<b>Άγγιγμα / κλικ / Space</b> = χτύπημα',bestText:()=>'🏆 Ρεκόρ: '+A.get('best.m0',0)+' μέτρα'});
+function hit(){if(!A.running||state!='aim'||A.paused)return;state='fly';const d=Math.abs(m-zone);const q=Math.max(0,1-d/(zw/2+.05));const dist=Math.round(q<=0?3+Math.random()*10:(d<zw/2?60+(1-d/(zw/2))*40:15+q*40));ball={t:0,dist,q,perfect:d<zw*.12};swing=1;A.tone(d<zw/2?600:200,.12,'square',.08,100);if(ball.perfect)A.win()}
+A.cv.addEventListener('pointerdown',hit);A.onKey=k=>{if(k==' '||k=='Enter')hit()};
+A.loop((dt,t)=>{const W=A.W,H=A.H,gy=H*.62;
+ if(A.running){if(state=='aim'){m+=dir*dt*(.9+n*.12);if(m>1){m=1;dir=-1}if(m<0){m=0;dir=1}pitch+=dt}
+  else if(state=='fly'){ball.t+=dt;swing=Math.max(0,swing-dt*3);if(ball.t>1.6){tot.push(ball.dist);sc+=ball.dist;A.text(W/2,H*.3,'+'+ball.dist+' μ'+(ball.perfect?' ⭐ ΤΕΛΕΙΟ!':''),ball.perfect?'#ffd23f':'#fff',34);n++;if(n>=10){const [b,nb]=A.best('m0',sc);state='end';A.gameOver({title:'Τέλος αγώνα! ⚾',score:sc,msg:(nb?'🏆 Νέο ρεκόρ! ':'Ρεκόρ: '+b+' · ')+'συνολικά μέτρα σε 10 χτυπήματα',stars:sc>=650?3:sc>=450?2:sc>=250?1:0,delay:700});A.post(Math.min(30,Math.round(sc/25)),30)}else newPitch()}}}
+ A.stepFX(dt);const g=cx.createLinearGradient(0,0,0,gy);g.addColorStop(0,'#7dd3fc');g.addColorStop(1,'#e0f2fe');cx.fillStyle=g;cx.fillRect(0,0,W,gy);cx.fillStyle='#22c55e';cx.fillRect(0,gy,W,H-gy);cx.fillStyle='#16a34a';for(let i=0;i<8;i++)cx.fillRect(0,gy+i*(H-gy)/8,W,(H-gy)/16);
+ cx.fillStyle='#c98f4e';cx.beginPath();cx.ellipse(W*.2,gy+30,70,20,0,0,7);cx.fill();
+ for(let i=1;i<=5;i++){cx.strokeStyle='rgba(255,255,255,.5)';cx.lineWidth=2;cx.beginPath();cx.moveTo(W*.2+i*(W*.14),gy);cx.lineTo(W*.2+i*(W*.14),H*.62+60);cx.stroke();cx.fillStyle='#fff';cx.font='700 14px Anek Greek';cx.fillText(i*20+'μ',W*.2+i*(W*.14)-12,gy+80)}
+ const px=W*.2,py=gy+8;cx.fillStyle='#2563eb';A.rr(cx,px-14,py-48,28,50,8);cx.fill();cx.fillStyle='#fcd9b6';cx.beginPath();cx.arc(px,py-60,15,0,7);cx.fill();cx.fillStyle='#dc2626';cx.fillRect(px-16,py-76,32,8);
+ cx.save();cx.translate(px+6,py-40);cx.rotate(-1.9+swing*2.8);cx.fillStyle='#b45309';cx.strokeStyle='#1a1446';cx.lineWidth=3;A.rr(cx,0,-5,56,10,5);cx.fill();cx.stroke();cx.restore();
+ let bx=px+40,by=py-50;if(state=='aim'){bx=px+130-((pitch*180)%130)*0;bx=px+60+Math.max(0,1-pitch%1)*0}
+ if(state=='fly'&&ball){const u=Math.min(1,ball.t/1.5),d=ball.dist/100*(W*.7);bx=px+40+d*u;by=py-50-Math.sin(u*Math.PI)*(60+ball.dist*1.8)*(ball.q>.2?1:.2)+(1-u)*0}
+ cx.fillStyle='#fff';cx.strokeStyle='#1a1446';cx.lineWidth=3;cx.beginPath();cx.arc(bx,by,10,0,7);cx.fill();cx.stroke();
+ // timing bar
+ const bw=Math.min(W-60,420),bx0=(W-bw)/2,byb=H*.86;cx.fillStyle='#1e293b';A.rr(cx,bx0,byb,bw,36,18);cx.fill();cx.fillStyle='#4ade80';A.rr(cx,bx0+(zone-zw/2)*bw,byb+3,zw*bw,30,15);cx.fill();cx.fillStyle='#fde047';cx.fillRect(bx0+(zone-zw*.06)*bw,byb+3,zw*.12*bw,30);
+ cx.fillStyle='#fff';cx.beginPath();cx.moveTo(bx0+m*bw,byb-6);cx.lineTo(bx0+m*bw-10,byb-20);cx.lineTo(bx0+m*bw+10,byb-20);cx.fill();cx.fillRect(bx0+m*bw-3,byb,6,36);
+ A.drawFX();if(A.running)A.hud(['⚾ '+Math.min(10,n+1)+'/10','📏 '+sc+' μ'])});
+
+</script></body></html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Στίβος</title><link href="https://fonts.googleapis.com/css2?family=Anek+Greek:wght@600;800&display=swap" rel="stylesheet"></head><body>
+<script src="arc.js?v=1"></script>
+<script>
+
+const A=ARC,cx=A.cx;let ev=null,jgap=0,state,pos,spd,cpu,tm,t0,taps,hur,phase,jumpY,jv,hitT,att,best,ang,am,adir,jd,res,fault,runup,jx;
+const LEN=100;
+A.setup({id:'athletics',title:'Στίβος',emoji:'🏃‍♂️🥇🏅',title2:'linear-gradient(180deg,#f87171,#dc2626)',cardBg:'#ffe3e3',desc:'Μικρά Ολυμπιακά αγωνίσματα! Τρέξε όσο πιο γρήγορα πατώντας ξανά και ξανά, πήδα εμπόδια και ρίξε ρεκόρ στο μήκος.',
+ modes:[{label:'🏃 100 μέτρα',small:'πάτα γρήγορα',fn:()=>start(0)},{label:'🚧 110 μ. εμπόδια',c:'c3',small:'τρέξε και πήδα',fn:()=>start(1)},{label:'🦘 Άλμα εις μήκος',c:'c2',small:'3 προσπάθειες',fn:()=>start(2)}],help:'<b>Πάτα γρήγορα</b> (δάχτυλο, κλικ ή πλήκτρα) για να τρέξεις · <b>Space / κουμπί 🦘</b> = άλμα',bestText:()=>'🏆 100μ: '+(A.get('best.m0',0)?(A.get('best.m0',0)/100).toFixed(2)+'″':'—')+' · Μήκος: '+(A.get('best.m2',0)/100).toFixed(2)+' μ'});
+function start(e){ev=e;pos=0;spd=0;taps=0;jumpY=0;jv=0;hitT=0;t0=-1;state='ready';tm=-3;phase=0;res=null;cpu=[{p:0,s:A.rnd(8.5,9.6)},{p:0,s:A.rnd(8.8,9.9)},{p:0,s:A.rnd(8.2,9.3)}];if(e==1){hur=[];for(let i=0;i<10;i++)hur.push({x:13+i*8.7,hit:0,ok:0})}
+ if(e==2){att=0;best=0;prepJump()}A.tip(e==2?'Τρέξε, πάτα Space πριν τη γραμμή και διάλεξε γωνία!':'Ετοιμάσου...',2000)}
+function prepJump(){pos=0;spd=0;state='ready';tm=-2;phase=0;jd=0;fault=false;am=0;adir=1;res=null}
+function run(){if(!A.running||A.paused)return;if(state=='ready'){if(tm<0){/*false start*/tm=Math.min(tm,-1)-.8;A.tone(100,.2,'sawtooth',.05);return}}if(state=='go'||state=='run'){spd=Math.min(12,spd+.55);taps++;A.tone(180+taps%2*60,.04,'square',.03,0)}}
+function jump(){if(!A.running||A.paused)return;if(ev==1&&state=='run'&&jumpY==0){jv=7.5}
+ else if(ev==2&&state=='run'){state='air';tm=0;jx=pos;fault=pos>LEN*.6;jgap=Math.max(0,LEN*.6-pos);phase=1;adir=1;am=0;A.tone(400,.2,'triangle',.07,700)}
+ else if(ev==2&&state=='angle'){const a=20+am*50;ang=a;const q=Math.sin(2*a*Math.PI/180);const v=Math.min(12,spd);jd=Math.round(Math.max(150,v*v*q*0.05*100*(1-Math.min(.5,jgap/30))));if(fault)jd=0;finishJump()}}
+function finishJump(){state='land';tm=0;best=Math.max(best,jd);res=fault?'Λάθος! Πέρασες τη γραμμή ❌':(jd/100).toFixed(2)+' μέτρα'+(ang>=38&&ang<=52?' · τέλεια γωνία!':'');if(!fault)A.win();else A.lose()}
+A.cv.addEventListener('pointerdown',e=>{const r=A.cv.getBoundingClientRect();const y=(e.clientY-r.top)/r.height;if(ev==2&&state=='angle')jump();else run()});
+A.onKey=k=>{if(k==' '||k=='ArrowUp'){if(ev==0)run();else jump()}else if(k=='ArrowLeft'||k=='ArrowRight'||'zxjkdf'.includes(k.toLowerCase()))run()};
+A.pad({right:{btns:[{k:'R',t:'👟',big:1},{k:'J',t:'🦘',big:1}]}});A.onPad=(k,on)=>{if(!on)return;if(k=='R')run();if(k=='J')jump()};
+function over(txt,ms){state='end';const k='m'+ev;let sc=ms;if(ev==2){const [b,nb]=A.best(k,best);A.gameOver({title:'Τέλος αγωνίσματος! 🥇',score:(best/100).toFixed(2)+' μ',msg:(nb?'🏆 Νέο ρεκόρ! ':'Ρεκόρ: '+(b/100).toFixed(2)+' μ · ')+'η καλύτερη από 3 προσπάθειες',stars:best>=520?3:best>=430?2:best>=300?1:0,delay:500});A.post(Math.min(30,Math.round(best/20)),30);return}
+ const prev=A.get('best.'+k,0);const nb=!prev||ms<prev;if(nb)A.set('best.'+k,ms);const pl=1+cpu.filter(c=>c.fin&&c.fin<ms/1000).length;A.gameOver({title:pl==1?'Πρώτος! 🥇':pl==2?'Δεύτερος! 🥈':pl==3?'Τρίτος! 🥉':'Τέταρτος',score:(ms/100).toFixed(2)+'″',msg:(nb?'🏆 Νέο προσωπικό ρεκόρ! ':'Ρεκόρ: '+(prev/100).toFixed(2)+'″ · ')+txt,stars:pl==1?3:pl==2?2:pl==3?1:0,delay:500});A.post(Math.max(0,30-(pl-1)*8),30)}
+A.loop((dt,t)=>{const W=A.W,H=A.H;
+ if(ev!=null&&A.running&&state!='end'){
+  if(state=='ready'){tm+=dt;if(tm>=0){state='go';t0=0;A.tone(880,.4,'square',.1)}else if(tm>-2.9&&Math.floor(tm*1.5)!=Math.floor((tm-dt)*1.5)&&tm<-.3)A.tone(440,.1,'square',.05)}
+  if(state=='go'||state=='run'){state='run';t0+=dt;spd=Math.max(0,spd-dt*(ev==2?1.4:2.2));pos+=spd*dt*(ev==2?.9:1);
+   if(ev<2)for(const c of cpu){if(!c.fin){c.p+=c.s*dt*(.92+.08*Math.sin(t0*2+c.s));if(c.p>=LEN)c.fin=t0}}
+   if(ev==1){if(jumpY>0||jv>0){jv-=22*dt;jumpY=Math.max(0,jumpY+jv*dt);if(jumpY==0)jv=0}for(const h of hur){if(!h.ok&&Math.abs(pos-h.x)<.9&&jumpY<.55&&!h.hit){h.hit=1;spd*=.35;hitT=.4;A.tone(130,.15,'sawtooth',.06)}if(pos>h.x+1&&!h.hit&&!h.ok){h.ok=1}}}
+   if(hitT>0)hitT-=dt;if(ev<2&&pos>=LEN){const ms=Math.round(t0*100);over(ev==1?'εμπόδια: '+hur.filter(h=>h.hit).length+' χτυπήματα':'καθαρό τρέξιμο',ms);A.win()}
+   if(ev==2&&pos>=LEN*.6+4){fault=true;state='air';A.tone(160,.2,'sawtooth',.05)}}
+  else if(state=='air'){tm+=dt;spd=Math.max(0,spd-dt*.3);pos+=spd*dt*.9;if(!fault&&tm>.25||fault){state=fault?'angle':'angle';tm=0}}
+  if(ev==2&&state=='angle'){am+=adir*dt*1.7;if(am>1){am=1;adir=-1}if(am<0){am=0;adir=1}if(fault){jd=0;finishJump()}}
+  if(ev==2&&state=='land'){tm+=dt;if(tm>2){att++;if(att>=3)over('',0);else prepJump()}}}
+ A.stepFX(dt);cx.fillStyle='#38bdf8';cx.fillRect(0,0,W,H*.22);cx.fillStyle='#a3a3a3';cx.fillRect(0,H*.2,W,H*.06);cx.fillStyle='#dc2626';cx.fillRect(0,H*.26,W,H*.74);
+ const scale=(W-80)/LEN;const lanes=ev==2?1:4,top=H*.3,lh=ev==2?H*.3:(H*.5)/4;
+ if(ev==2){cx.fillStyle='#fbbf24';cx.fillRect(0,top+H*.22,W,H*.2);const bx=40+LEN*.6*scale*.8;cx.fillStyle='#fff';cx.fillRect(bx,top+H*.18,10,H*.06);cx.fillStyle='#f5d787';cx.fillRect(bx+10,top+H*.2,W-bx,H*.2);}
+ if(ev!=null&&ev<2)for(let i=0;i<4;i++){const y=top+i*lh;cx.strokeStyle='#fff';cx.lineWidth=3;cx.beginPath();cx.moveTo(0,y);cx.lineTo(W,y);cx.stroke();const px=i==0?pos:cpu[i-1].p;const x=40+px*scale;
+  if(ev==1&&i==0)for(const h of hur){const hx=40+h.x*scale-pos*0;cx.fillStyle=h.hit?'#fff6':'#fff';cx.fillRect(hx,y+lh*.3,5,lh*.55)}
+  cx.fillStyle=['#2563eb','#16a34a','#f59e0b','#a855f7'][i];const jy=i==0?jumpY*lh*.28:0;cx.beginPath();cx.arc(x,y+lh*.5-jy,lh*.22,0,7);cx.fill();cx.strokeStyle='#1a1446';cx.lineWidth=3;cx.stroke();cx.fillStyle='#fcd9b6';cx.beginPath();cx.arc(x+4,y+lh*.5-jy-lh*.26,lh*.13,0,7);cx.fill()}
+ if(ev!=null&&ev<2){cx.fillStyle='#fff';cx.fillRect(40+LEN*scale,top,6,lh*4);cx.font='800 14px Anek Greek';cx.fillStyle='#fff';cx.fillText('ΤΕΡΜΑ',W-60,top-6)}
+ if(ev==2){const px=40+Math.min(pos,LEN)*scale*.8*(state=='air'||state=='angle'||state=='land'?1:1);const base=top+H*.2;let y=base;if(state=='air'||state=='angle'||state=='land'){const u=Math.min(1,(tm+ (state=='angle'?.25:0))/(state=='land'?1:.8));y=base-(state=='land'?0:Math.sin(Math.min(1,tm/.8+.3)*3.1)*H*.1)}
+  const bxx=state=='land'||state=='angle'?px+(state=='land'?Math.min(1,tm*2):0)*(jd/100*scale*.8):px;cx.fillStyle='#2563eb';cx.beginPath();cx.arc(bxx,y-8,16,0,7);cx.fill();cx.strokeStyle='#1a1446';cx.lineWidth=3;cx.stroke();cx.fillStyle='#fcd9b6';cx.beginPath();cx.arc(bxx+4,y-26,9,0,7);cx.fill()}
+ // meters
+ cx.textAlign='center';cx.fillStyle='#fff';cx.font='800 22px Anek Greek';
+ if(state=='ready')cx.fillText(tm<-.3?'Στις θέσεις σας...':'Ετοιμοι...',W/2,H*.15);else if(state=='go'||(state=='run'&&t0<.8))cx.fillText('ΦΥΓΑΜΕ!',W/2,H*.15);
+ if(ev!=null&&(state=='run'||state=='go')){cx.fillStyle='#1e293b';A.rr(cx,W*.1,H*.86,W*.8,22,11);cx.fill();cx.fillStyle=spd>9?'#4ade80':'#fde047';A.rr(cx,W*.1+2,H*.86+2,Math.max(0,(W*.8-4)*spd/12),18,9);cx.fill();cx.fillStyle='#fff';cx.font='700 14px Anek Greek';cx.fillText('ταχύτητα',W/2,H*.86-6)}
+ if(ev==2&&state=='angle'&&!fault){cx.fillStyle='#1e293b';A.rr(cx,W*.1,H*.8,W*.8,28,14);cx.fill();cx.fillStyle='#4ade80';A.rr(cx,W*.1+(.55-.12)*W*.8*1,H*.8+3,.24*W*.8,22,11);cx.fill();cx.fillStyle='#fff';cx.fillRect(W*.1+am*W*.8-3,H*.8-4,6,36);cx.font='800 18px Anek Greek';cx.fillText('Πάτα για να διαλέξεις γωνία (πράσινο = τέλεια)',W/2,H*.76)}
+ if(ev==2&&state=='run'){cx.font='800 16px Anek Greek';cx.fillStyle='#fff';cx.fillText('Πάτα Space/🦘 πριν τη λευκή γραμμή!',W/2,H*.8)}
+ if(res&&state=='land'){cx.fillStyle='rgba(15,23,42,.75)';A.rr(cx,W/2-170,H*.4,340,60,16);cx.fill();cx.fillStyle='#fff';cx.font='800 24px Anek Greek';cx.fillText(res,W/2,H*.4+39)}
+ cx.textAlign='left';A.drawFX();if(A.running&&ev!=null)A.hud([ev==2?'🦘 '+Math.min(3,att+1)+'/3':'⏱️ '+Math.max(0,t0).toFixed(2),ev==2?'🏅 '+(best/100).toFixed(2)+' μ':'📏 '+Math.min(100,Math.floor(pos))+' μ'])});
+
+</script></body></html>

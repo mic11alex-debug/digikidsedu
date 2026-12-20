@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Σέντρα και γκολ</title><link href="https://fonts.googleapis.com/css2?family=Anek+Greek:wght@600;800&display=swap" rel="stylesheet"></head><body>
+<script src="arc.js?v=1"></script>
+<script>
+
+const A=ARC,cx=A.cx;let n,goals,state,ball,hx,hy,hv,keeper,tx,res,tm,cross,aimT,fx;
+function reset(){n=0;goals=0;nextCross()}
+function nextCross(){state='cross';tm=0;const W=A.W,H=A.H;const land=A.rnd(W*.3,W*.7);cross={sx:W*.06,sy:H*.5,lx:land,ly:H*.82-170,T:1.25+Math.random()*.25,h:H*.3};ball={x:cross.sx,y:cross.sy,z:0};keeper={x:W*.5,tx:W*.5};hx=W*.5;tx=hx;hy=0;hv=0;res=null;fx=null}
+A.setup({id:'crossgoal',title:'Σέντρα και γκολ',emoji:'⚽🥅🧤',title2:'linear-gradient(180deg,#34d399,#059669)',cardBg:'#dcfbe9',desc:'Ο συμπαίκτης σου βάζει σέντρα από την αριστερή πλευρά. Τρέξε στο σημείο που θα πέσει η μπάλα, πήδα και κάνε κεφαλιά στο τέρμα! Έχεις 8 σέντρες.',
+ modes:[{label:'⚽ 8 σέντρες',small:'σκόραρε όσα περισσότερα',fn:()=>reset()}],help:'<b>Σύρε / ←→</b> κινείς τον παίκτη · <b>Άγγιγμα δεξιά-κάτω / Space</b> = πήδα και κεφαλιά',bestText:()=>'🏆 Ρεκόρ: '+A.get('best.m0',0)+' γκολ'});
+function pt(e){const r=A.cv.getBoundingClientRect();return (e.clientX-r.left)*A.W/r.width}
+A.cv.addEventListener('pointermove',e=>{if(e.buttons)tx=pt(e)});A.cv.addEventListener('pointerdown',e=>{tx=pt(e)});
+function jump(){if(!A.running||state!='cross'||hy>0||A.paused)return;hv=520}
+A.onKey=k=>{if(k==' '||k=='ArrowUp')jump()};A.pad({left:{btns:[{k:'L',t:'◀'},{k:'R',t:'▶'}]},right:{btns:[{k:'J',t:'🦘',big:1}]}});A.onPad=(k,on)=>{if(on&&k=='J')jump()};
+function shoot(q){state='shot';const W=A.W,H=A.H;const gw=W*.5,gx=W*.25;const off=(ball.x-hx)/30;const aim=A.clamp(.5+off*.6+(Math.random()-.5)*(1-q)*1.2,-.1,1.1);const tgx=gx+aim*gw,tgy=H*.2+A.rnd(.2,.8)*H*.1;const gk=Math.random()<.25+.2*(1-q)?aim:(Math.random()<.5?.2:.8);keeper.tx=gx+gk*gw;const save=Math.abs(keeper.tx-tgx)<gw*.14&&(q<.9||Math.random()<.4);const out=aim<0||aim>1;ball.sh={x0:ball.x,y0:ball.y,x1:tgx,y1:tgy,t:0,save,out,q};A.tone(300,.1,'square',.08,150)}
+A.loop((dt,t)=>{const W=A.W,H=A.H,gy=H*.82,gw=W*.5,gx=W*.25;
+ if(ball&&A.running){if(state=='cross'){tm+=dt;const u=Math.min(1,tm/cross.T);ball.x=cross.sx+(cross.lx-cross.sx)*u;if(u<1)ball.y=cross.sy+(cross.ly-cross.sy)*u-Math.sin(u*Math.PI)*cross.h*(1-u*.3);else if(!ball.sh){ball.vy=(ball.vy||260)+700*dt;ball.y+=ball.vy*dt}
+   if(A.keys.ArrowLeft||A.keys.a||A.held.L)tx-=480*dt;if(A.keys.ArrowRight||A.keys.d||A.held.R)tx+=480*dt;tx=A.clamp(tx,30,W-30);hx+=(tx-hx)*Math.min(1,dt*10);if(hv||hy>0){hv-=1500*dt;hy=Math.max(0,hy+hv*dt);if(hy==0)hv=0}
+   const hdY=gy-60-hy;if(hy>0&&Math.abs(ball.x-hx)<44&&Math.abs(ball.y-hdY)<42&&!ball.sh){const q=1-Math.min(1,Math.hypot(ball.x-hx,ball.y-hdY)/50);shoot(q);fx=Math.round(q*100)}
+   if(u>=1&&!ball.sh&&ball.y>gy-20){state='miss';tm=0;res='Αστοχία 🙁'}}
+  else if(state=='shot'){const s=ball.sh;s.t+=dt;const u=Math.min(1,s.t/.5);keeper.x+=(keeper.tx-keeper.x)*Math.min(1,dt*9);ball.x=s.x0+(s.x1-s.x0)*u;ball.y=s.y0+(s.y1-s.y0)*u;
+   if(u>=1){state='result';tm=0;if(s.out){res='Άουτ! 🙁'}else if(s.save){res='Έσωσε ο τερματοφύλακας! 🧤'}else{res='ΓΚΟΟΟΛ! ⚽🎉';goals++;A.win();A.burst(ball.x,ball.y,30,['#fff','#fde047','#34d399'],260,1,5)}}}
+  else if(state=='result'||state=='miss'){tm+=dt;if(tm>1.3){n++;if(n>=8){state='end';const [b,nb]=A.best('m0',goals);A.gameOver({title:'Τέλος αγώνα! ⚽',score:goals,msg:(nb?'🏆 Νέο ρεκόρ! ':'Ρεκόρ: '+b+' · ')+'γκολ από 8 σέντρες',stars:goals>=6?3:goals>=4?2:goals>=2?1:0,delay:400});A.post(Math.round(goals/8*30),30)}else nextCross()}}}
+ A.stepFX(dt);const g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#7dd3fc');g.addColorStop(.5,'#e0f2fe');cx.fillStyle=g;cx.fillRect(0,0,W,H);
+ cx.fillStyle='#22c55e';cx.fillRect(0,H*.38,W,H*.62);cx.fillStyle='#16a34a';for(let i=0;i<8;i+=2)cx.fillRect(i*W/8,H*.38,W/8,H*.62);cx.fillStyle='#3f8f5d';cx.fillRect(0,H*.3,W,H*.08);
+ cx.fillStyle='#fff3';cx.fillRect(gx-8,H*.2,gw+16,H*.18);cx.strokeStyle='#fff';cx.lineWidth=6;cx.strokeRect(gx,H*.2,gw,H*.18);cx.strokeStyle='#fff7';cx.lineWidth=1;for(let i=1;i<10;i++){cx.beginPath();cx.moveTo(gx+gw*i/10,H*.2);cx.lineTo(gx+gw*i/10,H*.38);cx.stroke()}
+ if(keeper){cx.fillStyle='#f59e0b';A.rr(cx,keeper.x-16,H*.38-56,32,56,8);cx.fill();cx.fillStyle='#fcd9b6';cx.beginPath();cx.arc(keeper.x,H*.38-66,12,0,7);cx.fill();cx.fillStyle='#fde047';cx.fillRect(keeper.x-34,H*.38-46,18,10);cx.fillRect(keeper.x+16,H*.38-46,18,10)}
+ cx.fillStyle='#2563eb';A.rr(cx,W*.06-14,H*.5-8,28,60,8);cx.fill();cx.fillStyle='#fcd9b6';cx.beginPath();cx.arc(W*.06,H*.5-18,12,0,7);cx.fill();
+ if(ball&&!ball.sh&&state=='cross'){cx.strokeStyle='rgba(255,255,255,.5)';cx.setLineDash([6,8]);cx.lineWidth=3;cx.beginPath();cx.arc(cross.lx,gy-6,26,0,7);cx.stroke();cx.setLineDash([])}
+ if(ball){const hh=state=='cross'?0:0;cx.fillStyle='rgba(0,0,0,.2)';cx.beginPath();cx.ellipse(ball.x,state=='cross'?gy+4:ball.y+16,12,4,0,0,7);cx.fill()}
+ const hd=gy-60-hy;cx.fillStyle='#ef4444';A.rr(cx,hx-18,gy-48-hy,36,60,10);cx.fill();cx.fillStyle='#1d4ed8';cx.fillRect(hx-16,gy+10-hy,32,16);cx.fillStyle='#fcd9b6';cx.strokeStyle='#1a1446';cx.lineWidth=3;cx.beginPath();cx.arc(hx,hd,18,0,7);cx.fill();cx.stroke();cx.fillStyle='#4b2e1b';cx.beginPath();cx.arc(hx,hd-6,18,Math.PI,0);cx.fill();
+ if(ball){cx.fillStyle='#fff';cx.strokeStyle='#1a1446';cx.lineWidth=3;cx.beginPath();cx.arc(ball.x,ball.y,12,0,7);cx.fill();cx.stroke();cx.fillStyle='#1a1446';cx.beginPath();cx.arc(ball.x,ball.y,4,0,7);cx.fill()}
+ if(res&&(state=='result'||state=='miss')){cx.fillStyle='rgba(15,23,42,.7)';A.rr(cx,W/2-170,H*.5,340,56,16);cx.fill();cx.fillStyle='#fff';cx.font='800 26px Anek Greek';cx.textAlign='center';cx.fillText(res,W/2,H*.5+38);cx.textAlign='left'}
+ A.drawFX();if(A.running&&ball)A.hud(['⚽ '+goals,'🎯 '+Math.min(8,n+1)+'/8'])});
+
+</script></body></html>

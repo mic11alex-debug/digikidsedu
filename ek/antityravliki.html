@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Αντιτυραυλική</title><link href="https://fonts.googleapis.com/css2?family=Anek+Greek:wght@600;800&display=swap" rel="stylesheet"></head><body>
+<script src="arc.js?v=1"></script>
+<script>
+
+const A=ARC,cx=A.cx;let cities,en,ex,pl,ammo,wave,sc,spawnN,spawnT,dead,bases;
+function layout(){const W=A.W,H=A.H;bases=[W*.1,W*.5,W*.9];cities=[.2,.3,.4,.6,.7,.8].map((f,i)=>({x:W*f,alive:true}))}
+function reset(){layout();en=[];ex=[];pl=[];wave=1;sc=0;dead=false;startWave()}
+function startWave(){ammo=[10,12,10];spawnN=6+wave*3;spawnT=1;A.tip('Κύμα '+wave+' · σημάδεψε μπροστά από τους πυραύλους!')}
+A.onResize=()=>{if(cities)layout()};
+A.setup({id:'missile',title:'Αντιτυραυλική',emoji:'🏙️🚀💥',title2:'linear-gradient(180deg,#8be0a0,#3a7bd5)',cardBg:'#dff7e6',desc:'Εχθρικοί πύραυλοι πέφτουν πάνω στις πόλεις σου! Πάτα στον ουρανό για να εκτοξεύσεις αντιπύραυλο και να τους ανατινάξεις.',
+ modes:[{label:'🚀 Υπεράσπιση',small:'προστάτεψε τις 6 πόλεις',fn:()=>reset()}],help:'<b>Κλικ / άγγιγμα</b> στον ουρανό = εκτόξευση από την πιο κοντινή βάση',bestText:()=>'🏆 Ρεκόρ: '+A.get('best.m0',0)});
+A.cv.addEventListener('pointerdown',e=>{if(!A.running||dead||A.paused)return;const r=A.cv.getBoundingClientRect(),x=(e.clientX-r.left)*A.W/r.width,y=(e.clientY-r.top)*A.H/r.height;if(y>A.H*.88)return;let bi=-1,bd=1e9;bases.forEach((b,i)=>{if(ammo[i]>0&&Math.abs(b-x)<bd){bd=Math.abs(b-x);bi=i}});if(bi<0)return;ammo[bi]--;const bx=bases[bi],by=A.H*.9,d=Math.hypot(x-bx,y-by);pl.push({x:bx,y:by,sx:bx,sy:by,tx:x,ty:y,vx:(x-bx)/d*620,vy:(y-by)/d*620,d});A.tone(500,.15,'square',.05,200)});
+function over(){dead=true;const [b,nb]=A.best('m0',sc);A.lose();A.gameOver({title:'Οι πόλεις έπεσαν 🏚️',score:sc,msg:(nb?'🏆 Νέο ρεκόρ! ':'Ρεκόρ: '+b+' · ')+'Έφτασες στο κύμα '+wave,stars:wave>=6?3:wave>=4?2:wave>=2?1:0,delay:900});A.post(Math.min(30,wave*4),30)}
+A.loop((dt,t)=>{const W=A.W,H=A.H,gy=H*.9;
+ if(cities&&A.running&&!dead){spawnT-=dt;if(spawnN>0&&spawnT<=0){spawnT=Math.max(.35,1.3-wave*.08);spawnN--;const al=cities.filter(c=>c.alive).map(c=>c.x).concat(bases);const tx=A.pick(al)+A.rnd(-20,20),sx=A.rnd(0,W);const sp=70+wave*9,d=Math.hypot(tx-sx,gy);en.push({x:sx,y:0,sx,sy:0,tx,vx:(tx-sx)/d*sp,vy:gy/d*sp});}
+  for(const e of en){e.x+=e.vx*dt;e.y+=e.vy*dt;if(e.y>=gy){e.dead=1;ex.push({x:e.x,y:gy,r:0,m:34,t:0,e:1});for(const c of cities)if(c.alive&&Math.abs(c.x-e.x)<28){c.alive=false;A.boom(.5);A.burst(c.x,gy,25,['#ffb347','#888'],220,.8,5)}}}
+  for(const p of pl){p.x+=p.vx*dt;p.y+=p.vy*dt;if(Math.hypot(p.x-p.sx,p.y-p.sy)>=p.d){p.dead=1;ex.push({x:p.tx,y:p.ty,r:0,m:54,t:0});A.boom(.2)}}
+  for(const x of ex){x.t+=dt;x.r=x.m*Math.min(1,x.t/.35)*(x.t>.9?Math.max(0,1-(x.t-.9)/.4):1);if(!x.e){for(const e of en)if(!e.dead&&Math.hypot(e.x-x.x,e.y-x.y)<x.r){e.dead=1;sc+=25;A.text(e.x,e.y,'+25','#ffd23f',20);ex.push({x:e.x,y:e.y,r:0,m:34,t:0})}}}
+  en=en.filter(e=>!e.dead);pl=pl.filter(p=>!p.dead);ex=ex.filter(x=>x.t<1.3);
+  if(!cities.some(c=>c.alive))over();else if(spawnN<=0&&!en.length&&!ex.length){const left=ammo.reduce((a,b)=>a+b,0),bc=cities.filter(c=>c.alive).length;sc+=left*5+bc*50;A.text(W/2,H*.4,'Μπόνους +'+(left*5+bc*50),'#fff',30);A.win();wave++;if(bc<6&&wave%3==0){const d=cities.find(c=>!c.alive);if(d)d.alive=true}startWave()}}
+ A.stepFX(dt);const g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0b1030');g.addColorStop(1,'#37306b');cx.fillStyle=g;cx.fillRect(0,0,W,H);
+ if(!cities)return;cx.fillStyle='#2f7d4a';cx.fillRect(0,gy,W,H-gy);
+ cx.lineWidth=2;for(const e of en){cx.strokeStyle='rgba(255,120,120,.8)';cx.beginPath();cx.moveTo(e.sx,e.sy);cx.lineTo(e.x,e.y);cx.stroke();cx.fillStyle='#fff';cx.beginPath();cx.arc(e.x,e.y,3.5,0,7);cx.fill()}
+ for(const p of pl){cx.strokeStyle='rgba(120,220,255,.8)';cx.beginPath();cx.moveTo(p.sx,p.sy);cx.lineTo(p.x,p.y);cx.stroke();cx.strokeStyle='#fff';cx.strokeRect(p.tx-6,p.ty-6,12,12)}
+ for(const x of ex){cx.fillStyle=x.e?'rgba(255,150,60,.85)':'rgba(255,255,200,.8)';cx.beginPath();cx.arc(x.x,x.y,x.r,0,7);cx.fill()}
+ for(const c of cities){if(c.alive){cx.fillStyle='#7dd3fc';cx.strokeStyle='#1a1446';cx.lineWidth=2.5;[[-22,16],[-8,28],[6,20],[18,12]].forEach(([dx,h])=>{cx.fillRect(c.x+dx,gy-h,13,h);cx.strokeRect(c.x+dx,gy-h,13,h)})}else{cx.fillStyle='#555';cx.fillRect(c.x-18,gy-6,36,6)}}
+ bases.forEach((b,i)=>{cx.fillStyle='#fbbf24';cx.strokeStyle='#1a1446';cx.lineWidth=3;cx.beginPath();cx.moveTo(b-26,gy);cx.lineTo(b-14,gy-18);cx.lineTo(b+14,gy-18);cx.lineTo(b+26,gy);cx.closePath();cx.fill();cx.stroke();cx.fillStyle='#fff';cx.font='800 15px Anek Greek';cx.textAlign='center';cx.fillText(ammo?ammo[i]:'',b,gy+22);cx.textAlign='left'});
+ A.drawFX();if(A.running||dead)A.hud(['⭐ '+sc,'🌊 '+wave])});
+
+</script></body></html>

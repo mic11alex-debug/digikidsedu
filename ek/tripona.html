@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Τρίποντα</title><link href="https://fonts.googleapis.com/css2?family=Anek+Greek:wght@600;800&display=swap" rel="stylesheet"></head><body>
+<script src="arc.js?v=1"></script>
+<script>
+
+const A=ARC,cx=A.cx;let sc,timeL,spot,m,dir,bl,streak,hoopX,state,made,shots,pos,zone;
+const SP=[.12,.3,.5,.7,.88];
+function setSpot(){spot=Math.floor(Math.random()*5);pos=SP[spot];zone=A.rnd(.3,.7);m=0;dir=1}
+function reset(){sc=0;timeL=60;made=0;shots=0;streak=0;bl=null;setSpot();state='aim'}
+A.setup({id:'threes',title:'Τρίποντα',emoji:'🏀🎯🔥',title2:'linear-gradient(180deg,#fb923c,#ea580c)',cardBg:'#ffecd6',desc:'Έχεις 60 δευτερόλεπτα! Πάτα όταν ο δείκτης είναι στην πράσινη ζώνη για τέλεια βολή. Οι βολές από μακριά βγάζουν τρίποντο, και οι διαδοχικές επιτυχίες δίνουν μπόνους.',
+ modes:[{label:'🏀 Παίξε',small:'60 δευτερόλεπτα',fn:()=>reset()}],help:'<b>Άγγιγμα / κλικ / Space</b> = βολή',bestText:()=>'🏆 Ρεκόρ: '+A.get('best.m0',0)+' πόντοι'});
+function shoot(){if(!A.running||state!='aim'||A.paused)return;state='fly';const err=(m-zone)*2;const W=A.W,H=A.H;const sx=W*(.1+pos*.5)*0+W*pos*.62+W*.02+20,sy=H*.72;bl={sx,sy,t:0,err,x:sx,y:sy};shots++;A.tone(400,.1,'triangle',.07,150)}
+A.cv.addEventListener('pointerdown',shoot);A.onKey=k=>{if(k==' ')shoot()};
+A.loop((dt,t)=>{const W=A.W,H=A.H,hx=W*.78,hy=H*.38;
+ if(A.running&&timeL>0){timeL-=dt;if(state=='aim'){m+=dir*dt*(1.1+Math.min(.6,streak*.08));if(m>1){m=1;dir=-1}if(m<0){m=0;dir=1}}
+  else if(state=='fly'){bl.t+=dt;const u=Math.min(1,bl.t/.9),ex=bl.err*160,tx=hx+ex*0+(Math.abs(bl.err)<.14?0:ex*.55),ty=hy;bl.x=bl.sx+(tx-bl.sx)*u;bl.y=bl.sy+(ty-bl.sy)*u-Math.sin(u*Math.PI)*H*.28;
+   if(u>=1&&!bl.done){bl.done=1;const ok=Math.abs(bl.err)<.14;const far=pos<.5?3:2;const pts=pos<.45?3:2;if(ok){streak++;const add=pts+(streak>=3?1:0);sc+=add;made++;A.coin();A.burst(hx,hy,16,['#fb923c','#fff','#fde047'],180,.6,4);A.text(hx-30,hy-40,'+'+add+(streak>=3?' 🔥':''),'#fff',30)}else{streak=0;A.tone(150,.2,'sawtooth',.06)}bl.fall=0}
+   if(bl.done){bl.fall+=dt;bl.y+=bl.fall*220*(Math.abs(bl.err)<.14?1:0);if(bl.fall>.5){state='aim';bl=null;setSpot()}}}
+  if(timeL<=0){state='end';const [b,nb]=A.best('m0',sc);A.gameOver({title:'Τέλος χρόνου! 🏀',score:sc,msg:(nb?'🏆 Νέο ρεκόρ! ':'Ρεκόρ: '+b+' · ')+made+' καλάθια από '+shots+' βολές',stars:sc>=30?3:sc>=18?2:sc>=8?1:0,delay:600});A.post(Math.min(30,sc),30)}}
+ A.stepFX(dt);const g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#312e81');g.addColorStop(1,'#6d28d9');cx.fillStyle=g;cx.fillRect(0,0,W,H);
+ cx.fillStyle='#c2793a';cx.fillRect(0,H*.72+14,W,H*.28);cx.strokeStyle='#fff7';cx.lineWidth=3;cx.beginPath();cx.arc(hx,H*.72+14,W*.52,Math.PI,Math.PI*1.9);cx.stroke();
+ cx.fillStyle='#fff';cx.strokeStyle='#1a1446';cx.lineWidth=4;A.rr(cx,hx+22,hy-70,10,100,3);cx.fill();cx.stroke();A.rr(cx,hx-10,hy-84,60,76,6);cx.fillStyle='rgba(255,255,255,.9)';cx.fill();cx.stroke();
+ cx.strokeStyle='#ef4444';cx.lineWidth=6;cx.beginPath();cx.moveTo(hx-36,hy);cx.lineTo(hx+22,hy);cx.stroke();cx.strokeStyle='#fff';cx.lineWidth=2;for(let i=0;i<5;i++){cx.beginPath();cx.moveTo(hx-34+i*13,hy+2);cx.lineTo(hx-26+i*8,hy+34);cx.stroke()}
+ const sx=W*pos*.62+W*.02+20;if(state=='aim'||state=='fly'){cx.fillStyle='#ef4444';A.rr(cx,sx-14,H*.72-50,28,50,8);cx.fill();cx.fillStyle='#fcd9b6';cx.beginPath();cx.arc(sx,H*.72-62,14,0,7);cx.fill();cx.strokeStyle='#fff';cx.lineWidth=3;cx.beginPath();cx.moveTo(sx+12,H*.72-36);cx.lineTo(sx+26,H*.72-62);cx.stroke()}
+ if(bl){cx.fillStyle='#f97316';cx.strokeStyle='#1a1446';cx.lineWidth=3;cx.beginPath();cx.arc(bl.x,bl.y,12,0,7);cx.fill();cx.stroke();cx.beginPath();cx.moveTo(bl.x-12,bl.y);cx.lineTo(bl.x+12,bl.y);cx.stroke()}
+ else if(state=='aim'){cx.fillStyle='#f97316';cx.strokeStyle='#1a1446';cx.lineWidth=3;cx.beginPath();cx.arc(sx+24,H*.72-62,12,0,7);cx.fill();cx.stroke()}
+ const bw=Math.min(W-60,400),b0=(W-bw)/2,by=H*.9;cx.fillStyle='#1e293b';A.rr(cx,b0,by,bw,30,15);cx.fill();cx.fillStyle='#4ade80';A.rr(cx,b0+(zone-.07)*bw,by+3,.14*bw,24,12);cx.fill();cx.fillStyle='#fff';cx.fillRect(b0+m*bw-3,by-4,6,38);
+ cx.fillStyle='#fff';cx.font='800 18px Anek Greek';cx.textAlign='center';cx.fillText(pos<.45?'Τρίποντο! (3 πόντοι)':'Δίποντο (2 πόντοι)',W/2,H*.86);cx.textAlign='left';
+ A.drawFX();if(A.running)A.hud(['🏀 '+sc,'⏱️ '+Math.max(0,Math.ceil(timeL)),streak>1?'🔥 x'+streak:''].filter(Boolean))});
+
+</script></body></html>

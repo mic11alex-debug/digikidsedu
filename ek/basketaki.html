@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Μπασκετάκι</title><link href="https://fonts.googleapis.com/css2?family=Anek+Greek:wght@600;800&display=swap" rel="stylesheet"></head><body>
+<script src="arc.js?v=1"></script>
+<script>
+
+const A=ARC,cx=A.cx;let ball,sc,timeL,hx,hdir,hsp,st,combo,drag,pend;
+function reset(){sc=0;timeL=60;hx=A.W*.5;hdir=1;hsp=0;combo=0;newBall();pend=[]}
+function newBall(){ball={x:A.W/2,y:A.H*.84,vx:0,vy:0,r:20,fly:false,s:1,scored:false,t:0}}
+A.setup({id:'hoops',title:'Μπασκετάκι',emoji:'🏀🏆👆',title2:'linear-gradient(180deg,#a78bfa,#4c1d95)',cardBg:'#eae0ff',desc:'Σύρε τη μπάλα προς τα πάνω και άφησε για να την πετάξεις στο καλάθι. Το καλάθι κινείται και όσο προχωράς γίνεται πιο γρήγορο!',
+ modes:[{label:'🏀 Παίξε',small:'60 δευτερόλεπτα',fn:()=>reset()}],help:'<b>Σύρε</b> προς τα πάνω (flick) για να ρίξεις',bestText:()=>'🏆 Ρεκόρ: '+A.get('best.m0',0)});
+function pt(e){const r=A.cv.getBoundingClientRect();return [(e.clientX-r.left)*A.W/r.width,(e.clientY-r.top)*A.H/r.height]}
+A.cv.addEventListener('pointerdown',e=>{if(!A.running||!ball||ball.fly||A.paused)return;const [x,y]=pt(e);if(Math.hypot(x-ball.x,y-ball.y)<70)drag={x0:x,y0:y,t:performance.now(),x,y}});
+A.cv.addEventListener('pointermove',e=>{if(drag){[drag.x,drag.y]=pt(e)}});
+addEventListener('pointerup',e=>{if(!drag)return;const dt=Math.max(60,performance.now()-drag.t)/1000,dx=drag.x-drag.x0,dy=drag.y-drag.y0;drag=null;if(dy>-30)return;const vy=A.clamp(dy/dt*1.0,-1900,-700);const vx=A.clamp(dx/dt*.9,-500,500);ball.vx=vx;ball.vy=vy;ball.fly=true;A.tone(420,.1,'triangle',.07,150)});
+A.loop((dt,t)=>{const W=A.W,H=A.H,hy=H*.26;
+ if(ball&&A.running&&timeL>0){timeL-=dt;hsp=60+Math.min(160,sc*5);hx+=hdir*hsp*dt*(sc>=6?1:.4);if(hx>W*.82){hx=W*.82;hdir=-1}if(hx<W*.18){hx=W*.18;hdir=1}
+  if(ball.fly){ball.t+=dt;ball.vy+=1500*dt;const py=ball.y;ball.x+=ball.vx*dt;ball.y+=ball.vy*dt;ball.s=Math.max(.45,1-(H*.84-ball.y)/(H*.84-hy)*.5);
+   if(ball.x<ball.r*ball.s){ball.x=ball.r*ball.s;ball.vx=Math.abs(ball.vx)*.7}if(ball.x>W-ball.r*ball.s){ball.x=W-ball.r*ball.s;ball.vx=-Math.abs(ball.vx)*.7}
+   if(ball.vy>0&&py<hy&&ball.y>=hy&&!ball.scored&&Math.abs(ball.x-hx)<38){ball.scored=true;combo++;const add=1+(combo>=3?1:0)+(combo>=6?1:0);sc+=add;A.coin();A.burst(hx,hy,14,['#fbbf24','#fff'],160,.5,4);A.text(hx,hy-40,'+'+add,'#fff',30);if(combo==3)A.tip('🔥 Σειρά! Διπλοί πόντοι')}
+   else if(ball.vy>0&&py<hy&&ball.y>=hy&&!ball.scored&&Math.abs(ball.x-hx)<58){ball.vy*=-.5;ball.vx*=-.5;A.tone(200,.08,'square',.05)}
+   if(ball.y>H*.95||ball.t>3){if(!ball.scored)combo=0;newBall()}}}
+ else if(ball&&timeL<=0&&A.running){A.running=false;const [b,nb]=A.best('m0',sc);A.gameOver({title:'Τέλος χρόνου! 🏀',score:sc,msg:(nb?'🏆 Νέο ρεκόρ! ':'Ρεκόρ: '+b+' · ')+'καλάθια',stars:sc>=18?3:sc>=10?2:sc>=4?1:0,delay:500});A.post(Math.min(30,sc*2),30)}
+ A.stepFX(dt);const g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#5b21b6');g.addColorStop(1,'#1e1b4b');cx.fillStyle=g;cx.fillRect(0,0,W,H);
+ cx.fillStyle='#c2793a';cx.fillRect(0,H*.9,W,H*.1);
+ cx.fillStyle='#fff';cx.strokeStyle='#1a1446';cx.lineWidth=4;A.rr(cx,hx-52,hy-96,104,76,6);cx.fill();cx.stroke();cx.strokeStyle='#ef4444';cx.lineWidth=3;A.rr(cx,hx-22,hy-52,44,30,3);cx.stroke();
+ if(ball&&ball.scored&&ball.y<hy+10){}
+ const drawNet=()=>{cx.strokeStyle='#fff';cx.lineWidth=2;for(let i=0;i<5;i++){cx.beginPath();cx.moveTo(hx-38+i*19,hy+2);cx.lineTo(hx-26+i*13,hy+40);cx.stroke()}cx.strokeStyle='#ef4444';cx.lineWidth=7;cx.beginPath();cx.moveTo(hx-40,hy);cx.lineTo(hx+40,hy);cx.stroke()};
+ if(ball&&ball.fly&&ball.y<hy){drawNet()}
+ if(ball){const r=ball.r*ball.s*1.2;cx.fillStyle='#f97316';cx.strokeStyle='#1a1446';cx.lineWidth=3;cx.beginPath();cx.arc(ball.x,ball.y,r,0,7);cx.fill();cx.stroke();cx.beginPath();cx.moveTo(ball.x-r,ball.y);cx.lineTo(ball.x+r,ball.y);cx.moveTo(ball.x,ball.y-r);cx.lineTo(ball.x,ball.y+r);cx.stroke()}
+ if(!(ball&&ball.fly&&ball.y<hy))drawNet();
+ if(drag){cx.strokeStyle='rgba(255,255,255,.6)';cx.lineWidth=4;cx.setLineDash([6,8]);cx.beginPath();cx.moveTo(drag.x0,drag.y0);cx.lineTo(drag.x,drag.y);cx.stroke();cx.setLineDash([])}
+ A.drawFX();if(A.running)A.hud(['🏀 '+sc,'⏱️ '+Math.max(0,Math.ceil(timeL)),combo>1?'🔥 x'+combo:''].filter(Boolean))});
+
+</script></body></html>

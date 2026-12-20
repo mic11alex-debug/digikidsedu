@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Ρίξε το Μαχαίρι</title><link href="https://fonts.googleapis.com/css2?family=Anek+Greek:wght@600;800&display=swap" rel="stylesheet"></head><body>
+<script src="arc.js?v=1"></script>
+<script>
+
+const A=ARC,cx=A.cx;let lvl,kn,stuck=[],rot=0,sp=1,dirT,apples=[],left=0,state,sc,fly,boss;
+function level(){const l=lvl;left=Math.min(14,5+Math.floor(l*.9));stuck=[];fly=null;rot=0;state='play';boss=l%5==0;const ns=Math.min(5,Math.floor(l/2));for(let i=0;i<ns;i++)stuck.push({a:i/ns*6.283+A.rnd(0,.5)});apples=[];const na=Math.random()<.6?1:0;for(let i=0;i<na;i++){const a=A.rnd(0,6.283);if(stuck.every(s=>Math.abs(((s.a-a+9.42)%6.283)-3.14)>.7))apples.push({a})}
+ sp=1.8+Math.min(2,l*.12);dirT=0;A.tip((boss?'⭐ Τελικός! ':'')+'Στάδιο '+l,1500)}
+function reset(){lvl=1;sc=0;level()}
+A.setup({id:'knifehit',title:'Ρίξε το Μαχαίρι',emoji:'🔪🪵🍎',title2:'linear-gradient(180deg,#fbbf24,#b45309)',cardBg:'#fff0d9',desc:'Πέτα τα μαχαίρια στον περιστρεφόμενο κορμό. Πρόσεξε να μην χτυπήσεις άλλο μαχαίρι! Μάζεψε και μήλα για πόντους.',
+ modes:[{label:'🔪 Παίξε',small:'φτάσε όσο πιο ψηλά γίνεται',fn:()=>reset()}],help:'<b>Άγγιγμα / κλικ / Space</b> = ρίξε μαχαίρι',bestText:()=>'🏆 Ρεκόρ: στάδιο '+A.get('best.m0',0)});
+function throwK(){if(!A.running||state!='play'||fly||A.paused||left<=0)return;fly={y:0};left--;A.tone(700,.06,'square',.06,200)}
+A.cv.addEventListener('pointerdown',throwK);A.onKey=k=>{if(k==' '||k=='ArrowUp')throwK()};
+function fail(){state='dead';A.lose();A.boom(.3);const [b,nb]=A.best('m0',lvl);A.gameOver({title:'Κλανγκ! ⚔️',score:lvl,msg:(nb?'🏆 Νέο ρεκόρ! ':'Ρεκόρ: στάδιο '+b+' · ')+sc+' πόντοι',stars:lvl>=9?3:lvl>=5?2:lvl>=3?1:0,delay:900});A.post(Math.min(30,lvl*3),30)}
+A.loop((dt,t)=>{const W=A.W,H=A.H,cxn=W/2,cyn=H*.36,R=Math.min(W*.22,100),ky=H*.8,len=64;
+ if(A.running&&state=='play'){dirT-=dt;if(lvl>1&&dirT<=0){dirT=A.rnd(1.2,2.6);if(Math.random()<.5)sp=-sp}rot+=sp*dt*(boss?1.3:1);
+  if(fly){fly.y+=dt*1100;const tipY=ky-fly.y;if(tipY<=cyn+R){const a=(Math.PI/2-rot+6.283*4)%6.283;if(stuck.some(s=>Math.abs(((s.a-a+9.42)%6.283)-3.14)<.2)){fail();fly.hit=1}else{stuck.push({a});sc+=10;A.burst(cxn,cyn+R,8,['#fde68a','#b45309'],120,.4,3);A.tone(300,.08,'triangle',.08,100);fly=null;const ai=apples.findIndex(p=>Math.abs(((p.a-a+9.42)%6.283)-3.14)<.35);if(ai>=0){apples.splice(ai,1);sc+=50;A.coin();A.text(cxn,cyn,'+50 🍎','#fff',28)}
+   if(left<=0&&state=='play'){state='next';A.win();setTimeout(()=>{lvl++;level()},600)}}}}}
+ A.stepFX(dt);const g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#fde68a');g.addColorStop(1,'#fdba74');cx.fillStyle=g;cx.fillRect(0,0,W,H);
+ const drawK=(x,y,rt)=>{cx.save();cx.translate(x,y);cx.rotate(rt);cx.fillStyle='#cbd5e1';cx.strokeStyle='#1a1446';cx.lineWidth=3;cx.beginPath();cx.moveTo(0,0);cx.lineTo(-7,len*.2);cx.lineTo(-6,len*.62);cx.lineTo(6,len*.62);cx.lineTo(7,len*.2);cx.closePath();cx.fill();cx.stroke();cx.fillStyle='#78350f';A.rr(cx,-6,len*.62,12,len*.38,4);cx.fill();cx.stroke();cx.restore()};
+ for(const s of stuck){const a=s.a+rot;drawK(cxn+Math.cos(a)*R,cyn+Math.sin(a)*R,a-Math.PI/2)}
+ for(const p of apples){const a=p.a+rot;const x=cxn+Math.cos(a)*(R+16),y=cyn+Math.sin(a)*(R+16);cx.fillStyle='#ef4444';cx.strokeStyle='#1a1446';cx.lineWidth=3;cx.beginPath();cx.arc(x,y,12,0,7);cx.fill();cx.stroke();cx.fillStyle='#16a34a';cx.fillRect(x-1,y-18,3,7)}
+ cx.fillStyle=boss?'#7c2d12':'#a16207';cx.strokeStyle='#1a1446';cx.lineWidth=5;cx.beginPath();cx.arc(cxn,cyn,R,0,7);cx.fill();cx.stroke();cx.strokeStyle='#78350f';cx.lineWidth=3;for(let i=1;i<4;i++){cx.beginPath();cx.arc(cxn,cyn,R*i/4,0,7);cx.stroke()}
+ if(fly&&!fly.hit)drawK(cxn,ky-fly.y,0);else if(!fly&&left>0&&state=='play')drawK(cxn,ky,0);
+ for(let i=0;i<left;i++){const x=W/2-(left-1)*14+i*28;cx.fillStyle='#475569';cx.fillRect(x-4,H*.93-18,8,36)}
+ A.drawFX();if(A.running||state=='dead')A.hud(['🏁 Στάδιο '+lvl,'⭐ '+sc])});
+
+</script></body></html>

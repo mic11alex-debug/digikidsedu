@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Κατάκτηση</title><link href="https://fonts.googleapis.com/css2?family=Anek+Greek:wght@600;800&display=swap" rel="stylesheet"></head><body>
+<script src="arc.js?v=1"></script>
+<script>
+
+const A=ARC,cx=A.cx;let N,tr,lvl,sel,drag,ai,over,sp,diff;
+function gen(){const W=A.W,H=A.H,m=50,top=80;N=[];const n=5+Math.min(6,lvl+1);let tries=0;while(N.length<n&&tries++<600){const r=A.rnd(24,44),x=A.rnd(m,W-m),y=A.rnd(top,H-m-60);if(N.every(o=>Math.hypot(o.x-x,o.y-y)>o.r+r+26))N.push({x,y,r,o:0,u:Math.floor(r*.6)+Math.floor(A.rnd(2,12)),acc:0})}
+ N.sort((a,b)=>a.x-b.x);N[0].o=1;N[0].u=24;N[0].r=Math.max(N[0].r,38);const l=N[N.length-1];l.o=2;l.u=20+lvl*3;l.r=Math.max(l.r,38);if(lvl>1&&N.length>6){const e=N[N.length-2];e.o=2;e.u=14}tr=[];sel=[];ai=0;over=false}
+function nextLevel(){lvl++;gen();A.tip('Επίπεδο '+lvl+' · σύρε από τους μπλε κύκλους στους άλλους')}
+A.onResize=()=>{if(N&&A.running)gen()};
+A.setup({id:'conquer',title:'Κατάκτηση',emoji:'🔵⚔️🔴',title2:'linear-gradient(180deg,#60a5fa,#ef4444)',cardBg:'#e8eefc',desc:'Οι κύκλοι φτιάχνουν στρατιώτες. Σύρε από τους μπλε κύκλους σου προς άλλους κύκλους για να στείλεις στρατό και να τους κατακτήσεις όλους!',
+ modes:[{label:'⚔️ Εύκολο',small:'ο εχθρός αργεί',fn:()=>{diff=0;lvl=0;nextLevel()}},{label:'🔥 Δύσκολο',c:'c3',small:'ο εχθρός επιτίθεται γρήγορα',fn:()=>{diff=1;lvl=0;nextLevel()}}],help:'<b>Σύρε</b> από δικό σου κύκλο σε άλλον · μπορείς να διαλέξεις πολλούς κύκλους μαζί',bestText:()=>'🏆 Ρεκόρ: επίπεδο '+A.get('best.m'+(diff||0),0)});
+function at(x,y){return N.find(n=>Math.hypot(n.x-x,n.y-y)<n.r+10)}
+function pt(e){const r=A.cv.getBoundingClientRect();return [(e.clientX-r.left)*A.W/r.width,(e.clientY-r.top)*A.H/r.height]}
+A.cv.addEventListener('pointerdown',e=>{if(!A.running||over||A.paused)return;const [x,y]=pt(e),n=at(x,y);drag={x,y};sel=n&&n.o==1?[n]:[]});
+A.cv.addEventListener('pointermove',e=>{if(!drag)return;const [x,y]=pt(e);drag.x=x;drag.y=y;const n=at(x,y);if(n&&n.o==1&&!sel.includes(n)&&sel.length)sel.push(n)});
+addEventListener('pointerup',e=>{if(!drag)return;const [x,y]=pt(e);const t=at(x,y);if(t&&sel.length){for(const s of sel)if(s!==t&&s.u>1){const k=Math.floor(s.u/2);s.u-=k;for(let i=0;i<Math.min(k,12);i++)tr.push({x:s.x,y:s.y,t,o:s.o,w:k/Math.min(k,12),d:i*.09})}A.tone(520,.08,'square',.05,300)}drag=null;sel=[]});
+function send(s,t){const k=Math.floor(s.u*(.5+Math.random()*.2));if(k<2)return;s.u-=k;const c=Math.min(k,12);for(let i=0;i<c;i++)tr.push({x:s.x,y:s.y,t,o:2,w:k/c,d:i*.09})}
+function fin(w){over=true;if(w){A.win();const [b]=A.best('m'+diff,lvl);A.tip('Κατέκτησες όλους! 🎉');setTimeout(()=>{A.gameOver({title:'Νίκη! 🏆',score:lvl,msg:'Συνέχισε στο επόμενο επίπεδο',stars:3,buttons:[{label:'➡️ Επόμενο',fn:()=>{A.startMode(A.modeI,1)}},{label:'🏠 Μενού',c:'c3',fn:()=>A.toMenu()}],delay:200});A.post(Math.min(30,lvl*4),30)},300)}else{A.lose();A.gameOver({title:'Έχασες τους κύκλους σου',score:lvl,msg:'Έφτασες στο επίπεδο '+lvl,stars:0,delay:600})}}
+const os=A.startMode;A.startMode=(i,keep)=>{if(keep===1){A.menuEl.classList.add('h');A.overEl.classList.add('h');A.running=true;A.top.style.display='flex';nextLevel();return}os(i)};
+A.loop((dt,t)=>{const W=A.W,H=A.H;cx.fillStyle='#0f172a';cx.fillRect(0,0,W,H);if(!N)return;
+ if(A.running&&!over){for(const n of N){if(n.o){n.acc+=dt*(n.r/30)*(n.o==2&&diff==0?.8:1);if(n.acc>=1){n.acc-=1;if(n.u<99)n.u++}}}
+  ai+=dt;if(ai>(diff?1.4:2.8)){ai=0;const es=N.filter(n=>n.o==2&&n.u>6);if(es.length){const s=A.pick(es);const tg=N.filter(n=>n!==s).sort((a,b)=>(a.o==2)-(b.o==2)||a.u-b.u+Math.hypot(a.x-s.x,a.y-s.y)*.05-Math.hypot(b.x-s.x,b.y-s.y)*.05);const pick=tg.find(n=>n.o!=2&&n.u<s.u*.9)||(Math.random()<.3?A.pick(N.filter(n=>n.o==2&&n!==s)):null);if(pick)send(s,pick)}}
+  for(const q of tr){if(q.d>0){q.d-=dt;continue}const dx=q.t.x-q.x,dy=q.t.y-q.y,d=Math.hypot(dx,dy);const sp2=190*dt;if(d<=q.t.r*.8+sp2){q.done=1;if(q.t.o==q.o)q.t.u+=q.w;else{q.t.u-=q.w;if(q.t.u<0){q.t.o=q.o;q.t.u=-q.t.u;A.burst(q.t.x,q.t.y,14,[q.o==1?'#60a5fa':'#f87171','#fff'],160,.6,4,0);A.boom(.15)}}}else{q.x+=dx/d*sp2;q.y+=dy/d*sp2}}
+  tr=tr.filter(q=>!q.done);for(const n of N)n.u=Math.round(n.u*100)/100;
+  const my=N.filter(n=>n.o==1).length+tr.filter(q=>q.o==1).length,en=N.filter(n=>n.o==2).length+tr.filter(q=>q.o==2).length;if(!N.some(n=>n.o==2)&&!tr.some(q=>q.o==2))fin(true);else if(!N.some(n=>n.o==1)&&!tr.some(q=>q.o==1))fin(false)}
+ A.stepFX(dt);
+ if(drag&&sel.length){cx.strokeStyle='rgba(255,255,255,.6)';cx.lineWidth=4;cx.setLineDash([8,8]);for(const s of sel){cx.beginPath();cx.moveTo(s.x,s.y);cx.lineTo(drag.x,drag.y);cx.stroke()}cx.setLineDash([])}
+ for(const n of N){const c=n.o==1?'#3b82f6':n.o==2?'#ef4444':'#64748b';cx.fillStyle=c;cx.strokeStyle=sel.includes(n)?'#fde047':'#e2e8f0';cx.lineWidth=sel.includes(n)?6:3;cx.beginPath();cx.arc(n.x,n.y,n.r,0,7);cx.fill();cx.stroke();cx.fillStyle='#fff';cx.font='800 '+Math.max(16,n.r*.7)+'px Anek Greek';cx.textAlign='center';cx.textBaseline='middle';cx.fillText(Math.floor(n.u),n.x,n.y+1)}
+ for(const q of tr){if(q.d>0)continue;cx.fillStyle=q.o==1?'#93c5fd':'#fca5a5';cx.beginPath();cx.arc(q.x,q.y,5,0,7);cx.fill()}
+ cx.textAlign='left';A.drawFX();if(A.running&&!over)A.hud(['🏁 Επίπεδο '+lvl])});
+
+</script></body></html>

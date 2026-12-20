@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Ρυθμός Rock</title><link href="https://fonts.googleapis.com/css2?family=Anek+Greek:wght@600;800&display=swap" rel="stylesheet"></head><body>
+<script src="arc.js?v=1"></script>
+<script>
+
+const A=ARC,cx=A.cx;const COL=['#ef4444','#facc15','#22c55e','#3b82f6'],KEYS=['d','f','j','k'],NOTE=[196,233,262,330];
+let notes,beat,bpm,sc,combo,maxc,hits,miss,perfect,song,len,fb,spb,rng,ended,start;
+function seeded(s){return()=>{s=(s*16807)%2147483647;return(s-1)/2147483646}}
+function gen(d){const r=seeded(7+d*13),L=64+d*16;notes=[];let last=-1;for(let i=4;i<L;i++){const strong=i%4==0,half=i%2==0;let p=d==0?(strong?.7:0):d==1?(strong?.9:half?.45:.12):(strong?.95:half?.7:.38);if(r()<p){let l=Math.floor(r()*4);if(l==last&&r()<.7)l=(l+1+Math.floor(r()*3))%4;notes.push({b:i/2,l,h:0});last=l;if(d==2&&r()<.12){notes.push({b:i/2,l:(l+2)%4,h:0})}}}len=L/2+3}
+A.setup({id:'rockrhythm',title:'Ρυθμός Rock',emoji:'🎸🥁🎶',title2:'linear-gradient(180deg,#f472b6,#7c3aed)',cardBg:'#f6e4ff',desc:'Οι νότες πέφτουν προς τη γραμμή. Πάτα το σωστό χρώμα την ώρα που τη φτάνουν για να παίξει η κιθάρα σου και να χτίσεις συνδυασμούς!',
+ modes:[{label:'🎵 Εύκολο',small:'αργός ρυθμός',fn:()=>go(0)},{label:'🎸 Κανονικό',c:'c3',fn:()=>go(1)},{label:'🔥 Δύσκολο',c:'c2',small:'γρήγορο και πολλές νότες',fn:()=>go(2)}],help:'<b>D F J K</b> ή άγγιγμα στις 4 λωρίδες',bestText:()=>'🏆 Ρεκόρ: '+[0,1,2].map(i=>['Εύκολο','Κανονικό','Δύσκολο'][i]+' '+A.get('best.m'+i,0)).join(' · ')});
+function go(d){song=d;bpm=[96,112,128][d];spb=60/bpm;gen(d);beat=-4;sc=0;combo=0;maxc=0;hits=0;miss=0;perfect=0;fb=null;ended=false;A.tip('Πάτα τα χρώματα στο ρυθμό! 🎸',2000)}
+function press(l){if(!A.running||ended||A.paused)return;let best=null,bd=.3;for(const n of notes)if(!n.h&&n.l==l){const d=Math.abs(n.b-beat);if(d<bd){bd=d;best=n}}
+ if(best){best.h=1;const p=bd<.1;if(p)perfect++;hits++;combo++;maxc=Math.max(maxc,combo);sc+=(p?100:50)*(1+Math.floor(combo/10));A.tone(NOTE[l]*(1+(best.b%8>3?1:0)),.25,'sawtooth',.06,0);fb={t:0,s:p?'ΤΕΛΕΙΟ!':'Καλό',c:p?'#fde047':'#fff'};best.fx=1;A.burst(laneX(l),laneY(),8,[COL[l],'#fff'],140,.4,3)}
+ else{if(combo>4)A.tone(110,.15,'square',.05);combo=0;A.tone(90,.12,'sawtooth',.04)}}
+function laneW(){return Math.min(A.W*.9,420)/4}function laneX(l){return (A.W-laneW()*4)/2+laneW()*(l+.5)}function laneY(){return A.H*.8}
+A.onKey=k=>{const i=KEYS.indexOf(k.toLowerCase());if(i>=0)press(i)};
+A.cv.addEventListener('pointerdown',e=>{const r=A.cv.getBoundingClientRect(),x=(e.clientX-r.left)*A.W/r.width;const l=Math.floor((x-(A.W-laneW()*4)/2)/laneW());if(l>=0&&l<4)press(l)});
+let lastB=-9;
+A.loop((dt,t)=>{const W=A.W,H=A.H,ly=laneY(),lw=laneW(),x0=(W-lw*4)/2,spd=H*.55;
+ if(notes&&A.running&&!ended){beat+=dt/spb;const fb2=Math.floor(beat*2);if(fb2!=lastB){lastB=fb2;if(beat>-2){if(fb2%2==0)A.tone(fb2%4==0?60:80,.12,'sine',.12,40);else A.noise&&A.noise(.04,6000,3000,.03)}if(fb2%8==0&&beat>0)A.tone(98,.5,'triangle',.05,0)}
+  for(const n of notes)if(!n.h&&beat-n.b>.3&&!n.m){n.m=1;miss++;if(combo>4)A.tone(110,.15,'square',.05);combo=0}
+  if(beat>len){ended=true;const acc=Math.round(hits/Math.max(1,notes.length)*100);const [b,nb]=A.best('m'+song,sc);A.gameOver({title:'Τέλος τραγουδιού! 🎸',score:sc,msg:(nb?'🏆 Νέο ρεκόρ! ':'')+'Ακρίβεια '+acc+'% · μέγιστη σειρά '+maxc,stars:acc>=90?3:acc>=70?2:acc>=45?1:0,delay:600});A.win();A.post(Math.round(acc/100*30),30)}}
+ if(fb)fb.t+=dt;A.stepFX(dt);const g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#1e1b4b');g.addColorStop(1,'#581c87');cx.fillStyle=g;cx.fillRect(0,0,W,H);
+ for(let l=0;l<4;l++){cx.fillStyle='rgba(255,255,255,.05)';cx.fillRect(x0+l*lw+3,0,lw-6,H);cx.fillStyle=COL[l]+'33';cx.beginPath();cx.arc(laneX(l),ly,lw*.42,0,7);cx.fill();cx.strokeStyle=COL[l];cx.lineWidth=4;cx.stroke();cx.fillStyle='#fff8';cx.font='800 18px Anek Greek';cx.textAlign='center';cx.fillText(KEYS[l].toUpperCase(),laneX(l),ly+6)}
+ if(notes)for(const n of notes){if(n.h)continue;const y=ly-(n.b-beat)*spd*.8;if(y<-40||y>H+40)continue;cx.fillStyle=COL[n.l];cx.strokeStyle=n.m?'#666':'#fff';cx.globalAlpha=n.m?.35:1;cx.lineWidth=3;cx.beginPath();cx.arc(laneX(n.l),y,lw*.34,0,7);cx.fill();cx.stroke();cx.globalAlpha=1}
+ if(fb&&fb.t<.6){cx.fillStyle=fb.c;cx.globalAlpha=1-fb.t/.6;cx.font='800 28px Anek Greek';cx.fillText(fb.s,W/2,ly-lw*.8-fb.t*30);cx.globalAlpha=1}
+ cx.textAlign='left';A.drawFX();if(A.running&&notes)A.hud(['🎸 '+sc,combo>1?'🔥 x'+combo:'🎶 '+Math.min(100,Math.max(0,Math.round(beat/len*100)))+'%'])});
+
+</script></body></html>

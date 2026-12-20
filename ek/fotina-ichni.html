@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Φωτεινά Ίχνη</title><link href="https://fonts.googleapis.com/css2?family=Anek+Greek:wght@600;800&display=swap" rel="stylesheet"></head><body>
+<script src="arc.js?v=1"></script>
+<script>
+
+const A=ARC,cx=A.cx;const C=18;let gw,gh,ox,oy,g,pls,st,ft,sc,mode,over;
+function dim(){gw=Math.floor((A.W-16)/C);gh=Math.floor((A.H-70)/C);ox=Math.floor((A.W-gw*C)/2);oy=Math.floor(60+(A.H-60-gh*C)/2)}
+A.onResize=()=>{if(A.running&&pls){dim();start(mode)}};
+function start(m){mode=m;dim();g=Array.from({length:gh},()=>Array(gw).fill(0));const y=Math.floor(gh/2);pls=[{x:4,y,dx:1,dy:0,c:'#38bdf8',alive:1,nd:null,cpu:false,id:1},{x:gw-5,y,dx:-1,dy:0,c:'#fb923c',alive:1,nd:null,cpu:m==0,id:2}];pls.forEach(p=>g[p.y][p.x]=p.id);ft=0;over=false;A.tip(m?'Παίκτης 1: βελάκια · Παίκτης 2: WASD':'Στρίβε με βελάκια/swipe και μην χτυπήσεις!',3500)}
+A.setup({id:'lightcycles',title:'Φωτεινά Ίχνη',emoji:'🏍️💡🏍️',title2:'linear-gradient(180deg,#38bdf8,#fb923c)',cardBg:'#12123a',desc:'Δύο μηχανές αφήνουν φωτεινό ίχνος. Όποιος χτυπήσει σε ίχνος ή στον τοίχο χάνει! Κλείσε τον δρόμο στον αντίπαλο.',
+ modes:[{label:'🤖 Εναντίον υπολογιστή',fn:()=>{sc=[0,0];start(0)}},{label:'👥 Δύο παίκτες',c:'c3',small:'στην ίδια οθόνη',fn:()=>{sc=[0,0];start(1)}}],help:'<b>←↑↓→</b> ή swipe · 2ος παίκτης <b>WASD</b>',bestText:()=>'🏆 Νίκες εναντίον υπολογιστή (ρεκόρ): '+A.get('best.m0',0)});
+function turn(p,d){const [dx,dy]={L:[-1,0],R:[1,0],U:[0,-1],D:[0,1]}[d];if(dx==-p.dx&&dy==-p.dy||(dx==p.dx&&dy==p.dy))return;p.nd=[dx,dy]}
+A.swipe(d=>{if(pls&&d!='tap'&&A.running)turn(pls[0],d)});
+A.onKey=k=>{if(!pls||!A.running)return;const m1={ArrowLeft:'L',ArrowRight:'R',ArrowUp:'U',ArrowDown:'D'}[k];if(m1)turn(pls[0],m1);if(mode==1){const m2={a:'L',d:'R',w:'U',s:'D'}[k.toLowerCase()];if(m2)turn(pls[1],m2)}};
+A.pad({right:{dpad:1}});A.onPad=(k,on)=>{if(on&&pls)turn(pls[0],k)};
+function free(x,y){return x>=0&&y>=0&&x<gw&&y<gh&&!g[y][x]}
+function look(p,dx,dy){let n=0,x=p.x+dx,y=p.y+dy;while(free(x,y)&&n<30){n++;x+=dx;y+=dy}return n}
+function ai(p){const opts=[[p.dx,p.dy],[-p.dy,p.dx],[p.dy,-p.dx]].map(d=>({d,n:look(p,d[0],d[1])}));const f=opts[0];if(f.n>3&&Math.random()>.06)return;opts.sort((a,b)=>b.n-a.n+(Math.random()-.5)*2);if(opts[0].n>0)p.nd=opts[0].d}
+function end(w){over=true;let msg;if(w<0)msg='Ισοπαλία!';else{sc[w]++;msg=(mode==0?(w?'Ο υπολογιστής κέρδισε':'Κέρδισες! 🎉'):'Κέρδισε ο παίκτης '+(w+1)+'!')}
+ if(mode==0&&w==0){A.win();A.best('m0',A.get('best.m0',0)+1)}else A.lose();
+ setTimeout(()=>{A.gameOver({title:w<0?'Ισοπαλία 🤝':'Τέλος γύρου',msg:msg+' · Σκορ '+sc[0]+' - '+sc[1],buttons:[{label:'▶️ Επόμενος γύρος',fn:()=>A.startMode(A.modeI,true)},{label:'🏠 Μενού',c:'c3',fn:()=>A.toMenu()}],delay:300})},100)}
+const oldStart=A.startMode;A.startMode=(i,keep)=>{if(keep){A.menuEl.classList.add('h');A.overEl.classList.add('h');A.running=true;A.top.style.display='flex';start(i);return}oldStart(i)};
+A.loop((dt,t)=>{const W=A.W,H=A.H;cx.fillStyle='#0b0b2b';cx.fillRect(0,0,W,H);if(!pls)return;
+ if(A.running&&!over){ft+=dt;const step=.075;while(ft>=step&&!over){ft-=step;for(const p of pls){if(p.cpu)ai(p);if(p.nd){p.dx=p.nd[0];p.dy=p.nd[1];p.nd=null}}const nx=pls.map(p=>[p.x+p.dx,p.y+p.dy]);const dead=pls.map((p,i)=>!free(nx[i][0],nx[i][1]));if(nx[0][0]==nx[1][0]&&nx[0][1]==nx[1][1]){dead[0]=dead[1]=true}
+   pls.forEach((p,i)=>{if(!dead[i]){p.x=nx[i][0];p.y=nx[i][1];g[p.y][p.x]=p.id}});if(dead[0]||dead[1]){A.boom(.4);pls.forEach((p,i)=>{if(dead[i])A.burst(ox+p.x*C+C/2,oy+p.y*C+C/2,25,[p.c,'#fff'],200,.8,4,0)});end(dead[0]&&dead[1]?-1:dead[0]?1:0)}}}
+ A.stepFX(dt);cx.strokeStyle='#38bdf855';cx.lineWidth=3;cx.strokeRect(ox-1,oy-1,gw*C+2,gh*C+2);cx.strokeStyle='rgba(255,255,255,.04)';cx.lineWidth=1;for(let i=0;i<=gw;i++){cx.beginPath();cx.moveTo(ox+i*C,oy);cx.lineTo(ox+i*C,oy+gh*C);cx.stroke()}for(let j=0;j<=gh;j++){cx.beginPath();cx.moveTo(ox,oy+j*C);cx.lineTo(ox+gw*C,oy+j*C);cx.stroke()}
+ for(let y=0;y<gh;y++)for(let x=0;x<gw;x++){const v=g[y][x];if(v){const c=pls[v-1].c;cx.shadowColor=c;cx.shadowBlur=8;cx.fillStyle=c;cx.fillRect(ox+x*C+3,oy+y*C+3,C-6,C-6)}}cx.shadowBlur=0;
+ for(const p of pls){cx.fillStyle='#fff';cx.beginPath();cx.arc(ox+p.x*C+C/2,oy+p.y*C+C/2,C*.42,0,7);cx.fill()}
+ A.drawFX();if(A.running&&sc)A.hud(['🔵 '+sc[0],'🟠 '+sc[1]])});
+
+</script></body></html>
