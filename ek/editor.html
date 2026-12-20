@@ -62,11 +62,11 @@ label{display:block;font-size:12px;font-weight:700;margin:8px 0 2px;color:#5b4b8
 #pc{width:min(96vw,calc((100vh - 70px)*320/192));aspect-ratio:320/192;image-rendering:pixelated;border:3px solid #fff;border-radius:10px;background:#000;touch-action:none}
 #toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#1a1446;color:#fff;border-radius:999px;padding:8px 16px;z-index:60;display:none}
 @media(max-width:980px){.main{grid-template-columns:1fr}.main>div:nth-child(2){order:-1}.lib{max-height:240px}}
-</style></head><body>
+#gal{position:fixed;inset:0;background:#fff;z-index:40;display:none;overflow:auto;padding:16px}#gal.on{display:block}.gg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}.gc{border:2px solid #ddd0ff;border-radius:14px;padding:10px;background:#faf7ff}.gc canvas{width:100%;aspect-ratio:320/192;image-rendering:pixelated;border-radius:8px;border:2px solid #1a1446;display:block}.gc h4{margin:8px 0 2px;font-size:17px}.gc .lv{float:right;font-size:12px;color:#5b4b8a;margin-top:10px}.gc p{margin:2px 0;font-size:13px}.gc .cn{font-size:12px;color:#5b4b8a}.gc .bs{display:flex;gap:5px;margin-top:8px;flex-wrap:wrap}</style></head><body>
 <div class="top">
  <span class="logo">🎮 Εργαστήριο Παιχνιδιών</span>
  <button class="b sm" onclick="newProj()">📄 Νέο</button>
- <button class="b sm" onclick="loadExample()">⭐ Παράδειγμα</button>
+ <button class="b sm" onclick="openGal()">🎓 Παραδείγματα</button>
  <button class="b sm" onclick="document.getElementById('fo').click()">📂 Άνοιγμα</button>
  <button class="b sm" onclick="saveFile()">💾 Αποθήκευση</button>
  <button class="b sm" onclick="exportHtml()">📦 Εξαγωγή</button>
@@ -81,7 +81,7 @@ label{display:block;font-size:12px;font-weight:700;margin:8px 0 2px;color:#5b4b8
  <button class="tab" data-t="spr">🎨 Δημιουργία γραφικών</button>
  <button class="tab" data-t="mus">🎵 Μουσική</button>
  <button class="tab" data-t="story">📖 Ιστορία</button>
- <button class="tab" data-t="spell">✨ Ξόρκια</button>
+ <button class="tab" data-t="spell">🧩 Κανόνες</button>
 </div>
 
 <div class="pane on" id="p-map" style="padding:0">
@@ -113,7 +113,7 @@ label{display:block;font-size:12px;font-weight:700;margin:8px 0 2px;color:#5b4b8
 <div class="pane" id="p-mus"><div class="card"><h3>🎵 Μουσική και ήχοι</h3>
  <label>Μουσική υπόκρουση</label><div id="mlist" class="chips"></div>
  <label>Ήχοι (πάτα για να ακούσεις)</label><div class="chips" id="slist"></div>
- <div class="hint">Η μουσική παίζει όταν πατήσεις ▶ Παίξε. Στα Ξόρκια μπορείς να βάλεις «παίξε ήχο».</div></div></div>
+ <div class="hint">Η μουσική παίζει όταν πατήσεις ▶ Παίξε. Στους Κανόνες μπορείς να βάλεις «παίξε ήχο».</div></div></div>
 
 <div class="pane" id="p-story"><div class="card"><h3>📖 Η ιστορία του παιχνιδιού</h3>
  <label>Τίτλος (οθόνη έναρξης)</label><input class="f" id="s-title" oninput="P.title=this.value;ptitle.value=this.value;save()">
@@ -122,12 +122,13 @@ label{display:block;font-size:12px;font-weight:700;margin:8px 0 2px;color:#5b4b8
  <label>Μήνυμα όταν χάσεις</label><input class="f" id="s-lose" oninput="P.lose=this.value;save()">
  <div class="hint">Το βλέπεις στο ▶ Παίξε: πρώτα ο τίτλος, μετά τα επίπεδα, στο τέλος η νίκη.</div></div></div>
 
-<div class="pane" id="p-spell"><div class="card"><h3>✨ Ξόρκια (κανόνες: Όταν … τότε …)</h3>
+<div class="pane" id="p-spell"><div class="card"><h3>🧩 Κανόνες δράσης (Όταν … τότε …)</h3>
  <label>Για ποιο αντικείμενο;</label><select class="f" id="sp-obj" onchange="sel=+this.value;renderSpell()"></select>
  <div id="sp-info" class="hint"></div><div id="sp-rules"></div>
- <button class="b sm" onclick="addRule()">➕ Νέο ξόρκι</button>
- <label>Έτοιμα ξόρκια</label><div class="chips" id="sp-pre"></div></div></div>
+ <button class="b sm" onclick="addRule()">➕ Νέος κανόνας</button>
+ <label>Έτοιμοι κανόνες</label><div class="chips" id="sp-pre"></div></div></div>
 
+<div id="gal"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><h2 style="margin:0;color:#6d28d9">🎓 Συλλογή παραδειγμάτων</h2><button class="b sm" onclick="closeGal()">✕ Κλείσιμο</button></div><p style="margin:0 0 12px;color:#5b4b8a">Οκτώ έτοιμα παιχνίδια. Παίξε, εξερεύνησε πώς είναι φτιαγμένα ή φτιάξε τη δική σου παραλλαγή.</p><div class="gg" id="gg"></div></div>
 <div id="play"><canvas id="pc" width="320" height="192"></canvas><div><button class="b" onclick="closePlay()">■ Σταμάτα</button> <button class="b" onclick="restartPlay()">🔄 Ξανά</button> <button class="b" onclick="fullPlay()">⛶ Πλήρης οθόνη</button></div></div>
 <div id="toast"></div>
 
@@ -328,7 +329,7 @@ function renderProps(){var p=$('props'),o=O();
  '<label>Όνομα</label><input class="f" value="'+esc(o.name)+'" oninput="O().name=this.value;save()" onchange="renderProps()">'+
  '<label>Τι κάνει;</label><select class="f" onchange="snap();O().beh=this.value;renderProps()">'+bo+'</select>'+
  '<div class="row2"><div><label>Θέση X</label><input class="f" type="number" value="'+o.x+'" onchange="snap();O().x=clamp(+this.value,0,304);drawMap()"></div><div><label>Θέση Y</label><input class="f" type="number" value="'+o.y+'" onchange="snap();O().y=clamp(+this.value,0,176);drawMap()"></div></div>'+
- '<div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap"><button class="b sm" onclick="setTab(\'spell\')">✨ Ξόρκια ('+(o.rules||[]).length+')</button><button class="b sm" onclick="dupObj()">⧉ Αντίγραφο</button><button class="b sm" onclick="delObj()">🗑 Διαγραφή</button></div>';
+ '<div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap"><button class="b sm" onclick="setTab(\'spell\')">🧩 Κανόνες ('+(o.rules||[]).length+')</button><button class="b sm" onclick="dupObj()">⧉ Αντίγραφο</button><button class="b sm" onclick="delObj()">🗑 Διαγραφή</button></div>';
  $('pth').getContext('2d').drawImage(DK.spr(P,o.spr),0,0)}
 function clamp(v,a,b){return Math.max(a,Math.min(b,v||0))}
 function delObj(){if(!sel)return;snap();L().objs=L().objs.filter(function(o){return o.id!=sel});sel=null;renderProps();drawMap();renderScenes()}
@@ -387,7 +388,7 @@ function renderMus(){var h='<button class="tb'+(P.music=='none'?' on':'')+'" onc
  var s='';for(var k in DK.SFX)s+='<button class="tb" onclick="DK.ac();DK.snd(\''+k+'\')">🔊 '+DK.SFX[k]+'</button>';s+='<button class="tb'+(P.sfx!==false?' on':'')+'" onclick="snap();P.sfx=P.sfx===false;renderMus()">'+(P.sfx!==false?'✅ Οι ήχοι είναι ανοιχτοί':'⛔ Οι ήχοι είναι κλειστοί')+'</button>';$('slist').innerHTML=s}
 function setMus(k){snap();P.music=k;DK.stopMusic();if(k!='none'){DK.ac();DK.music(k);clearTimeout(setMus.h);setMus.h=setTimeout(DK.stopMusic,4000)}renderMus()}
 function renderStory(){$('s-title').value=P.title;$('s-intro').value=P.intro||'';$('s-win').value=P.win||'';$('s-lose').value=P.lose||''}
-/* ---- ξόρκια ---- */
+/* ---- κανόνες ---- */
 var KEYN={left:'← Αριστερό βέλος',right:'→ Δεξί βέλος',up:'↑ Πάνω βέλος',down:'↓ Κάτω βέλος',space:'Διάστημα',z:'Ζ',x:'Χ'},KINDN={player:'τον ήρωα',enemy:'έναν εχθρό',coin:'ένα νόμισμα',hazard:'μια παγίδα',goal:'τον στόχο',life:'μια καρδιά'};
 var EV={start:['ξεκινήσει το επίπεδο',''],key:['πατηθεί το πλήκτρο','key'],hold:['κρατιέται πατημένο το','key'],touch:['ακουμπήσει','kind'],timer:['περάσουν … δευτερόλεπτα','num',2]};
 var AC={moveL:['κινήσου αριστερά','num',2],moveR:['κινήσου δεξιά','num',2],moveU:['κινήσου πάνω','num',2],moveD:['κινήσου κάτω','num',2],jump:['πήδα',''],score:['πρόσθεσε πόντους','num',1],life:['πρόσθεσε ζωές','num',1],win:['πήγαινε στο επόμενο επίπεδο',''],goto:['πήγαινε στο επίπεδο αρ.','num',1],lose:['χάσε μια ζωή',''],hideSelf:['εξαφάνισε τον εαυτό σου',''],hideOther:['εξαφάνισε αυτό που ακούμπησες',''],say:['πες','text','Γεια!'],sound:['παίξε ήχο','snd','coin'],home:['γύρνα στην αρχική θέση',''],speed:['άλλαξε την ταχύτητα (1 = κανονική)','num',1.5]};
@@ -396,18 +397,19 @@ function argUI(type,v,i,w){var fn='setR('+i+',\''+w+'\',this.value)';if(type=='k
 function renderSpell(){var s=$('sp-obj');s.innerHTML='';L().objs.forEach(function(o){s.insertAdjacentHTML('beforeend','<option value="'+o.id+'"'+(o.id==sel?' selected':'')+'>'+esc(o.name)+' (θέση '+o.x/16+','+o.y/16+')</option>')});
  if(!L().objs.length){$('sp-info').textContent='Βάλε πρώτα αντικείμενα στον Χάρτη.';$('sp-rules').innerHTML='';$('sp-pre').innerHTML='';return}
  if(!O()){sel=L().objs[0].id;s.value=sel}var o=O();
- var info={player:'Ο ήρωας κινείται ήδη με τα βελάκια (ή A/D), πηδά με ↑ ή Διάστημα και ανεβαίνει σκάλες. Πρόσθεσε δικά σου ξόρκια!',walker:'Αυτός ο εχθρός περπατά πέρα-δώθε. Αν πηδήξεις πάνω του, τον νικάς.',flyer:'Αυτός ο εχθρός πετά πέρα-δώθε.',coin:'Όταν το αγγίξει ο ήρωας δίνει +1 πόντο.',life:'Όταν το αγγίξει ο ήρωας δίνει +1 ζωή.',hazard:'Όταν το αγγίξει ο ήρωας χάνει μια ζωή.',goal:'Όταν το αγγίξει ο ήρωας περνάς στο επόμενο επίπεδο.',static:'Αυτό το αντικείμενο μένει ακίνητο.'};
+ var info={player:'Ο ήρωας κινείται ήδη με τα βελάκια (ή A/D), πηδά με ↑ ή Διάστημα και ανεβαίνει σκάλες. Πρόσθεσε δικούς σου κανόνες!',walker:'Αυτός ο εχθρός περπατά πέρα-δώθε. Αν πηδήξεις πάνω του, τον νικάς.',flyer:'Αυτός ο εχθρός πετά πέρα-δώθε.',coin:'Όταν το αγγίξει ο ήρωας δίνει +1 πόντο.',life:'Όταν το αγγίξει ο ήρωας δίνει +1 ζωή.',hazard:'Όταν το αγγίξει ο ήρωας χάνει μια ζωή.',goal:'Όταν το αγγίξει ο ήρωας περνάς στο επόμενο επίπεδο.',static:'Αυτό το αντικείμενο μένει ακίνητο.'};
  $('sp-info').textContent='Έτοιμη συμπεριφορά: '+(info[o.beh]||'');
  var h='';(o.rules||[]).forEach(function(r,i){var e=EV[r.ev],a=AC[r.ac];h+='<div class="rule"><span class="when">Όταν</span>'+sel2(Object.fromEntries(Object.keys(EV).map(function(k){return[k,EV[k][0]]})),r.ev,'setR('+i+',\'ev\',this.value)')+(e[1]=='key'||e[1]=='kind'||e[1]=='num'?argUI(e[1],r.ea,i,'ea'):'')+'<span class="then">τότε</span>'+sel2(Object.fromEntries(Object.keys(AC).map(function(k){return[k,AC[k][0]]})),r.ac,'setR('+i+',\'ac\',this.value)')+(a[1]?argUI(a[1],r.aa,i,'aa'):'')+'<button class="b sm" onclick="delRule('+i+')">✕</button></div>'});
- $('sp-rules').innerHTML=h||'<div class="hint">Κανένα ξόρκι ακόμη. Πάτα «Νέο ξόρκι».</div>';
+ $('sp-rules').innerHTML=h||'<div class="hint">Κανένας κανόνας ακόμη. Πάτα «Νέος κανόνας».</div>';
  var pre=[['Πήδημα με το Ζ',{ev:'key',ea:'z',ac:'jump',aa:''}],['Ταχύτητα όταν κρατάς το Χ',{ev:'hold',ea:'x',ac:'moveR',aa:1}],['Λέει «Γεια!» στην αρχή',{ev:'start',ea:'',ac:'say',aa:'Γεια!'}],['Ήχος όταν πατάς Διάστημα',{ev:'key',ea:'space',ac:'sound',aa:'jump'}],['Εξαφανίζεται όταν το αγγίξει ο ήρωας',{ev:'touch',ea:'player',ac:'hideSelf',aa:''}],['+5 πόντοι όταν αγγίξει νόμισμα',{ev:'touch',ea:'coin',ac:'score',aa:5}]];
  $('sp-pre').innerHTML='';pre.forEach(function(p){var b=document.createElement('button');b.className='tb';b.textContent='＋ '+p[0];b.onclick=function(){snap();o.rules.push(JSON.parse(JSON.stringify(p[1])));renderSpell();renderProps()};$('sp-pre').appendChild(b)})}
 function addRule(){var o=O();if(!o)return;snap();o.rules=o.rules||[];o.rules.push({ev:'key',ea:'space',ac:'jump',aa:''});renderSpell();renderProps()}
 function delRule(i){snap();O().rules.splice(i,1);renderSpell();renderProps()}
 function setR(i,k,v){snap();var r=O().rules[i];r[k]=v;if(k=='ev'){var e=EV[v];r.ea=e[1]=='key'?'space':e[1]=='kind'?'player':e[1]=='num'?(e[2]||2):''}if(k=='ac'){var a=AC[v];r.aa=a[2]!==undefined?a[2]:''}renderSpell()}
 /* ---- παίξε / αρχεία ---- */
-function openPlay(){closePlay();DK.ac();$('play').classList.add('on');runner=DK.run($('pc'),JSON.parse(JSON.stringify(P)))}
-function restartPlay(){if(runner)runner.stop();runner=DK.run($('pc'),JSON.parse(JSON.stringify(P)))}
+var lastPlay=null;
+function openPlay(Q){closePlay();DK.ac();lastPlay=Q||P;$('play').classList.add('on');runner=DK.run($('pc'),JSON.parse(JSON.stringify(lastPlay)))}
+function restartPlay(){if(runner)runner.stop();runner=DK.run($('pc'),JSON.parse(JSON.stringify(lastPlay||P)))}
 function closePlay(){if(runner){runner.stop();runner=null}$('play').classList.remove('on');if(document.fullscreenElement)document.exitFullscreen()}
 function fullPlay(){var e=$('play');if(e.requestFullscreen)e.requestFullscreen()}
 function dl(name,txt,mime){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:mime}));a.download=name;document.body.appendChild(a);a.click();a.remove()}
@@ -415,7 +417,35 @@ function fname(){return (P.title||'paixnidi').replace(/[^\wΑ-Ωα-ωά-ώ ]+/g,
 function saveFile(){dl(fname()+'.json',JSON.stringify(P),'application/json');toast('Το παιχνίδι αποθηκεύτηκε στο αρχείο σου (.json)')}
 function openFile(inp){var f=inp.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var d=JSON.parse(r.result);if(!d.scenes||!d.scenes.length)throw 0;d.sprites=d.sprites||{};d.nid=d.nid||1000;P=d;cur=0;sel=null;undo=[];redo=[];all();save();toast('Άνοιξε το «'+P.title+'»')}catch(e){toast('Δεν είναι έγκυρο αρχείο παιχνιδιού')}inp.value=''};r.readAsText(f)}
 function exportHtml(){var eng=$('eng').textContent;var h='<!doctype html><html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(P.title)+'</title><style>body{margin:0;background:#0b0820;display:flex;align-items:center;justify-content:center;height:100vh}canvas{image-rendering:pixelated;width:min(100vw,calc(100vh*320/192));touch-action:none}</style></head><body><canvas id="c"></canvas><script>'+eng+'<\/script><script>DK.run(document.getElementById("c"),'+JSON.stringify(P).replace(/</g,'\\u003c')+')<\/script></body></html>';dl(fname()+'.html',h,'text/html');toast('Έτοιμο! Το αρχείο .html παίζει μόνο του σε οποιονδήποτε browser.')}
-function help(){alert('Πώς φτιάχνω παιχνίδι;\n\n1. Στον Χάρτη σύρε ήρωα, εχθρούς και νομίσματα από τη Βιβλιοθήκη.\n2. Ζωγράφισε έδαφος, τούβλα και σκάλες με τα εργαλεία πάνω από τον Χάρτη.\n3. Πάτα ▶ Παίξε και δοκίμασε: βελάκια για κίνηση, ↑ ή Διάστημα για πήδημα.\n4. Στα Ξόρκια πρόσθεσε δικούς σου κανόνες «Όταν … τότε …».\n5. Στη Δημιουργία γραφικών ζωγράφισε δικά σου ειδώλια.\n6. 💾 Αποθήκευση κρατά το παιχνίδι σου, 📦 Εξαγωγή το κάνει αρχείο που παίζει παντού.')}
+function help(){alert('Πώς φτιάχνω παιχνίδι;\n\n1. Στον Χάρτη σύρε ήρωα, εχθρούς και νομίσματα από τη Βιβλιοθήκη.\n2. Ζωγράφισε έδαφος, τούβλα και σκάλες με τα εργαλεία πάνω από τον Χάρτη.\n3. Πάτα ▶ Παίξε και δοκίμασε: βελάκια για κίνηση, ↑ ή Διάστημα για πήδημα.\n4. Στους Κανόνες πρόσθεσε δικούς σου κανόνες «Όταν … τότε …».\n5. Στη Δημιουργία γραφικών ζωγράφισε δικά σου ειδώλια.\n6. 💾 Αποθήκευση κρατά το παιχνίδι σου, 📦 Εξαγωγή το κάνει αρχείο που παίζει παντού.')}
+
+/* ---- παραδείγματα ---- */
+var F1='####################',F2='BBBBBBBBBBBBBBBBBBBB',G1='#####...####...#####',G2='BBBBB...BBBB...BBBBB';
+function asc(Q,name,bg,rows){var full=[];for(var i=rows.length;i<12;i++)full.push('');rows=full.concat(rows);var Lv={name:name,bg:bg,tiles:[],objs:[]},M={P:'hero',s:'slime',v:'bat',c:'coin',h:'heart','^':'spikes',F:'flag',X:'crate'};
+ rows.forEach(function(r,y){r=(r+'....................').slice(0,20);var t=[];for(var x=0;x<20;x++){var ch=r[x],v=0;if(ch=='#')v=1;else if(ch=='B')v=2;else if(ch=='H')v=3;else if(ch=='b')v=4;else if(M[ch]){var d=DK.LIB[M[ch]];Lv.objs.push({id:++Q.nid,name:d.name,spr:M[ch],beh:d.beh,x:x*16,y:y*16,rules:[]})}t.push(v)}Lv.tiles.push(t)});return Lv}
+function pj(title,intro,lvls,fn){var Q={v:1,title:title,intro:intro,win:'Μπράβο! Τα κατάφερες!',lose:'Έχασες! Ξαναδοκίμασε.',music:'happy',sfx:true,nid:1,sprites:{},scenes:[]};lvls.forEach(function(l,i){Q.scenes.push(asc(Q,l[2]||'Επίπεδο '+(i+1),l[0],l[1]))});if(fn)fn(Q);return Q}
+var LV={
+ a1:['sky',['......ccc....ccc....','.P..............b.F.',F1,F2]],
+ a2:['sky',['..c.....c..h...c....','.P....s....s.....F..',F1,F2]],
+ a3:['sky',['....c.cc...c.cc.....','P............b...F..',G1,G2]],
+ a4:['sky',['...........ccc......','.....H.........c..F.','.....H####..#######.','.....H..............','.....H.....c........','.P...H.......s......',F1,F2]],
+ a5:['night',['.......v......v.....','..ccc.......ccc.....','....................','...............c....','.P....X.........h.F.',F1,F2]],
+ a6:['sky',['....c...c...c...c...','.P..^^...^^...^^..F.',F1,F2]],
+ a7:['cave',['.............ccc.F..','............BBBBBBB.','......BBBB..........','.........v..........','..BBBB.......c......','.P.......s.......h..',F1,F2]]};
+var EX=[
+ {n:'Πρώτο βήμα',lv:'Αρχάριο',d:'Μάζεψε τα νομίσματα και φτάσε στη σημαία.',c:'Κίνηση, πήδημα, πόντοι',L:['a1']},
+ {n:'Κυνηγός της γλίτσας',lv:'Αρχάριο',d:'Πήδα πάνω στις γλίτσες για να τις νικήσεις και μάζεψε μια καρδιά.',c:'Εχθροί, ζωές, πόντοι',L:['a2']},
+ {n:'Γκρεμοί και άλματα',lv:'Μέσο',d:'Πέρνα πάνω από τα κενά χωρίς να πέσεις.',c:'Πήδημα, κενά, βαρύτητα',L:['a3']},
+ {n:'Σκάλες στα ύψη',lv:'Μέσο',d:'Ανέβα τη σκάλα και πήγαινε στην ψηλή πλατφόρμα.',c:'Σκάλες, πλατφόρμες',L:['a4']},
+ {n:'Νύχτα με νυχτερίδες',lv:'Μέσο',d:'Απέφυγε τις νυχτερίδες και πήδα πάνω από το κιβώτιο.',c:'Πετούμενοι εχθροί, εμπόδια',L:['a5']},
+ {n:'Προσοχή, αγκάθια!',lv:'Μέσο',d:'Πήδα πάνω από τις παγίδες και μάζεψε όλα τα νομίσματα.',c:'Παγίδες, χρονισμός',L:['a6']},
+ {n:'Η σπηλιά του θησαυρού',lv:'Προχωρημένο',d:'Ανέβα στις πλατφόρμες της σπηλιάς και βρες τον θησαυρό.',c:'Πλατφόρμες, εχθροί, καρδιές',L:['a7']},
+ {n:'Η μεγάλη περιπέτεια',lv:'Προχωρημένο',d:'Τρία επίπεδα, με δικούς του κανόνες: ο ήρωας μιλά και πηδά και με το Ζ.',c:'Πολλά επίπεδα, κανόνες δράσης',L:['a3','a5','a7'],R:1}];
+function exProj(i,cp){var e=EX[i],Q=pj(e.n,e.d,e.L.map(function(k){return LV[k]}),function(Q){if(e.R){var h=Q.scenes[0].objs.filter(function(o){return o.beh=='player'})[0];h.rules=[{ev:'start',ea:'',ac:'say',aa:'Πάμε!'},{ev:'key',ea:'z',ac:'jump',aa:''},{ev:'touch',ea:'coin',ac:'sound',aa:'coin'}];Q.music='adv'}});if(cp)Q.title=e.n+' (η δική μου)';return Q}
+function openGal(){var g=$('gg');g.innerHTML='';EX.forEach(function(e,i){var Q=exProj(i),d=document.createElement('div');d.className='gc';var c=document.createElement('canvas');c.width=320;c.height=192;thumb(c,Q.scenes[0]);d.appendChild(c);d.insertAdjacentHTML('beforeend','<span class="lv">'+e.lv+'</span><h4>'+esc(e.n)+'</h4><p>'+esc(e.d)+'</p><div class="cn">'+esc(e.c)+'</div><div class="bs"><button class="b sm go" onclick="galPlay('+i+')">▶ Παίξε</button><button class="b sm" onclick="galOpen('+i+',0)">🔍 Εξερεύνησε</button><button class="b sm" onclick="galOpen('+i+',1)">✏️ Παραλλαγή</button></div>');g.appendChild(d)});$('gal').classList.add('on')}
+function closeGal(){$('gal').classList.remove('on')}
+function galPlay(i){openPlay(exProj(i))}
+function galOpen(i,cp){if(!confirm('Το παράδειγμα θα ανοίξει στον επεξεργαστή και θα αντικαταστήσει το τωρινό σου παιχνίδι. Συνέχεια;'))return;P=exProj(i,cp);cur=0;sel=null;undo=[];redo=[];closeGal();setTab('map');all();save();toast(cp?'Φτιάξε τη δική σου παραλλαγή!':'Πάτα ▶ Παίξε και δες τους Κανόνες των αντικειμένων.')}
 /* ---- εκκίνηση ---- */
 (function(){try{var s=localStorage.getItem('dkEd1');if(s){var d=JSON.parse(s);if(d&&d.scenes&&d.scenes.length)P=d}}catch(e){}
  if(!P)exam();sBlank();all();hint();window.addEventListener('resize',drawMap)})();
