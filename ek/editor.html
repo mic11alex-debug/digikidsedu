@@ -59,7 +59,7 @@ label{display:block;font-size:12px;font-weight:700;margin:8px 0 2px;color:#5b4b8
 .pal button.on{outline:3px solid #6d28d9}
 #play{position:fixed;inset:0;background:#0b0820f2;z-index:50;display:none;flex-direction:column;align-items:center;justify-content:center;gap:8px}
 #play.on{display:flex}
-#pc{width:min(96vw,calc((100vh - 70px)*320/192));aspect-ratio:320/192;image-rendering:pixelated;border:3px solid #fff;border-radius:10px;background:#000;touch-action:none}
+#pc{width:min(96vw,calc((100vh - 70px)*320/192));aspect-ratio:320/192;border:3px solid #fff;border-radius:10px;background:#000;touch-action:none}
 #toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#1a1446;color:#fff;border-radius:999px;padding:8px 16px;z-index:60;display:none}
 @media(max-width:980px){.main{grid-template-columns:1fr}.main>div:nth-child(2){order:-1}.lib{max-height:240px}}
 #gal{position:fixed;inset:0;background:#fff;z-index:40;display:none;overflow:auto;padding:16px}#gal.on{display:block}.gg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}.gc{border:2px solid #ddd0ff;border-radius:14px;padding:10px;background:#faf7ff}.gc canvas{width:100%;aspect-ratio:320/192;image-rendering:pixelated;border-radius:8px;border:2px solid #1a1446;display:block}.gc h4{margin:8px 0 2px;font-size:17px}.gc .lv{float:right;font-size:12px;color:#5b4b8a;margin-top:10px}.gc p{margin:2px 0;font-size:13px}.gc .cn{font-size:12px;color:#5b4b8a}.gc .bs{display:flex;gap:5px;margin-top:8px;flex-wrap:wrap}</style></head><body>
@@ -182,7 +182,7 @@ function stopMusic(){if(musicT){clearInterval(musicT);musicT=null}}
 /* ---- μηχανή παιχνιδιού ---- */
 var KEYS={ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',ArrowUp:'up',KeyW:'up',ArrowDown:'down',KeyS:'down',Space:'space',KeyZ:'z',KeyX:'x'};
 function run(cv,P,opt){
- opt=opt||{};var W=320,H=192,g=cv.getContext('2d');cv.width=W;cv.height=H;g.imageSmoothingEnabled=false;
+ opt=opt||{};var W=320,H=192,g=cv.getContext('2d');var S=4;cv.width=W*S;cv.height=H*S;g.setTransform(S,0,0,S,0,0);g.imageSmoothingEnabled=false;
  var keys={},prs={},st='title',li=0,score=0,lives=3,tiles,objs,pl,raf,dead=false,t=0,inv=0,flash=0,msg='';
  var touch=('ontouchstart' in window)||opt.touch,tbtn=[['left',4,150,38,38,'◀'],['right',46,150,38,38,'▶'],['down',236,150,38,38,'▼'],['up',278,150,38,38,'▲']],tp={};
  function kd(e){var k=KEYS[e.code];if(!k)return;if(!keys[k])prs[k]=1;keys[k]=1;e.preventDefault();if(st!='play')go()}
@@ -416,7 +416,7 @@ function dl(name,txt,mime){var a=document.createElement('a');a.href=URL.createOb
 function fname(){return (P.title||'paixnidi').replace(/[^\wΑ-Ωα-ωά-ώ ]+/g,'').trim().replace(/\s+/g,'_')||'paixnidi'}
 function saveFile(){dl(fname()+'.json',JSON.stringify(P),'application/json');toast('Το παιχνίδι αποθηκεύτηκε στο αρχείο σου (.json)')}
 function openFile(inp){var f=inp.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var d=JSON.parse(r.result);if(!d.scenes||!d.scenes.length)throw 0;d.sprites=d.sprites||{};d.nid=d.nid||1000;P=d;cur=0;sel=null;undo=[];redo=[];all();save();toast('Άνοιξε το «'+P.title+'»')}catch(e){toast('Δεν είναι έγκυρο αρχείο παιχνιδιού')}inp.value=''};r.readAsText(f)}
-function exportHtml(){var eng=$('eng').textContent;var h='<!doctype html><html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(P.title)+'</title><style>body{margin:0;background:#0b0820;display:flex;align-items:center;justify-content:center;height:100vh}canvas{image-rendering:pixelated;width:min(100vw,calc(100vh*320/192));touch-action:none}</style></head><body><canvas id="c"></canvas><script>'+eng+'<\/script><script>DK.run(document.getElementById("c"),'+JSON.stringify(P).replace(/</g,'\\u003c')+')<\/script></body></html>';dl(fname()+'.html',h,'text/html');toast('Έτοιμο! Το αρχείο .html παίζει μόνο του σε οποιονδήποτε browser.')}
+function exportHtml(){var eng=$('eng').textContent;var h='<!doctype html><html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(P.title)+'</title><style>body{margin:0;background:#0b0820;display:flex;align-items:center;justify-content:center;height:100vh}canvas{width:min(100vw,calc(100vh*320/192));touch-action:none}</style></head><body><canvas id="c"></canvas><script>'+eng+'<\/script><script>DK.run(document.getElementById("c"),'+JSON.stringify(P).replace(/</g,'\\u003c')+')<\/script></body></html>';dl(fname()+'.html',h,'text/html');toast('Έτοιμο! Το αρχείο .html παίζει μόνο του σε οποιονδήποτε browser.')}
 function help(){alert('Πώς φτιάχνω παιχνίδι;\n\n1. Στον Χάρτη σύρε ήρωα, εχθρούς και νομίσματα από τη Βιβλιοθήκη.\n2. Ζωγράφισε έδαφος, τούβλα και σκάλες με τα εργαλεία πάνω από τον Χάρτη.\n3. Πάτα ▶ Παίξε και δοκίμασε: βελάκια για κίνηση, ↑ ή Διάστημα για πήδημα.\n4. Στους Κανόνες πρόσθεσε δικούς σου κανόνες «Όταν … τότε …».\n5. Στη Δημιουργία γραφικών ζωγράφισε δικά σου ειδώλια.\n6. 💾 Αποθήκευση κρατά το παιχνίδι σου, 📦 Εξαγωγή το κάνει αρχείο που παίζει παντού.')}
 
 /* ---- παραδείγματα ---- */
