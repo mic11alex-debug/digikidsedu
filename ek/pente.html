@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Πέντε στη σειρά</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>:root{--line:#334155;--g:#22c55e;--sun:#fbbf24;--tx:#1e293b;--mu:#64748b;--paper:#f0f9ff;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{max-width:100%;overflow-x:hidden}body{margin:0;font-family:Fredoka,system-ui,sans-serif;background:var(--paper);color:var(--tx);font-size:19px;min-height:100vh}
+header{background:linear-gradient(135deg,#1e293b,#475569);color:#fff;padding:12px 16px;text-align:center}header h1{margin:0;font-size:clamp(24px,5vw,34px)}header p{margin:2px 0 0;opacity:.95;font-size:16px}
+main{max-width:760px;margin:0 auto;padding:10px 12px 34px}.hint{color:var(--mu);font-size:15px;margin:8px 4px;line-height:1.4}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0}
+.b{border:3px solid var(--line);background:#fff;font:700 17px Fredoka;border-radius:99px;padding:8px 16px;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.15);color:var(--tx)}.b:active{transform:translateY(2px)}.b.on{background:#fde68a}.b:disabled{opacity:.4;cursor:default}
+.msg{text-align:center;font-weight:700;min-height:28px;margin:6px 0;font-size:19px}
+.menu{text-align:center;padding:14px 4px}.menu h2{margin:6px 0}.menu p{color:var(--mu);margin:4px 0 12px}
+</style></head><body>
+<header><h1>⚫ Πέντε στη σειρά</h1><p>Βάλε πέντε πούλια στη σειρά!</p></header>
+<main>
+<div id="menu" class="menu"><h2>Πέντε στη σειρά</h2><p>Βάλε πέντε πούλια στη σειρά — οριζόντια, κάθετα ή διαγώνια — πριν τα βάλει ο υπολογιστής!</p>
+<div class="row"><button class="b" data-d="0">🙂 Εύκολο</button><button class="b" data-d="1">🤔 Μέτριο</button><button class="b" data-d="2">😎 Δύσκολο</button></div></div>
+<div id="game" hidden><div class="msg" id="m"></div><canvas id="cv" style="width:100%;max-width:560px;display:block;margin:0 auto;border-radius:12px;touch-action:manipulation"></canvas>
+<div class="row"><button class="b" id="un">↩️ Πίσω</button><button class="b" id="nw">🔄 Νέο παιχνίδι</button><button class="b" id="mn">🏠 Μενού</button></div></div>
+</main>
+
+<script>
+
+const $=i=>document.getElementById(i);const N=15;let G,hist,turn,LV=1,over,last,win,busy;
+const cv=$('cv'),cx=cv.getContext('2d');
+function fit(){const w=Math.min(560,cv.parentNode.clientWidth||360);const d=devicePixelRatio||1;cv.style.height=w+'px';cv.width=w*d;cv.height=w*d;cx.setTransform(d,0,0,d,0,0);cv._w=w;draw()}
+function init(){G=Array.from({length:N},()=>Array(N).fill(0));hist=[];turn=1;over=false;last=null;win=null;busy=false;$('m').textContent='Παίζεις με τα μαύρα — ξεκίνα!';fit()}
+function draw(){const w=cv._w,s=w/N;cx.fillStyle='#e8b86a';cx.fillRect(0,0,w,w);cx.strokeStyle='#5b3a12';cx.lineWidth=1.2;for(let i=0;i<N;i++){cx.beginPath();cx.moveTo(s/2,s/2+i*s);cx.lineTo(w-s/2,s/2+i*s);cx.moveTo(s/2+i*s,s/2);cx.lineTo(s/2+i*s,w-s/2);cx.stroke()}
+ cx.fillStyle='#5b3a12';[[3,3],[3,11],[11,3],[11,11],[7,7]].forEach(([x,y])=>{cx.beginPath();cx.arc(s/2+x*s,s/2+y*s,3,0,7);cx.fill()});
+ for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(G[y][x]){const c=G[y][x]==1;const g=cx.createRadialGradient(s/2+x*s-s*.1,s/2+y*s-s*.1,s*.05,s/2+x*s,s/2+y*s,s*.45);g.addColorStop(0,c?'#666':'#fff');g.addColorStop(1,c?'#111':'#cbd5e1');cx.fillStyle=g;cx.beginPath();cx.arc(s/2+x*s,s/2+y*s,s*.43,0,7);cx.fill();cx.strokeStyle='#0006';cx.lineWidth=1;cx.stroke()}
+ if(last){cx.strokeStyle='#ef4444';cx.lineWidth=2.5;cx.beginPath();cx.arc(s/2+last[0]*s,s/2+last[1]*s,s*.2,0,7);cx.stroke()}
+ if(win){cx.strokeStyle='#22c55e';cx.lineWidth=5;cx.beginPath();cx.moveTo(s/2+win[0][0]*s,s/2+win[0][1]*s);cx.lineTo(s/2+win[1][0]*s,s/2+win[1][1]*s);cx.stroke()}}
+const DIRS=[[1,0],[0,1],[1,1],[1,-1]];
+function five(x,y,p){for(const [dx,dy] of DIRS){let a=0,bx=x,by=y;while(bx-dx>=0&&bx-dx<N&&by-dy>=0&&by-dy<N&&G[by-dy][bx-dx]==p){bx-=dx;by-=dy}let ex=bx,ey=by;while(ex<N&&ey>=0&&ey<N&&ex>=0&&G[ey][ex]==p){a++;ex+=dx;ey+=dy}if(a>=5)return [[bx,by],[ex-dx,ey-dy]]}return null}
+function place(x,y,p){G[y][x]=p;hist.push([x,y,p]);last=[x,y];const w=five(x,y,p);if(w){win=w;over=true;draw();$('m').textContent=p==1?'🎉 Μπράβο! Έκανες πέντε στη σειρά!':'Ο υπολογιστής έκανε πέντε στη σειρά — ξαναδοκίμασε!';return true}
+ if(hist.length==N*N){over=true;$('m').textContent='Ισοπαλία!';return true}return false}
+function score(x,y,p){let t=0;for(const [dx,dy] of DIRS){let n=1,open=0;for(const sg of [1,-1]){let k=1;while(true){const px=x+dx*k*sg,py=y+dy*k*sg;if(px<0||py<0||px>=N||py>=N)break;if(G[py][px]==p){n++;k++}else{if(G[py][px]==0)open++;break}}}
+  t+=n>=5?100000:n==4?(open==2?10000:open==1?1500:0):n==3?(open==2?900:open==1?120:0):n==2?(open==2?60:open==1?10:0):1}return t}
+function cpu(){let best=[],bv=-1;const near=(x,y)=>{for(let j=-2;j<=2;j++)for(let i=-2;i<=2;i++){const a=x+i,b=y+j;if(a>=0&&b>=0&&a<N&&b<N&&G[b][a])return true}return false};
+ for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(!G[y][x]&&(hist.length==0?x==7&&y==7:near(x,y))){const a=score(x,y,2),d=score(x,y,1);let v=LV==0?Math.max(a,d*.7)+Math.random()*400:LV==1?a*1.05+d*0.95+Math.random()*30:a*1.1+d+Math.random()*5;if(v>bv){bv=v;best=[[x,y]]}else if(v==bv)best.push([x,y])}
+ const [x,y]=best[Math.floor(Math.random()*best.length)];return [x,y]}
+cv.addEventListener('click',e=>{if(over||busy||!G||turn!=1)return;const r=cv.getBoundingClientRect(),s=r.width/N;const x=Math.floor((e.clientX-r.left)/s),y=Math.floor((e.clientY-r.top)/s);if(x<0||y<0||x>=N||y>=N||G[y][x])return;
+ if(place(x,y,1)){draw();return}draw();busy=true;$('m').textContent='Σκέφτεται…';setTimeout(()=>{const [cxn,cyn]=cpu();if(!place(cxn,cyn,2))$('m').textContent='Σειρά σου!';busy=false;draw()},350)});
+$('un').onclick=()=>{if(busy||!hist.length)return;if(over&&hist[hist.length-1][2]==2||!over){while(hist.length){const h=hist.pop();G[h[1]][h[0]]=0;if(h[2]==1)break}}else{const h=hist.pop();G[h[1]][h[0]]=0}over=false;win=null;last=hist.length?[hist[hist.length-1][0],hist[hist.length-1][1]]:null;$('m').textContent='Σειρά σου!';draw()};
+$('nw').onclick=init;$('mn').onclick=()=>{$('menu').hidden=false;$('game').hidden=true};addEventListener('resize',()=>G&&fit());
+document.querySelectorAll('#menu [data-d]').forEach(b=>b.onclick=()=>{LV=+b.dataset.d;$('menu').hidden=true;$('game').hidden=false;init()});
+
+</script></body></html>

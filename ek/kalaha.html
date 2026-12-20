@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Κάλαχα</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>:root{--line:#334155;--g:#22c55e;--sun:#fbbf24;--tx:#1e293b;--mu:#64748b;--paper:#f0f9ff;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{max-width:100%;overflow-x:hidden}body{margin:0;font-family:Fredoka,system-ui,sans-serif;background:var(--paper);color:var(--tx);font-size:19px;min-height:100vh}
+header{background:linear-gradient(135deg,#92400e,#b45309);color:#fff;padding:12px 16px;text-align:center}header h1{margin:0;font-size:clamp(24px,5vw,34px)}header p{margin:2px 0 0;opacity:.95;font-size:16px}
+main{max-width:760px;margin:0 auto;padding:10px 12px 34px}.hint{color:var(--mu);font-size:15px;margin:8px 4px;line-height:1.4}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0}
+.b{border:3px solid var(--line);background:#fff;font:700 17px Fredoka;border-radius:99px;padding:8px 16px;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.15);color:var(--tx)}.b:active{transform:translateY(2px)}.b.on{background:#fde68a}.b:disabled{opacity:.4;cursor:default}
+.msg{text-align:center;font-weight:700;min-height:28px;margin:6px 0;font-size:19px}
+.menu{text-align:center;padding:14px 4px}.menu h2{margin:6px 0}.menu p{color:var(--mu);margin:4px 0 12px}
+</style></head><body>
+<header><h1>🌰 Κάλαχα</h1><p>Μοίρασε τους σπόρους και μάζεψε τους περισσότερους!</p></header>
+<main>
+<div id="menu" class="menu"><h2>Κάλαχα</h2><p>Μοίρασε τους σπόρους από ένα λάκκο σου, ένα-ένα, αντίθετα από τους δείκτες του ρολογιού. Αν ο τελευταίος πέσει στην αποθήκη σου, παίζεις ξανά!</p>
+<div class="row"><button class="b" data-d="2">🙂 Εύκολο</button><button class="b" data-d="5">🤔 Μέτριο</button><button class="b" data-d="8">😎 Δύσκολο</button></div></div>
+<div id="game" hidden><div class="msg" id="m"></div>
+<div id="bd" style="display:flex;align-items:stretch;gap:8px;background:linear-gradient(#a16207,#78350f);border:4px solid #451a03;border-radius:24px;padding:12px"></div>
+<div class="row"><button class="b" id="nw">🔄 Νέο παιχνίδι</button><button class="b" id="mn">🏠 Μενού</button></div>
+<p class="hint">Οι δικοί σου λάκκοι είναι κάτω (πάτα έναν για να μοιράσεις). Η αποθήκη σου είναι δεξιά. <b>Έξτρα γύρος:</b> αν ο τελευταίος σπόρος πέσει στην αποθήκη σου. <b>Αρπαγή:</b> αν ο τελευταίος πέσει σε άδειο δικό σου λάκκο, παίρνεις και τους σπόρους του απέναντι λάκκου. Κερδίζει όποιος μαζέψει τους περισσότερους.</p></div>
+</main>
+
+<script>
+
+const $=i=>document.getElementById(i);
+/* θέσεις 0-5: δικοί σου (αριστερά→δεξιά), 6: αποθήκη σου, 7-12: του υπολογιστή (δεξιά→αριστερά), 13: αποθήκη του */
+let B,turn,DEPTH=5,over=false,busy=false;
+function init(){B=[4,4,4,4,4,4,0,4,4,4,4,4,4,0];turn=0;over=false;busy=false;draw();$('m').textContent='Ξεκινάς εσύ! Διάλεξε έναν λάκκο.'}
+function sow(b,i,p){b=b.slice();let n=b[i];b[i]=0;let j=i;const skip=p==0?13:6;while(n){j=(j+1)%14;if(j==skip)continue;b[j]++;n--}
+ let extra=false,cap=0;const mine=p==0?[0,5]:[7,12],store=p==0?6:13;
+ if(j==store)extra=true;else if(j>=mine[0]&&j<=mine[1]&&b[j]==1){const o=12-j;if(b[o]>0){cap=b[o]+1;b[store]+=cap;b[o]=0;b[j]=0}}
+ const side=q=>q==0?[0,1,2,3,4,5]:[7,8,9,10,11,12];
+ const e0=side(0).every(k=>!b[k]),e1=side(1).every(k=>!b[k]);let fin=false;
+ if(e0||e1){fin=true;side(0).forEach(k=>{b[6]+=b[k];b[k]=0});side(1).forEach(k=>{b[13]+=b[k];b[k]=0})}
+ return {b,extra:extra&&!fin,cap,fin}}
+function moves(b,p){return (p==0?[0,1,2,3,4,5]:[7,8,9,10,11,12]).filter(k=>b[k])}
+function ev(b){return b[13]-b[6]}
+function ab(b,p,d,a,be){const m=moves(b,p);if(!m.length||d==0)return ev(b);
+ if(p==1){let v=-1e9;for(const k of m){const r=sow(b,k,1);const s=r.fin?(r.b[13]-r.b[6])*10:ab(r.b,r.extra?1:0,d-1,a,be);v=Math.max(v,s);a=Math.max(a,v);if(a>=be)break}return v}
+ let v=1e9;for(const k of m){const r=sow(b,k,0);const s=r.fin?(r.b[13]-r.b[6])*10:ab(r.b,r.extra?0:1,d-1,a,be);v=Math.min(v,s);be=Math.min(be,v);if(a>=be)break}return v}
+function draw(){let h='<div style="width:56px;background:#451a03;border-radius:28px;display:flex;align-items:center;justify-content:center;color:#fde68a;font:700 28px Fredoka" title="Αποθήκη υπολογιστή">'+B[13]+'</div><div style="flex:1;display:grid;gap:8px"><div style="display:grid;grid-template-columns:repeat(6,1fr);gap:8px">';
+ for(let k=12;k>=7;k--)h+=pit(k,false);h+='</div><div style="display:grid;grid-template-columns:repeat(6,1fr);gap:8px">';for(let k=0;k<6;k++)h+=pit(k,true);
+ h+='</div></div><div style="width:56px;background:#451a03;border-radius:28px;display:flex;align-items:center;justify-content:center;color:#fde68a;font:700 28px Fredoka" title="Η αποθήκη σου">'+B[6]+'</div>';$('bd').innerHTML=h;
+ document.querySelectorAll('[data-k]').forEach(e=>e.onclick=()=>humanPlay(+e.dataset.k))}
+function pit(k,mine){const n=B[k];let d='';for(let i=0;i<Math.min(n,14);i++){const a=i*2.4,r=4+i*1.6;d+='<i style="position:absolute;left:calc(50% + '+(Math.cos(a)*r*1.6-6)+'px);top:calc(50% + '+(Math.sin(a)*r*1.6-6)+'px);width:12px;height:12px;border-radius:50%;background:'+['#f87171','#60a5fa','#facc15','#4ade80','#c084fc'][i%5]+';border:2px solid #1e293b"></i>'}
+ return '<div '+(mine?'data-k="'+k+'"':'')+' style="position:relative;aspect-ratio:1;border-radius:50%;background:radial-gradient(#451a03,#78350f);box-shadow:inset 0 4px 8px #000a;'+(mine&&turn==0&&n&&!busy&&!over?'cursor:pointer;outline:4px solid #fde047':'')+'">'+d+'<span style="position:absolute;right:4px;bottom:2px;color:#fde68a;font:700 15px Fredoka">'+n+'</span></div>'}
+function humanPlay(k){if(over||busy||turn!=0||!B[k])return;const r=sow(B,k,0);B=r.b;let t='';if(r.cap)t='Αρπαγή! +'+r.cap+' σπόροι · ';draw();after(r,0,t)}
+function after(r,p,t){if(r.fin){over=true;const a=B[6],c=B[13];$('m').textContent=(a>c?'🎉 Κέρδισες ':a<c?'Κέρδισε ο υπολογιστής ':'Ισοπαλία ')+a+'–'+c;draw();return}
+ if(r.extra){turn=p;$('m').textContent=t+(p==0?'Έξτρα γύρος! Παίξε ξανά':'Ο υπολογιστής παίζει ξανά');draw();if(p==1)cpuGo();return}
+ turn=1-p;draw();if(turn==1){$('m').textContent=t+'Σειρά του υπολογιστή…';cpuGo()}else $('m').textContent=t+'Σειρά σου!'}
+function cpuGo(){busy=true;setTimeout(()=>{const m=moves(B,1);let bk=m[0],bv=-1e9;for(const k of m){const r=sow(B,k,1);const v=r.fin?(r.b[13]-r.b[6])*10:ab(r.b,r.extra?1:0,DEPTH-1,-1e9,1e9)+(DEPTH<3?Math.random()*6:0);if(v>bv){bv=v;bk=k}}
+ const r=sow(B,bk,1);B=r.b;busy=false;draw();after(r,1,r.cap?'Ο υπολογιστής άρπαξε '+r.cap+' σπόρους! ':'')},700)}
+document.querySelectorAll('#menu [data-d]').forEach(b=>b.onclick=()=>{DEPTH=+b.dataset.d;$('menu').hidden=true;$('game').hidden=false;init()});
+$('nw').onclick=init;$('mn').onclick=()=>{$('menu').hidden=false;$('game').hidden=true};
+
+</script></body></html>

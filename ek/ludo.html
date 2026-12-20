@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Γκρινιάρης</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>:root{--line:#334155;--g:#22c55e;--sun:#fbbf24;--tx:#1e293b;--mu:#64748b;--paper:#f0f9ff;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{max-width:100%;overflow-x:hidden}body{margin:0;font-family:Fredoka,system-ui,sans-serif;background:var(--paper);color:var(--tx);font-size:19px;min-height:100vh}
+header{background:linear-gradient(135deg,#be123c,#f59e0b);color:#fff;padding:12px 16px;text-align:center}header h1{margin:0;font-size:clamp(24px,5vw,34px)}header p{margin:2px 0 0;opacity:.95;font-size:16px}
+main{max-width:760px;margin:0 auto;padding:10px 12px 34px}.hint{color:var(--mu);font-size:15px;margin:8px 4px;line-height:1.4}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0}
+.b{border:3px solid var(--line);background:#fff;font:700 17px Fredoka;border-radius:99px;padding:8px 16px;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.15);color:var(--tx)}.b:active{transform:translateY(2px)}.b.on{background:#fde68a}.b:disabled{opacity:.4;cursor:default}
+.msg{text-align:center;font-weight:700;min-height:28px;margin:6px 0;font-size:19px}
+.menu{text-align:center;padding:14px 4px}.menu h2{margin:6px 0}.menu p{color:var(--mu);margin:4px 0 12px}
+</style></head><body>
+<header><h1>🎲 Γκρινιάρης</h1><p>Φέρε και τα 4 πιόνια σου στο κέντρο!</p></header>
+<main>
+<div id="menu" class="menu"><h2>Γκρινιάρης</h2><p>Ρίξε το ζάρι, βγάλε τα πιόνια σου με <b>6</b>, γύρνα όλο τον κύκλο και φέρε και τα 4 στο κέντρο. Αν πέσεις πάνω σε πιόνι αντιπάλου, το στέλνεις πίσω στη βάση του!</p>
+<div class="row"><button class="b" data-n="2">👥 Εσύ + 1 αντίπαλος</button><button class="b" data-n="3">👥 Εσύ + 2 αντίπαλοι</button><button class="b" data-n="4">👥 Εσύ + 3 αντίπαλοι</button></div></div>
+<div id="game" hidden><div class="msg" id="m"></div><canvas id="cv" style="width:100%;max-width:520px;display:block;margin:0 auto;touch-action:manipulation"></canvas>
+<div class="row"><button class="b" id="roll" style="font-size:22px;padding:10px 26px">🎲 Ρίξε το ζάρι</button><span id="dv" style="font-size:58px;line-height:1;min-width:60px"></span></div>
+<div class="row"><button class="b" id="nw">🔄 Νέο παιχνίδι</button><button class="b" id="mn">🏠 Μενού</button></div>
+<p class="hint">Είσαι ο κόκκινος. Άσπρα αστεράκια = ασφαλή τετράγωνα (δεν σε πετάνε εκεί). Με 6 ξαναπαίζεις. Για να μπεις στο κέντρο χρειάζεσαι ακριβώς τον αριθμό που λείπει.</p></div>
+</main>
+
+<script>
+
+const $=i=>document.getElementById(i);
+const cv=$('cv'),cx=cv.getContext('2d');
+const TR=[[1,6],[2,6],[3,6],[4,6],[5,6],[6,5],[6,4],[6,3],[6,2],[6,1],[6,0],[7,0],[8,0],[8,1],[8,2],[8,3],[8,4],[8,5],[9,6],[10,6],[11,6],[12,6],[13,6],[14,6],[14,7],[14,8],[13,8],[12,8],[11,8],[10,8],[9,8],[8,9],[8,10],[8,11],[8,12],[8,13],[8,14],[7,14],[6,14],[6,13],[6,12],[6,11],[6,10],[6,9],[5,8],[4,8],[3,8],[2,8],[1,8],[0,8],[0,7],[0,6]];
+const ST=[0,13,26,39],COL=['#ef4444','#22c55e','#eab308','#3b82f6'],NAME=['Κόκκινος','Πράσινος','Κίτρινος','Μπλε'];
+const HOME=[[[1,7],[2,7],[3,7],[4,7],[5,7]],[[7,1],[7,2],[7,3],[7,4],[7,5]],[[13,7],[12,7],[11,7],[10,7],[9,7]],[[7,13],[7,12],[7,11],[7,10],[7,9]]];
+const YARD=[[[1.5,1.5],[3.5,1.5],[1.5,3.5],[3.5,3.5]],[[10.5,1.5],[12.5,1.5],[10.5,3.5],[12.5,3.5]],[[10.5,10.5],[12.5,10.5],[10.5,12.5],[12.5,12.5]],[[1.5,10.5],[3.5,10.5],[1.5,12.5],[3.5,12.5]]];
+const CEN=[[6.6,7.5],[7.5,6.6],[8.4,7.5],[7.5,8.4]];
+const SAFE=new Set([0,13,26,39,8,21,34,47]);
+let seats,tk,turn,die,phase,over,busy,sixes;
+function init(n){seats=n==2?[0,2]:n==3?[0,1,2]:[0,1,2,3];tk=[[-1,-1,-1,-1],[-1,-1,-1,-1],[-1,-1,-1,-1],[-1,-1,-1,-1]];turn=0;die=0;phase='roll';over=false;busy=false;sixes=0;$('menu').hidden=true;$('game').hidden=false;fit();say('Ρίξε το ζάρι!');upd()}
+function say(t){$('m').textContent=t}
+function fit(){const w=Math.min(520,cv.parentNode.clientWidth||360),d=devicePixelRatio||1;cv.style.height=w+'px';cv.width=w*d;cv.height=w*d;cx.setTransform(d,0,0,d,0,0);cv._w=w;draw()}
+function cell(p,st,i){if(st<0)return YARD[p][i];if(st<=50){const c=TR[(ST[p]+st)%52];return [c[0]+.5,c[1]+.5]}if(st<=55){const c=HOME[p][st-51];return [c[0]+.5,c[1]+.5]}return CEN[p].map((v,k)=>k?v:v+(i-1.5)*.0)}
+function absPos(p,st){return (ST[p]+st)%52}
+function opts(p,d){const o=[];for(let i=0;i<4;i++){const s=tk[p][i];if(s==56)continue;if(s<0){if(d==6)o.push(i)}else if(s+d<=56)o.push(i)}return o}
+function draw(){const w=cv._w,u=w/15;cx.clearRect(0,0,w,w);cx.fillStyle='#fff';cx.fillRect(0,0,w,w);
+ const Y=[[0,0],[9,0],[9,9],[0,9]];for(let p=0;p<4;p++){cx.fillStyle=COL[p]+(seats.includes(p)?'':'55');cx.fillRect(Y[p][0]*u,Y[p][1]*u,6*u,6*u);cx.fillStyle='#fff';cx.beginPath();cx.roundRect?cx.roundRect((Y[p][0]+1)*u,(Y[p][1]+1)*u,4*u,4*u,u*.5):cx.rect((Y[p][0]+1)*u,(Y[p][1]+1)*u,4*u,4*u);cx.fill()}
+ TR.forEach((c,i)=>{cx.fillStyle='#fef9c3';cx.fillRect(c[0]*u,c[1]*u,u,u);cx.strokeStyle='#64748b';cx.lineWidth=1;cx.strokeRect(c[0]*u,c[1]*u,u,u);const sp=ST.indexOf(i);if(sp>=0){cx.fillStyle=COL[sp];cx.fillRect(c[0]*u+1,c[1]*u+1,u-2,u-2)}if(SAFE.has(i)){cx.fillStyle=sp>=0?'#fff':'#f59e0b';cx.font=(u*.7)+'px sans-serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillText('★',(c[0]+.5)*u,(c[1]+.55)*u)}});
+ for(let p=0;p<4;p++)HOME[p].forEach(c=>{cx.fillStyle=COL[p];cx.fillRect(c[0]*u,c[1]*u,u,u);cx.strokeStyle='#64748b';cx.strokeRect(c[0]*u,c[1]*u,u,u)});
+ [[[6,6],[9,6],[7.5,7.5],0],[[9,6],[9,9],[7.5,7.5],1],[[9,9],[6,9],[7.5,7.5],2],[[6,9],[6,6],[7.5,7.5],3]].forEach(([a,b,c,p])=>{cx.fillStyle=COL[[0,1,2,3][p]];cx.beginPath();cx.moveTo(a[0]*u,a[1]*u);cx.lineTo(b[0]*u,b[1]*u);cx.lineTo(c[0]*u,c[1]*u);cx.fill()});
+ const can=phase=='move'&&seats[turn]==0?opts(0,die):[];
+ for(let p=0;p<4;p++){if(!seats.includes(p))continue;for(let i=0;i<4;i++){const s=tk[p][i];let [x,y]=cell(p,s,i);const same=[];for(let j=0;j<4;j++)if(tk[p][j]==s&&s>=0&&s<56)same.push(j);if(same.length>1){const k=same.indexOf(i);x+=(k-(same.length-1)/2)*.18;y-=(k%2)*.12}
+  if(s==56){x=CEN[p][0];y=CEN[p][1];x+=(i-1.5)*.12}
+  const hi=p==0&&can.includes(i);cx.beginPath();cx.arc(x*u,y*u,u*.36,0,7);cx.fillStyle=COL[p];cx.fill();cx.lineWidth=hi?4:2.5;cx.strokeStyle=hi?'#111':'#fff';cx.stroke();cx.beginPath();cx.arc(x*u,y*u,u*.36,0,7);cx.strokeStyle='#1a1446';cx.lineWidth=1.5;cx.stroke();cx.fillStyle='#fff';cx.beginPath();cx.arc(x*u-u*.1,y*u-u*.1,u*.09,0,7);cx.fill();
+  if(hi){cx.strokeStyle='#fde047';cx.lineWidth=3;cx.beginPath();cx.arc(x*u,y*u,u*.46,0,7);cx.stroke()}}}
+ const dc=['','⚀','⚁','⚂','⚃','⚄','⚅'];$('dv').textContent=die?dc[die]:''}
+function upd(){$('roll').disabled=!(phase=='roll'&&seats[turn]==0&&!over&&!busy)}
+function roll(){if(phase!='roll'||busy||over)return;busy=true;upd();let k=0;const t=setInterval(()=>{die=1+Math.floor(Math.random()*6);draw();if(++k>7){clearInterval(t);busy=false;afterRoll()}},70)}
+function afterRoll(){const p=seats[turn],o=opts(p,die);const who=p==0?'Έριξες':NAME[p]+' έριξε';
+ if(!o.length){say(who+' '+die+' — καμία κίνηση');setTimeout(()=>endTurn(false),900);return}
+ phase='move';draw();upd();
+ if(p==0){if(o.length==1||(die==6&&o.every(i=>tk[0][i]<0))){say('Έριξες '+die+' — κίνηση!');phase='auto';setTimeout(()=>doMove(0,o[0]),500)}else say('Έριξες '+die+' — πάτα το πιόνι που θέλεις να κινήσεις')}
+ else{say(NAME[p]+' έριξε '+die);setTimeout(()=>{doMove(p,cpuPick(p,o))},800)}}
+function cpuPick(p,o){let bi=o[0],bs=-1;for(const i of o){const s=tk[p][i],ns=s<0?0:s+die;let sc=ns;if(s<0)sc+=60;if(ns==56)sc+=90;if(ns<=50){const a=absPos(p,ns);if(!SAFE.has(a))for(let q=0;q<4;q++)if(q!=p&&seats.includes(q))tk[q].forEach(t=>{if(t>=0&&t<=50&&absPos(q,t)==a)sc+=120});if(SAFE.has(a))sc+=15;
+   for(let q=0;q<4;q++)if(q!=p&&seats.includes(q))tk[q].forEach(t=>{if(t>=0&&t<=50){const d=((a-absPos(q,t))+52)%52;if(d>0&&d<=6&&!SAFE.has(a))sc-=40}})}
+  if(s>=0&&s<=50&&!SAFE.has(absPos(p,s))){for(let q=0;q<4;q++)if(q!=p&&seats.includes(q))tk[q].forEach(t=>{if(t>=0&&t<=50){const d=((absPos(p,s)-absPos(q,t))+52)%52;if(d>0&&d<=6)sc+=30}})}
+  sc+=Math.random()*3;if(sc>bs){bs=sc;bi=i}}return bi}
+function doMove(p,i){phase='anim';let ns=tk[p][i]<0?0:tk[p][i]+die,cap=false;tk[p][i]=ns;if(ns<=50){const a=absPos(p,ns);if(!SAFE.has(a))for(let q=0;q<4;q++)if(q!=p&&seats.includes(q))for(let j=0;j<4;j++){const t=tk[q][j];if(t>=0&&t<=50&&absPos(q,t)==a){tk[q][j]=-1;cap=true}}}
+ draw();if(tk[p].every(s=>s==56)){over=true;phase='over';say(p==0?'🎉 Μπράβο! Έφερες και τα 4 πιόνια στο κέντρο!':NAME[p]+' κέρδισε — ξαναδοκίμασε!');upd();return}
+ let extra=die==6||cap;if(cap)say((p==0?'Έστειλες':'Σε έστειλε ο '+NAME[p]+' —')+(p==0?' ένα πιόνι πίσω στη βάση του!':' πίσω στη βάση!'));
+ setTimeout(()=>endTurn(extra),cap?1000:500)}
+function endTurn(extra){if(over)return;if(extra&&sixes<2){sixes++}else{sixes=0;turn=(turn+1)%seats.length;extra=false}phase='roll';draw();upd();const p=seats[turn];
+ if(p==0)say(extra?'Έξτρα ζαριά! Ρίξε ξανά':'Η σειρά σου — ρίξε το ζάρι!');else{say('Παίζει ο '+NAME[p]+'…');setTimeout(roll,800)}}
+cv.addEventListener('click',e=>{if(phase!='move'||seats[turn]!=0||busy||over)return;const r=cv.getBoundingClientRect(),u=r.width/15,mx=(e.clientX-r.left)/u,my=(e.clientY-r.top)/u;const o=opts(0,die);let bi=-1,bd=.7;for(const i of o){const [x,y]=cell(0,tk[0][i],i);const d=Math.hypot(x-mx,y-my);if(d<bd){bd=d;bi=i}}if(bi>=0)doMove(0,bi)});
+$('roll').onclick=roll;$('nw').onclick=()=>init(seats.length);$('mn').onclick=()=>{$('menu').hidden=false;$('game').hidden=true;over=true};addEventListener('resize',()=>seats&&fit());
+document.querySelectorAll('#menu [data-n]').forEach(b=>b.onclick=()=>init(+b.dataset.n));
+
+</script></body></html>
