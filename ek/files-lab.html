@@ -145,7 +145,7 @@ setInterval(()=>{$('ck').textContent=new Date().toLocaleTimeString('el-GR',{hour
 function go2(id){cwd=id;selId=null;render()}
 $('bc').onclick=e=>{const b=e.target.closest('button');if(b)go2(b.dataset.id)};$('nav').onclick=e=>{const d=e.target.closest('div[data-id]');if(d)go2(d.dataset.id)};
 $('bup').onclick=()=>{const p=N[cwd].parent;if(p)go2(p)};$('bview').onclick=()=>{lv=!lv;render()};
-let lastC=0,lastI=null;$('fl').onclick=e=>{const d=e.target.closest('.fi');if(e.target.tagName==='INPUT')return;const id=d?d.dataset.id:null,now=Date.now();if(id&&id===lastI&&now-lastC<500){lastI=null;if(N[id].type==='folder')go2(id);else{L._open=1;selId=id;render()}return}lastC=now;lastI=id;selId=id;render()};
+let lastC=0,lastI=null,rtm=0;$('fl').onclick=e=>{const d=e.target.closest('.fi');if(e.target.tagName==='INPUT')return;const id=d?d.dataset.id:null,now=Date.now();clearTimeout(rtm);const was=id&&selId===id&&now-lastC>=500;if(id&&id===lastI&&now-lastC<500){lastI=null;if(N[id].type==='folder')go2(id);else{L._open=1;selId=id;render()}return}lastC=now;lastI=id;selId=id;render();if(was&&cwd!=='bin')rtm=setTimeout(()=>{if(selId===id&&!document.querySelector('#fl input'))ren()},550)};
 $('fl').ondragstart=e=>{const d=e.target.closest('.fi');if(d)e.dataTransfer.setData('text',d.dataset.id)};
 $('fl').ondragover=e=>{if(e.target.closest('.fi'))e.preventDefault()};
 $('fl').ondrop=e=>{e.preventDefault();const d=e.target.closest('.fi'),id=e.dataTransfer.getData('text');if(d&&N[d.dataset.id].type==='folder'&&id&&id!==d.dataset.id&&!path(d.dataset.id).includes(id)){N[id].parent=d.dataset.id;L._drag=1;selId=null;render()}};
