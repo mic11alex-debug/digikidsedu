@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Μαθηματικά Σπριντ</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>:root{--line:#334155;--g:#22c55e;--sun:#fbbf24;--tx:#1e293b;--mu:#64748b;--paper:#f0f9ff;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{max-width:100%;overflow-x:hidden}body{margin:0;font-family:Fredoka,system-ui,sans-serif;background:var(--paper);color:var(--tx);font-size:19px;min-height:100vh}
+header{background:linear-gradient(135deg,#0f766e,#14b8a6);color:#fff;padding:12px 16px;text-align:center}header h1{margin:0;font-size:clamp(24px,5vw,34px)}header p{margin:2px 0 0;opacity:.95;font-size:16px}
+main{max-width:760px;margin:0 auto;padding:10px 12px 34px}.hint{color:var(--mu);font-size:15px;margin:8px 4px;line-height:1.4}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0}
+.b{border:3px solid var(--line);background:#fff;font:700 17px Fredoka;border-radius:99px;padding:8px 16px;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.15);color:var(--tx)}.b:active{transform:translateY(2px)}.b.on{background:#fde68a}.b:disabled{opacity:.4;cursor:default}
+.msg{text-align:center;font-weight:700;min-height:28px;margin:6px 0;font-size:19px}
+.menu{text-align:center;padding:14px 4px}.menu h2{margin:6px 0}.menu p{color:var(--mu);margin:4px 0 12px}
+.opt{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.opt button{font:700 28px Fredoka;border:3px solid var(--line);background:#fff;border-radius:16px;padding:14px;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.15)}.opt button:active{transform:translateY(3px)}
+.big{font:700 clamp(40px,12vw,72px) Fredoka;text-align:center;margin:14px 0}.st{display:flex;justify-content:center;gap:14px;font-weight:700;flex-wrap:wrap}.st span{background:#fff;border:2px solid var(--line);border-radius:99px;padding:3px 14px}.pb{height:10px;background:#cbd5e1;border-radius:99px;overflow:hidden;margin:8px 0}.pb i{display:block;height:100%;background:#14b8a6;width:100%}</style></head><body>
+<header><h1>⚡ Μαθηματικά Σπριντ</h1><p>Λύσε όσες πράξεις προλάβεις σε 60 δευτερόλεπτα!</p></header>
+<main>
+<div id="menu" class="menu"><h2>Διάλεξε επίπεδο</h2><p>Λύσε όσες πράξεις προλάβεις σε 60 δευτερόλεπτα! Κάθε σωστή στη σειρά δίνει περισσότερους πόντους.</p>
+<div class="row"><button class="b" data-l="0">🙂 Εύκολο<br><small>+ και −</small></button><button class="b" data-l="1">🤔 Μέτριο<br><small>προπαίδεια</small></button><button class="b" data-l="2">😎 Δύσκολο<br><small>όλες οι πράξεις</small></button></div><div class="msg" id="bt"></div></div>
+<div id="game" hidden><div class="st"><span id="tm">⏱️ 60</span><span id="sc">⭐ 0</span><span id="sk">🔥 0</span></div><div class="pb"><i id="bar"></i></div><div class="big" id="q"></div><div class="opt" id="op"></div><div class="msg" id="m"></div></div>
+</main>
+
+<script>
+
+const $=i=>document.getElementById(i);let L=0,sc=0,sk=0,tm,iv,ans,run=false,BEST=JSON.parse(localStorage.dkMS||'[0,0,0]');
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+function qn(){let a,b,t,txt;if(L==0){if(Math.random()<.5){a=R(2,30);b=R(2,20);t=a+b;txt=a+' + '+b}else{a=R(10,40);b=R(2,a-1);t=a-b;txt=a+' − '+b}}
+ else if(L==1){if(Math.random()<.75){a=R(2,10);b=R(2,10);t=a*b;txt=a+' × '+b}else{b=R(2,10);t=R(2,10);a=b*t;txt=a+' ÷ '+b}}
+ else{const k=R(0,3);if(k==0){a=R(20,99);b=R(20,99);t=a+b;txt=a+' + '+b}else if(k==1){a=R(50,150);b=R(10,a-1);t=a-b;txt=a+' − '+b}else if(k==2){a=R(3,15);b=R(3,12);t=a*b;txt=a+' × '+b}else{b=R(3,12);t=R(3,15);a=b*t;txt=a+' ÷ '+b}}
+ const o=new Set([t]);while(o.size<4){const d=R(1,Math.max(3,Math.round(Math.abs(t)*.25)))*(Math.random()<.5?-1:1);const v=t+d;if(v>=0)o.add(v)}return {txt,t,o:[...o].sort(()=>Math.random()-.5)}}
+function next(){const q=qn();ans=q.t;$('q').textContent=q.txt+' = ?';$('op').innerHTML=q.o.map((v,i)=>'<button data-v="'+v+'">'+v+'</button>').join('');document.querySelectorAll('#op button').forEach(b=>b.onclick=()=>pick(+b.dataset.v))}
+function pick(v){if(!run)return;if(v==ans){sk++;sc+=10+Math.min(sk,10)*2;$('m').textContent='✅';}else{sk=0;sc=Math.max(0,sc-5);$('m').textContent='❌ Ήταν '+ans}upd();next()}
+function upd(){$('sc').textContent='⭐ '+sc;$('sk').textContent='🔥 '+sk;$('tm').textContent='⏱️ '+tm;$('bar').style.width=(tm/60*100)+'%'}
+function start(l){L=l;sc=0;sk=0;tm=60;run=true;$('menu').hidden=true;$('game').hidden=false;$('m').textContent='';upd();next();iv=setInterval(()=>{tm--;upd();if(tm<=0){clearInterval(iv);end()}},1000)}
+function end(){run=false;let nb='';if(sc>BEST[L]){BEST[L]=sc;localStorage.dkMS=JSON.stringify(BEST);nb=' 🏆 Νέο ρεκόρ!'}$('q').textContent='Τέλος! '+sc+' πόντοι';$('op').innerHTML='<button id="ag">🔁 Ξανά</button><button id="bk">🏠 Επίπεδα</button>';$('m').textContent=nb;$('ag').onclick=()=>start(L);$('bk').onclick=menu}
+function menu(){clearInterval(iv);$('menu').hidden=false;$('game').hidden=true;$('bt').textContent='🏆 Ρεκόρ: Εύκολο '+BEST[0]+' · Μέτριο '+BEST[1]+' · Δύσκολο '+BEST[2]}
+document.querySelectorAll('#menu [data-l]').forEach(b=>b.onclick=()=>start(+b.dataset.l));document.addEventListener('keydown',e=>{if(run&&'1234'.includes(e.key)){const b=document.querySelectorAll('#op button')[+e.key-1];b&&b.click()}});menu();
+
+</script></body></html>

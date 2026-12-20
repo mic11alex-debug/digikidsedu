@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Το Σουβλατζίδικο</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>:root{--line:#334155;--g:#22c55e;--sun:#fbbf24;--tx:#1e293b;--mu:#64748b;--paper:#f0f9ff;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{max-width:100%;overflow-x:hidden}body{margin:0;font-family:Fredoka,system-ui,sans-serif;background:var(--paper);color:var(--tx);font-size:19px;min-height:100vh}
+header{background:linear-gradient(135deg,#9a3412,#f59e0b);color:#fff;padding:12px 16px;text-align:center}header h1{margin:0;font-size:clamp(24px,5vw,34px)}header p{margin:2px 0 0;opacity:.95;font-size:16px}
+main{max-width:760px;margin:0 auto;padding:10px 12px 34px}.hint{color:var(--mu);font-size:15px;margin:8px 4px;line-height:1.4}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0}
+.b{border:3px solid var(--line);background:#fff;font:700 17px Fredoka;border-radius:99px;padding:8px 16px;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.15);color:var(--tx)}.b:active{transform:translateY(2px)}.b.on{background:#fde68a}.b:disabled{opacity:.4;cursor:default}
+.msg{text-align:center;font-weight:700;min-height:28px;margin:6px 0;font-size:19px}
+.menu{text-align:center;padding:14px 4px}.menu h2{margin:6px 0}.menu p{color:var(--mu);margin:4px 0 12px}
+.st{display:flex;justify-content:center;gap:8px;font-weight:700;flex-wrap:wrap;font-size:16px}.st span{background:#fff;border:2px solid var(--line);border-radius:99px;padding:3px 12px}
+.shop{background:linear-gradient(#7c2d12,#431407);border:4px solid #1a1446;border-radius:18px;padding:10px;color:#fff;margin:8px 0}.shop h3{margin:0 0 6px;font-size:15px;opacity:.85}
+.cust{display:flex;gap:8px;min-height:110px}.cu{flex:1;background:#fff7ed;color:#1e293b;border:3px solid #1a1446;border-radius:14px;padding:6px;text-align:center;cursor:pointer;min-width:0}.cu.sel{outline:4px solid #22c55e}.cu .face{font-size:34px}.cu .ord{font-size:24px;min-height:30px}.cu i{display:block;height:7px;border-radius:4px;background:#22c55e;margin-top:4px}
+.grill{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.gs{background:#292524;border:3px solid #78716c;border-radius:10px;min-height:92px;cursor:pointer;text-align:center;padding:4px;position:relative;color:#fff}.gs .m{font-size:30px}.gs .mt{height:9px;background:#57534e;border-radius:5px;position:relative;margin-top:6px;overflow:hidden}.gs .mt b{position:absolute;left:55%;width:25%;top:0;bottom:0;background:#22c55e}.gs .mt i{position:absolute;top:-2px;bottom:-2px;width:4px;background:#fff;border-radius:2px}
+.tray{display:flex;gap:8px}.ts{flex:1;background:#fef3c7;color:#1e293b;border:3px solid #1a1446;border-radius:12px;min-height:60px;text-align:center;font-size:30px;padding:6px;cursor:pointer}.ts.sel{outline:4px solid #22c55e}.ts:empty:before{content:'—';opacity:.35}
+.row2{display:flex;gap:8px;margin-top:8px}.row2 .b{flex:1;padding:8px 6px;font-size:16px}</style></head><body>
+<header><h1>🍢 Το Σουβλατζίδικο</h1><p>Ψήσε, σέρβιρε και βγάλε τον στόχο της ημέρας!</p></header>
+<main>
+<div id="menu" class="menu"><h2>Το Σουβλατζίδικο</h2><p>Ψήσε σουβλάκια, πάρε ποτά από το ψυγείο και σέρβιρε τους πελάτες πριν φύγουν! Κάθε μέρα πρέπει να βγάλεις τον στόχο σε €.</p><div class="row"><button class="b" id="go">▶ Ξεκίνα την Ημέρα 1</button><button class="b" id="rs" hidden>🔄 Από την αρχή</button></div><div class="msg" id="bt"></div></div>
+<div id="game" hidden><div class="st"><span id="d">Μέρα 1/12</span><span id="mo">💶 0 € / 40 €</span><span id="rp">★★★★★</span><span id="tm">⏱️ 60</span></div>
+<div class="shop"><h3>Πελάτες</h3><div class="cust" id="cu"></div></div>
+<div class="shop"><h3>Ψησταριά — πάτα κενή θέση για να ψήσεις · μάζεψε όταν ο δείκτης είναι στο πράσινο</h3><div class="row2" style="margin:0 0 8px"><button class="b on" id="mp">🍖 Χοιρινό</button><button class="b" id="mc">🍗 Κοτόπουλο</button></div><div class="grill" id="gr"></div></div>
+<div class="shop"><h3>Βιτρίνα — διάλεξε ένα φύλλο και μετά τον πελάτη</h3><div class="tray" id="tr"></div><div class="row2"><button class="b" id="fr">🥤 Ψυγείο: πάρε αναψυκτικό</button></div></div>
+<div class="msg" id="m"></div></div>
+</main>
+
+<script>
+
+const $=i=>document.getElementById(i);
+const COOK=5500,P={pork:{ic:'🍖',pr:3},chick:{ic:'🍗',pr:3},drink:{ic:'🥤',pr:1.5}};
+let day=+localStorage.dkSouv||1,money,tm,run=false,cust,grill,tray,sel=-1,meat='pork',rep=5,iv,lastT,spawn,sold;
+const target=d=>34+d*6;
+function menu(){$('menu').hidden=false;$('game').hidden=true;$('go').textContent='▶ Ξεκίνα την Ημέρα '+day;$('rs').hidden=day==1;$('bt').textContent=day>12?'🏆 Τελείωσες και τις 12 μέρες! Μπράβο!':''}
+function startDay(){money=0;tm=60;rep=Math.max(3,rep>5?5:rep);sold=0;cust=[];grill=Array(5).fill(null);tray=[null,null,null];sel=-1;run=true;spawn=0;lastT=performance.now();$('menu').hidden=true;$('game').hidden=false;$('m').textContent='Πάτα μια κενή θέση στη ψησταριά για να ψήσεις!';draw();clearInterval(iv);iv=setInterval(tick,100);iv2=setInterval(()=>{if(!run)return;tm--;if(tm<=0)endDay()},1000)}
+let iv2;
+function newCust(){const n=1+Math.floor(Math.random()*Math.min(3,1+Math.floor(day/4)));const o=[];for(let i=0;i<n;i++){const r=Math.random();o.push(r<.4?'pork':r<.75?'chick':'drink')}cust.push({o,pat:1,max:(32-day)*1000,face:['🧑','👩','👴','🧔','👧','👨‍🦱'][Math.floor(Math.random()*6)],got:[]})}
+function tick(){if(!run)return;const now=performance.now(),dt=now-lastT;lastT=now;spawn-=dt;if(spawn<=0&&cust.length<3){newCust();spawn=Math.max(3500,9000-day*350)+Math.random()*2500}
+ grill.forEach(g=>{if(g)g.t=Math.min(1.25,g.t+dt/COOK)});
+ cust.forEach(c=>c.pat-=dt/c.max);const gone=cust.filter(c=>c.pat<=0);if(gone.length){gone.forEach(c=>{rep=Math.max(0,rep-.5)});cust=cust.filter(c=>c.pat>0);$('m').textContent='😞 Ένας πελάτης έφυγε πεινασμένος!'}draw()}
+function draw(){$('d').textContent='Μέρα '+Math.min(day,12)+'/12';$('mo').textContent='💶 '+money.toFixed(1).replace('.0','')+' € / '+target(day)+' €';$('rp').textContent='★'.repeat(Math.round(rep))+'☆'.repeat(5-Math.round(rep));$('tm').textContent='⏱️ '+tm;
+ $('cu').innerHTML=Array.from({length:3},(_,i)=>{const c=cust[i];return c?'<div class="cu" data-c="'+i+'"><div class="face">'+(c.pat<.3?'😠':c.pat<.6?'😐':c.face)+'</div><div class="ord">'+c.o.map(x=>c.got.includes(x)&&c.got.filter(y=>y==x).length>=c.o.filter(y=>y==x).length?'<s style="opacity:.3">'+P[x].ic+'</s>':P[x].ic).join(' ')+'</div><i style="width:'+Math.max(0,c.pat*100)+'%;background:'+(c.pat<.3?'#ef4444':c.pat<.6?'#f59e0b':'#22c55e')+'"></i></div>':'<div class="cu" style="opacity:.25;cursor:default"><div class="face">🪑</div></div>'}).join('');
+ $('gr').innerHTML=grill.map((g,i)=>g?'<div class="gs" data-g="'+i+'"><div class="m">'+(g.t>.8?'⚫':P[g.m].ic)+'</div><div class="mt"><b></b><i style="left:'+Math.min(98,g.t/1.25*100)+'%"></i></div><div style="font-size:12px">'+(g.t<.55?'ωμό':g.t<=.8?'έτοιμο!':'καμένο')+'</div></div>':'<div class="gs" data-g="'+i+'" style="opacity:.8"><div class="m" style="opacity:.3">＋</div></div>').join('');
+ $('tr').innerHTML=tray.map((t,i)=>'<div class="ts'+(sel==i?' sel':'')+'" data-t="'+i+'">'+(t?P[t].ic:'')+'</div>').join('');
+ document.querySelectorAll('[data-g]').forEach(e=>e.onclick=()=>gclick(+e.dataset.g));document.querySelectorAll('[data-t]').forEach(e=>e.onclick=()=>{const i=+e.dataset.t;sel=tray[i]?(sel==i?-1:i):-1;draw()});document.querySelectorAll('[data-c]').forEach(e=>e.onclick=()=>serve(+e.dataset.c))}
+function gclick(i){if(!run)return;const g=grill[i];if(!g){grill[i]={m:meat,t:0};draw();return}
+ if(g.t>.8){grill[i]=null;rep=Math.max(0,rep-.25);$('m').textContent='🔥 Κάηκε! Πέταξες το σουβλάκι';draw();return}
+ if(g.t<.55){$('m').textContent='Ακόμη ωμό — περίμενε το πράσινο';return}
+ const f=tray.indexOf(null);if(f<0){$('m').textContent='Η βιτρίνα είναι γεμάτη — σέρβιρε πρώτα!';return}tray[f]=g.m;grill[i]=null;draw()}
+$('fr').onclick=()=>{if(!run)return;const f=tray.indexOf(null);if(f<0){$('m').textContent='Η βιτρίνα είναι γεμάτη!';return}tray[f]='drink';draw()};
+function serve(i){if(!run||sel<0||!cust[i])return;const c=cust[i],it=tray[sel];const need=c.o.filter(x=>x==it).length,has=c.got.filter(x=>x==it).length;if(has>=need){$('m').textContent='Αυτός ο πελάτης δεν θέλει '+P[it].ic;return}c.got.push(it);tray[sel]=null;sel=-1;money+=P[it].pr;
+ if(c.got.length==c.o.length){const tip=c.pat>.5?1:0;money+=tip;sold++;rep=Math.min(5,rep+.15);cust.splice(i,1);$('m').textContent='😋 Ευχαριστημένος πελάτης!'+(tip?' +1 € φιλοδώρημα':'')}else $('m').textContent='Σωστό! Συνέχισε με την παραγγελία'
+ draw()}
+$('mp').onclick=()=>{meat='pork';$('mp').classList.add('on');$('mc').classList.remove('on')};$('mc').onclick=()=>{meat='chick';$('mc').classList.add('on');$('mp').classList.remove('on')};
+function endDay(){run=false;clearInterval(iv);clearInterval(iv2);const ok=money>=target(day);let t=ok?'✅ Στόχος επιτεύχθηκε! '+money.toFixed(1)+' € από '+target(day)+' €':'❌ Δεν έφτασες τον στόχο ('+money.toFixed(1)+' € από '+target(day)+' €)';
+ if(ok){day++;localStorage.dkSouv=day}else rep=5;$('menu').hidden=false;$('game').hidden=true;$('go').textContent=ok?(day>12?'🏆 Τέλος!':'▶ Ξεκίνα την Ημέρα '+day):'🔁 Ξαναδοκίμασε την Ημέρα '+day;$('rs').hidden=day==1&&!ok;$('bt').textContent=t+' · Πελάτες: '+sold;if(day>12){$('go').hidden=true;$('bt').textContent+=' — 🏆 Τελείωσες και τις 12 μέρες!';$('rs').hidden=false}}
+$('go').onclick=startDay;$('rs').onclick=()=>{day=1;localStorage.dkSouv=1;$('go').hidden=false;menu()};menu();
+
+</script></body></html>

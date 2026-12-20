@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ακολουθίες</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>:root{--line:#334155;--g:#22c55e;--sun:#fbbf24;--tx:#1e293b;--mu:#64748b;--paper:#f0f9ff;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{max-width:100%;overflow-x:hidden}body{margin:0;font-family:Fredoka,system-ui,sans-serif;background:var(--paper);color:var(--tx);font-size:19px;min-height:100vh}
+header{background:linear-gradient(135deg,#0f766e,#14b8a6);color:#fff;padding:12px 16px;text-align:center}header h1{margin:0;font-size:clamp(24px,5vw,34px)}header p{margin:2px 0 0;opacity:.95;font-size:16px}
+main{max-width:760px;margin:0 auto;padding:10px 12px 34px}.hint{color:var(--mu);font-size:15px;margin:8px 4px;line-height:1.4}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0}
+.b{border:3px solid var(--line);background:#fff;font:700 17px Fredoka;border-radius:99px;padding:8px 16px;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.15);color:var(--tx)}.b:active{transform:translateY(2px)}.b.on{background:#fde68a}.b:disabled{opacity:.4;cursor:default}
+.msg{text-align:center;font-weight:700;min-height:28px;margin:6px 0;font-size:19px}
+.menu{text-align:center;padding:14px 4px}.menu h2{margin:6px 0}.menu p{color:var(--mu);margin:4px 0 12px}
+.opt{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.opt button{font:700 28px Fredoka;border:3px solid var(--line);background:#fff;border-radius:16px;padding:14px;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.15)}.opt button:active{transform:translateY(3px)}
+.big{font:700 clamp(30px,9vw,60px) Fredoka;text-align:center;margin:14px 0}.st{display:flex;justify-content:center;gap:14px;font-weight:700;flex-wrap:wrap}.st span{background:#fff;border:2px solid var(--line);border-radius:99px;padding:3px 14px}.pb{height:10px;background:#cbd5e1;border-radius:99px;overflow:hidden;margin:8px 0}.pb i{display:block;height:100%;background:#14b8a6;width:100%}</style></head><body>
+<header><h1>🔢 Ακολουθίες</h1><p>Βρες τον αριθμό που λείπει από τη σειρά!</p></header>
+<main>
+<div id="menu" class="menu"><h2>Ακολουθίες</h2><p>Βρες τον αριθμό που λείπει από τη σειρά! 10 ερωτήσεις, όλο και πιο δύσκολες.</p><div class="row"><button class="b" id="go">▶ Ξεκίνα</button></div><div class="msg" id="bt"></div></div>
+<div id="game" hidden><div class="st"><span id="qn">1/10</span><span id="sc">⭐ 0</span><span id="tm">⏱️ 20</span></div><div class="pb"><i id="bar"></i></div><div class="big" id="q" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"></div><div class="opt" id="op"></div><div class="msg" id="m"></div></div>
+</main>
+
+<script>
+
+const $=i=>document.getElementById(i);const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));let n,sc,tm,iv,ans,run=false,best=+localStorage.dkSeq||0;
+function mk(l){const k=R(0,Math.min(6,l+2));let s=[],a,d;
+ if(k<=1){a=R(1,20);d=R(2,l<4?5:9);for(let i=0;i<6;i++)s.push(a+d*i)}
+ else if(k==2){a=R(1,4);d=R(2,3);for(let i=0;i<6;i++)s.push(a*Math.pow(d,i))}
+ else if(k==3){a=R(1,4);for(let i=0;i<6;i++)s.push((a+i)*(a+i))}
+ else if(k==4){let x=R(1,4),y=R(2,6);s=[x,y];for(let i=2;i<6;i++)s.push(s[i-1]+s[i-2])}
+ else if(k==5){a=R(1,10);const d1=R(2,5),d2=R(1,4);s=[a];for(let i=1;i<6;i++)s.push(s[i-1]+(i%2?d1:d2))}
+ else{a=R(50,99);d=R(3,9);for(let i=0;i<6;i++)s.push(a-d*i)}
+ const hole=R(2,5),t=s[hole];s=s.slice(0,6).map((v,i)=>i==hole?'?':v);const o=new Set([t]);while(o.size<4){const dd=R(1,Math.max(4,Math.round(Math.abs(t)*.2)))*(Math.random()<.5?-1:1);if(t+dd>0)o.add(t+dd)}return {s,t,o:[...o].sort(()=>Math.random()-.5)}}
+function next(){if(n>=10){end();return}n++;const q=mk(Math.floor(n/2));ans=q.t;tm=20;$('qn').textContent=n+'/10';$('q').innerHTML=q.s.map(v=>'<span style="min-width:1.6em;padding:4px 8px;border:3px solid #1e293b;border-radius:12px;background:'+(v=='?'?'#fde68a':'#fff')+'">'+v+'</span>').join('');
+ $('op').innerHTML=q.o.map(v=>'<button data-v="'+v+'">'+v+'</button>').join('');document.querySelectorAll('#op button').forEach(b=>b.onclick=()=>pick(+b.dataset.v));upd()}
+function upd(){$('sc').textContent='⭐ '+sc;$('tm').textContent='⏱️ '+tm;$('bar').style.width=(tm/20*100)+'%'}
+function pick(v){if(!run)return;if(v==ans){sc+=10+tm;$('m').textContent='✅ Σωστό!'}else{$('m').textContent='❌ Ήταν '+ans}next()}
+function start(){n=0;sc=0;run=true;$('menu').hidden=true;$('game').hidden=false;$('m').textContent='';clearInterval(iv);iv=setInterval(()=>{if(!run)return;tm--;upd();if(tm<=0){$('m').textContent='⏱️ Ο χρόνος τελείωσε — ήταν '+ans;next()}},1000);next()}
+function end(){run=false;clearInterval(iv);let nb='';if(sc>best){best=sc;localStorage.dkSeq=sc;nb=' 🏆 Νέο ρεκόρ!'}$('q').textContent='Τέλος! '+sc+' πόντοι';$('op').innerHTML='<button id="ag">🔁 Ξανά</button><button id="bk">🏠 Μενού</button>';$('m').textContent=nb;$('ag').onclick=start;$('bk').onclick=()=>{$('menu').hidden=false;$('game').hidden=true;$('bt').textContent='🏆 Ρεκόρ: '+best}}
+$('go').onclick=start;$('bt').textContent=best?'🏆 Ρεκόρ: '+best:'';
+
+</script></body></html>

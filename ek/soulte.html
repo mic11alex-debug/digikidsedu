@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Πίνακας Σούλτε</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>:root{--line:#334155;--g:#22c55e;--sun:#fbbf24;--tx:#1e293b;--mu:#64748b;--paper:#f0f9ff;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{max-width:100%;overflow-x:hidden}body{margin:0;font-family:Fredoka,system-ui,sans-serif;background:var(--paper);color:var(--tx);font-size:19px;min-height:100vh}
+header{background:linear-gradient(135deg,#0f766e,#14b8a6);color:#fff;padding:12px 16px;text-align:center}header h1{margin:0;font-size:clamp(24px,5vw,34px)}header p{margin:2px 0 0;opacity:.95;font-size:16px}
+main{max-width:760px;margin:0 auto;padding:10px 12px 34px}.hint{color:var(--mu);font-size:15px;margin:8px 4px;line-height:1.4}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0}
+.b{border:3px solid var(--line);background:#fff;font:700 17px Fredoka;border-radius:99px;padding:8px 16px;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.15);color:var(--tx)}.b:active{transform:translateY(2px)}.b.on{background:#fde68a}.b:disabled{opacity:.4;cursor:default}
+.msg{text-align:center;font-weight:700;min-height:28px;margin:6px 0;font-size:19px}
+.menu{text-align:center;padding:14px 4px}.menu h2{margin:6px 0}.menu p{color:var(--mu);margin:4px 0 12px}
+.opt{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.opt button{font:700 28px Fredoka;border:3px solid var(--line);background:#fff;border-radius:16px;padding:14px;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.15)}.opt button:active{transform:translateY(3px)}
+.big{font:700 clamp(30px,9vw,60px) Fredoka;text-align:center;margin:14px 0}.st{display:flex;justify-content:center;gap:14px;font-weight:700;flex-wrap:wrap}.st span{background:#fff;border:2px solid var(--line);border-radius:99px;padding:3px 14px}.pb{height:10px;background:#cbd5e1;border-radius:99px;overflow:hidden;margin:8px 0}.pb i{display:block;height:100%;background:#14b8a6;width:100%}</style></head><body>
+<header><h1>🔟 Πίνακας Σούλτε</h1><p>Πάτα τους αριθμούς με τη σειρά όσο πιο γρήγορα μπορείς!</p></header>
+<main>
+<div id="menu" class="menu"><h2>Πίνακας Σούλτε</h2><p>Πάτα τους αριθμούς με τη σειρά, από το 1 μέχρι το τελευταίο, όσο πιο γρήγορα μπορείς. Κοίτα πάντα στο κέντρο του πίνακα!</p><div class="row"><button class="b" data-n="4">4×4<br><small>εύκολο</small></button><button class="b" data-n="5">5×5<br><small>κλασικό</small></button><button class="b" data-n="6">6×6<br><small>δύσκολο</small></button></div><div class="msg" id="bt"></div></div>
+<div id="game" hidden><div class="st"><span id="nx">Βρες το 1</span><span id="tm">⏱️ 0.0</span></div><div id="gr" style="display:grid;gap:6px;max-width:460px;margin:14px auto"></div><div class="msg" id="m"></div><div class="row"><button class="b" id="mn">🏠 Επίπεδα</button></div></div>
+</main>
+
+<script>
+
+const $=i=>document.getElementById(i);let N,nxt,t0,iv,BEST=JSON.parse(localStorage.dkSchulte||'{}');
+function start(n){N=n;nxt=1;const a=[...Array(n*n).keys()].map(i=>i+1).sort(()=>Math.random()-.5);$('menu').hidden=true;$('game').hidden=false;$('m').textContent='';t0=0;$('tm').textContent='⏱️ 0.0';$('nx').textContent='Βρες το 1';
+ $('gr').style.gridTemplateColumns='repeat('+n+',1fr)';$('gr').innerHTML=a.map(v=>'<button data-v="'+v+'" style="aspect-ratio:1;border:3px solid #1e293b;border-radius:12px;background:#fff;font:700 clamp(16px,6vw,30px) Fredoka;cursor:pointer;color:#1e293b">'+v+'</button>').join('');
+ document.querySelectorAll('#gr button').forEach(b=>b.onpointerdown=e=>{e.preventDefault();tap(b)});clearInterval(iv)}
+function tap(b){const v=+b.dataset.v;if(v!=nxt){b.style.background='#fecaca';setTimeout(()=>b.style.background=b.dataset.done?'#bbf7d0':'#fff',250);return}if(v==1){t0=performance.now();iv=setInterval(()=>$('tm').textContent='⏱️ '+((performance.now()-t0)/1000).toFixed(1),100)}
+ b.style.background='#bbf7d0';b.dataset.done=1;nxt++;if(nxt>N*N){clearInterval(iv);const t=(performance.now()-t0)/1000;$('tm').textContent='⏱️ '+t.toFixed(1);let nb='';if(!BEST[N]||t<BEST[N]){BEST[N]=t;localStorage.dkSchulte=JSON.stringify(BEST);nb=' 🏆 Νέο ρεκόρ!'}$('nx').textContent='Τέλος!';$('m').textContent='Χρόνος '+t.toFixed(1)+' δευτερόλεπτα.'+nb}else $('nx').textContent='Βρες το '+nxt}
+document.querySelectorAll('#menu [data-n]').forEach(b=>b.onclick=()=>start(+b.dataset.n));$('mn').onclick=()=>{clearInterval(iv);$('menu').hidden=false;$('game').hidden=true;bt()};
+function bt(){$('bt').textContent=Object.keys(BEST).length?'🏆 Ρεκόρ: '+Object.keys(BEST).map(k=>k+'×'+k+' '+BEST[k].toFixed(1)+'″').join(' · '):''}bt();
+
+</script></body></html>
