@@ -4,23 +4,34 @@
 <script src="arc.js?v=1"></script>
 <script>
 
-const A=ARC,cx=A.cx;let b,hx,tx,sc,combo,dead,hd,lives,t0,gx;
-function reset(){hx=A.W/2;tx=hx;b={x:A.W/2,y:A.H*.2,vx:0,vy:0,r:20,rot:0};sc=0;combo=0;dead=false;hd=0;lives=3;gx=0}
-A.setup({id:'heading',title:'Κεφαλιές',emoji:'⚽🗣️🏟️',title2:'linear-gradient(180deg,#6ee7a0,#16a34a)',cardBg:'#e2f9e8',desc:'Κράτα τη μπάλα στον αέρα με το κεφάλι του παίκτη! Κούνα τον αριστερά-δεξιά και χτύπα τη μπάλα με το σωστό σημείο του κεφαλιού.',
- modes:[{label:'⚽ Παίξε',small:'3 ζωές',fn:()=>reset()}],help:'<b>Ποντίκι / δάχτυλο</b> ή <b>←→</b> κινούν τον παίκτη',bestText:()=>'🏆 Ρεκόρ: '+A.get('best.m0',0)+' κεφαλιές'});
-A.cv.addEventListener('pointermove',e=>{const r=A.cv.getBoundingClientRect();tx=(e.clientX-r.left)*A.W/r.width});A.cv.addEventListener('pointerdown',e=>{const r=A.cv.getBoundingClientRect();tx=(e.clientX-r.left)*A.W/r.width});
-function fin(){dead=true;A.lose();const [bb,nb]=A.best('m0',sc);A.gameOver({title:'Έπεσε η μπάλα! ⚽',score:sc,msg:(nb?'🏆 Νέο ρεκόρ! ':'Ρεκόρ: '+bb+' · ')+'κεφαλιές στη σειρά',stars:sc>=40?3:sc>=20?2:sc>=8?1:0,delay:800});A.post(Math.min(30,sc),30)}
-A.loop((dt,t)=>{const W=A.W,H=A.H,gy=H*.9,hy=H*.8;
- if(b&&A.running&&!dead){if(A.keys.ArrowLeft||A.keys.a)tx-=520*dt;if(A.keys.ArrowRight||A.keys.d)tx+=520*dt;tx=A.clamp(tx,30,W-30);hx+=(tx-hx)*Math.min(1,dt*14);
-  b.vy+=900*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;b.rot+=b.vx*dt*.02;if(b.x<b.r){b.x=b.r;b.vx=Math.abs(b.vx)}if(b.x>W-b.r){b.x=W-b.r;b.vx=-Math.abs(b.vx)}
-  if(b.y<b.r){b.y=b.r;b.vy=Math.abs(b.vy)*.6}
-  const hr=30;if(b.vy>0&&b.y+b.r>hy-hr+6&&b.y<hy&&Math.abs(b.x-hx)<hr+b.r-4){const off=(b.x-hx)/(hr+b.r);b.vy=-(560+Math.min(sc,40)*4);b.vx=off*380+(hx-hd)/dt*.12;b.y=hy-hr+6-b.r;sc++;hd=hx;A.tone(300+Math.min(sc,30)*18,.1,'triangle',.07,100);A.burst(b.x,b.y+b.r,6,['#fff','#86efac'],110,.4,3);if(sc%10==0)A.text(b.x,b.y-30,'🔥 '+sc,'#fff',28)}
-  hd=hx;if(b.y>gy-b.r){lives--;A.boom(.2);if(lives<=0)fin();else{b.x=W/2+A.rnd(-60,60);b.y=H*.2;b.vx=A.rnd(-80,80);b.vy=0;A.tip('Ζωές: '+lives)}}}
- A.stepFX(dt);const g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#7dd3fc');g.addColorStop(.7,'#e0f2fe');g.addColorStop(1,'#bbf7d0');cx.fillStyle=g;cx.fillRect(0,0,W,H);
- cx.fillStyle='#16a34a';cx.fillRect(0,gy,W,H-gy);cx.fillStyle='#22c55e';for(let i=0;i<W/60+1;i+=2)cx.fillRect(i*60,gy,60,H-gy);
- cx.fillStyle='#fff';cx.fillRect(W*.1,gy-60,5,60);cx.fillRect(W*.9,gy-60,5,60);
- if(!b)return;const hy2=hy;cx.fillStyle='#1d4ed8';A.rr(cx,hx-22,hy2+12,44,H*.1+4,10);cx.fill();cx.fillStyle='#fcd9b6';cx.strokeStyle='#1a1446';cx.lineWidth=3;cx.beginPath();cx.arc(hx,hy2-4,30,0,7);cx.fill();cx.stroke();cx.fillStyle='#4b2e1b';cx.beginPath();cx.arc(hx,hy2-16,30,Math.PI,0);cx.fill();cx.fillStyle='#1a1446';cx.beginPath();cx.arc(hx-10,hy2-2,3.5,0,7);cx.arc(hx+10,hy2-2,3.5,0,7);cx.fill();cx.beginPath();cx.arc(hx,hy2+6,7,.2,Math.PI-.2);cx.stroke();
- cx.save();cx.translate(b.x,b.y);cx.rotate(b.rot);cx.fillStyle='#fff';cx.strokeStyle='#1a1446';cx.lineWidth=3;cx.beginPath();cx.arc(0,0,b.r,0,7);cx.fill();cx.stroke();cx.fillStyle='#1a1446';cx.beginPath();for(let i=0;i<5;i++){const a=i/5*6.283-1.57;cx.lineTo(Math.cos(a)*9,Math.sin(a)*9)}cx.fill();for(let i=0;i<5;i++){const a=i/5*6.283-1.57;cx.fillRect(Math.cos(a)*14-2,Math.sin(a)*14-2,4,4)}cx.restore();
+const A=ARC,cx=A.cx;let b,hx=0,tx=0,sc=0,dead=false,hpx=0,lives=3,face=1,hitFx=0,first=true;
+function reset(){hx=A.W/2;tx=hx;b={x:A.W/2,y:A.H*.2,vx:0,vy:0,r:20,rot:0};sc=0;dead=false;hpx=hx;lives=3;hitFx=0;if(first){A.tip('👉 Στάσου κάτω από τη μπάλα!',4000);first=false}}
+A.setup({id:'heading',title:'Κεφαλιές',emoji:'⚽🗣️🏟️',title2:'linear-gradient(180deg,#6ee7a0,#16a34a)',cardBg:'#e2f9e8',desc:'Κράτα τη μπάλα στον αέρα με το κεφάλι του παίκτη! Στάσου κάτω από τη μπάλα και θα τη στείλεις ψηλά. Έχεις 3 ζωές.',
+ modes:[{label:'⚽ Παίξε',small:'3 ζωές · εύκολο',fn:()=>reset()}],help:'<b>Κίνηση:</b> σύρε το δάχτυλο/ποντίκι ή πάτα <b>← →</b><br>Δεν χρειάζεται άλλο κουμπί: η κεφαλιά γίνεται μόνη της όταν η μπάλα πέσει πάνω στο κεφάλι του παίκτη',bestText:()=>'🏆 Ρεκόρ: '+A.get('best.m0',0)+' κεφαλιές'});
+function px(e){const r=A.cv.getBoundingClientRect();return (e.clientX-r.left)*A.W/r.width}
+A.cv.addEventListener('pointermove',e=>{if(A.running)tx=px(e)});A.cv.addEventListener('pointerdown',e=>{if(A.running)tx=px(e)});
+function fin(){dead=true;A.lose();const [bb,nb]=A.best('m0',sc);A.gameOver({title:'Έπεσε η μπάλα! ⚽',score:sc,msg:(nb?'🏆 Νέο ρεκόρ! ':'Ρεκόρ: '+bb+' · ')+'κεφαλιές στη σειρά',stars:sc>=30?3:sc>=15?2:sc>=6?1:0,delay:800});A.post(Math.min(30,sc),30)}
+A.loop((dt,t)=>{const W=A.W,H=A.H,gy=H*.82,hy=gy-92;
+ if(b&&A.running&&!dead){if(A.keys.ArrowLeft||A.keys.a)tx-=560*dt;if(A.keys.ArrowRight||A.keys.d)tx+=560*dt;tx=A.clamp(tx,36,W-36);const ox=hx;hx+=(tx-hx)*Math.min(1,dt*12);if(Math.abs(hx-ox)>.4)face=hx>ox?1:-1;
+  b.vy+=620*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;b.rot+=b.vx*dt*.02;if(b.x<b.r){b.x=b.r;b.vx=Math.abs(b.vx)}if(b.x>W-b.r){b.x=W-b.r;b.vx=-Math.abs(b.vx)}if(b.y<b.r){b.y=b.r;b.vy=Math.abs(b.vy)*.5}
+  const hr=44;if(b.vy>0&&b.y+b.r>hy-18&&b.y<hy+14&&Math.abs(b.x-hx)<hr+b.r){const off=(b.x-hx)/(hr+b.r);b.vy=-(470+Math.min(sc,30)*3);b.vx=off*230+(hx-hpx)/Math.max(dt,.001)*.06;b.y=hy-18-b.r;sc++;hitFx=.25;A.tone(300+Math.min(sc,30)*16,.1,'triangle',.07,100);A.burst(b.x,b.y+b.r,7,['#fff','#fde047'],110,.4,3);if(sc%10==0){A.text(b.x,b.y-30,'🔥 '+sc,'#fff',30);A.win()}}
+  hpx=hx;hitFx=Math.max(0,hitFx-dt);
+  if(b.y>gy-b.r+6){lives--;A.boom(.2);if(lives<=0)fin();else{b.x=A.clamp(hx+A.rnd(-90,90),40,W-40);b.y=H*.18;b.vx=0;b.vy=0;A.tip('❤️ Έμειναν '+lives+' ζωές',1500)}}}
+ A.stepFX(dt);
+ let g=cx.createLinearGradient(0,0,0,H*.45);g.addColorStop(0,'#38bdf8');g.addColorStop(1,'#bae6fd');cx.fillStyle=g;cx.fillRect(0,0,W,H*.45);
+ cx.fillStyle='#475569';cx.fillRect(0,H*.38,W,H*.14);for(let i=0;i<W/9;i++){cx.fillStyle=['#ef4444','#fde047','#3b82f6','#f8fafc','#22c55e'][(i*7)%5];cx.fillRect(i*9+2,H*.39+((i*13)%6)*9,5,5)}
+ cx.fillStyle='#22a14a';cx.fillRect(0,H*.52,W,H*.48);for(let i=0;i<8;i++){cx.fillStyle=i%2?'#1e9443':'#27ad50';cx.fillRect(0,H*.52+i*H*.06,W,H*.06)}
+ cx.strokeStyle='#ffffffaa';cx.lineWidth=4;cx.beginPath();cx.moveTo(0,H*.6);cx.lineTo(W,H*.6);cx.stroke();
+ if(!b)return;
+ cx.fillStyle='rgba(0,0,0,'+(.25-Math.min(.15,Math.max(0,(gy-b.y)/1400))).toFixed(2)+')';cx.beginPath();cx.ellipse(b.x,gy+6,18,5,0,0,7);cx.fill();
+ {const x=hx,y=gy,run=Math.sin(t*14)*(Math.abs(tx-hx)>6?1:0)*7;cx.save();cx.translate(x,y);cx.fillStyle='rgba(0,0,0,.2)';cx.beginPath();cx.ellipse(0,6,26,6,0,0,7);cx.fill();
+  cx.fillStyle='#fff';cx.fillRect(-12+run,-14,9,18);cx.fillRect(3-run,-14,9,18);cx.fillStyle='#1e1b4b';cx.fillRect(-13+run,2,12,6);cx.fillRect(2-run,2,12,6);
+  cx.fillStyle='#1d4ed8';A.rr(cx,-16,-36,32,24,6);cx.fill();cx.fillStyle='#3b82f6';A.rr(cx,-18,-74,36,42,10);cx.fill();cx.fillStyle='#fde047';cx.fillRect(-18,-56,36,5);
+  cx.strokeStyle='#3b82f6';cx.lineWidth=8;cx.lineCap='round';const up=hitFx>0;cx.beginPath();cx.moveTo(-17,-68);cx.lineTo(up?-30:-24,up?-86:-44);cx.moveTo(17,-68);cx.lineTo(up?30:24,up?-86:-44);cx.stroke();
+  cx.fillStyle='#fcd9b6';cx.strokeStyle='#1a1446';cx.lineWidth=3;cx.beginPath();cx.arc(0,-92+(up?-4:0),20,0,7);cx.fill();cx.stroke();cx.fillStyle='#4b2e1b';cx.beginPath();cx.arc(0,-99+(up?-4:0),20,Math.PI,0);cx.fill();cx.fillStyle='#1a1446';cx.beginPath();cx.arc(face*7,-91+(up?-4:0),3,0,7);cx.arc(face*-4,-91+(up?-4:0),3,0,7);cx.fill();cx.beginPath();cx.arc(face*1,-84+(up?-4:0),6,.2,Math.PI-.2);cx.stroke();
+  if(up){cx.fillStyle='#fde047';cx.beginPath();for(let i=0;i<10;i++){const a=i/10*6.283,r=i%2?9:17;cx.lineTo(Math.cos(a)*r,-120+Math.sin(a)*r)}cx.fill()}cx.restore()}
+ cx.save();cx.translate(b.x,b.y);cx.rotate(b.rot);cx.fillStyle='#fff';cx.strokeStyle='#1a1446';cx.lineWidth=3;cx.beginPath();cx.arc(0,0,b.r,0,7);cx.fill();cx.stroke();cx.fillStyle='#1a1446';cx.beginPath();for(let i=0;i<5;i++){const a=i/5*6.283-1.57;cx.lineTo(Math.cos(a)*8,Math.sin(a)*8)}cx.fill();for(let i=0;i<5;i++){const a=i/5*6.283-1.57;cx.fillRect(Math.cos(a)*15-2,Math.sin(a)*15-2,4,4)}cx.restore();
+ if(A.running){cx.fillStyle='rgba(15,23,42,.65)';A.rr(cx,10,H-52,Math.min(W-20,440),42,12);cx.fill();cx.fillStyle='#fff';cx.font='700 15px Anek Greek';cx.textAlign='left';cx.fillText('↔ Σύρε ή βελάκια: κινείς τον παίκτη κάτω από τη μπάλα',22,H-26);cx.textAlign='left'}
  A.drawFX();if(A.running||dead)A.hud(['⚽ '+sc,'❤️ '+lives])});
 
 </script></body></html>

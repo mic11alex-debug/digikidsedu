@@ -13,9 +13,14 @@ main{max-width:760px;margin:0 auto;padding:10px 12px 34px}.hint{color:var(--mu);
 .menu{text-align:center;padding:14px 4px}.menu h2{margin:6px 0}.menu p{color:var(--mu);margin:4px 0 12px}
 .st{display:flex;justify-content:center;gap:8px;font-weight:700;flex-wrap:wrap;font-size:16px;margin:6px 0}.st span{background:#fff;border:2px solid var(--line);border-radius:99px;padding:3px 12px}
 .fm{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:6px 0}.fm .b{padding:5px 12px;font-size:15px}
-.pitch{position:relative;background:repeating-linear-gradient(#16a34a 0 40px,#15803d 40px 80px);border:4px solid #14532d;border-radius:14px;height:380px;margin:8px 0}.pitch:before{content:"";position:absolute;left:8%;right:8%;top:50%;border-top:2px solid #ffffff88}.pitch:after{content:"";position:absolute;left:50%;top:50%;width:70px;height:70px;margin:-35px;border:2px solid #ffffff88;border-radius:50%}
-.sl{position:absolute;transform:translate(-50%,-50%);width:62px;text-align:center;font-size:11px;line-height:1.1;cursor:pointer;color:#fff;font-weight:700}.sl .c{width:42px;height:42px;border-radius:50%;margin:0 auto 2px;border:3px solid #fff;background:#0f172a99;display:grid;place-items:center;font-size:12px}.sl.on .c{outline:4px solid #fde047}.sl.f .c{background:#fde68a;color:#1e293b;font-size:15px}
-.pl{display:grid;gap:6px}.pi{display:flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--line);border-radius:12px;padding:6px 10px;cursor:pointer;font-size:15px}.pi.dis{opacity:.4;cursor:default}.pi b{background:#1e293b;color:#fff;border-radius:6px;padding:1px 6px;font-size:12px}.pi .r{margin-left:auto;font-weight:700}
+.pitch{position:relative;background:repeating-linear-gradient(180deg,#2f9e44 0 44px,#37b24d 44px 88px);border:5px solid #14532d;border-radius:16px;height:470px;margin:10px 0;box-shadow:0 6px 0 #0b3b1d,inset 0 0 60px rgba(0,0,0,.25);overflow:hidden}
+.pitch svg.ln{position:absolute;inset:0;width:100%;height:100%}.pitch svg.ln *{vector-effect:non-scaling-stroke;fill:none;stroke:#ffffffcc;stroke-width:2.5}
+.sl{position:absolute;transform:translate(-50%,-52%);width:78px;text-align:center;cursor:pointer;color:#fff;font-weight:700;font-size:11px;line-height:1.1;z-index:2}
+.sl svg.sh{width:46px;height:46px;display:block;margin:0 auto;filter:drop-shadow(0 3px 2px rgba(0,0,0,.45))}.sl .rt{position:absolute;left:0;right:0;top:13px;font-size:15px;font-weight:700;color:#fff;text-shadow:0 1px 2px #000}.sl .nm{display:inline-block;margin-top:1px;background:#fffffff2;color:#1e293b;border-radius:8px;padding:1px 6px;max-width:80px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.sl.e svg.sh path.b{fill:rgba(255,255,255,.14);stroke:#fff;stroke-dasharray:4 3}.sl.e .rt{font-size:12px;top:17px}.sl.on svg.sh{filter:drop-shadow(0 0 7px #fde047) drop-shadow(0 0 2px #fde047)}.sl.on .nm{background:#fde047}
+.sl.f svg.sh path.b{fill:var(--tc,#e85d1a);stroke:#1a1446}.sl.f svg.sh path.s{stroke:rgba(0,0,0,.25);stroke-width:4;fill:none}
+.pl{display:grid;gap:6px}.pi{display:flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--line);border-radius:12px;padding:6px 10px;cursor:pointer;font-size:15px}.pi.dis{opacity:.4;cursor:default}.pi b{background:#1e293b;color:#fff;border-radius:6px;padding:1px 6px;font-size:12px}.pi .r{margin-left:auto;font-weight:700}.pi:hover:not(.dis){background:#fef9c3}
+#ed{background:#fff;border:3px solid var(--line);border-radius:16px;padding:12px;margin:10px 0}#ed h3{margin:0 0 8px}#ed .g{display:grid;grid-template-columns:1fr 1fr;gap:6px}#ed label{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700}#ed label b{background:#1e293b;color:#fff;border-radius:6px;padding:1px 5px;font-size:11px}#ed input{flex:1;min-width:0;font:600 15px Fredoka;border:2px solid var(--line);border-radius:8px;padding:4px 6px}#ed .tn{display:flex;gap:8px;align-items:center;margin-bottom:8px;font-weight:700}#ed .tn input{flex:1}@media(max-width:520px){#ed .g{grid-template-columns:1fr}}
 .bars{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0;font-size:14px;font-weight:700;text-align:center}.bars div{background:#fff;border:2px solid var(--line);border-radius:10px;padding:4px}</style></head><body>
 <header><h1>⚽ Στήσε την ενδεκάδα</h1><p>Φτιάξε την ομάδα σου και παίξε 10 αγώνες!</p></header>
 <main>
@@ -23,10 +28,10 @@ main{max-width:760px;margin:0 auto;padding:10px 12px 34px}.hint{color:var(--mu);
 <div class="st"><span id="mt">Αγώνας 1/10</span><span id="pt">Βαθμοί 0</span><span id="gl">Γκολ 0:0</span><span id="bd">Πόντοι 68</span></div>
 <div style="text-align:center;font-weight:700;margin:6px 0" id="opp"></div>
 <div class="fm" id="fm"></div>
-<div class="pitch" id="pc"></div>
+<div id="ed" hidden></div><div class="pitch" id="pc"></div>
 <div class="bars"><div id="b1">Άμυνα</div><div id="b2">Μέση</div><div id="b3">Επίθεση</div></div>
 <div class="st"><span id="ch">Χημεία 0/11</span><span id="pw">Δύναμη —</span></div>
-<div class="row"><button class="b" id="cl">🧹 Καθάρισε</button><button class="b" id="au">✨ Αυτόματα</button><button class="b" id="go" style="background:#bbf7d0">⚽ Έναρξη αγώνα</button></div>
+<div class="row"><button class="b" id="ed0">✏️ Δικά μου ονόματα</button><button class="b" id="cl">🧹 Καθάρισε</button><button class="b" id="au">✨ Αυτόματα</button><button class="b" id="go" style="background:#bbf7d0">⚽ Έναρξη αγώνα</button></div>
 <div id="lst" class="pl"></div><div id="res" class="menu" hidden></div>
 <p class="hint">Πάτα ένα πόστο στο γήπεδο και μετά έναν παίκτη. Έχεις <b>68 πόντους</b> για όλη την ενδεκάδα — οι καλύτεροι παίκτες κοστίζουν περισσότερο. <b>Χημεία:</b> κάποιοι χαρακτήρες συνεργάζονται (Ηγέτης↔Μαρκαδόρος, Ταχύτητα↔Παίκτης σέντρας, Εγκέφαλος↔Σκόρερ) όταν παίζουν σε διπλανές γραμμές.</p>
 </main>
@@ -41,23 +46,31 @@ const NM=['Αδαμίδης','Βασίλας','Γερακάρης','Δαμιαν
 const POOL=[];let seed=7;const rnd=()=>{seed=(seed*9301+49297)%233280;return seed/233280};
 [['ΤΕΡ',3],['ΑΜΥ',9],['ΜΕΣ',9],['ΕΠΙ',5]].forEach(([pos,n])=>{for(let i=0;i<n;i++){const r=61+Math.floor(rnd()*14)+(i<2?2:0);POOL.push({pos,name:NM[POOL.length%NM.length],tr:TR[Math.floor(rnd()*6)],r,c:Math.max(2,Math.round((r-58)*.85))})}});
 const OPP=[['Κεραυνός Ορεινής','4-4-2',62],['Δελφίνια Πόρτου','4-3-3',63],['Λύκοι Βουνού','5-3-2',64],['Αστέρι Κάμπου','4-4-2',66],['Φοίνικας Νέας Γης','3-5-2',67],['Τίγρεις Λιμανιού','4-2-3-1',69],['Ήλιος Ακτής','4-3-3',70],['Βράχος Ρούμελης','5-3-2',72],['Κόμπρες Δάσους','4-4-2',74],['Πύρινοι Δράκοι','4-3-3',77]];
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const SH='<svg class="sh" viewBox="0 0 48 48"><path class="b" stroke-width="2.5" stroke-linejoin="round" d="M13 5 L19 3 Q24 9 29 3 L35 5 L45 15 L38 22 L35 19 V43 H13 V19 L10 22 L3 15Z"/><path class="s" d="M19 8 V43 M29 8 V43"/></svg>';
+const LN='<svg class="ln" viewBox="0 0 100 100" preserveAspectRatio="none"><rect x="3" y="2" width="94" height="96"/><line x1="3" y1="50" x2="97" y2="50"/><ellipse cx="50" cy="50" rx="13" ry="9"/><rect x="25" y="2" width="50" height="17"/><rect x="39" y="2" width="22" height="7"/><rect x="25" y="81" width="50" height="17"/><rect x="39" y="91" width="22" height="7"/><path d="M38 19 Q50 28 62 19"/><path d="M38 81 Q50 72 62 81"/></svg>';
+const DEF=POOL.map(p=>p.name);let TEAM='Η ομάδα μου';
+try{const sv=JSON.parse(localStorage.dkLUn||'null');if(sv){POOL.forEach((p,i)=>{if(sv.n&&sv.n[i])p.name=sv.n[i]});if(sv.t)TEAM=sv.t}}catch(e){}
+function edit(){const o=$('ed');if(!o.hidden){o.hidden=true;return}o.hidden=false;o.innerHTML='<h3>✏️ Δικά μου ονόματα</h3><div class="tn">Ομάδα: <input id="tn" maxlength="24" value="'+esc(TEAM)+'"></div><div class="g">'+POOL.map((p,i)=>'<label><b>'+p.pos+'</b><input data-n="'+i+'" maxlength="16" value="'+esc(p.name)+'"></label>').join('')+'</div><div class="row"><button class="b" id="sv" style="background:#bbf7d0">💾 Αποθήκευση</button><button class="b" id="rs">↩️ Αρχικά ονόματα</button></div><p class="hint">Γράψε τα ονόματα των συμμαθητών ή των φίλων σου. Τα ονόματα αποθηκεύονται σε αυτή τη συσκευή.</p>';
+ $('sv').onclick=()=>{const n=[];document.querySelectorAll('#ed [data-n]').forEach(i=>{const v=i.value.trim();POOL[+i.dataset.n].name=v||DEF[+i.dataset.n];n[+i.dataset.n]=v||''});TEAM=$('tn').value.trim()||'Η ομάδα μου';try{localStorage.dkLUn=JSON.stringify({n,t:TEAM})}catch(e){}o.hidden=true;draw()};
+ $('rs').onclick=()=>{POOL.forEach((p,i)=>p.name=DEF[i]);TEAM='Η ομάδα μου';try{localStorage.removeItem('dkLUn')}catch(e){}o.hidden=true;draw()}}
 let fm='4-4-2',XI={},cur=null,match=0,pts=0,gf=0,ga=0,BUD=68;
 const slots=()=>{const [d,m,a]=FORM[fm],o=[{id:'g0',pos:'ΤΕΡ',x:50,y:92}];const row=(n,pos,y,k)=>{for(let i=0;i<n;i++)o.push({id:k+i,pos,x:(i+1)*100/(n+1),y})};row(d,'ΑΜΥ',72,'d');row(m,'ΜΕΣ',48,'m');row(a,'ΕΠΙ',22,'a');return o};
 function stats(){const S=slots(),v=id=>XI[id];const line=p=>S.filter(s=>s.pos==p&&v(s.id)).map(s=>v(s.id).r);const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:50;
  let ch=0;S.forEach(s=>{const p=v(s.id);if(!p)return;const near=S.filter(t=>t!=s&&v(t.id)&&Math.abs(t.y-s.y)<=26&&v(t.id).tr==SYN[p.tr]);if(near.length)ch++});
  const g=XI.g0?XI.g0.r:50,D=(avg(line('ΑΜΥ'))*4+g)/5,M=avg(line('ΜΕΣ')),A=avg(line('ΕΠΙ'));const sp=Object.values(XI).reduce((a,p)=>a+p.c,0);return {D:D+ch*.35,M:M+ch*.35,A:A+ch*.35,ch,cost:sp,n:Object.keys(XI).length}}
 function draw(){const S=slots(),st=stats();$('mt').textContent='Αγώνας '+(match+1)+'/10';$('pt').textContent='Βαθμοί '+pts;$('gl').textContent='Γκολ '+gf+':'+ga;$('bd').textContent='Πόντοι '+(BUD-st.cost);
- const o=OPP[match]||OPP[9];$('opp').textContent='Αντίπαλος: '+o[0]+' · '+o[1]+' · δύναμη '+o[2];
+ const o=OPP[match]||OPP[9];$('opp').textContent=TEAM+' εναντίον '+o[0]+' · '+o[1]+' · δύναμη '+o[2];
  $('fm').innerHTML=Object.keys(FORM).map(f=>'<button class="b'+(f==fm?' on':'')+'" data-f="'+f+'">'+f+'</button>').join('');
- $('pc').innerHTML=S.map(s=>{const p=XI[s.id];return '<div class="sl'+(cur==s.id?' on':'')+(p?' f':'')+'" data-s="'+s.id+'" style="left:'+s.x+'%;top:'+s.y+'%"><div class="c">'+(p?p.r:s.pos)+'</div>'+(p?p.name:'')+'</div>'}).join('');
+ $('pc').innerHTML=LN+S.map(s=>{const p=XI[s.id];return '<div class="sl'+(cur==s.id?' on':'')+(p?' f':' e')+'" data-s="'+s.id+'" style="left:'+s.x+'%;top:'+s.y+'%">'+SH+'<span class="rt">'+(p?p.r:s.pos)+'</span>'+(p?'<span class="nm">'+esc(p.name)+'</span>':'')+'</div>'}).join('');
  $('b1').textContent='Άμυνα '+Math.round(st.D);$('b2').textContent='Μέση '+Math.round(st.M);$('b3').textContent='Επίθεση '+Math.round(st.A);$('ch').textContent='Χημεία '+st.ch+'/11';$('pw').textContent='Δύναμη '+Math.round(st.D*.3+st.M*.3+st.A*.4);
  const slot=S.find(s=>s.id==cur);const used=new Set(Object.values(XI));
- $('lst').innerHTML=slot?POOL.filter(p=>p.pos==slot.pos).sort((a,b)=>b.r-a.r).map(p=>{const dis=used.has(p)&&XI[cur]!==p||(BUD-st.cost+(XI[cur]?XI[cur].c:0)<p.c&&!used.has(p));return '<div class="pi'+(dis?' dis':'')+'" data-p="'+POOL.indexOf(p)+'"><b>'+p.pos+'</b> '+p.name+' <span style="color:#64748b;font-size:13px">'+p.tr+'</span><span class="r">'+p.r+' · '+p.c+'π</span></div>'}).join(''):'<p class="hint">Διάλεξε ένα πόστο στο γήπεδο.</p>';
+ $('lst').innerHTML=slot?POOL.filter(p=>p.pos==slot.pos).sort((a,b)=>b.r-a.r).map(p=>{const dis=used.has(p)&&XI[cur]!==p||(BUD-st.cost+(XI[cur]?XI[cur].c:0)<p.c&&!used.has(p));return '<div class="pi'+(dis?' dis':'')+'" data-p="'+POOL.indexOf(p)+'"><b>'+p.pos+'</b> '+esc(p.name)+' <span style="color:#64748b;font-size:13px">'+p.tr+'</span><span class="r">'+p.r+' · '+p.c+'π</span></div>'}).join(''):'<p class="hint">Διάλεξε ένα πόστο στο γήπεδο.</p>';
  document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{fm=b.dataset.f;XI={};cur=null;draw()});
  document.querySelectorAll('[data-s]').forEach(e=>e.onclick=()=>{const id=e.dataset.s;if(XI[id]&&cur==id){delete XI[id]}cur=id;draw()});
  document.querySelectorAll('[data-p]').forEach(e=>e.onclick=()=>{const p=POOL[+e.dataset.p];if(e.classList.contains('dis')||!cur)return;XI[cur]=p;const i=S.findIndex(s=>s.id==cur);const nx=S.slice(i+1).concat(S.slice(0,i)).find(s=>!XI[s.id]);cur=nx?nx.id:null;draw()});
  $('m').textContent=st.n<11?'Λείπουν '+(11-st.n)+' παίκτες στην ενδεκάδα':'Έτοιμη η ενδεκάδα!'}
-$('cl').onclick=()=>{XI={};cur=null;draw()};
+$('ed0').onclick=edit;$('cl').onclick=()=>{XI={};cur=null;draw()};
 $('au').onclick=()=>{XI={};const S=slots();let left=BUD;const used=new Set();
  S.forEach((s,i)=>{const rest=S.length-i-1,cap=left-rest*2,avg=Math.ceil(left/(rest+1))+1;const c=POOL.filter(p=>p.pos==s.pos&&!used.has(p)&&p.c<=cap);const good=c.filter(p=>p.c<=avg).sort((a,b)=>b.r-a.r+(Math.random()-.5)*3)[0]||c.sort((a,b)=>a.c-b.c)[0];if(good){XI[s.id]=good;used.add(good);left-=good.c}});cur=null;draw()};
 function pois(l){let k=0,p=1,L=Math.exp(-l);do{k++;p*=Math.random()}while(p>L);return k-1}
