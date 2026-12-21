@@ -86,4 +86,5 @@ $('go').onclick=()=>{const st=stats();if(st.n<11){$('m').textContent='Συμπλ
  $('nx').onclick=()=>{match++;$('res').hidden=true;if(match>=10){const mx=30;$('res').hidden=false;$('res').innerHTML='<h2>🏁 Τέλος πρωταθλήματος!</h2><p>'+pts+' βαθμοί από 30 · Γκολ '+gf+':'+ga+'</p><p>'+(pts>=22?'🏆 Πρωταθλητής!':pts>=15?'🥈 Πολύ καλή χρονιά!':'Δοκίμασε άλλη διάταξη και παίκτες!')+'</p><button class="b" id="ag">🔁 Νέο πρωτάθλημα</button>';$('ag').onclick=()=>{match=0;pts=0;gf=0;ga=0;$('res').hidden=true;draw()};return}draw()}};
 draw();
 
-</script></body></html>
+</script><script src="/drastiriotites/back.js?v=2"></script>
+</body></html>
