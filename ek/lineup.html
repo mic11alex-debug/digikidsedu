@@ -39,7 +39,7 @@ main{max-width:760px;margin:0 auto;padding:10px 12px 34px}.hint{color:var(--mu);
 <script>
 
 const $=i=>document.getElementById(i);
-const FORM={'4-4-2':[4,4,2],'4-3-3':[4,3,3],'3-5-2':[3,5,2],'5-3-2':[5,3,2],'4-2-3-1':[4,5,1]};
+const FORM={'4-4-2':[4,4,2],'4-3-3':[4,3,3],'3-5-2':[3,5,2],'5-3-2':[5,3,2],'4-2-3-1':[4,2,3,1]};
 const TR=['Μαρκαδόρος','Ηγέτης','Ταχύτητα','Παίκτης σέντρας','Εγκέφαλος','Σκόρερ'];
 const SYN={'Μαρκαδόρος':'Ηγέτης','Ηγέτης':'Μαρκαδόρος','Ταχύτητα':'Παίκτης σέντρας','Παίκτης σέντρας':'Ταχύτητα','Εγκέφαλος':'Σκόρερ','Σκόρερ':'Εγκέφαλος'};
 const NM=['Αδαμίδης','Βασίλας','Γερακάρης','Δαμιανός','Ελευθερίου','Ζαχαρίου','Θεοχάρης','Ιωαννίδης','Κανέλλος','Λαζαρίδης','Μαυρίδης','Νικολάου','Οικονόμου','Παπαδάκης','Ρούσσος','Σταθάκης','Τσαλίκης','Υψηλάντης','Φωτίου','Χαραλάμπους','Ψαρράς','Αντωνίου','Βαρνάβας','Γεωργάκης','Δρόσος','Ευσταθίου','Ζήσης','Ηλιάδης','Θεμιστοκλέους','Ιακώβου','Κυριάκου','Λεωνίδου','Μιχαηλίδης','Ξενοφώντος','Ορφανίδης','Πανάγος'];
@@ -55,7 +55,7 @@ function edit(){const o=$('ed');if(!o.hidden){o.hidden=true;return}o.hidden=fals
  $('sv').onclick=()=>{const n=[];document.querySelectorAll('#ed [data-n]').forEach(i=>{const v=i.value.trim();POOL[+i.dataset.n].name=v||DEF[+i.dataset.n];n[+i.dataset.n]=v||''});TEAM=$('tn').value.trim()||'Η ομάδα μου';try{localStorage.dkLUn=JSON.stringify({n,t:TEAM})}catch(e){}o.hidden=true;draw()};
  $('rs').onclick=()=>{POOL.forEach((p,i)=>p.name=DEF[i]);TEAM='Η ομάδα μου';try{localStorage.removeItem('dkLUn')}catch(e){}o.hidden=true;draw()}}
 let fm='4-4-2',XI={},cur=null,match=0,pts=0,gf=0,ga=0,BUD=68;
-const slots=()=>{const [d,m,a]=FORM[fm],o=[{id:'g0',pos:'ΤΕΡ',x:50,y:92}];const row=(n,pos,y,k)=>{for(let i=0;i<n;i++)o.push({id:k+i,pos,x:(i+1)*100/(n+1),y})};row(d,'ΑΜΥ',72,'d');row(m,'ΜΕΣ',48,'m');row(a,'ΕΠΙ',22,'a');return o};
+const slots=()=>{const o=[{id:'g0',pos:'ΤΕΡ',x:50,y:92}];const row=(n,pos,y,k)=>{for(let i=0;i<n;i++)o.push({id:k+i,pos,x:(i+1)*100/(n+1),y})};const F=FORM[fm];if(F.length==4){row(F[0],'ΑΜΥ',74,'d');row(F[1],'ΜΕΣ',56,'m');row(F[2],'ΜΕΣ',38,'n');row(F[3],'ΕΠΙ',18,'a')}else{row(F[0],'ΑΜΥ',72,'d');row(F[1],'ΜΕΣ',48,'m');row(F[2],'ΕΠΙ',22,'a')}return o};
 function stats(){const S=slots(),v=id=>XI[id];const line=p=>S.filter(s=>s.pos==p&&v(s.id)).map(s=>v(s.id).r);const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:50;
  let ch=0;S.forEach(s=>{const p=v(s.id);if(!p)return;const near=S.filter(t=>t!=s&&v(t.id)&&Math.abs(t.y-s.y)<=26&&v(t.id).tr==SYN[p.tr]);if(near.length)ch++});
  const g=XI.g0?XI.g0.r:50,D=(avg(line('ΑΜΥ'))*4+g)/5,M=avg(line('ΜΕΣ')),A=avg(line('ΕΠΙ'));const sp=Object.values(XI).reduce((a,p)=>a+p.c,0);return {D:D+ch*.35,M:M+ch*.35,A:A+ch*.35,ch,cost:sp,n:Object.keys(XI).length}}
@@ -75,7 +75,7 @@ $('au').onclick=()=>{XI={};const S=slots();let left=BUD;const used=new Set();
  S.forEach((s,i)=>{const rest=S.length-i-1,cap=left-rest*2,avg=Math.ceil(left/(rest+1))+1;const c=POOL.filter(p=>p.pos==s.pos&&!used.has(p)&&p.c<=cap);const good=c.filter(p=>p.c<=avg).sort((a,b)=>b.r-a.r+(Math.random()-.5)*3)[0]||c.sort((a,b)=>a.c-b.c)[0];if(good){XI[s.id]=good;used.add(good);left-=good.c}});cur=null;draw()};
 function pois(l){let k=0,p=1,L=Math.exp(-l);do{k++;p*=Math.random()}while(p>L);return k-1}
 $('go').onclick=()=>{const st=stats();if(st.n<11){$('m').textContent='Συμπλήρωσε και τους 11 παίκτες!';return}if(match>=10)return;const o=OPP[match],pow=o[2];
- const [d,m,a]=FORM[o[1]];const oD=pow+(d-4)*1.2,oM=pow+(m-4)*.6,oA=pow+(a-2)*1.4;
+ const F4=FORM[o[1]],d=F4[0],m=F4.length==4?F4[1]+F4[2]:F4[1],a=F4[F4.length-1];const oD=pow+(d-4)*1.2,oM=pow+(m-4)*.6,oA=pow+(a-2)*1.4;
  const xgMe=Math.max(.15,1.25*Math.exp((st.A-oD)/16)*Math.pow(st.M/oM,2)),xgOp=Math.max(.15,1.2*Math.exp((oA-st.D)/16)*Math.pow(oM/st.M,2));
  const g1=pois(xgMe),g2=pois(xgOp);gf+=g1;ga+=g2;const pt=g1>g2?3:g1==g2?1:0;pts+=pt;
  const ev=[];for(let i=0;i<g1;i++)ev.push([5+Math.floor(Math.random()*85),'⚽ Γκολ δικό σου!']);for(let i=0;i<g2;i++)ev.push([5+Math.floor(Math.random()*85),'🥅 Γκολ του '+o[0]]);ev.sort((x,y)=>x[0]-y[0]);
