@@ -14,11 +14,11 @@ function row(x,y,s){[...s].forEach((c,i)=>{if(c=='g'){G[y][x+i]=3;blk[y*WW+x+i]=
 function build(){G=[];for(let y=0;y<12;y++)G.push(new Uint8Array(WW));blk={};
  fill(0,WW-1,10,11,1);[[28,29],[62,64],[96,97],[130,132]].forEach(g=>fill(g[0],g[1],10,11,0));
  [[22,2],[44,3],[75,2],[110,3],[138,2]].forEach(s=>fill(s[0],s[0]+1,10-s[1],9,5));
- row(12,6,'sgsgs');row(34,6,'ggg');row(50,6,'sgsgsgs');row(52,3,'ggg');row(84,6,'gsg');row(89,7,'ggg');row(100,6,'sgsg');row(118,6,'gggg');row(120,3,'sg');row(143,6,'gsgsg');
+ row(12,7,'sgsgs');row(34,7,'ggg');row(50,7,'sgsgsgs');row(52,4,'ggg');row(84,7,'gsg');row(89,8,'ggg');row(100,7,'sgsg');row(118,7,'gggg');row(120,4,'sg');row(143,7,'gsgsg');
  if(math){for(const k in blk){}}
  for(let i=0;i<5;i++)fill(150+i,150+i,9-i,9,6);
  en=[];[[18,0],[40,0],[58,0],[70,0],[92,0],[105,0],[120,0],[136,0],[48,1],[100,1],[128,1],[66,2],[115,2],[146,2]].forEach(e=>{const ty=e[1];en.push({x:e[0]+.5,y:ty==2?6:10,vx:ty==2?-1.3:-(ty?2:1),ty,alive:1,t:Math.random()*6,by:6.2})});
- cn=[];[[24,7,4],[36,3,3],[53,2,3],[66,5,3],[80,7,5],[96,7,2],[104,4,4],[125,8,5],[140,3,3],[160,6,4]].forEach(c=>{for(let i=0;i<c[2];i++)cn.push({x:c[0]+i+.5,y:c[1]+.5,t:Math.random()*6})});
+ cn=[];[[24,7,4],[34,5,3],[52,2,3],[66,5,3],[80,7,5],[96,7,2],[104,6,4],[125,8,5],[140,6,3],[160,6,4]].forEach(c=>{for(let i=0;i<c[2];i++)cn.push({x:c[0]+i+.5,y:c[1]+.5,t:Math.random()*6})});
 }
 let hero;
 function reset(m){math=m;build();hero={x:2,y:10,vx:0,vy:0,on:0,face:1,w:.7,h:.95,co:0,wk:0};lives=3;score=0;coinN=0;dead=false;fin=0;inv=0;cpx=2;tm=0;jb=0;cam=0;hint=3}
@@ -41,7 +41,7 @@ function step(dt){const K=A.keys,L=K.ArrowLeft||K.a||K.A||A.held.L,R=K.ArrowRigh
  if(fin==1){h.vy=0;h.y+=4*dt;h.x=flagX+.15;if(h.y>=10){h.y=10;fin=2}return}
  if(fin==2){h.x+=3.2*dt;h.vx=3;h.wk+=dt*10;if(h.x>=flagX+9)winGame();return}
  const mx=5.6;let tv=(R?1:0)-(L?1:0);if(tv)h.face=tv;h.vx+=(tv*mx-h.vx)*Math.min(1,(tv?14:10)*dt);if(Math.abs(h.vx)<.05&&!tv)h.vx=0;
- h.co=h.on?.09:h.co-dt;if(jb>0&&h.co>0){h.vy=-20;h.co=0;jb=0;h.on=0;A.tone(520,.13,'square',.06,900)}
+ h.co=h.on?.09:h.co-dt;if(jb>0&&h.co>0){h.vy=-21;h.co=0;jb=0;h.on=0;A.tone(520,.13,'square',.06,900)}
  if(h.vy<0&&!JH&&!h.cut){h.vy*=.5;h.cut=1}if(h.vy>=0)h.cut=0;
  h.vy=Math.min(22,h.vy+55*dt);
  let nx=h.x+h.vx*dt;if(nx<h.w/2)nx=h.w/2;if(!hit(h,nx,h.y))h.x=nx;else h.vx=0;
