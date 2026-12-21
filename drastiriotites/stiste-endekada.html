@@ -12,7 +12,7 @@ main{max-width:760px;margin:0 auto;padding:10px 12px 34px}.hint{color:var(--mu);
 .msg{text-align:center;font-weight:700;min-height:28px;margin:6px 0;font-size:19px}
 .menu{text-align:center;padding:14px 4px}.menu h2{margin:6px 0}.menu p{color:var(--mu);margin:4px 0 12px}
 .st{display:flex;justify-content:center;gap:8px;font-weight:700;flex-wrap:wrap;font-size:16px;margin:6px 0}.st span{background:#fff;border:2px solid var(--line);border-radius:99px;padding:3px 12px}
-.fm{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:6px 0}.fm .b{padding:5px 12px;font-size:15px}
+.cfr{display:inline-flex;gap:6px;align-items:center;margin:2px 8px}.cfr .b{padding:2px 12px;font-size:17px}.fm{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:6px 0}.fm .b{padding:5px 12px;font-size:15px}
 .pitch{position:relative;background:repeating-linear-gradient(180deg,#2f9e44 0 44px,#37b24d 44px 88px);border:5px solid #14532d;border-radius:16px;height:470px;margin:10px 0;box-shadow:0 6px 0 #0b3b1d,inset 0 0 60px rgba(0,0,0,.25);overflow:hidden}
 .pitch svg.ln{position:absolute;inset:0;width:100%;height:100%}.pitch svg.ln *{vector-effect:non-scaling-stroke;fill:none;stroke:#ffffffcc;stroke-width:2.5}
 .sl{position:absolute;transform:translate(-50%,-52%);width:78px;text-align:center;cursor:pointer;color:#fff;font-weight:700;font-size:11px;line-height:1.1;z-index:2}
@@ -27,7 +27,7 @@ main{max-width:760px;margin:0 auto;padding:10px 12px 34px}.hint{color:var(--mu);
 <div class="msg" id="m"></div>
 <div class="st"><span id="mt">Αγώνας 1/10</span><span id="pt">Βαθμοί 0</span><span id="gl">Γκολ 0:0</span><span id="bd">Πόντοι 68</span></div>
 <div style="text-align:center;font-weight:700;margin:6px 0" id="opp"></div>
-<div class="fm" id="fm"></div>
+<div class="fm" id="fm"></div><div class="fm" id="cf" hidden style="align-items:center"></div>
 <div id="ed" hidden></div><div class="pitch" id="pc"></div>
 <div class="bars"><div id="b1">Άμυνα</div><div id="b2">Μέση</div><div id="b3">Επίθεση</div></div>
 <div class="st"><span id="ch">Χημεία 0/11</span><span id="pw">Δύναμη —</span></div>
@@ -39,7 +39,7 @@ main{max-width:760px;margin:0 auto;padding:10px 12px 34px}.hint{color:var(--mu);
 <script>
 
 const $=i=>document.getElementById(i);
-const FORM={'4-4-2':[4,4,2],'4-3-3':[4,3,3],'3-5-2':[3,5,2],'5-3-2':[5,3,2],'4-2-3-1':[4,2,3,1]};
+const FORM={'4-4-2':[4,4,2],'4-3-3':[4,3,3],'3-5-2':[3,5,2],'5-3-2':[5,3,2],'4-2-3-1':[4,2,3,1],'custom':(()=>{try{const v=JSON.parse(localStorage.getItem('dkLCust'));if(v&&v.length==3&&v[0]+v[1]+v[2]==10&&v.every(n=>n>=1&&n<=6))return v}catch(e){}return [4,4,2]})()};
 const TR=['Μαρκαδόρος','Ηγέτης','Ταχύτητα','Παίκτης σέντρας','Εγκέφαλος','Σκόρερ'];
 const SYN={'Μαρκαδόρος':'Ηγέτης','Ηγέτης':'Μαρκαδόρος','Ταχύτητα':'Παίκτης σέντρας','Παίκτης σέντρας':'Ταχύτητα','Εγκέφαλος':'Σκόρερ','Σκόρερ':'Εγκέφαλος'};
 const NM=['Αδαμίδης','Βασίλας','Γερακάρης','Δαμιανός','Ελευθερίου','Ζαχαρίου','Θεοχάρης','Ιωαννίδης','Κανέλλος','Λαζαρίδης','Μαυρίδης','Νικολάου','Οικονόμου','Παπαδάκης','Ρούσσος','Σταθάκης','Τσαλίκης','Υψηλάντης','Φωτίου','Χαραλάμπους','Ψαρράς','Αντωνίου','Βαρνάβας','Γεωργάκης','Δρόσος','Ευσταθίου','Ζήσης','Ηλιάδης','Θεμιστοκλέους','Ιακώβου','Κυριάκου','Λεωνίδου','Μιχαηλίδης','Ξενοφώντος','Ορφανίδης','Πανάγος'];
@@ -61,11 +61,14 @@ function stats(){const S=slots(),v=id=>XI[id];const line=p=>S.filter(s=>s.pos==p
  const g=XI.g0?XI.g0.r:50,D=(avg(line('ΑΜΥ'))*4+g)/5,M=avg(line('ΜΕΣ')),A=avg(line('ΕΠΙ'));const sp=Object.values(XI).reduce((a,p)=>a+p.c,0);return {D:D+ch*.35,M:M+ch*.35,A:A+ch*.35,ch,cost:sp,n:Object.keys(XI).length}}
 function draw(){const S=slots(),st=stats();$('mt').textContent='Αγώνας '+(match+1)+'/10';$('pt').textContent='Βαθμοί '+pts;$('gl').textContent='Γκολ '+gf+':'+ga;$('bd').textContent='Πόντοι '+(BUD-st.cost);
  const o=OPP[match]||OPP[9];$('opp').textContent=TEAM+' εναντίον '+o[0]+' · '+o[1]+' · δύναμη '+o[2];
- $('fm').innerHTML=Object.keys(FORM).map(f=>'<button class="b'+(f==fm?' on':'')+'" data-f="'+f+'">'+f+'</button>').join('');
+ $('fm').innerHTML=Object.keys(FORM).map(f=>'<button class="b'+(f==fm?' on':'')+'" data-f="'+f+'">'+(f=='custom'?'✏️ Δική μου ('+FORM.custom.join('-')+')':f)+'</button>').join('');
+ const cf=$('cf');if(fm=='custom'){const C=FORM.custom,N=['Άμυνα','Μέση','Επίθεση'];cf.hidden=false;cf.innerHTML='<div style="text-align:center;font-size:13px;margin-bottom:4px">Διάλεξε πόσοι παίκτες παίζουν σε κάθε γραμμή (σύνολο 10 + τερματοφύλακας)</div>'+C.map((n,i)=>'<span class="cfr"><b>'+N[i]+'</b> <button class="b" data-cm="'+i+'">−</button> <b>'+n+'</b> <button class="b" data-cp="'+i+'">+</button></span>').join('')}else{cf.hidden=true;cf.innerHTML=''}
  $('pc').innerHTML=LN+S.map(s=>{const p=XI[s.id];return '<div class="sl'+(cur==s.id?' on':'')+(p?' f':' e')+'" data-s="'+s.id+'" style="left:'+s.x+'%;top:'+s.y+'%">'+SH+'<span class="rt">'+(p?p.r:s.pos)+'</span>'+(p?'<span class="nm">'+esc(p.name)+'</span>':'')+'</div>'}).join('');
  $('b1').textContent='Άμυνα '+Math.round(st.D);$('b2').textContent='Μέση '+Math.round(st.M);$('b3').textContent='Επίθεση '+Math.round(st.A);$('ch').textContent='Χημεία '+st.ch+'/11';$('pw').textContent='Δύναμη '+Math.round(st.D*.3+st.M*.3+st.A*.4);
  const slot=S.find(s=>s.id==cur);const used=new Set(Object.values(XI));
  $('lst').innerHTML=slot?POOL.filter(p=>p.pos==slot.pos).sort((a,b)=>b.r-a.r).map(p=>{const dis=used.has(p)&&XI[cur]!==p||(BUD-st.cost+(XI[cur]?XI[cur].c:0)<p.c&&!used.has(p));return '<div class="pi'+(dis?' dis':'')+'" data-p="'+POOL.indexOf(p)+'"><b>'+p.pos+'</b> '+esc(p.name)+' <span style="color:#64748b;font-size:13px">'+p.tr+'</span><span class="r">'+p.r+' · '+p.c+'π</span></div>'}).join(''):'<p class="hint">Διάλεξε ένα πόστο στο γήπεδο.</p>';
+ const cs=(i,d)=>{const C=FORM.custom,o=[0,1,2].filter(j=>j!=i);if(d>0){if(C[i]>=6)return;const j=o.filter(j=>C[j]>1).sort((a,b)=>C[b]-C[a])[0];if(j===undefined)return;C[j]--;C[i]++}else{if(C[i]<=1)return;const j=o.sort((a,b)=>C[a]-C[b])[0];if(C[j]>=6)return;C[i]--;C[j]++}try{localStorage.setItem('dkLCust',JSON.stringify(C))}catch(e){}XI={};cur=null;draw()};
+ document.querySelectorAll('[data-cm]').forEach(b=>b.onclick=()=>cs(+b.dataset.cm,-1));document.querySelectorAll('[data-cp]').forEach(b=>b.onclick=()=>cs(+b.dataset.cp,1));
  document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{fm=b.dataset.f;XI={};cur=null;draw()});
  document.querySelectorAll('[data-s]').forEach(e=>e.onclick=()=>{const id=e.dataset.s;if(XI[id]&&cur==id){delete XI[id]}cur=id;draw()});
  document.querySelectorAll('[data-p]').forEach(e=>e.onclick=()=>{const p=POOL[+e.dataset.p];if(e.classList.contains('dis')||!cur)return;XI[cur]=p;const i=S.findIndex(s=>s.id==cur);const nx=S.slice(i+1).concat(S.slice(0,i)).find(s=>!XI[s.id]);cur=nx?nx.id:null;draw()});
