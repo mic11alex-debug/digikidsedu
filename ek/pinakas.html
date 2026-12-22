@@ -21,7 +21,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #pg{font-weight:700;min-width:58px;text-align:center;flex:none;font-size:14px;color:#2a2f55;background:#f1f3fb;border-radius:8px;padding:8px 10px;font-variant-numeric:tabular-nums}
 #zv{font-size:13px;font-weight:700;min-width:44px;text-align:center;font-variant-numeric:tabular-nums}
 #stage{position:relative;flex:1;min-height:0;overflow:hidden;background:#fff}
-#cv{position:absolute;left:0;top:0;touch-action:none;display:block}
+#cv{position:absolute;left:0;top:0;touch-action:none;display:block;z-index:2}
 #bot{flex:none;background:#fff;border-top:3px solid #1a1446;padding:6px 8px 8px;display:flex;flex-direction:column;gap:6px}
 #props{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-height:40px;justify-content:center}
 #props::-webkit-scrollbar{display:none}
@@ -62,6 +62,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .menu .row b.on{background:#3d5afe;color:#fff}
 .wg{position:absolute;z-index:30;background:#fff;border:3px solid #1a1446;border-radius:16px;box-shadow:0 6px 0 rgba(26,20,70,.25);min-width:220px}
 .wg.web{width:min(720px,92%);height:min(460px,80%);display:flex;flex-direction:column;resize:both;overflow:hidden;min-width:280px;min-height:200px}
+.wg.web.locked{z-index:1;resize:none}
+.wg .lk{border:2.5px solid #1a1446;border-radius:9px;background:#fff;width:34px;height:34px;font-size:16px;margin-left:auto}
+.webunl{position:absolute;z-index:40;border:2px solid #1a1446;border-radius:10px;background:#ffe27a;font-weight:800;font-size:14px;padding:7px 12px;box-shadow:0 3px 10px rgba(26,20,70,.3)}
 .wg.web .wbar{display:flex;gap:6px;padding:6px;background:#f1f3fb;border-bottom:2px solid #1a1446;flex:none}
 .wg.web .wbar input{flex:1;min-width:0;font:inherit;font-size:14px;padding:6px 8px;border:2px solid #c4cdf5;border-radius:8px}
 .wg.web .wbar button{border:2px solid #1a1446;border-radius:8px;background:#fff;font-weight:700;padding:0 10px;min-height:34px}
@@ -308,7 +311,7 @@ function paintPage(c,w,h,p,v,dpr){const od=DPR_;DPR_=dpr;const t=document.create
 function need(){if(!raf)raf=requestAnimationFrame(frame)}
 function frame(){raf=0;const p=P(),v=p.view;
  if(inkDirty){DPR_=DPR;paintInk(ix,ink.width,ink.height,p.objs,v);inkDirty=false}
- cx.setTransform(DPR,0,0,DPR,0,0);paintBg(cx,W,H,p.bg,v);cx.drawImage(ink,0,0,W,H);
+ cx.setTransform(DPR,0,0,DPR,0,0);paintBg(cx,W,H,p.bg,v);for(const w of webLocks)cx.clearRect(w.offsetLeft,w.offsetTop,w.offsetWidth,w.offsetHeight);cx.drawImage(ink,0,0,W,H);
  cx.save();cx.setTransform(v.z*DPR,0,0,v.z*DPR,v.x*DPR,v.y*DPR);
  for(const o of p.objs)if(o.t==='inst')drawObj(cx,o);
  if(cur&&cur.t&&!cur._inobjs)drawObj(cx,cur);
@@ -667,7 +670,14 @@ function webWin(url){const w=widget('🌐 Ιστοσελίδα',(b,w)=>{
   f.setAttribute('sandbox','allow-scripts allow-same-origin allow-forms allow-popups allow-presentation');f.src=url;
   const load=()=>{const u=webUrl(inp.value);if(!u){toast('Μη έγκυρη διεύθυνση');return}inp.value=u;f.src=u};
   go.onclick=load;inp.onkeydown=e=>{if(e.key==='Enter')load()};ext.onclick=()=>window.open(inp.value,'_blank','noopener');
-  b.append(bar,f)});
+  const lk=document.createElement('button');lk.className='lk';lk.textContent='🔒';lk.title='Ακινητοποίηση: γράψε πάνω στη σελίδα';
+  w.querySelector('.wh').insertBefore(lk,w.querySelector('.x'));
+  const unl=document.createElement('button');unl.className='webunl';unl.textContent='🔓 Ξεκλείδωμα σελίδας';
+  const unlock=()=>{webLocks.delete(w);w.classList.remove('locked');unl.remove();need()};
+  lk.onclick=()=>{w.classList.add('locked');webLocks.add(w);unl.style.left=Math.max(4,w.offsetLeft+w.offsetWidth-190)+'px';unl.style.top=w.offsetTop+8+'px';stage.appendChild(unl);
+   if(S.tool==='sel'||S.tool==='hand'){setTool('pen');ui()}need();toast('Η σελίδα ακινητοποιήθηκε. Γράψε πάνω της· για να τη χρησιμοποιήσεις ξανά πάτα «Ξεκλείδωμα»')};
+  unl.onclick=unlock;
+  b.append(bar,f);return()=>{webLocks.delete(w);unl.remove();need()}});
  w.style.left='60px';w.style.top='20px';return w}
 function beep(){try{const a=new (window.AudioContext||window.webkitAudioContext)();[0,.25,.5].forEach(t=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=880;o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.25,a.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+t+.2);o.start(a.currentTime+t);o.stop(a.currentTime+t+.22)})}catch(_){}}
 const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0');
@@ -715,6 +725,7 @@ function magnifier(){if(lensEl){closeLens();return}
 function closeLens(){if(lensEl){lensEl.remove();lensB.remove();lensEl=lensB=null}}
 function drawLens(){const e=lensEl,c=e.firstChild,g=c.getContext('2d'),k=cv.width/W,d=e.offsetWidth,cxp=e.offsetLeft+d/2,cyp=e.offsetTop+d/2,sw=d/lensZ;
  g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(cv,(cxp-sw/2)*k,(cyp-sw/2)*k,sw*k,sw*k,0,0,c.width,c.height)}
+const webLocks=new Set();
 let cmpEl=null;
 function compass(){if(cmpEl){cmpEl.remove();cmpEl=null;return}
  const NS='http://www.w3.org/2000/svg',svg=document.createElementNS(NS,'svg');svg.setAttribute('class','cmp');svg.style.cssText='position:absolute;left:0;top:0;width:100%;height:100%;z-index:26;pointer-events:none;overflow:visible';
