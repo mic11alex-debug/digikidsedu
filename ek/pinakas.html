@@ -61,6 +61,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 .menu .row b{display:flex;align-items:center;justify-content:center;min-width:56px;height:38px;border:2.5px solid #1a1446;border-radius:9px;font-size:12px;cursor:pointer;padding:0 6px}
 .menu .row b.on{background:#3d5afe;color:#fff}
 .wg{position:absolute;z-index:30;background:#fff;border:3px solid #1a1446;border-radius:16px;box-shadow:0 6px 0 rgba(26,20,70,.25);min-width:220px}
+.wg.web{width:min(720px,92%);height:min(460px,80%);display:flex;flex-direction:column;resize:both;overflow:hidden;min-width:280px;min-height:200px}
+.wg.web .wbar{display:flex;gap:6px;padding:6px;background:#f1f3fb;border-bottom:2px solid #1a1446;flex:none}
+.wg.web .wbar input{flex:1;min-width:0;font:inherit;font-size:14px;padding:6px 8px;border:2px solid #c4cdf5;border-radius:8px}
+.wg.web .wbar button{border:2px solid #1a1446;border-radius:8px;background:#fff;font-weight:700;padding:0 10px;min-height:34px}
+.wg.web iframe{flex:1;width:100%;border:0;background:#fff;min-height:0}
 .wg .wh{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 8px 6px 14px;background:#ffe27a;border-radius:12px 12px 0 0;border-bottom:3px solid #1a1446;cursor:move;touch-action:none}
 .wg .wh b{font-size:15px}
 .wg .x{border:2.5px solid #1a1446;border-radius:9px;background:#fff;width:34px;height:34px;font-weight:900}
@@ -549,7 +554,7 @@ $('#bSort').onclick=()=>{
 /* ---------- menus ---------- */
 $('#bFile').onclick=e=>menu(e.currentTarget,[{i:'🆕',l:'Νέος πίνακας',f:()=>{if(confirm('Να σβηστούν όλες οι σελίδες και να ξεκινήσει νέος πίνακας;')){pages=[newPage()];hist0(pages[0]);pi=0;sel=[];inkDirty=true;ui();need();save()}}},{i:'📂',l:'Άνοιγμα αρχείου…',f:()=>$('#fOpen').click()},{i:'💾',l:'Αποθήκευση πίνακα (αρχείο)',f:saveFile},'-',{i:'🖼️',l:'Αποθήκευση σελίδας ως εικόνα',f:exportPng},{i:'🧹',l:'Καθαρισμός ολόκληρης της σελίδας',f:clearPage},{i:'🖨️',l:'Εκτύπωση σελίδας',f:printPage},'-',{i:'⬇️',l:'Εγκατάσταση ως εφαρμογή',f:installApp}]);
 $('#bIns').onclick=e=>{const tb=[[2,2],[3,3],[4,4],[5,3],[6,6],[10,10]].map(([r,c])=>({i:'▦',l:`Πίνακας ${r}×${c}`,f:()=>addTable(r,c)}));
- menu(e.currentTarget,[{i:'🖼️',l:'Εικόνα (JPG, PNG, HEIC, TIFF…)…',f:()=>$('#fImg').click()},{i:'📕',l:'Έγγραφο: PDF, Word, PowerPoint, Excel…',f:()=>$('#fDoc').click()},{i:'🔤',l:'Κείμενο',f:()=>setTool('text')},'-',{h:'Πίνακας (γραμμές × στήλες)'},...tb])};
+ menu(e.currentTarget,[{i:'🖼️',l:'Εικόνα (JPG, PNG, HEIC, TIFF…)…',f:()=>$('#fImg').click()},{i:'📕',l:'Έγγραφο: PDF, Word, PowerPoint, Excel…',f:()=>$('#fDoc').click()},{i:'🌐',l:'Ιστοσελίδα ή βίντεο (YouTube)…',f:addWeb},{i:'🔤',l:'Κείμενο',f:()=>setTool('text')},'-',{h:'Πίνακας (γραμμές × στήλες)'},...tb])};
 document.querySelectorAll('#qb .qt').forEach(b=>b.onclick=()=>{const k=b.dataset.q;({ruler:()=>addInst('ruler'),square:()=>addInst('square'),protr:()=>addInst('protr'),compass:compass,spot:spotlight,mag:magnifier,shade:shade,dice:wDice,timer:wTimer,stop:wStop,pick:wPick,clock:wClock,shapes:()=>{if(S.tool!=='shape')setTool('shape');ui()}})[k]()});
 $('#bTools').onclick=e=>menu(e.currentTarget,[{h:'Όργανα'},{i:'📏',l:'Χάρακας (οδηγός για ευθείες)',f:()=>addInst('ruler')},{i:'📐',l:'Τρίγωνο',f:()=>addInst('square')},{i:'🧭',l:'Μοιρογνωμόνιο',f:()=>addInst('protr')},{i:'✏️',l:'Διαβήτης (σχεδίασε κύκλους)',f:compass},{h:'Παρουσίαση'},{i:'🔦',l:'Προβολέας',f:spotlight},{i:'🔍',l:'Μεγεθυντικός φακός',f:magnifier},{i:'🎭',l:'Κουρτίνα (κρύψε / αποκάλυψε)',f:shade},{h:'Τάξη'},{i:'⏳',l:'Αντίστροφη μέτρηση',f:wTimer},{i:'⏱️',l:'Χρονόμετρο',f:wStop},{i:'🎲',l:'Ζάρι',f:wDice},{i:'🎯',l:'Κλήρωση ονόματος',f:wPick},{i:'🕒',l:'Ρολόι',f:wClock}]);
 $('#bBg').onclick=e=>{const el=document.createElement('div');const bg=P().bg;
@@ -642,6 +647,28 @@ let wcount=0;
 function widget(title,build){const w=document.createElement('div');w.className='wg';w.innerHTML=`<div class="wh"><b>${title}</b><button class="x" aria-label="Κλείσιμο">✕</button></div><div class="wb"></div>`;
  const clean=build(w.querySelector('.wb'),w)||(()=>{});w.style.left=40+(wcount%6)*34+'px';w.style.top=20+(wcount%6)*34+'px';wcount++;stage.appendChild(w);
  w.querySelector('.x').onclick=()=>{clean();w.remove()};dragEl(w,w.querySelector('.wh'));return w}
+function webUrl(v){v=(v||'').trim();const m=v.match(/<iframe[^>]*\ssrc=["']([^"']+)["']/i);if(m)v=m[1];if(!v)return '';
+ if(!/^[a-z][a-z0-9+.-]*:\/\//i.test(v))v='https://'+v;
+ let u;try{u=new URL(v)}catch(_){return ''}if(!/^https?:$/.test(u.protocol))return '';
+ const h=u.hostname.replace(/^www\.|^m\./,'');let id;
+ if(h==='youtube.com'||h==='youtube-nocookie.com'){if(u.pathname==='/watch'&&(id=u.searchParams.get('v')))return 'https://www.youtube.com/embed/'+id;const q=u.pathname.match(/^\/(shorts|live)\/([\w-]+)/);if(q)return 'https://www.youtube.com/embed/'+q[2]}
+ if(h==='youtu.be'&&(id=u.pathname.slice(1)))return 'https://www.youtube.com/embed/'+id;
+ if(h==='vimeo.com'&&(id=u.pathname.match(/^\/(\d+)/)))return 'https://player.vimeo.com/video/'+id[1];
+ return u.href}
+function addWeb(){openModal('Εισαγωγή ιστοσελίδας',b=>{const d=document.createElement('div');d.style.cssText='display:flex;flex-direction:column;gap:10px;min-width:min(520px,80vw)';
+  d.innerHTML='<label style="font-weight:700">Διεύθυνση ιστοσελίδας (ή βίντεο YouTube / Vimeo)</label><input id="webIn" type="url" placeholder="https://…" style="font:inherit;font-size:17px;padding:10px;border:2px solid #c4cdf5;border-radius:10px"><div style="color:#5a5f87;font-size:13px">Ανοίγει σε κινητό παράθυρο πάνω στον πίνακα. Μερικές σελίδες δεν επιτρέπουν ενσωμάτωση: τότε χρησιμοποίησε το κουμπί «↗» για νέα καρτέλα.</div><button class="btn" id="webGo" style="align-self:flex-end;border:0;border-radius:10px;background:#3d5afe;color:#fff;font-weight:700;font-size:16px;padding:10px 22px">Άνοιγμα</button>';
+  b.appendChild(d);const inp=d.querySelector('#webIn'),go=()=>{const u=webUrl(inp.value);if(!u){toast('Γράψε μια έγκυρη διεύθυνση (π.χ. www.sch.gr)');return}$('#modal').style.display='none';webWin(u)};
+  d.querySelector('#webGo').onclick=go;inp.onkeydown=e=>{if(e.key==='Enter')go()};setTimeout(()=>inp.focus(),50)})}
+function webWin(url){const w=widget('🌐 Ιστοσελίδα',(b,w)=>{
+  w.classList.add('web');b.style.cssText='padding:0;gap:0;align-items:stretch;flex:1;min-height:0';
+  const bar=document.createElement('div');bar.className='wbar';const inp=document.createElement('input');inp.value=url;inp.setAttribute('aria-label','Διεύθυνση');
+  const go=document.createElement('button');go.textContent='Μετάβαση';const ext=document.createElement('button');ext.textContent='↗';ext.title='Άνοιγμα σε νέα καρτέλα';
+  bar.append(inp,go,ext);const f=document.createElement('iframe');f.setAttribute('allow','fullscreen; autoplay; encrypted-media; clipboard-write');f.setAttribute('allowfullscreen','');f.setAttribute('referrerpolicy','no-referrer');
+  f.setAttribute('sandbox','allow-scripts allow-same-origin allow-forms allow-popups allow-presentation');f.src=url;
+  const load=()=>{const u=webUrl(inp.value);if(!u){toast('Μη έγκυρη διεύθυνση');return}inp.value=u;f.src=u};
+  go.onclick=load;inp.onkeydown=e=>{if(e.key==='Enter')load()};ext.onclick=()=>window.open(inp.value,'_blank','noopener');
+  b.append(bar,f)});
+ w.style.left='60px';w.style.top='20px';return w}
 function beep(){try{const a=new (window.AudioContext||window.webkitAudioContext)();[0,.25,.5].forEach(t=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=880;o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.25,a.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+t+.2);o.start(a.currentTime+t);o.stop(a.currentTime+t+.22)})}catch(_){}}
 const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0');
 function wTimer(){widget('⏳ Αντίστροφη μέτρηση',(b,w)=>{let left=300,run=false,t0=0,iv=0;const d=document.createElement('div');d.className='big';d.textContent=fmt(left);
