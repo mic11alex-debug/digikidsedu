@@ -163,7 +163,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   <button class="tb" id="cDel" title="Διαγραφή (Delete)"><span class="ic">🗑️</span></button>
  </div>
  <textarea id="ted" spellcheck="false"></textarea>
-<button id="bin" title="Καλάθι: σύρε εδώ ό,τι θέλεις να σβήσεις" aria-label="Καλάθι"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><g class="lid"><path d="M3 6h18M9 6V4h6v2"/></g><path d="M5 6l1 14h12l1-14"/><path d="M10 10v7M14 10v7"/></svg></button></main>
+<button id="bin" title="Καλάθι: με το εργαλείο Επιλογή, σύρε εδώ ό,τι θέλεις να σβήσεις" aria-label="Καλάθι"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><g class="lid"><path d="M3 6h18M9 6V4h6v2"/></g><path d="M5 6l1 14h12l1-14"/><path d="M10 10v7M14 10v7"/></svg></button></main>
 <footer id="bot">
  <div id="props">
   <div class="seg" id="tgt"><button data-t="s" class="on">Περίγραμμα</button><button data-t="f">Γέμισμα</button></div>
@@ -499,7 +499,7 @@ function endMarq(){if(marqEl)marqEl.style.display='none';dragS=null;ui();need()}
 
 /* ---- context bar ---- */
 $('#cDel').onclick=delSel;
-$('#bin').onclick=()=>{if(sel.length){delSel();toast('Σβήστηκε')}else toast('Σύρε εδώ ό,τι θέλεις να σβήσεις')};
+$('#bin').onclick=()=>{if(sel.length){delSel();toast('Σβήστηκε')}else{if(S.tool!=='sel'){setTool('sel');ui()}toast('Πέρασα στην «Επιλογή»: πάτα πάνω στο αντικείμενο και σύρε το στο καλάθι')}};
 function delSel(){if(!sel.length)return;const a=O();for(const o of sel){const i=a.indexOf(o);if(i>=0)a.splice(i,1)}sel=[];commit();ui();need()}
 function dupSel(){if(!sel.length)return;const n=sel.map(o=>{const c={...o,id:uid++,x:(o.x||0)+30,y:(o.y||0)+30};return c});O().push(...n);sel=n;commit();ui();need()}
 $('#cDup').onclick=dupSel;
