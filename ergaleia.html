@@ -166,7 +166,7 @@ function monster(seed){const r=_rng(seed*7919+13),pk=a=>a[Math.floor(r()*a.lengt
  if(mouth===2)s+='<path d="M36 65q14 14 28 0z" fill="'+K+'"/><path d="M45 71q5 7 10 0z" fill="#ff6f91" stroke="none"/>';
  if(mouth===3)s+='<path d="M34 70l6-6l6 6l6-6l6 6l6-6l6 6" fill="none" stroke-width="3.4"/>';
  return '<svg viewBox="0 0 100 100" aria-hidden="true">'+s+'</g></svg>'}
-tool({id:'dojo',g:0,icon:'👾',bg:'#b6f0c2',title:'Βαθμολογία μαθητών',desc:'Πόντοι συμπεριφοράς σαν Class Dojo, με δικό του avatar για κάθε μαθητή.',badge:'Νέο',run(b){
+tool({id:'dojo',g:0,icon:'👾',bg:'#b6f0c2',title:'Βαθμολογία μαθητών',desc:'Πόντοι συμπεριφοράς σαν Class Dojo, με δικό του avatar για κάθε μαθητή.',run(b){
  const POS=[['👋','Συμμετοχή',1],['🤝','Βοήθεια στους άλλους',1],['✏️','Επιμέλεια',1],['🧩','Ομαδικότητα',1],['🤫','Ησυχία',1],['🌟','Εξαιρετική δουλειά',2]],NEG=[['🔊','Φασαρία',-1],['⏰','Αργοπορία',-1],['🎒','Ξέχασε το υλικό',-1],['🙉','Δεν άκουσε',-1]];
  const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
  let D=store.get('dojo',null);if(!D||!D.classes||!D.classes.length){D={cur:'c1',classes:[{id:'c1',name:'Η τάξη μου',students:[]}]}}
@@ -263,7 +263,7 @@ tool({id:'dojo',g:0,icon:'👾',bg:'#b6f0c2',title:'Βαθμολογία μαθ�
  render();return closeOv}});
 
 /* Escape Room της τάξης */
-tool({id:'escape',g:0,icon:'🔐',bg:'#a5f3fc',title:'Escape Room της τάξης',desc:'Στήσε τη δική σου απόδραση: γρίφοι, κωδικός και χρονόμετρο για προβολή στον πίνακα.',badge:'Νέο',run(b){
+tool({id:'escape',g:0,icon:'🔐',bg:'#a5f3fc',title:'Escape Room της τάξης',desc:'Στήσε τη δική σου απόδραση: γρίφοι, κωδικός και χρονόμετρο για προβολή στον πίνακα.',run(b){
  const TH={lab:{n:'Εργαστήριο υπολογιστών',bg:'linear-gradient(160deg,#1e3a8a,#0f172a)',em:['🗄️','💻','🖱️','⌨️','🔌','🖨️','💾','📡']},
   space:{n:'Διαστημόπλοιο',bg:'linear-gradient(160deg,#4c1d95,#020617)',em:['🚀','🛰️','👽','🪐','🔭','☄️','🌍','🧑‍🚀']},
   pirate:{n:'Νησί των πειρατών',bg:'linear-gradient(160deg,#0e7490,#082f49)',em:['🏴‍☠️','🗺️','⚓','🦜','💎','🪙','🧭','🦀']},
