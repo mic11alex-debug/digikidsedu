@@ -40,6 +40,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .tl{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:78px;min-height:60px;border:3px solid #1a1446;border-radius:14px;background:#f4f6ff;flex:none;font-size:10.5px;font-weight:800;padding:3px 1px;line-height:1.1}
 .tl .ic{font-size:26px;line-height:1.05}
 .tl.on{background:#3d5afe;color:#fff;box-shadow:0 3px 0 #1a1446}
+#inst{position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:40;display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;background:#ffe27a;border:3px solid #1a1446;border-radius:16px;padding:10px 14px;box-shadow:0 6px 0 rgba(26,20,70,.25);max-width:min(760px,96%)}
+#inst .it{display:flex;flex-direction:column;gap:2px;flex:1 1 260px}#inst .it span{font-size:13px}
 #ctxb{position:absolute;left:50%;top:10px;transform:translateX(-50%);display:none;gap:6px;background:#fff;border:3px solid #1a1446;border-radius:14px;padding:5px;z-index:20;box-shadow:0 4px 0 rgba(26,20,70,.25)}
 #ctxb.show{display:flex}
 #ted{position:absolute;display:none;z-index:25;background:rgba(255,255,255,.55);border:2px dashed #3d5afe;outline:0;resize:none;overflow:hidden;font-family:Verdana,'Segoe UI',sans-serif;line-height:1.25;padding:0;margin:0;white-space:pre;user-select:text;-webkit-user-select:text}
@@ -90,12 +92,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 .th .tf{display:flex;justify-content:space-between;align-items:center;gap:4px;padding:4px 6px;font-size:13px;font-weight:800}
 .th .tf button{border:2px solid #1a1446;border-radius:7px;background:#fff;min-width:30px;height:30px;padding:0}
 #toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);background:#1a1446;color:#fff;padding:9px 16px;border-radius:12px;z-index:90;font-weight:800;font-size:14px;display:none;max-width:90vw}
-@media (max-width:1100px){.lb{display:none}.tb{padding:4px 8px}}
+@media (max-width:1400px){.lb{display:none}.tb{padding:4px 8px}}
 @media (max-width:560px){.tl{width:66px;min-height:54px}.tl .ic{font-size:22px}}
 @media print{#top,#bot{display:none}}
 </style></head><body>
 <div id="app">
 <header id="top">
+ <a class="tb" id="bBack" href="/ergaleia.html" title="Πίσω στα εργαλεία" style="text-decoration:none;color:inherit;display:none"><span class="ic">🏠</span><span class="lb">Πίσω</span></a>
  <button class="tb" id="bFile"><span class="ic">📁</span><span class="lb">Αρχείο</span></button>
  <button class="tb" id="bIns"><span class="ic">➕</span><span class="lb">Εισαγωγή</span></button>
  <button class="tb" id="bTools"><span class="ic">🧰</span><span class="lb">Εργαλεία</span></button>
@@ -103,6 +106,7 @@ button{font:inherit;color:inherit;cursor:pointer}
  <i class="sep"></i>
  <button class="tb" id="bUndo" title="Αναίρεση (Ctrl+Z)"><span class="ic">↶</span></button>
  <button class="tb" id="bRedo" title="Επανάληψη (Ctrl+Y)"><span class="ic">↷</span></button>
+ <button class="tb" id="bClear" title="Καθαρισμός ολόκληρης της σελίδας"><span class="ic">🧹</span><span class="lb">Καθαρισμός</span></button>
  <i class="sep"></i>
  <button class="tb" id="bPrev" title="Προηγούμενη σελίδα"><span class="ic">◀</span></button>
  <span id="pg">1 / 1</span>
@@ -115,6 +119,7 @@ button{font:inherit;color:inherit;cursor:pointer}
  <button class="tb" id="bZi" title="Μεγέθυνση"><span class="ic">🔍+</span></button>
 </header>
 <main id="stage">
+ <div id="inst" style="display:none"><div class="it"><b>⬇️ Εγκατάσταση ως εφαρμογή</b><span>Θα εγκατασταθεί στη συσκευή σου και θα ανοίγει σαν κανονικό πρόγραμμα, ακόμα και χωρίς internet.</span></div><button class="tb" id="instGo" style="background:#35e0a6">⬇️ Εγκατάσταση τώρα</button><button class="tb" id="instHow">Οδηγίες</button><button class="tb" id="instX" aria-label="Κλείσιμο">✕</button></div>
  <canvas id="cv"></canvas>
  <div id="ctxb">
   <button class="tb" id="cDup" title="Αντίγραφο (Ctrl+D)"><span class="ic">📑</span><span class="lb">Αντίγραφο</span></button>
@@ -493,6 +498,8 @@ function vcenter(){const v=P().view;return[(W/2-v.x)/v.z,(H/2-v.y)/v.z]}
 function gotoPage(i){finishText();cancelOp();sel=[];pi=Math.max(0,Math.min(pages.length-1,i));inkDirty=true;ui();need()}
 function addPage(){const p=newPage({...P().bg});hist0(p);pages.splice(pi+1,0,p);gotoPage(pi+1);save()}
 $('#bPrev').onclick=()=>gotoPage(pi-1);$('#bNext').onclick=()=>gotoPage(pi+1);$('#bAdd').onclick=addPage;
+function clearPage(){const a=O();if(!a.length){toast('Η σελίδα είναι ήδη καθαρή');return}finishText();a.length=0;sel=[];cur=null;fades=[];commit();ui();need();toast('Η σελίδα καθαρίστηκε. Με «↶ Αναίρεση» τα φέρνεις πίσω.')}
+$('#bClear').onclick=clearPage;
 $('#bUndo').onclick=undo;$('#bRedo').onclick=redo;
 $('#bZi').onclick=()=>zoomAt(W/2,H/2,1.25);$('#bZo').onclick=()=>zoomAt(W/2,H/2,.8);
 $('#bZr').onclick=()=>{const v=P().view;v.x=0;v.y=0;v.z=1;inkDirty=true;ui();need()};
@@ -510,7 +517,7 @@ $('#bSort').onclick=()=>{
  draw()};
 
 /* ---------- menus ---------- */
-$('#bFile').onclick=e=>menu(e.currentTarget,[{i:'🆕',l:'Νέος πίνακας',f:()=>{if(confirm('Να σβηστούν όλες οι σελίδες και να ξεκινήσει νέος πίνακας;')){pages=[newPage()];hist0(pages[0]);pi=0;sel=[];inkDirty=true;ui();need();save()}}},{i:'📂',l:'Άνοιγμα αρχείου…',f:()=>$('#fOpen').click()},{i:'💾',l:'Αποθήκευση πίνακα (αρχείο)',f:saveFile},'-',{i:'🖼️',l:'Αποθήκευση σελίδας ως εικόνα',f:exportPng},{i:'🖨️',l:'Εκτύπωση σελίδας',f:printPage},'-',{i:'⬇️',l:'Εγκατάσταση ως εφαρμογή',f:installApp}]);
+$('#bFile').onclick=e=>menu(e.currentTarget,[{i:'🆕',l:'Νέος πίνακας',f:()=>{if(confirm('Να σβηστούν όλες οι σελίδες και να ξεκινήσει νέος πίνακας;')){pages=[newPage()];hist0(pages[0]);pi=0;sel=[];inkDirty=true;ui();need();save()}}},{i:'📂',l:'Άνοιγμα αρχείου…',f:()=>$('#fOpen').click()},{i:'💾',l:'Αποθήκευση πίνακα (αρχείο)',f:saveFile},'-',{i:'🖼️',l:'Αποθήκευση σελίδας ως εικόνα',f:exportPng},{i:'🧹',l:'Καθαρισμός ολόκληρης της σελίδας',f:clearPage},{i:'🖨️',l:'Εκτύπωση σελίδας',f:printPage},'-',{i:'⬇️',l:'Εγκατάσταση ως εφαρμογή',f:installApp}]);
 $('#bIns').onclick=e=>{const tb=[[2,2],[3,3],[4,4],[5,3],[6,6],[10,10]].map(([r,c])=>({i:'▦',l:`Πίνακας ${r}×${c}`,f:()=>addTable(r,c)}));
  menu(e.currentTarget,[{i:'🖼️',l:'Εικόνα (JPG, PNG, HEIC, TIFF…)…',f:()=>$('#fImg').click()},{i:'📕',l:'Έγγραφο: PDF, Word, PowerPoint, Excel…',f:()=>$('#fDoc').click()},{i:'🔤',l:'Κείμενο',f:()=>setTool('text')},'-',{h:'Πίνακας (γραμμές × στήλες)'},...tb])};
 $('#bTools').onclick=e=>menu(e.currentTarget,[{h:'Όργανα'},{i:'📏',l:'Χάρακας (οδηγός για ευθείες)',f:()=>addInst('ruler')},{i:'📐',l:'Τρίγωνο',f:()=>addInst('square')},{i:'🧭',l:'Μοιρογνωμόνιο',f:()=>addInst('protr')},{h:'Παρουσίαση'},{i:'🔦',l:'Προβολέας',f:spotlight},{i:'🔍',l:'Μεγεθυντικός φακός',f:magnifier},{i:'🎭',l:'Κουρτίνα (κρύψε / αποκάλυψε)',f:shade},{h:'Τάξη'},{i:'⏳',l:'Αντίστροφη μέτρηση',f:wTimer},{i:'⏱️',l:'Χρονόμετρο',f:wStop},{i:'🎲',l:'Ζάρι',f:wDice},{i:'🎯',l:'Κλήρωση ονόματος',f:wPick},{i:'🕒',l:'Ρολόι',f:wClock}]);
@@ -672,6 +679,9 @@ function installApp(){if(standalone()){toast('Ο πίνακας τρέχει ή�
   d.innerHTML='<p><b>Υπολογιστής (Chrome ή Edge):</b> πάτησε το εικονίδιο εγκατάστασης στη γραμμή διευθύνσεων (δεξιά) ή το μενού ⋮ → «Εγκατάσταση…» / «Εφαρμογές → Εγκατάσταση αυτής της σελίδας ως εφαρμογής».</p><p><b>iPad / iPhone (Safari):</b> πάτησε το κουμπί Κοινοποίηση → «Προσθήκη στην οθόνη Αφετηρίας».</p><p><b>Android (Chrome):</b> μενού ⋮ → «Εγκατάσταση εφαρμογής».</p><p>Μετά την εγκατάσταση ανοίγει σαν κανονικό πρόγραμμα και δουλεύει και χωρίς internet. Τα αρχεία σου αποθηκεύονται με «Αρχείο → Αποθήκευση πίνακα».</p>';b.appendChild(d)})}
 if(window.top===window.self&&'serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('/ek/pinakas-sw.js',{scope:'/ek/pinakas.html'}).catch(()=>{});
 
+if(!standalone()&&window.top===window.self)$('#bBack').style.display='';
+if(/[?&]install=1/.test(location.search)&&!standalone()&&window.top===window.self){$('#inst').style.display='flex';$('#instGo').onclick=installApp;$('#instHow').onclick=()=>{dip=null;installApp()};$('#instX').onclick=()=>$('#inst').style.display='none'}
+else $('#inst').style.display='none';
 /* ---------- keyboard ---------- */
 addEventListener('keydown',e=>{if(e.target===ted||e.target.tagName==='TEXTAREA'||e.target.tagName==='INPUT')return;const k=e.key.toLowerCase(),c=e.ctrlKey||e.metaKey;
  if(c&&k==='z'){e.shiftKey?redo():undo();e.preventDefault()}else if(c&&k==='y'){redo();e.preventDefault()}
