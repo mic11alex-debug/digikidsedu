@@ -139,9 +139,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 </div>
 <div id="modal"><div class="box"><div class="mh"><span id="mt"></span><button class="tb" id="mx">✕ Κλείσιμο</button></div><div class="mb" id="mbd"></div></div></div>
 <div id="toast"></div>
-<input type="file" id="fImg" accept="image/*" multiple hidden>
-<input type="file" id="fPdf" accept="application/pdf" hidden>
-<input type="file" id="fOpen" accept=".json,application/json" hidden>
+<input type="file" id="fImg" accept="image/*,.heic,.heif,.tif,.tiff" multiple hidden>
+<input type="file" id="fDoc" accept=".pdf,.docx,.pptx,.xlsx,.xlsm,.xls,.ods,.csv,.tsv,.txt,application/pdf" multiple hidden>
+<input type="file" id="fOpen" accept=".json,.pdf,.docx,.pptx,.xlsx,.xlsm,.xls,.ods,.csv,.tsv,.txt,image/*,.heic,.heif,.tif,.tiff" multiple hidden>
 <script>
 'use strict';
 if(!CanvasRenderingContext2D.prototype.roundRect)CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h){this.rect(x,y,w,h)};
@@ -512,7 +512,7 @@ $('#bSort').onclick=()=>{
 /* ---------- menus ---------- */
 $('#bFile').onclick=e=>menu(e.currentTarget,[{i:'🆕',l:'Νέος πίνακας',f:()=>{if(confirm('Να σβηστούν όλες οι σελίδες και να ξεκινήσει νέος πίνακας;')){pages=[newPage()];hist0(pages[0]);pi=0;sel=[];inkDirty=true;ui();need();save()}}},{i:'📂',l:'Άνοιγμα αρχείου…',f:()=>$('#fOpen').click()},{i:'💾',l:'Αποθήκευση πίνακα (αρχείο)',f:saveFile},'-',{i:'🖼️',l:'Αποθήκευση σελίδας ως εικόνα',f:exportPng},{i:'🖨️',l:'Εκτύπωση σελίδας',f:printPage},'-',{i:'⬇️',l:'Εγκατάσταση ως εφαρμογή',f:installApp}]);
 $('#bIns').onclick=e=>{const tb=[[2,2],[3,3],[4,4],[5,3],[6,6],[10,10]].map(([r,c])=>({i:'▦',l:`Πίνακας ${r}×${c}`,f:()=>addTable(r,c)}));
- menu(e.currentTarget,[{i:'🖼️',l:'Εικόνα από τον υπολογιστή…',f:()=>$('#fImg').click()},{i:'📕',l:'Βιβλίο / αρχείο PDF…',f:()=>$('#fPdf').click()},{i:'🔤',l:'Κείμενο',f:()=>setTool('text')},'-',{h:'Πίνακας (γραμμές × στήλες)'},...tb])};
+ menu(e.currentTarget,[{i:'🖼️',l:'Εικόνα (JPG, PNG, HEIC, TIFF…)…',f:()=>$('#fImg').click()},{i:'📕',l:'Έγγραφο: PDF, Word, PowerPoint, Excel…',f:()=>$('#fDoc').click()},{i:'🔤',l:'Κείμενο',f:()=>setTool('text')},'-',{h:'Πίνακας (γραμμές × στήλες)'},...tb])};
 $('#bTools').onclick=e=>menu(e.currentTarget,[{h:'Όργανα'},{i:'📏',l:'Χάρακας (οδηγός για ευθείες)',f:()=>addInst('ruler')},{i:'📐',l:'Τρίγωνο',f:()=>addInst('square')},{i:'🧭',l:'Μοιρογνωμόνιο',f:()=>addInst('protr')},{h:'Παρουσίαση'},{i:'🔦',l:'Προβολέας',f:spotlight},{i:'🔍',l:'Μεγεθυντικός φακός',f:magnifier},{i:'🎭',l:'Κουρτίνα (κρύψε / αποκάλυψε)',f:shade},{h:'Τάξη'},{i:'⏳',l:'Αντίστροφη μέτρηση',f:wTimer},{i:'⏱️',l:'Χρονόμετρο',f:wStop},{i:'🎲',l:'Ζάρι',f:wDice},{i:'🎯',l:'Κλήρωση ονόματος',f:wPick},{i:'🕒',l:'Ρολόι',f:wClock}]);
 $('#bBg').onclick=e=>{const el=document.createElement('div');const bg=P().bg;
  const r1=document.createElement('div');r1.className='row';BGC.forEach(c=>{const i=document.createElement('i');i.style.background=c;if(c===bg.c)i.className='on';i.onclick=()=>{setBg({c});closeMenu()};r1.appendChild(i)});
@@ -532,25 +532,69 @@ function load(txt){let d;try{d=JSON.parse(txt)}catch(_){toast('Το αρχείο
   const v=p.view||{};q.view={x:+v.x||0,y:+v.y||0,z:Math.max(.15,Math.min(6,+v.z||1))};
   q.objs=(Array.isArray(p.objs)?p.objs:[]).filter(o=>o&&OK_T.includes(o.t)&&!(o.t==='img'&&!/^data:image\//.test(o.src||''))).map(o=>({...o,id:uid++}));hist0(q);return q});
  pages=np;pi=0;sel=[];cur=null;inkDirty=true;ui();need();return true}
-$('#fOpen').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const r=new FileReader();r.onload=()=>{if(load(r.result)){toast('Ο πίνακας άνοιξε');save()}};r.readAsText(f)};
 let saveT=0;function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem('dkPinakas1',ser())}catch(_){}},900)}
 function exportPng(){const c=document.createElement('canvas');const k=Math.min(2,Math.max(1,DPR));c.width=Math.round(W*k);c.height=Math.round(H*k);paintPage(c.getContext('2d'),W,H,P(),P().view,k);c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='pinakas-selida-'+(pi+1)+'.png';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)})}
 function printPage(){const c=document.createElement('canvas');const k=2;c.width=W*k;c.height=H*k;paintPage(c.getContext('2d'),W,H,P(),P().view,k);const w=window.open('');if(!w){toast('Επίτρεψε τα αναδυόμενα παράθυρα για εκτύπωση');return}w.document.write(`<title>Πίνακας</title><body style="margin:0"><img src="${c.toDataURL('image/png')}" style="width:100%" onload="print()">`);w.document.close()}
 function loadImgFile(f,cb){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const m=Math.max(im.width,im.height),k=m>1600?1600/m:1,c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);const g=c.getContext('2d');g.drawImage(im,0,0,c.width,c.height);cb(c.toDataURL(/png|gif|webp|svg/.test(f.type)?'image/png':'image/jpeg',.9),c.width,c.height)};im.onerror=()=>toast('Η εικόνα δεν ανοίγει');im.src=r.result};r.readAsDataURL(f)}
 function placeImg(src,w,h){const c=vcenter(),z=P().view.z,mw=W/z*.6,mh=H/z*.6,k=Math.min(1,mw/w,mh/h),o={t:'img',id:uid++,src,x:c[0]-w*k/2,y:c[1]-h*k/2,w:w*k,h:h*k};O().push(o);commit();S.tool='sel';sel=[o];ui();need()}
-$('#fImg').onchange=e=>{[...e.target.files].forEach(f=>loadImgFile(f,placeImg));e.target.value=''};
-document.addEventListener('paste',e=>{if(e.target===ted)return;for(const it of e.clipboardData.items)if(it.type.startsWith('image/')){loadImgFile(it.getAsFile(),placeImg);e.preventDefault();return}});
+/* ---------- άνοιγμα αρχείων: εικόνες, PDF, Office ---------- */
+const VP='/ek/vendor/pk/',_ls={};
+function lib(n){return _ls[n]||(_ls[n]=new Promise((ok,no)=>{const sc=document.createElement('script');sc.src=VP+n;sc.onload=ok;sc.onerror=()=>{delete _ls[n];no(new Error('lib '+n))};document.head.appendChild(sc)}))}
+const extOf=f=>((f.name||'').split('.').pop()||'').toLowerCase();
+const IMG_EXT=['jpg','jpeg','png','gif','webp','svg','bmp','avif','jfif','ico','heic','heif','tif','tiff'];
+async function openAny(files){for(const f of files)await openOne(f)}
+async function openOne(f){const e=extOf(f);
+ try{
+  if(e==='json'){const t=await f.text();if(load(t)){toast('Ο πίνακας άνοιξε');save()}}
+  else if(e==='pdf'||f.type==='application/pdf')await importPdf(f);
+  else if(e==='docx')await importDocx(f);
+  else if(e==='pptx')await importPptx(f);
+  else if(['xlsx','xlsm','xls','ods','csv','tsv'].includes(e))await importSheet(f);
+  else if(e==='txt')await importText(f);
+  else if(['doc','ppt','odt','odp','rtf'].includes(e))toast('Τα αρχεία .'+e+' δεν ανοίγουν απευθείας. Αποθήκευσέ το από το πρόγραμμα ως .docx / .pptx ή PDF και ξαναδοκίμασε.');
+  else if((f.type||'').startsWith('image/')||IMG_EXT.includes(e))await importImage(f);
+  else toast('Δεν υποστηρίζεται αυτός ο τύπος αρχείου (.'+e+')');
+ }catch(err){console.error(err);toast('Δεν άνοιξε το αρχείο «'+f.name+'»')}}
+$('#fImg').onchange=e=>{const l=[...e.target.files];e.target.value='';openAny(l)};
+$('#fDoc').onchange=e=>{const l=[...e.target.files];e.target.value='';openAny(l)};
+$('#fOpen').onchange=e=>{const l=[...e.target.files];e.target.value='';openAny(l)};
+document.addEventListener('paste',e=>{if(e.target===ted)return;for(const it of e.clipboardData.items)if(it.type.startsWith('image/')){importImage(it.getAsFile());e.preventDefault();return}});
 stage.addEventListener('dragover',e=>e.preventDefault());
-stage.addEventListener('drop',e=>{e.preventDefault();for(const f of e.dataTransfer.files){if(f.type.startsWith('image/'))loadImgFile(f,placeImg);else if(/\.json$/i.test(f.name)){const r=new FileReader();r.onload=()=>load(r.result);r.readAsText(f)}else if(f.type==='application/pdf')importPdf(f)}});
-$('#fPdf').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)importPdf(f)};
-function loadScript(u){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
-async function importPdf(f){try{toast('Φόρτωση PDF…');if(!window.pdfjsLib){await loadScript('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js');pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'}
- const doc=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;const n=Math.min(doc.numPages,60);const first=pi+1;let at=pi;
- for(let i=1;i<=n;i++){const pg=await doc.getPage(i),vp0=pg.getViewport({scale:1}),k=Math.min(2,1600/Math.max(vp0.width,vp0.height)),vp=pg.getViewport({scale:k}),c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;await pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;
-  const w=vp0.width*1.6,h=vp0.height*1.6;const p=newPage({...P().bg});const sc2=Math.min(W/w,H/h)*.96;p.view={x:(W-w*sc2)/2,y:(H-h*sc2)/2,z:sc2};p.objs=[{t:'img',id:uid++,src:c.toDataURL('image/jpeg',.85),x:0,y:0,w,h}];hist0(p);
-  if(i===1&&!P().objs.length&&pages.length===1){pages[pi]=p}else{pages.splice(++at,0,p)}toast(`PDF: σελίδα ${i}/${n}`)}
- gotoPage(first-1+ (pages.length>1?0:0));save();toast(doc.numPages>n?`Μπήκαν οι πρώτες ${n} σελίδες`:'Το PDF μπήκε στον πίνακα')}
- catch(err){toast('Το PDF δεν φόρτωσε (χρειάζεται σύνδεση στο internet).')}}
+stage.addEventListener('drop',e=>{e.preventDefault();openAny([...e.dataTransfer.files])});
+async function importImage(f){const e=extOf(f);let file=f;
+ if(e==='heic'||e==='heif'||/heic|heif/.test(f.type)){toast('Μετατροπή εικόνας HEIC…');await lib('heic2any.min.js');let o=await heic2any({blob:f,toType:'image/jpeg',quality:.92});if(Array.isArray(o))o=o[0];file=new File([o],'x.jpg',{type:'image/jpeg'})}
+ else if(e==='tif'||e==='tiff'){await lib('pako.min.js');await lib('UTIF.js');const buf=await f.arrayBuffer(),ifds=UTIF.decode(buf);UTIF.decodeImage(buf,ifds[0]);const rgba=UTIF.toRGBA8(ifds[0]),c=document.createElement('canvas');c.width=ifds[0].width;c.height=ifds[0].height;c.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(rgba),c.width,c.height),0,0);const bl=await new Promise(r=>c.toBlob(r,'image/png'));file=new File([bl],'x.png',{type:'image/png'})}
+ await new Promise((ok,no)=>{loadImgFile(file,(src,w,h)=>{placeImg(src,w,h);ok()});setTimeout(()=>no(new Error('timeout')),20000)})}
+let _at=0,_empty=false,_first=0;
+function startImport(){_at=pi;_first=pi;_empty=!P().objs.length&&pages.length===1}
+function addImgPage(src,w,h,i){const p=newPage({...P().bg});const k=Math.min(W/w,H/h)*.96;p.view={x:(W-w*k)/2,y:(H-h*k)/2,z:k};p.objs=[{t:'img',id:uid++,src,x:0,y:0,w,h},{t:'shape',id:uid++,k:'rect',x:0,y:0,w,h,col:'#b8c0e0',fill:null,sw:2}];hist0(p);
+ if(i===0&&_empty){pages[pi]=p;_at=pi}else{pages.splice(++_at,0,p)}}
+function endImport(msg){gotoPage(_empty?0:_first+1>pages.length-1?pages.length-1:_first+1);inkDirty=true;ui();need();save();toast(msg)}
+async function importPdf(f){toast('Φόρτωση PDF…');await lib('pdf.min.js');pdfjsLib.GlobalWorkerOptions.workerSrc=VP+'pdf.worker.min.js';
+ const doc=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;const n=Math.min(doc.numPages,60);startImport();
+ for(let i=1;i<=n;i++){const pg=await doc.getPage(i),vp0=pg.getViewport({scale:1}),k=Math.min(2.5,1700/Math.max(vp0.width,vp0.height)),vp=pg.getViewport({scale:k}),c=document.createElement('canvas');c.width=Math.round(vp.width);c.height=Math.round(vp.height);
+  const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);await pg.render({canvasContext:g,viewport:vp}).promise;addImgPage(c.toDataURL('image/jpeg',.87),c.width,c.height,i-1);toast(`PDF: σελίδα ${i} από ${n}`)}
+ endImport(doc.numPages>n?`Μπήκαν οι πρώτες ${n} σελίδες του PDF`:`Το PDF άνοιξε (${n} σελίδες)`)}
+function offBox(w){const b=document.createElement('div');b.style.cssText=`position:fixed;left:-30000px;top:0;width:${w}px;background:#fff;color:#000;font-family:${FONT}`;document.body.appendChild(b);return b}
+async function capture(els,bg){await lib('html2canvas.min.js');let i=0;for(const el of els){const c=await html2canvas(el,{scale:1.5,backgroundColor:bg||'#ffffff',logging:false,useCORS:true});addImgPage(c.toDataURL('image/jpeg',.88),c.width,c.height,i);i++;toast(`Μετατροπή σελίδας ${i} από ${els.length}`);await new Promise(r=>setTimeout(r,0))}return i}
+async function importDocx(f){toast('Φόρτωση εγγράφου Word…');await lib('jszip.min.js');await lib('docx-preview.min.js');const box=offBox(900);
+ try{await docx.renderAsync(await f.arrayBuffer(),box,null,{className:'docx',inWrapper:true,breakPages:true,ignoreLastRenderedPageBreak:false});
+  await new Promise(r=>setTimeout(r,300));let els=[...box.querySelectorAll('section.docx')];if(!els.length)els=[box];els=els.slice(0,60);startImport();const n=await capture(els);endImport(`Το έγγραφο Word άνοιξε (${n} σελίδες)`)}finally{box.remove()}}
+async function importPptx(f){toast('Φόρτωση παρουσίασης…');await lib('pptx-preview.umd.js');const box=offBox(960);
+ try{const pv=pptxPreview.init(box,{width:960,height:540,mode:'list'});await pv.preview(await f.arrayBuffer());await new Promise(r=>setTimeout(r,500));
+  let els=[...box.querySelectorAll('.pptx-preview-slide-wrapper')];if(!els.length)els=[...box.querySelectorAll('[class*=slide-wrapper]')];if(!els.length)els=[...(box.firstElementChild?box.firstElementChild.children:[])];els=els.slice(0,80);if(!els.length)throw new Error('no slides');
+  startImport();const n=await capture(els);endImport(`Η παρουσίαση άνοιξε (${n} διαφάνειες)`)}finally{box.remove()}}
+const esc=t=>String(t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+async function importSheet(f){toast('Φόρτωση φύλλου…');await lib('xlsx.full.min.js');const wb=XLSX.read(await f.arrayBuffer(),{type:'array',cellDates:true});const box=offBox(1000);box.style.width='max-content';box.style.minWidth='900px';
+ try{const els=[];for(const name of wb.SheetNames){let rows=XLSX.utils.sheet_to_json(wb.Sheets[name],{header:1,raw:false,defval:''});while(rows.length&&rows[rows.length-1].every(c=>c===''))rows.pop();if(!rows.length)continue;
+   let nc=0;rows.forEach(r=>{let l=r.length;while(l&&r[l-1]==='')l--;nc=Math.max(nc,l)});nc=Math.min(nc,20);
+   for(let a=0;a<rows.length&&els.length<60;a+=32){const d=document.createElement('div');d.style.cssText='padding:18px;background:#fff';let h=`<div style="font-weight:800;font-size:18px;margin-bottom:8px">${esc(name)}${a?' (συνέχεια)':''}</div><table style="border-collapse:collapse;font-size:15px">`;
+    for(const r of rows.slice(a,a+32)){h+='<tr>'+Array.from({length:nc},(_,j)=>`<td style="border:1px solid #888;padding:4px 9px;white-space:pre;min-width:48px">${esc(r[j]==null?'':r[j])}</td>`).join('')+'</tr>'}
+    d.innerHTML=h+'</table>';box.appendChild(d);els.push(d)}}
+  if(!els.length)throw new Error('empty');startImport();const n=await capture(els);endImport(`Το φύλλο άνοιξε (${n} σελίδες)`)}finally{box.remove()}}
+async function importText(f){const t=await f.text(),ls=t.split(/\r?\n/),box=offBox(900),els=[];
+ try{for(let a=0;a<ls.length&&els.length<40;a+=38){const d=document.createElement('div');d.style.cssText='padding:24px;background:#fff;font-size:20px;line-height:1.4;white-space:pre-wrap';d.textContent=ls.slice(a,a+38).join('\n');box.appendChild(d);els.push(d)}
+  startImport();const n=await capture(els);endImport(`Το κείμενο άνοιξε (${n} σελίδες)`)}finally{box.remove()}}
 
 /* ---------- overlays ---------- */
 function dragEl(el,handle,onmove){let s=null;handle.addEventListener('pointerdown',e=>{if(e.target.closest('button,input,textarea'))return;handle.setPointerCapture(e.pointerId);s={x:e.clientX,y:e.clientY,l:el.offsetLeft,t:el.offsetTop}});
