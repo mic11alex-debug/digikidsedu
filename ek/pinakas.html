@@ -2,6 +2,7 @@
 <html lang="el"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Ψηφιακός Πίνακας – DigiKidsEdu</title>
+<link rel="manifest" href="/ek/pinakas.webmanifest"><meta name="theme-color" content="#3d5afe"><link rel="icon" href="/ek/pinakas-192.png"><link rel="apple-touch-icon" href="/ek/pinakas-192.png">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;font-family:Verdana,'Segoe UI',system-ui,sans-serif;color:#1a1446;background:#e8ecf8;user-select:none;-webkit-user-select:none}
@@ -509,7 +510,7 @@ $('#bSort').onclick=()=>{
  draw()};
 
 /* ---------- menus ---------- */
-$('#bFile').onclick=e=>menu(e.currentTarget,[{i:'🆕',l:'Νέος πίνακας',f:()=>{if(confirm('Να σβηστούν όλες οι σελίδες και να ξεκινήσει νέος πίνακας;')){pages=[newPage()];hist0(pages[0]);pi=0;sel=[];inkDirty=true;ui();need();save()}}},{i:'📂',l:'Άνοιγμα αρχείου…',f:()=>$('#fOpen').click()},{i:'💾',l:'Αποθήκευση πίνακα (αρχείο)',f:saveFile},'-',{i:'🖼️',l:'Αποθήκευση σελίδας ως εικόνα',f:exportPng},{i:'🖨️',l:'Εκτύπωση σελίδας',f:printPage}]);
+$('#bFile').onclick=e=>menu(e.currentTarget,[{i:'🆕',l:'Νέος πίνακας',f:()=>{if(confirm('Να σβηστούν όλες οι σελίδες και να ξεκινήσει νέος πίνακας;')){pages=[newPage()];hist0(pages[0]);pi=0;sel=[];inkDirty=true;ui();need();save()}}},{i:'📂',l:'Άνοιγμα αρχείου…',f:()=>$('#fOpen').click()},{i:'💾',l:'Αποθήκευση πίνακα (αρχείο)',f:saveFile},'-',{i:'🖼️',l:'Αποθήκευση σελίδας ως εικόνα',f:exportPng},{i:'🖨️',l:'Εκτύπωση σελίδας',f:printPage},'-',{i:'⬇️',l:'Εγκατάσταση ως εφαρμογή',f:installApp}]);
 $('#bIns').onclick=e=>{const tb=[[2,2],[3,3],[4,4],[5,3],[6,6],[10,10]].map(([r,c])=>({i:'▦',l:`Πίνακας ${r}×${c}`,f:()=>addTable(r,c)}));
  menu(e.currentTarget,[{i:'🖼️',l:'Εικόνα από τον υπολογιστή…',f:()=>$('#fImg').click()},{i:'📕',l:'Βιβλίο / αρχείο PDF…',f:()=>$('#fPdf').click()},{i:'🔤',l:'Κείμενο',f:()=>setTool('text')},'-',{h:'Πίνακας (γραμμές × στήλες)'},...tb])};
 $('#bTools').onclick=e=>menu(e.currentTarget,[{h:'Όργανα'},{i:'📏',l:'Χάρακας (οδηγός για ευθείες)',f:()=>addInst('ruler')},{i:'📐',l:'Τρίγωνο',f:()=>addInst('square')},{i:'🧭',l:'Μοιρογνωμόνιο',f:()=>addInst('protr')},{h:'Παρουσίαση'},{i:'🔦',l:'Προβολέας',f:spotlight},{i:'🔍',l:'Μεγεθυντικός φακός',f:magnifier},{i:'🎭',l:'Κουρτίνα (κρύψε / αποκάλυψε)',f:shade},{h:'Τάξη'},{i:'⏳',l:'Αντίστροφη μέτρηση',f:wTimer},{i:'⏱️',l:'Χρονόμετρο',f:wStop},{i:'🎲',l:'Ζάρι',f:wDice},{i:'🎯',l:'Κλήρωση ονόματος',f:wPick},{i:'🕒',l:'Ρολόι',f:wClock}]);
@@ -616,6 +617,16 @@ function shade(){if(shadeEl){shadeEl.remove();shadeEl=null;return}
  g.onpointerdown=ev=>{if(ev.target.closest('button'))return;g.setPointerCapture(ev.pointerId);st={x:ev.clientX,y:ev.clientY,L}};
  g.onpointermove=ev=>{if(!st)return;const s=shSide%4,dx=ev.clientX-st.x,dy=ev.clientY-st.y;L=Math.max(40,Math.min(s%2===0?W:H,st.L+(s===0?dx:s===2?-dx:s===3?dy:-dy)));lay()};g.onpointerup=()=>st=null;
  const [bs,bx]=g.querySelectorAll('button');bs.onclick=()=>{shSide=(shSide+1)%4;L=Math.round((shSide%2===0?W:H)*.5);lay()};bx.onclick=()=>{e.remove();shadeEl=null}}
+
+/* ---------- εφαρμογή (PWA) ---------- */
+let dip=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dip=e});
+const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+function installApp(){if(standalone()){toast('Ο πίνακας τρέχει ήδη ως εφαρμογή');return}
+ if(window.top!==window.self){window.open('/ek/pinakas.html','_blank');toast('Άνοιξε σε νέα καρτέλα: από εκεί διάλεξε ξανά «Εγκατάσταση ως εφαρμογή»');return}
+ if(dip){dip.prompt();dip=null;return}
+ openModal('Εγκατάσταση ως εφαρμογή',b=>{const d=document.createElement('div');d.style.cssText='font-size:16px;line-height:1.6;padding:6px 8px;max-width:640px';
+  d.innerHTML='<p><b>Υπολογιστής (Chrome ή Edge):</b> πάτησε το εικονίδιο εγκατάστασης στη γραμμή διευθύνσεων (δεξιά) ή το μενού ⋮ → «Εγκατάσταση…» / «Εφαρμογές → Εγκατάσταση αυτής της σελίδας ως εφαρμογής».</p><p><b>iPad / iPhone (Safari):</b> πάτησε το κουμπί Κοινοποίηση → «Προσθήκη στην οθόνη Αφετηρίας».</p><p><b>Android (Chrome):</b> μενού ⋮ → «Εγκατάσταση εφαρμογής».</p><p>Μετά την εγκατάσταση ανοίγει σαν κανονικό πρόγραμμα και δουλεύει και χωρίς internet. Τα αρχεία σου αποθηκεύονται με «Αρχείο → Αποθήκευση πίνακα».</p>';b.appendChild(d)})}
+if(window.top===window.self&&'serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('/ek/pinakas-sw.js',{scope:'/ek/pinakas.html'}).catch(()=>{});
 
 /* ---------- keyboard ---------- */
 addEventListener('keydown',e=>{if(e.target===ted||e.target.tagName==='TEXTAREA'||e.target.tagName==='INPUT')return;const k=e.key.toLowerCase(),c=e.ctrlKey||e.metaKey;
