@@ -44,6 +44,14 @@ button{font:inherit;color:inherit;cursor:pointer}
 #shp button.on{background:#3d5afe}
 #shp button.on svg *{stroke:#fff}
 #shp svg{width:100%;height:100%}
+#toolrow{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;min-width:0}
+#favs{display:flex;gap:6px;flex:0 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none;padding-right:10px;border-right:2px solid #e3e6f3}
+#favs::-webkit-scrollbar{display:none}
+#tools{justify-content:flex-end;flex:0 1 auto;min-width:0}
+.tl.fv{border-color:#aab3e6;background:#fff;font-weight:700}.tl.fv:hover{background:#eef1fb}
+.tl.fv .ic svg{width:26px;height:26px;display:block}
+.tl.fvadd{border-style:dashed;border-color:#aab3e6;background:#fff;color:#4a4f7a}
+@media (max-width:900px){#favs{display:none}}
 #tools{display:flex;gap:6px;justify-content:center;overflow-x:auto;scrollbar-width:none}
 #tools::-webkit-scrollbar{display:none}
 .tl{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:78px;min-height:60px;border:3px solid #1a1446;border-radius:14px;background:#f4f6ff;flex:none;font-size:10.5px;font-weight:800;padding:3px 1px;line-height:1.1}
@@ -189,7 +197,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   <div class="seg" id="emode" style="display:none"><button data-m="px" class="on">Ξύστρα</button><button data-m="obj">Ολόκληρο σχέδιο</button></div>
   <div id="shp"></div>
  </div>
- <div id="tools"></div>
+ <div id="toolrow"><div id="favs"></div><div id="tools"></div></div>
 </footer>
 </div>
 <div id="modal"><div class="box"><div class="mh"><span id="mt"></span><button class="tb" id="mx">✕ Κλείσιμο</button></div><div class="mb" id="mbd"></div></div></div>
@@ -582,7 +590,25 @@ $('#bSort').onclick=()=>{
 $('#bFile').onclick=e=>menu(e.currentTarget,[{i:'🆕',l:'Νέος πίνακας',f:()=>{if(confirm('Να σβηστούν όλες οι σελίδες και να ξεκινήσει νέος πίνακας;')){pages=[newPage()];hist0(pages[0]);pi=0;sel=[];inkDirty=true;ui();need();save()}}},{i:'📂',l:'Άνοιγμα αρχείου…',f:()=>$('#fOpen').click()},{i:'💾',l:'Αποθήκευση πίνακα (αρχείο)',f:saveFile},'-',{i:'🖼️',l:'Αποθήκευση σελίδας ως εικόνα',f:exportPng},{i:'🧹',l:'Καθαρισμός ολόκληρης της σελίδας',f:clearPage},{i:'🖨️',l:'Εκτύπωση σελίδας',f:printPage},'-',{i:'⬇️',l:'Εγκατάσταση ως εφαρμογή',f:installApp}]);
 $('#bIns').onclick=e=>{const tb=[[2,2],[3,3],[4,4],[5,3],[6,6],[10,10]].map(([r,c])=>({i:'▦',l:`Πίνακας ${r}×${c}`,f:()=>addTable(r,c)}));
  menu(e.currentTarget,[{i:'🖼️',l:'Εικόνα (JPG, PNG, HEIC, TIFF…)…',f:()=>$('#fImg').click()},{i:'📕',l:'Έγγραφο: PDF, Word, PowerPoint, Excel…',f:()=>$('#fDoc').click()},{i:'🌐',l:'Ιστοσελίδα ή βίντεο (YouTube)…',f:addWeb},{i:'🔤',l:'Κείμενο',f:()=>setTool('text')},'-',{h:'Πίνακας (γραμμές × στήλες)'},...tb])};
-document.querySelectorAll('#qb .qt').forEach(b=>b.onclick=()=>{const k=b.dataset.q;({ruler:()=>addInst('ruler'),square:()=>addInst('square'),protr:()=>addInst('protr'),compass:compass,spot:spotlight,mag:magnifier,shade:shade,dice:wDice,timer:wTimer,stop:wStop,pick:wPick,clock:wClock,noise:wNoise,dojo:wDojo,teams:wTeams,shapes:()=>{if(S.tool!=='shape')setTool('shape');ui()}})[k]()});
+const QACT={ruler:()=>addInst('ruler'),square:()=>addInst('square'),protr:()=>addInst('protr'),compass:compass,spot:spotlight,mag:magnifier,shade:shade,dice:wDice,timer:wTimer,stop:wStop,pick:wPick,clock:wClock,noise:()=>wNoise(),dojo:()=>wDojo(),teams:()=>wTeams(),shapes:()=>{if(S.tool!=='shape')setTool('shape');ui()}};
+document.querySelectorAll('#qb .qt').forEach(b=>b.onclick=()=>QACT[b.dataset.q]());
+
+/* ---------- αγαπημένα εργαλεία ---------- */
+const FAVKEY='dkPinakasFav';
+const qDefs=()=>[...document.querySelectorAll('#qb .qt')].map(b=>({k:b.dataset.q,l:b.title,svg:b.querySelector('svg').outerHTML}));
+function getFav(){try{const v=JSON.parse(localStorage.getItem(FAVKEY));if(Array.isArray(v))return v}catch(_){}return ['ruler','dice','shade']}
+function setFav(a){try{localStorage.setItem(FAVKEY,JSON.stringify(a))}catch(_){}}
+function renderFav(){const box=$('#favs');box.innerHTML='';const defs=qDefs(),f=getFav();
+ const add=document.createElement('button');add.className='tl fvadd';add.title='Διάλεξε τα αγαπημένα σου εργαλεία';add.innerHTML='<span class="ic">⭐</span>Αγαπημένα';add.onclick=favPicker;box.appendChild(add);
+ for(const k of f){const d=defs.find(x=>x.k===k);if(!d)continue;const bt=document.createElement('button');bt.className='tl fv';bt.title=d.l;bt.innerHTML='<span class="ic">'+d.svg+'</span>'+d.l;bt.onclick=()=>QACT[k]&&QACT[k]();box.appendChild(bt)}}
+function favPicker(){openModal('Αγαπημένα εργαλεία',b=>{const d=document.createElement('div');d.style.cssText='min-width:min(560px,86vw)';
+  const p=document.createElement('p');p.style.cssText='margin:0 0 10px;color:#5a5f87;font-size:14px';p.textContent='Τσέκαρε τα εργαλεία που θέλεις να έχεις πάντα κάτω αριστερά.';d.appendChild(p);
+  const g=document.createElement('div');g.style.cssText='display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:6px';const f=new Set(getFav());
+  for(const x of qDefs()){const l=document.createElement('label');l.style.cssText='display:flex;align-items:center;gap:8px;padding:8px 10px;border:2px solid #d9deee;border-radius:10px;cursor:pointer;font-weight:600;font-size:14px';
+   const c=document.createElement('input');c.type='checkbox';c.checked=f.has(x.k);c.onchange=()=>{c.checked?f.add(x.k):f.delete(x.k);setFav(qDefs().map(y=>y.k).filter(k=>f.has(k)));renderFav();l.style.borderColor=c.checked?'#3d5afe':'#d9deee'};l.style.borderColor=c.checked?'#3d5afe':'#d9deee';
+   const ic=document.createElement('span');ic.innerHTML=x.svg;ic.style.cssText='display:inline-flex;color:#2a2f55';l.append(c,ic,x.l);g.appendChild(l)}
+  d.appendChild(g);b.appendChild(d)})}
+renderFav();
 $('#bTools').onclick=e=>menu(e.currentTarget,[{h:'Όργανα'},{i:'📏',l:'Χάρακας (οδηγός για ευθείες)',f:()=>addInst('ruler')},{i:'📐',l:'Τρίγωνο',f:()=>addInst('square')},{i:'🧭',l:'Μοιρογνωμόνιο',f:()=>addInst('protr')},{i:'✏️',l:'Διαβήτης (σχεδίασε κύκλους)',f:compass},{h:'Παρουσίαση'},{i:'🔦',l:'Προβολέας',f:spotlight},{i:'🔍',l:'Μεγεθυντικός φακός',f:magnifier},{i:'🎭',l:'Κουρτίνα (κρύψε / αποκάλυψε)',f:shade},{h:'Τάξη'},{i:'⏳',l:'Αντίστροφη μέτρηση',f:wTimer},{i:'⏱️',l:'Χρονόμετρο',f:wStop},{i:'🎲',l:'Ζάρι',f:wDice},{i:'🎯',l:'Κλήρωση ονόματος',f:wPick},{i:'🕒',l:'Ρολόι',f:wClock},{i:'🔊',l:'Θορυβόμετρο',f:wNoise},{i:'👾',l:'Βαθμολογία μαθητών',f:wDojo},{i:'🏆',l:'Βαθμολογία ομάδων',f:wTeams}]);
 $('#bBg').onclick=e=>{const el=document.createElement('div');const bg=P().bg;
  const r1=document.createElement('div');r1.className='row';BGC.forEach(c=>{const i=document.createElement('i');i.style.background=c;if(c===bg.c)i.className='on';i.onclick=()=>{setBg({c});closeMenu()};r1.appendChild(i)});
