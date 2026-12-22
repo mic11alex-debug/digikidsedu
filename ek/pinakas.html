@@ -83,9 +83,18 @@ button{font:inherit;color:inherit;cursor:pointer}
 .lens canvas{width:100%;height:100%;display:block;pointer-events:none}
 .lensb{position:absolute;z-index:31;display:flex;gap:4px}
 .lensb button{width:36px;height:36px;border:2.5px solid #1a1446;border-radius:50%;background:#fff;font-weight:900;padding:0}
-.shade{position:absolute;z-index:27;background:#1f2937;touch-action:none}
-.shade .gr{position:absolute;background:#ffe27a;border:3px solid #1a1446;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:6px;touch-action:none;cursor:grab}
-.shade .gr button{border:2px solid #1a1446;border-radius:8px;background:#fff;min-width:34px;height:34px;font-weight:900}
+.shade{position:absolute;z-index:27;background:#1f2937;touch-action:none;cursor:grab;box-shadow:0 4px 18px rgba(0,0,0,.35);border-radius:4px;user-select:none;-webkit-user-select:none}
+.shade.drag{cursor:grabbing}
+.shade .shh{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:rgba(255,255,255,.35);font-size:15px;font-weight:600;pointer-events:none;white-space:nowrap}
+.shade .shc{position:absolute;right:8px;top:8px;display:flex;gap:6px;z-index:2}
+.shade .shc button{border:1px solid rgba(255,255,255,.4);border-radius:8px;background:rgba(255,255,255,.14);color:#fff;min-width:38px;height:38px;font-size:17px;font-weight:700}
+.shade .shc button:hover{background:rgba(255,255,255,.28)}
+.shade .rz{position:absolute;z-index:1}
+.shade .rz.n,.shade .rz.s{left:34px;right:34px;height:16px;cursor:ns-resize}.shade .rz.n{top:0}.shade .rz.s{bottom:0}
+.shade .rz.e,.shade .rz.w{top:34px;bottom:34px;width:16px;cursor:ew-resize}.shade .rz.e{right:0}.shade .rz.w{left:0}
+.shade .rz.ne,.shade .rz.nw,.shade .rz.se,.shade .rz.sw{width:28px;height:28px;background:#ffe27a;border:2px solid #1a1446;border-radius:50%}
+.shade .rz.ne{top:4px;right:100px;background:transparent!important;border-color:transparent!important;cursor:nesw-resize}.shade .rz.sw{bottom:4px;left:4px;cursor:nesw-resize}
+.shade .rz.nw{top:4px;left:4px;cursor:nwse-resize}.shade .rz.se{bottom:4px;right:4px;cursor:nwse-resize}
 #modal{position:fixed;inset:0;z-index:70;background:rgba(26,20,70,.55);display:none;align-items:center;justify-content:center;padding:14px}
 #modal .box{background:#fff;border:3px solid #1a1446;border-radius:18px;max-width:960px;width:100%;max-height:92vh;display:flex;flex-direction:column}
 #modal .mh{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:3px solid #1a1446;font-weight:900}
@@ -678,17 +687,27 @@ function magnifier(){if(lensEl){closeLens();return}
 function closeLens(){if(lensEl){lensEl.remove();lensB.remove();lensEl=lensB=null}}
 function drawLens(){const e=lensEl,c=e.firstChild,g=c.getContext('2d'),k=cv.width/W,d=e.offsetWidth,cxp=e.offsetLeft+d/2,cyp=e.offsetTop+d/2,sw=d/lensZ;
  g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(cv,(cxp-sw/2)*k,(cyp-sw/2)*k,sw*k,sw*k,0,0,c.width,c.height)}
-let shadeEl=null,shSide=0;
+let shadeEl=null;
 function shade(){if(shadeEl){shadeEl.remove();shadeEl=null;return}
- const e=shadeEl=document.createElement('div');e.className='shade';const g=document.createElement('div');g.className='gr';g.innerHTML='<button title="Άλλαξε πλευρά">⟳</button><button title="Κλείσιμο">✕</button>';e.appendChild(g);stage.appendChild(e);let L=Math.round((shSide%2?H:W)*.5);
- const lay=()=>{const s=shSide%4,h=s%2===0;e.style.cssText=h?`left:${s?W-L:0}px;top:0;width:${L}px;height:${H}px`:`left:0;top:${s===1?H-L:0}px;width:${W}px;height:${L}px`;
-  e.className='shade';e.style.position='absolute';e.style.zIndex=27;e.style.background='#1f2937';
-  g.style.cssText=h?`${s?'left':'right'}:-22px;top:${H/2-44}px;width:44px;height:88px;flex-direction:column`:`top:${s===1?'':'auto'};${s===1?'':'bottom:-22px'};left:${W/2-44}px;width:88px;height:44px`;
-  if(!h){g.style.bottom=s===1?'auto':'-22px';g.style.top=s===1?'-22px':'auto'}};
- shSide=0;lay();let st=null;
- g.onpointerdown=ev=>{if(ev.target.closest('button'))return;g.setPointerCapture(ev.pointerId);st={x:ev.clientX,y:ev.clientY,L}};
- g.onpointermove=ev=>{if(!st)return;const s=shSide%4,dx=ev.clientX-st.x,dy=ev.clientY-st.y;L=Math.max(40,Math.min(s%2===0?W:H,st.L+(s===0?dx:s===2?-dx:s===3?dy:-dy)));lay()};g.onpointerup=()=>st=null;
- const [bs,bx]=g.querySelectorAll('button');bs.onclick=()=>{shSide=(shSide+1)%4;L=Math.round((shSide%2===0?W:H)*.5);lay()};bx.onclick=()=>{e.remove();shadeEl=null}}
+ const e=shadeEl=document.createElement('div');e.className='shade';
+ e.innerHTML='<div class="shc"><button data-a="full" title="Κάλυψε όλη την οθόνη">⛶</button><button data-a="x" title="Κλείσιμο">✕</button></div><div class="shh">Σύρε για μετακίνηση</div>'+['n','s','e','w','ne','nw','se','sw'].map(d=>`<i class="rz ${d}" data-d="${d}"></i>`).join('');
+ stage.appendChild(e);
+ let X=0,Y=0,Ww=Math.round(W*.6),Hh=H;const MIN=60;
+ const lay=()=>{e.style.cssText=`left:${X}px;top:${Y}px;width:${Ww}px;height:${Hh}px`};lay();
+ let st=null;
+ e.onpointerdown=ev=>{if(ev.target.closest('button'))return;const d=ev.target.dataset.d||'m';e.setPointerCapture(ev.pointerId);st={d,x:ev.clientX,y:ev.clientY,X,Y,w:Ww,h:Hh};e.classList.add('drag');ev.preventDefault()};
+ e.onpointermove=ev=>{if(!st)return;const dx=ev.clientX-st.x,dy=ev.clientY-st.y,d=st.d;
+  if(d==='m'){X=st.X+dx;Y=st.Y+dy}
+  else{let x=st.X,y=st.Y,w=st.w,h=st.h;
+   if(d.includes('e'))w=Math.max(MIN,st.w+dx);
+   if(d.includes('s'))h=Math.max(MIN,st.h+dy);
+   if(d.includes('w')){w=Math.max(MIN,st.w-dx);x=st.X+st.w-w}
+   if(d.includes('n')){h=Math.max(MIN,st.h-dy);y=st.Y+st.h-h}
+   X=x;Y=y;Ww=w;Hh=h}
+  lay()};
+ const end=()=>{st=null;e.classList.remove('drag')};e.onpointerup=end;e.onpointercancel=end;
+ e.querySelector('[data-a=x]').onclick=()=>{e.remove();shadeEl=null};
+ e.querySelector('[data-a=full]').onclick=()=>{X=0;Y=0;Ww=W;Hh=H;lay()}}
 
 /* ---------- εφαρμογή (PWA) ---------- */
 let dip=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dip=e});
