@@ -26,7 +26,7 @@ tool({id:'gewmetria',g:0,icon:'📐',bg:'#a5f3fc',title:'Γεωμετρία (δ�
  const U=37.8,COLS=['#1a1446','#e11d48','#2563eb','#16a34a','#f97316','#9333ea'];
  let O=[],nid=1,G={},col=COLS[0],tool='move',pick=[],view={x:60,y:60,s:1},grid=true,snap=true,showLbl=true,undo=[],redo=[],drag=null,hover=null,cursor=null;
  let inst={ruler:{on:0,x:2,y:9,a:0},prot:{on:0,x:12,y:9,a:0},comp:{on:0,x:10,y:6,r:3,a:0}};
- const RL=15,RW=2.6,RH=[14,1.8],PR=5.5,PH=[2.2,-.8];
+ const RL=15,RW=2.6,RH=[14,1.8],PR=5.5,PH=[3,-.9];
  const wrap=h('div',{class:'geo-wrap'}),bar=h('div',{class:'geo-bar'}),bar2=h('div',{class:'geo-bar'}),cv=h('canvas',{class:'geo-cv'}),hint=h('div',{class:'geo-hint'});
  const cx=cv.getContext('2d');let W=800,H=500,dpr=1;
  /* ── αποθήκευση / ιστορικό ── */
@@ -87,7 +87,7 @@ tool({id:'gewmetria',g:0,icon:'📐',bg:'#a5f3fc',title:'Γεωμετρία (δ�
  function startInst(ih,sx,sy){const I=inst[ih.n],[wx,wy]=s2w(sx,sy);drag={inst:ih.n,m:ih.m,ox:I.x-wx,oy:I.y-wy,moved:true};cv.style.cursor='grabbing'}
  function moveInst(sx,sy){const I=inst[drag.inst],[wx,wy]=s2w(sx,sy);
   if(drag.m==='move'){I.x=wx+drag.ox;I.y=wy+drag.oy}
-  else if(drag.m==='rot'){const hv=drag.inst==='ruler'?RH:PH;let a=Math.atan2(wy-I.y,wx-I.x)-Math.atan2(hv[1],hv[0]);if(snap){const st=Math.PI/36;a=Math.round(a/st)*st}I.a=a}
+  else if(drag.m==='rot'){const pv=drag.inst==='ruler'?[RL/2,RW/2]:[0,0],hd=drag.inst==='ruler'?RH:PH,c0=Math.cos(I.a),s0=Math.sin(I.a),px=I.x+pv[0]*c0-pv[1]*s0,py=I.y+pv[0]*s0+pv[1]*c0;let a=Math.atan2(wy-py,wx-px)-Math.atan2(hd[1]-pv[1],hd[0]-pv[0]);if(snap){const st=Math.PI/12,n=Math.round(a/st)*st;if(Math.abs(a-n)<Math.PI/60)a=n}I.a=a;const c1=Math.cos(a),s1=Math.sin(a);I.x=px-(pv[0]*c1-pv[1]*s1);I.y=py-(pv[0]*s1+pv[1]*c1)}
   else{const dx=wx-I.x,dy=wy-I.y;let r=Math.hypot(dx,dy);if(snap)r=Math.round(r*10)/10;I.r=Math.max(.3,Math.min(11.5,r));I.a=Math.atan2(dy,dx)}
   draw()}
  function drawInst(){const k=U*view.s,T=I=>{const[x,y]=w2s(I.x,I.y);cx.save();cx.translate(x,y);cx.rotate(I.a)};
