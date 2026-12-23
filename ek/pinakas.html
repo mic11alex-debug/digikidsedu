@@ -353,7 +353,7 @@ const SHAPE_REG={
 function regionAt(o,lx,ly){if(o.k==='line'||o.k==='arrow')return -1;mctx.setTransform(1,0,0,1,0,0);const R=SHAPE_REG[o.k];
  if(R){for(let i=0;i<R.length;i++){mctx.beginPath();R[i](mctx,o.w,o.h);if(mctx.isPointInPath(lx,ly))return i}return -1}
  mctx.beginPath();shapePath(mctx,o);mctx.beginPath();shapePath(mctx,o);return mctx.isPointInPath(lx,ly)?0:-1}
-function paintAt(wx,wy){const a=O();for(let i=a.length-1;i>=0;i--){const o=a[i];if(o.t!=='shape'||!sel.includes(o))continue;const[lx,ly]=w2l(o,wx,wy),r=regionAt(o,lx,ly);if(r<0)continue;
+function paintAt(wx,wy){const a=O();for(let i=a.length-1;i>=0;i--){const o=a[i];if(o.t!=='shape')continue;const[lx,ly]=w2l(o,wx,wy),r=regionAt(o,lx,ly);if(r<0)continue;
   if(SHAPE_REG[o.k]){o.fills=o.fills||{};o.fills[r]=S.fill||''}else{o.fill=S.fill||null}return true}return false}
 function arrowHead(c,o){const a=Math.atan2(o.h,o.w),L=Math.max(16,o.sw*4.5);c.beginPath();c.moveTo(o.w,o.h);c.lineTo(o.w-L*Math.cos(a-.5),o.h-L*Math.sin(a-.5));c.moveTo(o.w,o.h);c.lineTo(o.w-L*Math.cos(a+.5),o.h-L*Math.sin(a+.5));c.stroke()}
 function shapePath(c,o){const w=o.w,h=o.h;c.beginPath();switch(o.k){
