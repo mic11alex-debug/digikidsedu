@@ -247,4 +247,55 @@ tool({id:'pdfeikona',g:1,icon:'🗂️',bg:'#ddd6fe',title:'Εργαλεία PDF
  const small=h('div',{class:'card'},h('b',null,'Σμίκρυνση και μετατροπή φωτογραφιών'),h('div',{style:'margin:8px 0'},zIn),h('div',{class:'row'},'Μέγιστο πλάτος:',zW,'px  Ποιότητα:',zQ,'Μορφή:',zF),h('button',{class:'btn g',type:'button',style:'margin-top:10px',onclick:async()=>{if(!zIn.files.length){msg('Διάλεξε εικόνες.');return}try{let n=0,before=0,after=0;for(const f of zIn.files){const bm=await createImageBitmap(f),sc=Math.min(1,(+zW.value||1600)/bm.width),c=document.createElement('canvas');c.width=Math.round(bm.width*sc);c.height=Math.round(bm.height*sc);const x=c.getContext('2d');if(zF.value==='image/jpeg'){x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height)}x.drawImage(bm,0,0,c.width,c.height);const bl=await new Promise(r=>c.toBlob(r,zF.value,(+zQ.value)/100));before+=f.size;after+=bl.size;n++;const ex=zF.value==='image/png'?'png':zF.value==='image/webp'?'webp':'jpg';dl(bl,f.name.replace(/\.[^.]+$/,'')+'-mikro.'+ex);await new Promise(r=>setTimeout(r,250))}msg(`Έτοιμο: ${n} εικόνες, από ${(before/1048576).toFixed(1)} MB σε ${(after/1048576).toFixed(1)} MB.`,1)}catch(e){msg('Σφάλμα: '+e.message)}}},'🖼 Σμίκρυνση'));
  const bar=h('div',{class:'tabs'},mkTab('Συγχώνευση PDF',merge),mkTab('Εξαγωγή σελίδων',split),mkTab('Εικόνες → PDF',toPdf),mkTab('Σμίκρυνση εικόνων',small));
  b.append(bar,panes,h('p',{class:'mu'},'Τα αρχεία δεν ανεβαίνουν πουθενά: όλα γίνονται μέσα στον browser σου. Η βιβλιοθήκη PDF φορτώνει την πρώτη φορά που θα τη χρειαστείς.'));tabs[0][0].click()}});
+
+/* ───────── Μαθητολόγιο: εισαγωγή από Word / Excel και κοινή χρήση σε όλα τα εργαλεία ───────── */
+const loadJs=(src,test)=>test()?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>no(new Error('Δεν φορτώθηκε η βιβλιοθήκη (χρειάζεται internet την πρώτη φορά).'));document.head.append(s)});
+async function readTables(file){const n=file.name.toLowerCase(),buf=await file.arrayBuffer();
+ if(/\.(xlsx|xlsm|xls|ods)$/.test(n)){await loadJs('/ek/vendor/pk/xlsx.full.min.js',()=>window.XLSX);const wb=XLSX.read(buf,{type:'array'});return wb.SheetNames.map(s=>({name:s,rows:XLSX.utils.sheet_to_json(wb.Sheets[s],{header:1,blankrows:false,defval:''}).map(r=>r.map(c=>String(c).trim()))})).filter(t=>t.rows.length)}
+ if(/\.docx$/.test(n)){await loadJs('/ek/vendor/pk/jszip.min.js',()=>window.JSZip);const z=await JSZip.loadAsync(buf),f=z.file('word/document.xml');if(!f)throw new Error('Μη έγκυρο αρχείο Word.');const x=new DOMParser().parseFromString(await f.async('string'),'application/xml'),W='http://schemas.openxmlformats.org/wordprocessingml/2006/main';
+  const txt=el=>[...el.getElementsByTagNameNS(W,'t')].map(t=>t.textContent).join('').trim();const out=[];const body=x.getElementsByTagNameNS(W,'body')[0];let paras=[];
+  for(const ch of body.children){if(ch.localName==='tbl'){out.push({name:'Πίνακας '+(out.length+1),rows:[...ch.getElementsByTagNameNS(W,'tr')].map(tr=>[...tr.children].filter(c=>c.localName==='tc').map(txt))})}else if(ch.localName==='p'){const t=txt(ch);if(t)paras.push([t])}}
+  if(paras.length)out.push({name:'Κείμενο',rows:paras});return out.filter(t=>t.rows.length)}
+ if(/\.doc$/.test(n))throw new Error('Το παλιό .doc δεν διαβάζεται. Αποθήκευσέ το από το Word ως .docx και ξαναδοκίμασε.');
+ const text=new TextDecoder('utf-8').decode(buf).replace(/^\ufeff/,'');const rows=text.split(/\r?\n/).filter(l=>l.trim()).map(l=>/[;\t]/.test(l)?l.split(/[;\t]/).map(c=>c.trim()):/,/.test(l)&&n.endsWith('.csv')?l.split(',').map(c=>c.trim()):[l.trim()]);return[{name:'Αρχείο',rows}]}
+const HDR=/(ονομα|όνομα|επώνυμο|επωνυμο|μαθητ|ονοματεπ|name|surname)/i,isNum=s=>/^[\d\s.,\-\/()αΑ]*$/.test(s)||/^\d+[.)]?$/.test(s);
+function guessCols(rows){const ncol=Math.max(...rows.slice(0,40).map(r=>r.length),1);let hi=-1;for(let i=0;i<Math.min(6,rows.length);i++)if(rows[i].some(c=>HDR.test(c)&&c.length<40)){hi=i;break}
+ if(hi>=0){const hd=rows[hi],sn=hd.findIndex(c=>/επώνυμο|επωνυμο|surname|last/i.test(c)),fn=hd.findIndex(c=>/^\s*(όνομα|ονομα|first|name)\s*$/i.test(c)),fl=hd.findIndex(c=>/ονοματεπ|μαθητ|full/i.test(c));
+  if(fl>=0)return{hi,cols:[fl]};if(sn>=0&&fn>=0)return{hi,cols:[sn,fn]};if(sn>=0)return{hi,cols:[sn]};if(fn>=0)return{hi,cols:[fn]}}
+ let best=0,bs=-1;for(let c=0;c<ncol;c++){const v=rows.slice(0,60).map(r=>r[c]||'').filter(Boolean);const sc=v.filter(s=>!isNum(s)&&s.length>2&&s.length<60).length;if(sc>bs){bs=sc;best=c}}return{hi,cols:[best]}}
+const cleanName=s=>String(s).replace(/^\s*(\d+\s*[.)\-:]|[•·\-–*])\s*/,'').replace(/\s+/g,' ').trim();
+function rosterDialog(tables){return new Promise(res=>{
+ let ti=0,sel=[],hi=-1;const ov=h('div',{style:'position:fixed;inset:0;z-index:300;background:rgba(26,20,70,.6);display:grid;place-items:center;padding:12px'}),box=h('div',{class:'card',style:'max-width:760px;width:100%;max-height:92vh;overflow:auto;margin:0'});ov.append(box);document.body.append(ov);
+ const close=v=>{ov.remove();res(v)};const ta=h('textarea',{style:'min-height:150px'});
+ const names=rows=>rows.slice(hi+1).map(r=>cleanName(sel.map(c=>r[c]||'').filter(Boolean).join(' '))).filter(Boolean);
+ function draw(){const t=tables[ti],g=guessCols(t.rows);if(draw.first!==ti){sel=g.cols.slice();hi=g.hi;draw.first=ti}
+  const nc=Math.max(...t.rows.slice(0,40).map(r=>r.length),1),pv=t.rows.slice(0,6);
+  const head=h('tr',null,Array.from({length:nc},(_,c)=>h('th',null,h('label',{style:'display:flex;gap:4px;align-items:center;font-weight:800'},h('input',{type:'checkbox',checked:sel.includes(c)?'':null,onchange:e=>{if(e.target.checked)sel.push(c);else sel=sel.filter(x=>x!==c);sel.sort((a,b)=>a-b);fill()}}),'Στήλη '+(c+1)))));
+  const trs=pv.map((r,i)=>h('tr',{style:i<=hi?'opacity:.5;font-style:italic':''},Array.from({length:nc},(_,c)=>h('td',{style:sel.includes(c)?'background:#fef3c7':''},(r[c]||'').slice(0,28)))));
+  const sh=tables.length>1?h('select',{onchange:e=>{ti=+e.target.value;draw()}},tables.map((x,i)=>h('option',{value:i,selected:i===ti?'':null},x.name+' ('+x.rows.length+' γραμμές)'))):null;
+  box.innerHTML='';box.append(h('h3',{style:'margin:0 0 6px'},'📥 Μαθητολόγιο από αρχείο'),h('p',{class:'mu'},'Τσέκαρε τις στήλες με τα ονόματα (αν είναι χωριστά επώνυμο και όνομα, τσέκαρε και τις δύο). Οι γραμμές με πλάγια γράμματα (κεφαλίδα) δεν μπαίνουν.'),sh,h('div',{style:'overflow:auto;margin:8px 0'},h('table',{class:'t'},head,trs)),h('b',null,'Ονόματα που θα εισαχθούν (μπορείς να τα διορθώσεις):'),ta,h('div',{class:'row',style:'margin-top:10px'},h('button',{class:'btn g',type:'button',onclick:()=>{const l=ta.value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);if(!l.length){alert('Η λίστα είναι κενή.');return}close(l)}},'✔ Χρήση αυτής της λίστας'),h('button',{class:'btn s',type:'button',onclick:()=>close(null)},'Άκυρο')));fill()}
+ function fill(){ta.value=names(tables[ti].rows).join('\n')} draw();})}
+async function importRosterFile(){return new Promise(res=>{const inp=h('input',{type:'file',accept:'.docx,.xlsx,.xls,.xlsm,.ods,.csv,.txt',style:'display:none'});document.body.append(inp);
+ inp.onchange=async()=>{const f=inp.files[0];inp.remove();if(!f){res(null);return}try{const t=await readTables(f);if(!t.length)throw new Error('Δεν βρέθηκαν δεδομένα στο αρχείο.');res(await rosterDialog(t))}catch(e){alert('Σφάλμα: '+e.message);res(null)}};
+ inp.addEventListener('cancel',()=>{inp.remove();res(null)});inp.click()})}
+function applyRoster(nm){const txt=nm.join('\n'),uidr=()=>Math.random().toString(36).slice(2,9);
+ store.set('roster',{names:nm,ts:Date.now()});store.set('names',txt);store.set('cn',txt);
+ const up=(k,def,fn)=>{const o=store.get(k,null)||def;fn(o);store.set(k,o)};
+ up('assess',{names:'',skills:'Χειρισμός ποντικιού\nΠληκτρολόγηση\nΔημιουργία εγγράφου\nΑσφάλεια στο διαδίκτυο',v:{}},o=>{o.names=txt});
+ up('plk',{n:25,names:'',hist:[]},o=>{o.names=txt});
+ up('kartes',{names:''},o=>{o.names=txt});
+ up('seats',{names:'',desks:[]},o=>{o.names=txt});
+ up('att',{names:'',d:{}},o=>{o.names=txt});
+ store.set('helpersN',txt);store.set('helpersPool',[]);
+ const D=store.get('dojo',null)||{cur:'c1',classes:[{id:'c1',name:'Η τάξη μου',students:[]}]};const c=D.classes.find(x=>x.id===D.cur)||D.classes[0];const have=new Set(c.students.map(s=>s.n));nm.forEach(n=>{if(!have.has(n))c.students.push({id:uidr(),n,seed:(Math.random()*1e6)|0,p:0})});D.ts=Date.now();store.set('dojo',D)}
+const STU=['klirosi','dojo','vraveia','axiologisi','plickers','kartes','theseis','parousiologio','imerologio'];
+function rosterBar(id){const R=store.get('roster',null),n=R&&R.names?R.names.length:0;
+ const bt=(t,f,c)=>h('button',{class:'btn '+(c||'s'),type:'button',style:'padding:5px 12px;font-size:15px',onclick:f},t);
+ const bar=h('div',{class:'nv-bar nv-noprint',style:'background:#eef2ff;border:3px solid var(--line);border-radius:14px;padding:8px 12px;margin-bottom:12px'},h('b',null,'👥 Μαθητολόγιο'),bt('📥 Εισαγωγή από Word / Excel',async()=>{const nm=await importRosterFile();if(!nm)return;if(!confirm('Θα εισαχθούν '+nm.length+' μαθητές και θα αντικαταστήσουν τις λίστες ονομάτων στα εργαλεία της τάξης (κλήρωση, θέσεις, παρουσιολόγιο, αξιολόγηση κ.λπ.). Συνέχεια;'))return;applyRoster(nm);openTool(id,false)},'g'));
+ if(n)bar.append(bt('↻ Φόρτωση αποθηκευμένου ('+n+' μαθητές)',()=>{if(confirm('Να φορτωθούν οι '+n+' μαθητές στα εργαλεία;')){applyRoster(R.names);openTool(id,false)}}));return bar}
+const _open=openTool;openTool=function(id,push){_open(id,push);if(STU.includes(id)){const b=$('#pBody');if(b)b.prepend(rosterBar(id))}};
+tool({id:'mathitologio',g:1,icon:'👥',bg:'#c7d2fe',title:'Μαθητολόγιο (Word / Excel)',desc:'Φόρτωσε μία φορά τη λίστα της τάξης και την παίρνουν όλα τα εργαλεία.',run(b){
+ const msg=h('div',{class:'note',style:'display:none'}),say=t=>{msg.style.display='block';msg.textContent=t};const R=store.get('roster',{names:[]}),ta=h('textarea',{style:'min-height:220px'});ta.value=(R.names||[]).join('\n');
+ b.append(h('div',{class:'card'},h('p',null,'Φόρτωσε αρχείο Word (.docx) ή Excel (.xlsx, .xls, .csv) με τα ονόματα των μαθητών. Η λίστα θα εμφανιστεί σε όλα τα εργαλεία: κλήρωση, θέσεις τάξης, παρουσιολόγιο, βαθμολογία μαθητών, αξιολόγηση, βραβεία και κάρτες.'),h('div',{class:'row'},h('button',{class:'btn g',type:'button',onclick:async()=>{const nm=await importRosterFile();if(nm){ta.value=nm.join('\n');applyRoster(nm);say('✅ Εισήχθησαν '+nm.length+' μαθητές σε όλα τα εργαλεία.')}}},'📥 Εισαγωγή από Word / Excel')),h('p',{class:'mu'},'Το αρχείο διαβάζεται μέσα στον browser σου και δεν ανεβαίνει πουθενά.')),
+  h('div',{class:'card'},h('b',null,'Τρέχουσα λίστα (μπορείς να τη διορθώσεις)'),ta,h('div',{class:'row',style:'margin-top:8px'},h('button',{class:'btn',type:'button',onclick:()=>{const l=ta.value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);applyRoster(l);say('✅ Αποθηκεύτηκε και εφαρμόστηκε σε όλα τα εργαλεία ('+l.length+' μαθητές).')}},'💾 Αποθήκευση και εφαρμογή σε όλα τα εργαλεία'))),msg)}});
 })();
