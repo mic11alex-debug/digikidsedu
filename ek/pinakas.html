@@ -231,6 +231,8 @@ button{font:inherit;color:inherit;cursor:pointer}
   <button class="tb" id="cDup" title="Αντίγραφο (Ctrl+D)"><span class="ic">📑</span><span class="lb">Αντίγραφο</span></button>
   <button class="tb" id="cFront" title="Μπροστά"><span class="ic">⬆️</span></button>
   <button class="tb" id="cBack" title="Πίσω"><span class="ic">⬇️</span></button>
+  <button class="tb" id="cRotL" title="Περιστροφή 90° αριστερά"><span class="ic">⟲</span></button>
+  <button class="tb" id="cRotR" title="Περιστροφή 90° δεξιά"><span class="ic">⟳</span></button>
   <button class="tb" id="cClone" title="Κλωνοποιητής: κάθε φορά που το σέρνεις αφήνει αντίγραφο"><span class="ic">∞</span><span class="lb">Κλωνοποιητής</span></button>
   <button class="tb" id="cDel" title="Διαγραφή (Delete)"><span class="ic">🗑️</span></button>
  </div>
@@ -416,7 +418,7 @@ function drawSel(){if(!sel.length)return;const v=P().view;cx.save();cx.setTransf
  const S2=p=>[p[0]*v.z+v.x,p[1]*v.z+v.y];
  if(sel.length===1){const o=sel[0],cs=wcorners(o).map(S2);cx.setLineDash([6,4]);cx.beginPath();cs.forEach((p,i)=>i?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1]));cx.closePath();cx.stroke();cx.setLineDash([]);
   if(!o.r&&canResize(o))for(const p of cs){cx.beginPath();cx.rect(p[0]-7,p[1]-7,14,14);cx.fill();cx.stroke()}
-  const h=rotHandle(o);cx.beginPath();cx.moveTo((cs[0][0]+cs[1][0])/2,(cs[0][1]+cs[1][1])/2);cx.lineTo(h[0],h[1]);cx.stroke();cx.beginPath();cx.arc(h[0],h[1],10,0,6.3);cx.fill();cx.stroke()}
+  const h=rotHandle(o);cx.beginPath();cx.moveTo((cs[0][0]+cs[1][0])/2,(cs[0][1]+cs[1][1])/2);cx.lineTo(h[0],h[1]);cx.stroke();cx.beginPath();cx.arc(h[0],h[1],13,0,6.3);cx.fillStyle='#7b4dff';cx.strokeStyle='#1a1446';cx.lineWidth=2.5;cx.fill();cx.stroke();cx.fillStyle='#fff';cx.font='700 17px sans-serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillText('↻',h[0],h[1]+1)}
  else{const b=selAABB().map((q,i)=>i%2?q*v.z+v.y:q*v.z+v.x);cx.setLineDash([6,4]);cx.strokeRect(b[0],b[1],b[2]-b[0],b[3]-b[1])}
  cx.restore()}
 function selAABB(){let a=1e9,b=1e9,c=-1e9,d=-1e9;for(const o of sel){const q=waabb(o);a=Math.min(a,q[0]);b=Math.min(b,q[1]);c=Math.max(c,q[2]);d=Math.max(d,q[3])}return[a,b,c,d]}
@@ -452,7 +454,7 @@ document.querySelectorAll('#emode button').forEach(b=>b.onclick=()=>{S.emode=b.d
 $('#sz').oninput=e=>{const v=+e.target.value;if(sel.length){applySize(v)}else S.sizes[S.tool in S.sizes?S.tool:'pen']=v;ui(true)};
 function setTool(t){finishText();S.tool=t;if(t!=='sel')sel=[];ui();need()}
 function pickCol(c){if(S.tgt==='f')S.fillClr=(c==null);const dr=['pen','marker','hl','smart','fade','text'].includes(S.tool);
- if(sel.length){if(S.tgt==='f'&&sel.some(o=>o.t==='shape'&&SHAPE_REG[o.k])){S.fill=c;ui();toast('Πάτα πάνω σε κάθε κομμάτι του σχήματος για να το γεμίσεις');return}for(const o of sel){if(o.t==='shape'){if(S.tgt==='f'&&o.k!=='line'&&o.k!=='arrow')o.fill=c;else if(c)o.col=c}else if(c){if(o.t==='stroke'||o.t==='text'||o.t==='table')o.col=c}}commit();need();return}
+ if(sel.length&&S.tool==='sel'){if(S.tgt==='f'&&sel.some(o=>o.t==='shape'&&SHAPE_REG[o.k])){S.fill=c;ui();toast('Πάτα πάνω σε κάθε κομμάτι του σχήματος για να το γεμίσεις');return}for(const o of sel){if(o.t==='shape'){if(S.tgt==='f'&&o.k!=='line'&&o.k!=='arrow')o.fill=c;else if(c)o.col=c}else if(c){if(o.t==='stroke'||o.t==='text'||o.t==='table')o.col=c}}commit();need();return}
  if(S.tool==='shape'&&S.tgt==='f'){S.fill=c}else if(c){S.col=c}ui()}
 function applySize(v){for(const o of sel){if(o.t==='stroke')o.w=v;else if(o.t==='shape'||o.t==='table')o.sw=v;else if(o.t==='text')o.size=Math.max(10,v*4);delete o._pb}inkDirty=true;need()}
 function curSize(){const t=S.tool;if(t==='sel'&&sel.length===1){const o=sel[0];return o.t==='stroke'?o.w:o.t==='text'?Math.round(o.size/4):o.sw||4}return S.sizes[t in S.sizes?t:'pen']}
@@ -511,6 +513,8 @@ cv.addEventListener('pointerdown',e=>{
  if(t==='hand'&&e.button!==1&&!space){const ho=topHit(wx,wy,26);if(ho){sel=[ho];dragS={moved:false,sx:wx,sy:wy,st:[{o:ho,x:ho.x,y:ho.y}]};mode='move';ui();need();cv.style.cursor='grabbing';return}}
  if(e.button===1||space||t==='hand'){mode='pan';g0={px,py,vx:P().view.x,vy:P().view.y};cv.style.cursor='grabbing';return}
  if(t==='sel'){selDown(px,py,wx,wy,e);return}
+ if(t==='shape'&&sel.length===1){const hh=handleAt(px,py);if(hh&&hh.k==='rot'){selDown(px,py,wx,wy,e);return}}
+ if(sel.length&&t!=='text'){sel=[];ui()}
  if(['pen','marker','hl','smart','fade'].includes(t)){snapL=nearRuler(wx,wy);const [x,y]=snapPt(wx,wy);
   const w=S.sizes[t],op=S.opt[t]||{tip:'round',a:1};const k=t==='hl'||(t==='marker'&&op.hlm)?'hl':t==='marker'?'marker':'pen';
   cur={t:'stroke',k,col:S.col,w,a:op.a,tip:op.tip==='round'?undefined:op.tip,pts:[[x,y]],x:0,y:0,sm:t==='smart',fd:t==='fade'};mode='draw';need();return}
@@ -537,7 +541,7 @@ const up=e=>{if(!ptrs.has(e.pointerId))return;const was=ptrs.size;ptrs.delete(e.
  const m=mode;mode=null;$('#bin').classList.remove('hot','near');cv.style.cursor=S.tool==='hand'?'grab':'';
  if(m==='draw')finishStroke();
  else if(m==='erase'){if(S.emode==='px'){if(cur){delete cur._inobjs;commit()}cur=null}else if(g0&&g0.removed)commit();}
- else if(m==='shape'){const c=cur;cur=null;if(c&&(Math.abs(c.w)>3||Math.abs(c.h)>3)){delete c._x0;delete c._y0;O().push(c);commit();if(e.pointerType!=='mouse'||true){}}need()}
+ else if(m==='shape'){const c=cur;cur=null;if(c&&(Math.abs(c.w)>3||Math.abs(c.h)>3)){delete c._x0;delete c._y0;O().push(c);sel=[c];commit();ui()}need()}
  else if(m==='move'&&dragS&&dragS.moved&&overBin(e)){dragS=null;$('#bin').classList.remove('hot','near');cv.style.cursor=S.tool==='hand'?'grab':'';delSel();toast('Σβήστηκε')}
  else if(m==='move'||m==='resize'||m==='rotate'){if(dragS&&dragS.moved)commit();dragS=null;ui();need()}
  else if(m==='marq'){endMarq()}
@@ -577,7 +581,7 @@ function recognize(c){const p=c.pts;let len=0;for(let i=1;i<p.length;i++)len+=Ma
  return null}
 
 /* ---- selection ---- */
-function handleAt(px,py){if(sel.length!==1)return null;const o=sel[0],v=P().view,rh=rotHandle(o);if(Math.hypot(px-rh[0],py-rh[1])<=18)return{k:'rot'};
+function handleAt(px,py){if(sel.length!==1)return null;const o=sel[0],v=P().view,rh=rotHandle(o);if(Math.hypot(px-rh[0],py-rh[1])<=22)return{k:'rot'};
  if(!o.r){const cs=wcorners(o).map(q=>[q[0]*v.z+v.x,q[1]*v.z+v.y]);for(let i=0;i<4;i++)if(Math.hypot(px-cs[i][0],py-cs[i][1])<=18)return{k:'rs',i}}return null}
 function selDown(px,py,wx,wy,e){const h=handleAt(px,py);
  if(h){const o=sel[0],cs=wcorners(o);dragS={o,k:h.k,moved:false,o0:{...o},c0:cs};mode=h.k==='rot'?'rotate':'resize';
@@ -611,6 +615,8 @@ function endMarq(){if(marqEl)marqEl.style.display='none';dragS=null;ui();need()}
 
 /* ---- context bar ---- */
 $('#cDel').onclick=delSel;
+function rot90(d){if(!sel.length)return;for(const o of sel)setRot(o,(o.r||0)+d*Math.PI/2);inkDirty=true;commit();need()}
+$('#cRotL').onclick=()=>rot90(-1);$('#cRotR').onclick=()=>rot90(1);
 $('#bin').onclick=()=>{if(sel.length){delSel();toast('Σβήστηκε')}else{if(S.tool!=='sel'){setTool('sel');ui()}toast('Πέρασα στην «Επιλογή»: πάτα πάνω στο αντικείμενο και σύρε το στο καλάθι')}};
 function delSel(){if(!sel.length)return;const a=O();for(const o of sel){const i=a.indexOf(o);if(i>=0)a.splice(i,1)}sel=[];commit();ui();need()}
 function dupSel(){if(!sel.length)return;const n=sel.map(o=>{const c={...o,id:uid++,x:(o.x||0)+30,y:(o.y||0)+30};return c});O().push(...n);sel=n;commit();ui();need()}
