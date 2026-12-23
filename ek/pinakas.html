@@ -523,7 +523,7 @@ function selDown(px,py,wx,wy,e){const h=handleAt(px,py);
  if(!e.shiftKey&&!e.ctrlKey)sel=[];dragS={mx:wx,my:wy,x:wx,y:wy};mode='marq';ui();need()}
 function overBin(e,m=14){const r=$('#bin').getBoundingClientRect();return e.clientX>=r.left-m&&e.clientX<=r.right+m&&e.clientY>=r.top-m&&e.clientY<=r.bottom+m}
 function selMove(px,py,wx,wy,e){
- if(mode==='move'){{const mv=!!(dragS&&dragS.moved),bn=$('#bin');bn.classList.toggle('hot',mv&&overBin(e));bn.classList.toggle('near',mv&&overBin(e,130))};const dx=wx-dragS.sx,dy=wy-dragS.sy;if(!dragS.moved&&Math.hypot(dx,dy)*P().view.z<3)return;dragS.moved=true;for(const s of dragS.st){s.o.x=s.x+dx;s.o.y=s.y+dy}inkDirty=true;need();return}
+ if(mode==='move'){const dx=wx-dragS.sx,dy=wy-dragS.sy;if(!dragS.moved&&Math.hypot(dx,dy)*P().view.z<3)return;dragS.moved=true;for(const s of dragS.st){s.o.x=s.x+dx;s.o.y=s.y+dy}{const bn=$('#bin'),h=overBin(e);bn.classList.toggle('hot',h);bn.classList.toggle('near',!h&&overBin(e,150))}inkDirty=true;need();return}
  if(mode==='rotate'){const o=dragS.o,a=Math.atan2(wy-dragS.c[1],wx-dragS.c[0]);let r=dragS.r0+a-dragS.a0;if(e.shiftKey)r=Math.round(r/(Math.PI/12))*Math.PI/12;dragS.moved=true;
   const prev=o.r||0;o.x=dragS.o0.x;o.y=dragS.o0.y;o.r=dragS.o0.r||0;setRot(o,r);inkDirty=true;need();return}
  if(mode==='resize'){const {o,anchor,corner,o0}=dragS;dragS.moved=true;const ow=Math.abs(corner[0]-anchor[0])||1,oh=Math.abs(corner[1]-anchor[1])||1;
