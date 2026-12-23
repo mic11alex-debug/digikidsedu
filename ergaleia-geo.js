@@ -106,6 +106,23 @@ tool({id:'gewmetria',g:0,icon:'📐',bg:'#a5f3fc',title:'Γεωμετρία (δ�
    for(const[x,y,co]of[[px,py,'#94a3b8'],[qx,qy,'#f97316']]){cx.lineWidth=10;cx.strokeStyle='#1a1446';cx.beginPath();cx.moveTo(x,y);cx.lineTo(hx,hy);cx.stroke();cx.lineWidth=5;cx.strokeStyle=co;cx.stroke()}
    cx.fillStyle='#1a1446';cx.beginPath();cx.arc(px,py,6,0,7);cx.fill();cx.fillStyle='#e11d48';cx.beginPath();cx.arc(qx,qy,6,0,7);cx.fill();cx.beginPath();cx.arc(hx,hy,11,0,7);cx.fillStyle='#ffd23f';cx.fill();cx.lineWidth=3;cx.strokeStyle='#1a1446';cx.stroke();
    const tx='r = '+c.r.toFixed(1).replace('.',',')+' εκ.';cx.font='800 16px system-ui';cx.textAlign='left';cx.lineWidth=5;cx.strokeStyle='#fff';cx.strokeText(tx,qx+12,qy-12);cx.fillStyle='#1a1446';cx.fillText(tx,qx+12,qy-12)}}
+ /* ── στερεά σχήματα (μετακίνηση / περιστροφή χωρίς παραμόρφωση) ── */
+ const grp=o=>o.t==='poly'?o.p:[o.c,o.p],pOf=id=>O.find(z=>z.id===id);
+ const rigLocked=o=>grp(o).some(id=>{const q=pOf(id);return !q||q.t!=='pt'||q.lk});
+ const inPoly=(o,wx,wy)=>{const P=o.p.map(id=>G[id]);let ins=false;for(let a=0,b=P.length-1;a<P.length;b=a++){if((P[a].y>wy)!==(P[b].y>wy)&&wx<(P[b].x-P[a].x)*(wy-P[a].y)/(P[b].y-P[a].y)+P[a].x)ins=!ins}return ins};
+ function rigHandle(o){const P=o.p.map(id=>G[id]),n=P.length,cxw=P.reduce((t,q)=>t+q.x,0)/n,cyw=P.reduce((t,q)=>t+q.y,0)/n,mx=(P[0].x+P[1].x)/2,my=(P[0].y+P[1].y)/2;let dx=mx-cxw,dy=my-cyw;const L=Math.hypot(dx,dy)||1;dx/=L;dy/=L;if(L<1e-6){dx=0;dy=-1}return{m:[mx,my],h:[mx+dx*.9,my+dy*.9]}}
+ const rigList=()=>O.filter(o=>o.rig&&(o.t==='poly'||o.t==='circ')&&G[o.id]);
+ function rigHit(sx,sy){const[wx,wy]=s2w(sx,sy),rs=rigList().filter(o=>!rigLocked(o));
+  for(const o of rs)if(o.t==='poly'){const hd=rigHandle(o).h,[hx,hy]=w2s(hd[0],hd[1]);if(Math.hypot(hx-sx,hy-sy)<16)return{o,m:'rot'}}
+  const pt=hit(sx,sy,'pt');if(pt){const o=rs.find(o=>grp(o).includes(pt.id));return o?{o,m:'move'}:null}
+  for(let i=rs.length-1;i>=0;i--){const o=rs[i],f=G[o.id];if(o.t==='poly'?inPoly(o,wx,wy):Math.hypot(wx-f.x,wy-f.y)<=f.r+6/(U*view.s))return{o,m:'move'}}
+  return null}
+ function startRig(rg,sx,sy){const ids=grp(rg.o),orig=ids.map(id=>{const q=pOf(id);return[q.x,q.y]}),[wx,wy]=s2w(sx,sy);push();drag={rig:rg.o,m:rg.m,ids,orig,w0:[wx,wy],cen:[orig.reduce((t,p)=>t+p[0],0)/orig.length,orig.reduce((t,p)=>t+p[1],0)/orig.length],moved:false};cv.style.cursor='grabbing'}
+ function moveRig(sx,sy){const[wx,wy]=s2w(sx,sy),d=drag;d.moved=true;
+  if(d.m==='move'){let dx=wx-d.w0[0],dy=wy-d.w0[1];if(snap){dx=Math.round((d.orig[0][0]+dx)*2)/2-d.orig[0][0];dy=Math.round((d.orig[0][1]+dy)*2)/2-d.orig[0][1]}d.ids.forEach((id,i)=>{const q=pOf(id);q.x=d.orig[i][0]+dx;q.y=d.orig[i][1]+dy})}
+  else{let a=Math.atan2(wy-d.cen[1],wx-d.cen[0])-Math.atan2(d.w0[1]-d.cen[1],d.w0[0]-d.cen[0]);if(snap){const st=Math.PI/12,n=Math.round(a/st)*st;if(Math.abs(a-n)<Math.PI/60)a=n}const c=Math.cos(a),s=Math.sin(a);d.ids.forEach((id,i)=>{const q=pOf(id),ux=d.orig[i][0]-d.cen[0],uy=d.orig[i][1]-d.cen[1];q.x=d.cen[0]+ux*c-uy*s;q.y=d.cen[1]+ux*s+uy*c})}
+  evalAll();draw()}
+ function drawRig(){if(tool!=='move')return;for(const o of rigList()){if(o.t!=='poly'||rigLocked(o))continue;const r=rigHandle(o),[mx,my]=w2s(r.m[0],r.m[1]),[hx,hy]=w2s(r.h[0],r.h[1]);cx.strokeStyle='#1a1446';cx.lineWidth=2;cx.beginPath();cx.moveTo(mx,my);cx.lineTo(hx,hy);cx.stroke();cx.beginPath();cx.arc(hx,hy,12,0,7);cx.fillStyle='#9333ea';cx.fill();cx.lineWidth=2.5;cx.stroke();cx.fillStyle='#fff';cx.font='800 17px system-ui';cx.textAlign='center';cx.fillText('↻',hx,hy+6)}}
  /* ── σχεδίαση ── */
  function draw(){dpr=Math.min(window.devicePixelRatio||1,2);const r=cv.getBoundingClientRect();W=Math.max(300,Math.round(r.width));H=Math.max(240,Math.round(r.height));if(cv.width!==W*dpr||cv.height!==H*dpr){cv.width=W*dpr;cv.height=H*dpr}
   cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W,H);cx.fillStyle='#fff';cx.fillRect(0,0,W,H);
@@ -119,12 +136,13 @@ tool({id:'gewmetria',g:0,icon:'📐',bg:'#a5f3fc',title:'Γεωμετρία (δ�
    else if(f.k==='ang'){const a=G[o.a],c=G[o.b],d=G[o.c],t1=Math.atan2(a.y-c.y,a.x-c.x),t2=Math.atan2(d.y-c.y,d.x-c.x);let df=t2-t1;while(df>Math.PI)df-=2*Math.PI;while(df<-Math.PI)df+=2*Math.PI;const[x,y]=w2s(c.x,c.y);cx.beginPath();cx.arc(x,y,30,t1,t1+df,df<0);cx.stroke();const deg=Math.abs(df)*180/Math.PI,m=t1+df/2;cx.fillStyle=o.c;cx.font='800 16px system-ui';cx.textAlign='center';cx.fillText(deg.toFixed(1).replace('.',',')+'°',x+Math.cos(m)*52,y+Math.sin(m)*52+5)}
    else if(f.k==='dist'){const a=G[o.a],c=G[o.b],[x1,y1]=w2s(a.x,a.y),[x2,y2]=w2s(c.x,c.y);cx.setLineDash([6,5]);cx.beginPath();cx.moveTo(x1,y1);cx.lineTo(x2,y2);cx.stroke();cx.setLineDash([]);cx.fillStyle='#fff';const txt=dist(a,c).toFixed(2).replace('.',',')+' εκ.';cx.font='800 16px system-ui';cx.textAlign='center';const tw=cx.measureText(txt).width;cx.fillRect((x1+x2)/2-tw/2-4,(y1+y2)/2-20,tw+8,22);cx.fillStyle=o.c;cx.fillText(txt,(x1+x2)/2,(y1+y2)/2-4)}}
   drawInst();
-  for(const o of O){const f=G[o.id];if(!f||f.k!=='pt')continue;const[x,y]=w2s(f.x,f.y),hl=hover===o.id||pick.includes(o.id);cx.beginPath();cx.arc(x,y,hl?8:6,0,7);cx.fillStyle=isFree(o)?'#ffd23f':'#fff';cx.fill();cx.lineWidth=3;cx.strokeStyle=o.c;cx.stroke();if(showLbl&&o.l){cx.fillStyle=o.c;cx.font='800 17px system-ui';cx.textAlign='left';cx.fillText(o.l,x+10,y-10)}}
+  for(const o of O){const f=G[o.id];if(!f||f.k!=='pt')continue;const[x,y]=w2s(f.x,f.y),hl=hover===o.id||pick.includes(o.id);cx.beginPath();cx.arc(x,y,hl?8:6,0,7);cx.fillStyle=o.lk?'#cbd5e1':isFree(o)?'#ffd23f':'#fff';cx.fill();cx.lineWidth=3;cx.strokeStyle=o.c;cx.stroke();if(o.lk){cx.font='12px system-ui';cx.textAlign='left';cx.fillText('🔒',x+6,y+18)}if(showLbl&&o.l){cx.fillStyle=o.c;cx.font='800 17px system-ui';cx.textAlign='left';cx.fillText(o.l,x+10,y-10)}}
   if(cursor&&pick.length&&['line','seg','ray','circ','bis','dist'].includes(tool)){const f=G[pick[0]];if(f){const[x1,y1]=w2s(f.x,f.y);cx.setLineDash([5,5]);cx.strokeStyle='#94a3b8';cx.lineWidth=2;cx.beginPath();cx.moveTo(x1,y1);cx.lineTo(cursor[0],cursor[1]);cx.stroke();cx.setLineDash([])}}
+  drawRig();
   persist()}
  /* ── εργαλεία ── */
- const HINTS={move:'Σύρε σημεία για να δεις τις κατασκευές να αλλάζουν. Σύρε το φόντο για μετακίνηση, ρόδα ποντικιού για ζουμ.',pt:'Πάτα στο χαρτί για σημείο, ή πάνω σε ευθεία/κύκλο για σημείο που μένει πάνω τους.',line:'Διάλεξε δύο σημεία για ευθεία.',ray:'Διάλεξε την αρχή και ένα σημείο της ημιευθείας.',seg:'Διάλεξε τα δύο άκρα του τμήματος.',circ:'Διάλεξε το κέντρο και ένα σημείο του κύκλου.',perp:'Διάλεξε ένα σημείο και μια ευθεία (με όποια σειρά).',par:'Διάλεξε ένα σημείο και μια ευθεία (με όποια σειρά).',mid:'Διάλεξε δύο σημεία για το μέσο τους.',bis:'Διάλεξε δύο σημεία για τη μεσοκάθετο.',int:'Διάλεξε δύο ευθείες ή κύκλους για να βρεις τα σημεία τομής.',poly:'Διάλεξε τις κορυφές. Πάτα ξανά την πρώτη για να κλείσει.',ang:'Διάλεξε τρία σημεία: πρώτα ένα άκρο, μετά την κορυφή, μετά το άλλο άκρο.',dist:'Διάλεξε δύο σημεία για να μετρήσεις την απόσταση.',del:'Πάτα ένα αντικείμενο για να σβηστεί μαζί με ό,τι εξαρτάται από αυτό.'};
- const TL=[['move','✥','Μετακίνηση'],['pt','•','Σημείο'],['line','↔','Ευθεία'],['ray','↗','Ημιευθεία'],['seg','⎯','Τμήμα'],['circ','◯','Κύκλος'],['perp','⟂','Κάθετη'],['par','∥','Παράλληλη'],['mid','⊹','Μέσο'],['bis','⫠','Μεσοκάθετος'],['int','✕','Τομή'],['poly','⬠','Πολύγωνο'],['ang','∠','Γωνία'],['dist','⇔','Απόσταση'],['del','🗑','Σβήσιμο']];
+ const HINTS={move:'Σύρε σημεία για να δεις τις κατασκευές να αλλάζουν. Σύρε το φόντο για μετακίνηση, ρόδα ποντικιού για ζουμ.',pt:'Πάτα στο χαρτί για σημείο, ή πάνω σε ευθεία/κύκλο για σημείο που μένει πάνω τους.',line:'Διάλεξε δύο σημεία για ευθεία.',ray:'Διάλεξε την αρχή και ένα σημείο της ημιευθείας.',seg:'Διάλεξε τα δύο άκρα του τμήματος.',circ:'Διάλεξε το κέντρο και ένα σημείο του κύκλου.',perp:'Διάλεξε ένα σημείο και μια ευθεία (με όποια σειρά).',par:'Διάλεξε ένα σημείο και μια ευθεία (με όποια σειρά).',mid:'Διάλεξε δύο σημεία για το μέσο τους.',bis:'Διάλεξε δύο σημεία για τη μεσοκάθετο.',int:'Διάλεξε δύο ευθείες ή κύκλους για να βρεις τα σημεία τομής.',poly:'Διάλεξε τις κορυφές. Πάτα ξανά την πρώτη για να κλείσει.',ang:'Διάλεξε τρία σημεία: πρώτα ένα άκρο, μετά την κορυφή, μετά το άλλο άκρο.',dist:'Διάλεξε δύο σημεία για να μετρήσεις την απόσταση.',lock:'Πάτα ένα σχήμα (ή ένα σημείο) για να το κλειδώσεις. Πάτα το ξανά για να το ξεκλειδώσεις.',del:'Πάτα ένα αντικείμενο για να σβηστεί μαζί με ό,τι εξαρτάται από αυτό.'};
+ const TL=[['move','✥','Μετακίνηση'],['pt','•','Σημείο'],['line','↔','Ευθεία'],['ray','↗','Ημιευθεία'],['seg','⎯','Τμήμα'],['circ','◯','Κύκλος'],['perp','⟂','Κάθετη'],['par','∥','Παράλληλη'],['mid','⊹','Μέσο'],['bis','⫠','Μεσοκάθετος'],['int','✕','Τομή'],['poly','⬠','Πολύγωνο'],['ang','∠','Γωνία'],['dist','⇔','Απόσταση'],['lock','🔒','Κλείδωμα'],['del','🗑','Σβήσιμο']];
  const tb={};const setTool=t=>{tool=t;pick=[];for(const k in tb)tb[k].classList.toggle('on',k===t);hint.textContent=HINTS[t];cv.style.cursor=t==='move'?'grab':t==='del'?'not-allowed':'crosshair';draw()};
  TL.forEach(([k,i,l])=>{tb[k]=h('button',{type:'button',title:l,onclick:()=>setTool(k)},i+' '+l);bar.append(tb[k])});
  const ubtn=(t,f,ti)=>h('button',{type:'button',title:ti||t,onclick:f},t);
@@ -141,8 +159,11 @@ tool({id:'gewmetria',g:0,icon:'📐',bg:'#a5f3fc',title:'Γεωμετρία (δ�
   if(snap){wx=Math.round(wx*2)/2;wy=Math.round(wy*2)/2}return add({t:'pt',x:wx,y:wy})}
  function onDown(e){cv.setPointerCapture(e.pointerId);const[sx,sy]=evp(e);cursor=[sx,sy];
   {const ih=instHit(sx,sy);if(ih&&!hit(sx,sy,'pt')){startInst(ih,sx,sy);return}}
-  if(tool==='move'){const o=hit(sx,sy,'pt');if(o&&isFree(o)){push();drag={o,moved:false}}else{drag={pan:true,x:sx,y:sy,vx:view.x,vy:view.y}}cv.style.cursor='grabbing';return}
+  if(tool==='move'){const rg=rigHit(sx,sy);if(rg){startRig(rg,sx,sy);return}const o=hit(sx,sy,'pt');if(o&&isFree(o)&&!o.lk){push();drag={o,moved:false}}else{drag={pan:true,x:sx,y:sy,vx:view.x,vy:view.y}}cv.style.cursor='grabbing';return}
   if(tool==='del'){const o=hit(sx,sy);if(o){push();const rm=new Set([o.id]);let ch=true;while(ch){ch=false;for(const q of O){if(rm.has(q.id))continue;const refs=[q.a,q.b,q.c,q.p,q.l,q.o].concat(Array.isArray(q.p)?q.p:[]).filter(v=>typeof v==='number');if(refs.some(v=>rm.has(v))){rm.add(q.id);ch=true}}}O=O.filter(q=>!rm.has(q.id));act()}return}
+  if(tool==='lock'){let o=hit(sx,sy);if(!o){const[wx,wy]=s2w(sx,sy);for(let i=O.length-1;i>=0&&!o;i--){const q=O[i];if(q.t!=='poly')continue;const P=q.p.map(id=>G[id]);let ins=false;for(let a=0,b=P.length-1;a<P.length;b=a++){if((P[a].y>wy)!==(P[b].y>wy)&&wx<(P[b].x-P[a].x)*(wy-P[a].y)/(P[b].y-P[a].y)+P[a].x)ins=!ins}if(ins)o=q}}
+   if(!o)return;const ids=o.t==='poly'?o.p:o.t==='circ'?[o.c,o.p]:['pt','on'].includes(o.t)?[o.id]:[o.a,o.b].filter(v=>v!=null);const pts=ids.map(id=>O.find(q=>q.id===id)).filter(q=>q&&isFree(q));if(!pts.length){toast0('Αυτό το αντικείμενο μένει στη θέση του όταν κλειδωθούν τα σημεία από τα οποία φτιάχτηκε.');return}
+   push();const to=pts.some(q=>!q.lk);pts.forEach(q=>q.lk=to?1:0);act();hint.textContent=to?'🔒 Κλειδώθηκε. Δεν μετακινείται πια.':'🔓 Ξεκλειδώθηκε.';setTimeout(()=>hint.textContent=HINTS[tool],2000);return}
   if(tool==='pt'){push();ptFrom(sx,sy);act();return}
   if(tool==='int'){const o=hit(sx,sy,'obj');if(!o||!['ln','circ'].includes(G[o.id].k))return;if(!pick.length){pick=[o.id];draw();return}if(pick[0]===o.id)return;push();const A=pick[0],B=o.id,n=inter(G[A],G[B]).length;if(!n){toast0('Δεν τέμνονται (ή η τομή είναι έξω από το τμήμα).')}for(let i=0;i<n;i++)add({t:'int',a:A,b:B,n:i});pick=[];act();return}
   if(tool==='perp'||tool==='par'){const ln=hit(sx,sy,'ln'),p=hit(sx,sy,'pt');let P=pick.find(i=>G[i].k==='pt'),L=pick.find(i=>G[i].k==='ln');if(p&&!P)P=p.id;else if(ln&&!L)L=ln.id;else if(!p&&!ln&&!P){P=ptFrom(sx,sy,false)}else if(p&&P&&!L){P=p.id}
@@ -152,8 +173,8 @@ tool({id:'gewmetria',g:0,icon:'📐',bg:'#a5f3fc',title:'Γεωμετρία (δ�
   if(need){const id=ptFrom(sx,sy);if(pick.includes(id)){draw();return}if(!pick.length)push();pick.push(id);if(pick.length===need){const[a,c,d]=pick;if(tool==='circ')add({t:'circ',c:a,p:c});else if(tool==='mid')add({t:'mid',a,b:c});else if(tool==='ang')add({t:'ang',a,b:c,c:d});else add({t:tool,a,b:c});pick=[]}act()}}
  const toast0=t=>{hint.textContent='⚠ '+t;setTimeout(()=>hint.textContent=HINTS[tool],2500)};
  function onMove(e){const[sx,sy]=evp(e);cursor=[sx,sy];
-  if(drag){if(drag.inst){moveInst(sx,sy);return}if(drag.pan){view.x=drag.vx+(sx-drag.x);view.y=drag.vy+(sy-drag.y);draw();return}drag.moved=true;const o=drag.o;let[wx,wy]=s2w(sx,sy);if(o.t==='pt'){if(snap){wx=Math.round(wx*10)/10;wy=Math.round(wy*10)/10}o.x=wx;o.y=wy}else{const f=G[o.o];if(f.k==='circ')o.u=Math.atan2(wy-f.y,wx-f.x);else{const a=f.dx*f.dx+f.dy*f.dy;let u=((wx-f.px)*f.dx+(wy-f.py)*f.dy)/a;if(f.kind==='ray')u=Math.max(0,u);if(f.kind==='seg')u=Math.max(0,Math.min(1,u));o.u=u}}evalAll();draw();return}
-  const o=hit(sx,sy,tool==='move'?'pt':undefined);const hv=o?o.id:null;if(hv!==hover){hover=hv;if(tool==='move')cv.style.cursor=hv&&isFree(o)?'pointer':'grab'}draw()}
+  if(drag){if(drag.inst){moveInst(sx,sy);return}if(drag.rig){moveRig(sx,sy);return}if(drag.pan){view.x=drag.vx+(sx-drag.x);view.y=drag.vy+(sy-drag.y);draw();return}drag.moved=true;const o=drag.o;let[wx,wy]=s2w(sx,sy);if(o.t==='pt'){if(snap){wx=Math.round(wx*10)/10;wy=Math.round(wy*10)/10}o.x=wx;o.y=wy}else{const f=G[o.o];if(f.k==='circ')o.u=Math.atan2(wy-f.y,wx-f.x);else{const a=f.dx*f.dx+f.dy*f.dy;let u=((wx-f.px)*f.dx+(wy-f.py)*f.dy)/a;if(f.kind==='ray')u=Math.max(0,u);if(f.kind==='seg')u=Math.max(0,Math.min(1,u));o.u=u}}evalAll();draw();return}
+  const o=hit(sx,sy,tool==='move'?'pt':undefined);const hv=o?o.id:null;if(hv!==hover){hover=hv;if(tool==='move')cv.style.cursor=hv&&isFree(o)&&!o.lk?'pointer':'grab'}draw()}
  function onUp(){if(drag&&!drag.pan&&!drag.moved)undo.pop();drag=null;if(tool==='move')cv.style.cursor='grab';evalAll();draw()}
  cv.addEventListener('pointerdown',onDown);cv.addEventListener('pointermove',onMove);cv.addEventListener('pointerup',onUp);cv.addEventListener('pointercancel',onUp);
  cv.addEventListener('pointerleave',()=>{cursor=null;hover=null;draw()});
@@ -182,7 +203,7 @@ tool({id:'gewmetria',g:0,icon:'📐',bg:'#a5f3fc',title:'Γεωμετρία (δ�
   trap:{n:'Ισοσκελές τραπέζιο',f:[['Μεγάλη βάση',7,'εκ.'],['Μικρή βάση',3,'εκ.'],['Ύψος',3,'εκ.']],v:([a,b,hh])=>[[0,hh],[a,hh],[(a+b)/2,0],[(a-b)/2,0]]},
   reg:{n:'Κανονικό πολύγωνο',f:[['Πλευρές',6,''],['Πλευρά',3,'εκ.']],v:([n,a])=>reg(Math.round(n),a),poly:0},
   circ:{n:'Κύκλος',f:[['Ακτίνα',3,'εκ.']],circle:1}};
- const shSel=h('select',{},...Object.keys(SH).map(k=>h('option',{value:k},SH[k].n))),shIn=h('span',{class:'geo-shin'}),shLen=h('input',{type:'checkbox',checked:true});
+ const shSel=h('select',{},...Object.keys(SH).map(k=>h('option',{value:k},SH[k].n))),shIn=h('span',{class:'geo-shin'}),shLen=h('input',{type:'checkbox',checked:true}),shLk=h('input',{type:'checkbox'}),shRig=h('input',{type:'checkbox',checked:true});
  const shFill=()=>{shIn.textContent='';SH[shSel.value].f.forEach(([l,v,u])=>shIn.append(h('label',{},l+' ',h('input',{type:'number',step:'any',min:'0',value:v}),u)))};
  shSel.onchange=shFill;shFill();
  const shMake=()=>{const d=SH[shSel.value],val=[...shIn.querySelectorAll('input')].map(i=>parseFloat(String(i.value).replace(',','.')));
@@ -192,11 +213,11 @@ tool({id:'gewmetria',g:0,icon:'📐',bg:'#a5f3fc',title:'Γεωμετρία (δ�
   if(d.ang!=null&&!(val[d.ang]>0&&val[d.ang]<180))return bad('Η γωνία πρέπει να είναι ανάμεσα στο 0° και στο 180°.');
   if(d.poly===0&&(val[0]<3||val[0]>12||Math.round(val[0])!==val[0]))return bad('Οι πλευρές να είναι ακέραιος αριθμός από 3 ως 12.');
   const[cxw,cyw]=s2w(W/2,H/2);push();let ids;
-  if(d.circle){const x=Math.round(cxw),y=Math.round(cyw),a=add({t:'pt',x,y}),q=add({t:'pt',x:+(x+val[0]).toFixed(3),y});add({t:'circ',c:a,p:q});if(shLen.checked)add({t:'dist',a,b:q});act();return}
+  if(d.circle){const x=Math.round(cxw),y=Math.round(cyw),a=add({t:'pt',x,y}),q=add({t:'pt',x:+(x+val[0]).toFixed(3),y});add({t:'circ',c:a,p:q,rig:shRig.checked?1:0});if(shLen.checked)add({t:'dist',a,b:q});if(shLk.checked)[a,q].forEach(i=>O.find(z=>z.id===i).lk=1);act();return}
   const P=d.v(val),xs=P.map(p=>p[0]),ys=P.map(p=>p[1]),mx=Math.min(...xs),my=Math.min(...ys),w=Math.max(...xs)-mx,hh=Math.max(...ys)-my,bx=Math.round(cxw-w/2),by=Math.round(cyw-hh/2);
-  ids=P.map(p=>add({t:'pt',x:+(bx+p[0]-mx).toFixed(3),y:+(by+p[1]-my).toFixed(3)}));add({t:'poly',p:ids.slice()});
-  if(shLen.checked)ids.forEach((id,i)=>add({t:'dist',a:id,b:ids[(i+1)%ids.length]}));act()};
- shp.append(shSel,shIn,h('label',{},shLen,'Με τα μήκη των πλευρών'),ubtn('✔ Δημιουργία',shMake,'Φτιάχνει το σχήμα στη μέση του χαρτιού'));
+  ids=P.map(p=>add({t:'pt',x:+(bx+p[0]-mx).toFixed(3),y:+(by+p[1]-my).toFixed(3)}));add({t:'poly',p:ids.slice(),rig:shRig.checked?1:0});
+  if(shLen.checked)ids.forEach((id,i)=>add({t:'dist',a:id,b:ids[(i+1)%ids.length]}));if(shLk.checked)ids.forEach(i=>O.find(z=>z.id===i).lk=1);act()};
+ shp.append(shSel,shIn,h('label',{},shLen,'Με τα μήκη των πλευρών'),h('label',{title:'Το σχήμα σέρνεται και γυρίζει ολόκληρο, χωρίς να αλλάζουν οι πλευρές και οι γωνίες του'},shRig,'Στερεό (μένει ίδιο)'),h('label',{},shLk,'Κλειδωμένο'),ubtn('✔ Δημιουργία',shMake,'Φτιάχνει το σχήμα στη μέση του χαρτιού'));
  wrap.append(bar,bar2,bar3,shp,hint,cv);b.append(wrap);
  const sv=store.get('geo',null);if(sv&&sv.O){O=sv.O;nid=sv.nid;view=sv.view||view;if(sv.inst)for(const k in inst)Object.assign(inst[k],sv.inst[k]||{})}else{
   const A=add({t:'pt',x:2,y:5,c:COLS[2]}),B=add({t:'pt',x:8,y:5,c:COLS[2]}),C=add({t:'pt',x:5,y:1,c:COLS[2]});add({t:'poly',p:[A,B,C],c:COLS[2]})}
