@@ -1,0 +1,129 @@
+/* Δυναμική γεωμετρία: δικό μας εργαλείο (σημεία, ευθείες, κύκλοι, κάθετες, παράλληλες, τομές, μετρήσεις).
+   Κάθε κατασκευή ορίζεται από τα αντικείμενα που τη δημιούργησαν, γι' αυτό μένει συνδεδεμένη όταν σέρνεις ένα σημείο. */
+(function(){
+const st=document.createElement('style');st.textContent=`
+.geo-wrap{display:flex;flex-direction:column;gap:8px;height:calc(100vh - 118px);min-height:420px}
+.emb .geo-wrap{height:calc(100vh - 36px)}
+.emb .geo-bar{gap:4px}.emb .geo-bar button{padding:1px 7px;min-height:30px;font-size:12.5px;border-width:2px;border-radius:9px}.emb .geo-bar .sw{width:20px;height:20px;min-height:0}
+.geo-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.geo-bar button,.geo-bar select{font:800 14px "Anek Greek",system-ui;background:var(--card);color:var(--tx);border:3px solid var(--line);border-radius:12px;padding:4px 10px;cursor:pointer;min-height:38px}
+.geo-bar button.on{background:var(--sun);color:#1a1446;box-shadow:0 3px 0 var(--line)}
+.geo-bar .sep{width:2px;align-self:stretch;background:var(--dot);margin:0 2px}
+.geo-bar .sw{width:26px;height:26px;border-radius:50%;border:3px solid var(--line);padding:0;min-height:0}
+.geo-bar .sw.on{outline:3px solid var(--grape);outline-offset:2px}
+.geo-cv{flex:1;min-height:0;width:100%;border:4px solid var(--line);border-radius:16px;background:#fff;touch-action:none;display:block}
+.geo-hint{font-size:15px;font-weight:700;color:var(--mu);min-height:22px}
+@media print{.geo-bar,.geo-hint{display:none!important}}
+`;document.head.appendChild(st);
+
+tool({id:'gewmetria',g:0,icon:'📐',bg:'#a5f3fc',title:'Γεωμετρία (δυναμική)',desc:'Σημεία, ευθείες, κύκλοι, κάθετες και μετρήσεις που μένουν συνδεδεμένα όταν σέρνεις.',run(b){
+ const U=50,COLS=['#1a1446','#e11d48','#2563eb','#16a34a','#f97316','#9333ea'];
+ let O=[],nid=1,G={},col=COLS[0],tool='move',pick=[],view={x:60,y:60,s:1},grid=true,snap=true,showLbl=true,undo=[],redo=[],drag=null,hover=null,cursor=null;
+ const wrap=h('div',{class:'geo-wrap'}),bar=h('div',{class:'geo-bar'}),bar2=h('div',{class:'geo-bar'}),cv=h('canvas',{class:'geo-cv'}),hint=h('div',{class:'geo-hint'});
+ const cx=cv.getContext('2d');let W=800,H=500,dpr=1;
+ /* ── αποθήκευση / ιστορικό ── */
+ const snap0=()=>JSON.stringify({O,nid});
+ const persist=()=>store.set('geo',{O,nid,view});
+ const push=()=>{undo.push(snap0());if(undo.length>80)undo.shift();redo=[]};
+ const load=s=>{const d=JSON.parse(s);O=d.O;nid=d.nid;pick=[];evalAll();draw()};
+ /* ── υπολογισμός ── */
+ const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+ const okU=(f,u)=>f.kind==='line'||(f.kind==='ray'&&u>=-1e-9)||(f.kind==='seg'&&u>=-1e-9&&u<=1+1e-9);
+ const ptAt=(f,u)=>({k:'pt',x:f.px+f.dx*u,y:f.py+f.dy*u});
+ function inter(f,g){const out=[];if(!f||!g)return out;
+  if(f.k==='ln'&&g.k==='ln'){const det=f.dx*g.dy-f.dy*g.dx;if(Math.abs(det)<1e-9)return out;const t=((g.px-f.px)*g.dy-(g.py-f.py)*g.dx)/det,s=((g.px-f.px)*f.dy-(g.py-f.py)*f.dx)/det;if(okU(f,t)&&okU(g,s))out.push(ptAt(f,t));return out}
+  if(f.k==='circ'&&g.k==='ln')[f,g]=[g,f];
+  if(f.k==='ln'&&g.k==='circ'){const a=f.dx*f.dx+f.dy*f.dy,px=f.px-g.x,py=f.py-g.y,bb=2*(f.dx*px+f.dy*py),cc=px*px+py*py-g.r*g.r,d=bb*bb-4*a*cc;if(d<0||a<1e-12)return out;const sq=Math.sqrt(d);[(-bb-sq)/(2*a),(-bb+sq)/(2*a)].forEach(u=>{if(okU(f,u))out.push(ptAt(f,u))});return out}
+  if(f.k==='circ'&&g.k==='circ'){const d=Math.hypot(g.x-f.x,g.y-f.y);if(d<1e-9||d>f.r+g.r||d<Math.abs(f.r-g.r))return out;const a=(f.r*f.r-g.r*g.r+d*d)/(2*d),hh=Math.sqrt(Math.max(0,f.r*f.r-a*a)),mx=f.x+a*(g.x-f.x)/d,my=f.y+a*(g.y-f.y)/d;out.push({k:'pt',x:mx+hh*(g.y-f.y)/d,y:my-hh*(g.x-f.x)/d},{k:'pt',x:mx-hh*(g.y-f.y)/d,y:my+hh*(g.x-f.x)/d});return out}
+  return out}
+ function calc(o){const g=i=>G[i];switch(o.t){
+  case 'pt':return{k:'pt',x:o.x,y:o.y};
+  case 'mid':{const a=g(o.a),c=g(o.b);return a&&c?{k:'pt',x:(a.x+c.x)/2,y:(a.y+c.y)/2}:null}
+  case 'on':{const f=g(o.o);if(!f)return null;if(f.k==='circ')return{k:'pt',x:f.x+f.r*Math.cos(o.u),y:f.y+f.r*Math.sin(o.u)};return ptAt(f,o.u)}
+  case 'int':{const r=inter(g(o.a),g(o.b));return r[o.n]||null}
+  case 'line':case 'seg':case 'ray':{const a=g(o.a),c=g(o.b);if(!a||!c||dist(a,c)<1e-9)return null;return{k:'ln',kind:o.t,px:a.x,py:a.y,dx:c.x-a.x,dy:c.y-a.y}}
+  case 'perp':{const p=g(o.p),l=g(o.l);return p&&l?{k:'ln',kind:'line',px:p.x,py:p.y,dx:-l.dy,dy:l.dx}:null}
+  case 'par':{const p=g(o.p),l=g(o.l);return p&&l?{k:'ln',kind:'line',px:p.x,py:p.y,dx:l.dx,dy:l.dy}:null}
+  case 'bis':{const a=g(o.a),c=g(o.b);if(!a||!c||dist(a,c)<1e-9)return null;return{k:'ln',kind:'line',px:(a.x+c.x)/2,py:(a.y+c.y)/2,dx:-(c.y-a.y),dy:c.x-a.x}}
+  case 'circ':{const c=g(o.c),p=g(o.p);return c&&p?{k:'circ',x:c.x,y:c.y,r:dist(c,p)}:null}
+  case 'circr':{const c=g(o.c);return c?{k:'circ',x:c.x,y:c.y,r:o.r}:null}
+  case 'poly':return o.p.every(i=>g(i))?{k:'poly'}:null;
+  case 'ang':{const a=g(o.a),c=g(o.b),d=g(o.c);return a&&c&&d?{k:'ang'}:null}
+  case 'dist':{const a=g(o.a),c=g(o.b);return a&&c?{k:'dist'}:null}}return null}
+ function evalAll(){G={};for(const o of O){try{G[o.id]=calc(o)}catch(e){G[o.id]=null}}}
+ const lbl=()=>{const n=O.filter(o=>['pt','mid','on','int'].includes(o.t)).length;let s='';let i=n;do{s=String.fromCharCode(65+i%26)+s;i=Math.floor(i/26)-1}while(i>=0);return s};
+ const add=o=>{o.id=nid++;o.c=o.c||col;if(['pt','mid','on','int'].includes(o.t))o.l=lbl();O.push(o);G[o.id]=calc(o);return o.id};
+ /* ── συντεταγμένες ── */
+ const w2s=(x,y)=>[x*U*view.s+view.x,y*U*view.s+view.y],s2w=(x,y)=>[(x-view.x)/(U*view.s),(y-view.y)/(U*view.s)];
+ const evp=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*(W/r.width),(e.clientY-r.top)*(H/r.height)]};
+ /* ── επιλογή αντικειμένου ── */
+ function distTo(o,sx,sy){const f=G[o.id];if(!f)return 1e9;const[wx,wy]=s2w(sx,sy),k=U*view.s;
+  if(f.k==='pt'){const[px,py]=w2s(f.x,f.y);return Math.hypot(px-sx,py-sy)}
+  if(f.k==='ln'){const a=f.dx*f.dx+f.dy*f.dy;let u=((wx-f.px)*f.dx+(wy-f.py)*f.dy)/a;if(f.kind==='ray')u=Math.max(0,u);if(f.kind==='seg')u=Math.max(0,Math.min(1,u));return Math.hypot(f.px+f.dx*u-wx,f.py+f.dy*u-wy)*k}
+  if(f.k==='circ')return Math.abs(Math.hypot(wx-f.x,wy-f.y)-f.r)*k;
+  if(f.k==='poly'){let m=1e9;o.p.forEach((id,i)=>{const a=G[id],c=G[o.p[(i+1)%o.p.length]],dx=c.x-a.x,dy=c.y-a.y,uu=Math.max(0,Math.min(1,((wx-a.x)*dx+(wy-a.y)*dy)/(dx*dx+dy*dy||1)));m=Math.min(m,Math.hypot(a.x+dx*uu-wx,a.y+dy*uu-wy)*k)});return m}
+  return 1e9}
+ function hit(sx,sy,kinds){let best=null,bd=1e9;const R={pt:12,other:7};
+  for(let i=O.length-1;i>=0;i--){const o=O[i],f=G[o.id];if(!f)continue;const isP=f.k==='pt';if(kinds==='pt'&&!isP)continue;if(kinds==='obj'&&isP)continue;if(kinds==='ln'&&f.k!=='ln')continue;if(f.k==='ang'||f.k==='dist')continue;
+   const d=distTo(o,sx,sy);if(d<(isP?R.pt:R.other)&&(d<bd-(isP?4:0))){bd=d;best=o}}
+  return best}
+ function isFree(o){return o.t==='pt'||o.t==='on'}
+ /* ── σχεδίαση ── */
+ function draw(){dpr=Math.min(window.devicePixelRatio||1,2);const r=cv.getBoundingClientRect();W=Math.max(300,Math.round(r.width));H=Math.max(240,Math.round(r.height));if(cv.width!==W*dpr||cv.height!==H*dpr){cv.width=W*dpr;cv.height=H*dpr}
+  cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W,H);cx.fillStyle='#fff';cx.fillRect(0,0,W,H);
+  const k=U*view.s;
+  if(grid){cx.lineWidth=1;const x0=Math.floor(-view.x/k)-1,x1=Math.ceil((W-view.x)/k)+1,y0=Math.floor(-view.y/k)-1,y1=Math.ceil((H-view.y)/k)+1;for(let x=x0;x<=x1;x++){cx.strokeStyle=x===0?'#94a3b8':'#e2e8f0';cx.beginPath();cx.moveTo(x*k+view.x,0);cx.lineTo(x*k+view.x,H);cx.stroke()}for(let y=y0;y<=y1;y++){cx.strokeStyle=y===0?'#94a3b8':'#e2e8f0';cx.beginPath();cx.moveTo(0,y*k+view.y);cx.lineTo(W,y*k+view.y);cx.stroke()}}
+  cx.lineJoin='round';cx.lineCap='round';
+  for(const o of O){const f=G[o.id];if(f&&f.k==='poly'){cx.beginPath();o.p.forEach((id,i)=>{const[x,y]=w2s(G[id].x,G[id].y);i?cx.lineTo(x,y):cx.moveTo(x,y)});cx.closePath();cx.fillStyle=o.c+'26';cx.fill();cx.strokeStyle=o.c;cx.lineWidth=3;cx.stroke()}}
+  for(const o of O){const f=G[o.id];if(!f)continue;const hl=hover===o.id||pick.includes(o.id);cx.strokeStyle=o.c;cx.lineWidth=hl?5:3;
+   if(f.k==='ln'){const len=(W+H)*2/k;let a=0,c=0;const nr=Math.hypot(f.dx,f.dy);if(f.kind==='line'){a=-len/nr*3;c=len/nr*3}else if(f.kind==='ray'){a=0;c=len/nr*3}else{a=0;c=1}const[x1,y1]=w2s(f.px+f.dx*a,f.py+f.dy*a),[x2,y2]=w2s(f.px+f.dx*c,f.py+f.dy*c);cx.beginPath();cx.moveTo(x1,y1);cx.lineTo(x2,y2);cx.stroke()}
+   else if(f.k==='circ'){const[x,y]=w2s(f.x,f.y);cx.beginPath();cx.arc(x,y,Math.max(1,f.r*k),0,7);cx.stroke()}
+   else if(f.k==='ang'){const a=G[o.a],c=G[o.b],d=G[o.c],t1=Math.atan2(a.y-c.y,a.x-c.x),t2=Math.atan2(d.y-c.y,d.x-c.x);let df=t2-t1;while(df>Math.PI)df-=2*Math.PI;while(df<-Math.PI)df+=2*Math.PI;const[x,y]=w2s(c.x,c.y);cx.beginPath();cx.arc(x,y,30,t1,t1+df,df<0);cx.stroke();const deg=Math.abs(df)*180/Math.PI,m=t1+df/2;cx.fillStyle=o.c;cx.font='800 16px system-ui';cx.textAlign='center';cx.fillText(deg.toFixed(1).replace('.',',')+'°',x+Math.cos(m)*52,y+Math.sin(m)*52+5)}
+   else if(f.k==='dist'){const a=G[o.a],c=G[o.b],[x1,y1]=w2s(a.x,a.y),[x2,y2]=w2s(c.x,c.y);cx.setLineDash([6,5]);cx.beginPath();cx.moveTo(x1,y1);cx.lineTo(x2,y2);cx.stroke();cx.setLineDash([]);cx.fillStyle='#fff';const txt=dist(a,c).toFixed(2).replace('.',',')+' εκ.';cx.font='800 16px system-ui';cx.textAlign='center';const tw=cx.measureText(txt).width;cx.fillRect((x1+x2)/2-tw/2-4,(y1+y2)/2-20,tw+8,22);cx.fillStyle=o.c;cx.fillText(txt,(x1+x2)/2,(y1+y2)/2-4)}}
+  for(const o of O){const f=G[o.id];if(!f||f.k!=='pt')continue;const[x,y]=w2s(f.x,f.y),hl=hover===o.id||pick.includes(o.id);cx.beginPath();cx.arc(x,y,hl?8:6,0,7);cx.fillStyle=isFree(o)?'#ffd23f':'#fff';cx.fill();cx.lineWidth=3;cx.strokeStyle=o.c;cx.stroke();if(showLbl&&o.l){cx.fillStyle=o.c;cx.font='800 17px system-ui';cx.textAlign='left';cx.fillText(o.l,x+10,y-10)}}
+  if(cursor&&pick.length&&['line','seg','ray','circ','bis','dist'].includes(tool)){const f=G[pick[0]];if(f){const[x1,y1]=w2s(f.x,f.y);cx.setLineDash([5,5]);cx.strokeStyle='#94a3b8';cx.lineWidth=2;cx.beginPath();cx.moveTo(x1,y1);cx.lineTo(cursor[0],cursor[1]);cx.stroke();cx.setLineDash([])}}
+  persist()}
+ /* ── εργαλεία ── */
+ const HINTS={move:'Σύρε σημεία για να δεις τις κατασκευές να αλλάζουν. Σύρε το φόντο για μετακίνηση, ρόδα ποντικιού για ζουμ.',pt:'Πάτα στο χαρτί για σημείο, ή πάνω σε ευθεία/κύκλο για σημείο που μένει πάνω τους.',line:'Διάλεξε δύο σημεία για ευθεία.',ray:'Διάλεξε την αρχή και ένα σημείο της ημιευθείας.',seg:'Διάλεξε τα δύο άκρα του τμήματος.',circ:'Διάλεξε το κέντρο και ένα σημείο του κύκλου.',perp:'Διάλεξε ένα σημείο και μια ευθεία (με όποια σειρά).',par:'Διάλεξε ένα σημείο και μια ευθεία (με όποια σειρά).',mid:'Διάλεξε δύο σημεία για το μέσο τους.',bis:'Διάλεξε δύο σημεία για τη μεσοκάθετο.',int:'Διάλεξε δύο ευθείες ή κύκλους για να βρεις τα σημεία τομής.',poly:'Διάλεξε τις κορυφές. Πάτα ξανά την πρώτη για να κλείσει.',ang:'Διάλεξε τρία σημεία: πρώτα ένα άκρο, μετά την κορυφή, μετά το άλλο άκρο.',dist:'Διάλεξε δύο σημεία για να μετρήσεις την απόσταση.',del:'Πάτα ένα αντικείμενο για να σβηστεί μαζί με ό,τι εξαρτάται από αυτό.'};
+ const TL=[['move','✥','Μετακίνηση'],['pt','•','Σημείο'],['line','↔','Ευθεία'],['ray','↗','Ημιευθεία'],['seg','⎯','Τμήμα'],['circ','◯','Κύκλος'],['perp','⟂','Κάθετη'],['par','∥','Παράλληλη'],['mid','⊹','Μέσο'],['bis','⫠','Μεσοκάθετος'],['int','✕','Τομή'],['poly','⬠','Πολύγωνο'],['ang','∠','Γωνία'],['dist','📏','Απόσταση'],['del','🗑','Σβήσιμο']];
+ const tb={};const setTool=t=>{tool=t;pick=[];for(const k in tb)tb[k].classList.toggle('on',k===t);hint.textContent=HINTS[t];cv.style.cursor=t==='move'?'grab':t==='del'?'not-allowed':'crosshair';draw()};
+ TL.forEach(([k,i,l])=>{tb[k]=h('button',{type:'button',title:l,onclick:()=>setTool(k)},i+' '+l);bar.append(tb[k])});
+ const ubtn=(t,f,ti)=>h('button',{type:'button',title:ti||t,onclick:f},t);
+ const sws=COLS.map(c=>h('button',{type:'button',class:'sw'+(c===col?' on':''),style:'background:'+c,title:'Χρώμα',onclick:()=>{col=c;sws.forEach(x=>x.classList.toggle('on',x.style.background===c||x===sws[COLS.indexOf(c)]))}}));
+ const act=()=>{evalAll();draw()};
+ const gridB=ubtn('▦ Πλέγμα',()=>{grid=!grid;gridB.classList.toggle('on',grid);draw()});gridB.classList.add('on');
+ const snapB=ubtn('🧲 Μαγνήτης',()=>{snap=!snap;snapB.classList.toggle('on',snap)},'Τα νέα σημεία πέφτουν στο πλέγμα');snapB.classList.add('on');
+ const lblB=ubtn('Ⓐ Ονόματα',()=>{showLbl=!showLbl;lblB.classList.toggle('on',showLbl);draw()});lblB.classList.add('on');
+ bar2.append(...sws,h('span',{class:'sep'}),ubtn('↶ Αναίρεση',()=>{if(undo.length){redo.push(snap0());load(undo.pop())}}),ubtn('↷ Επανάληψη',()=>{if(redo.length){undo.push(snap0());load(redo.pop())}}),h('span',{class:'sep'}),gridB,snapB,lblB,h('span',{class:'sep'}),ubtn('➕',()=>{zoom(1.25)},'Μεγέθυνση'),ubtn('➖',()=>{zoom(.8)},'Σμίκρυνση'),ubtn('⌂ Αρχική θέση',()=>{view={x:60,y:60,s:1};draw()}),h('span',{class:'sep'}),ubtn('💾 Εικόνα PNG',()=>{cv.toBlob(bl=>{const u=URL.createObjectURL(bl),a=h('a',{href:u,download:'gewmetria.png'});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)})}),ubtn('🗑 Καθαρισμός',()=>{if(O.length&&confirm('Να σβηστεί όλη η κατασκευή;')){push();O=[];nid=1;pick=[];act()}}));
+ function zoom(f,cxp,cyp){const mx=cxp==null?W/2:cxp,my=cyp==null?H/2:cyp,[wx,wy]=s2w(mx,my);view.s=Math.max(.2,Math.min(8,view.s*f));view.x=mx-wx*U*view.s;view.y=my-wy*U*view.s;draw()}
+ /* δημιουργία σημείου από κλικ */
+ function ptFrom(sx,sy,mk){const o=hit(sx,sy,'pt');if(o)return o.id;let [wx,wy]=s2w(sx,sy);const ob=mk!==false?hit(sx,sy,'obj'):null;
+  if(ob&&G[ob.id]&&G[ob.id].k!=='poly'&&G[ob.id].k!=='ang'&&G[ob.id].k!=='dist'){const f=G[ob.id];if(f.k==='circ')return add({t:'on',o:ob.id,u:Math.atan2(wy-f.y,wx-f.x)});const a=f.dx*f.dx+f.dy*f.dy;let u=((wx-f.px)*f.dx+(wy-f.py)*f.dy)/a;if(f.kind==='ray')u=Math.max(0,u);if(f.kind==='seg')u=Math.max(0,Math.min(1,u));return add({t:'on',o:ob.id,u})}
+  if(snap){wx=Math.round(wx*2)/2;wy=Math.round(wy*2)/2}return add({t:'pt',x:wx,y:wy})}
+ function onDown(e){cv.setPointerCapture(e.pointerId);const[sx,sy]=evp(e);cursor=[sx,sy];
+  if(tool==='move'){const o=hit(sx,sy,'pt');if(o&&isFree(o)){push();drag={o,moved:false}}else{drag={pan:true,x:sx,y:sy,vx:view.x,vy:view.y}}cv.style.cursor='grabbing';return}
+  if(tool==='del'){const o=hit(sx,sy);if(o){push();const rm=new Set([o.id]);let ch=true;while(ch){ch=false;for(const q of O){if(rm.has(q.id))continue;const refs=[q.a,q.b,q.c,q.p,q.l,q.o].concat(Array.isArray(q.p)?q.p:[]).filter(v=>typeof v==='number');if(refs.some(v=>rm.has(v))){rm.add(q.id);ch=true}}}O=O.filter(q=>!rm.has(q.id));act()}return}
+  if(tool==='pt'){push();ptFrom(sx,sy);act();return}
+  if(tool==='int'){const o=hit(sx,sy,'obj');if(!o||!['ln','circ'].includes(G[o.id].k))return;if(!pick.length){pick=[o.id];draw();return}if(pick[0]===o.id)return;push();const A=pick[0],B=o.id,n=inter(G[A],G[B]).length;if(!n){toast0('Δεν τέμνονται (ή η τομή είναι έξω από το τμήμα).')}for(let i=0;i<n;i++)add({t:'int',a:A,b:B,n:i});pick=[];act();return}
+  if(tool==='perp'||tool==='par'){const ln=hit(sx,sy,'ln'),p=hit(sx,sy,'pt');let P=pick.find(i=>G[i].k==='pt'),L=pick.find(i=>G[i].k==='ln');if(p&&!P)P=p.id;else if(ln&&!L)L=ln.id;else if(!p&&!ln&&!P){P=ptFrom(sx,sy,false)}else if(p&&P&&!L){P=p.id}
+   pick=[P,L].filter(v=>v!=null);if(P!=null&&L!=null){push();add({t:tool,p:P,l:L});pick=[]}act();return}
+  const need={line:2,ray:2,seg:2,circ:2,mid:2,bis:2,dist:2,ang:3}[tool];
+  if(tool==='poly'){const o=hit(sx,sy,'pt');if(o&&pick.length>=3&&o.id===pick[0]){push();add({t:'poly',p:pick.slice()});pick=[];act();return}if(o&&pick.includes(o.id))return;push();pick.push(o?o.id:ptFrom(sx,sy));act();return}
+  if(need){const id=ptFrom(sx,sy);if(pick.includes(id)){draw();return}if(!pick.length)push();pick.push(id);if(pick.length===need){const[a,c,d]=pick;if(tool==='circ')add({t:'circ',c:a,p:c});else if(tool==='mid')add({t:'mid',a,b:c});else if(tool==='ang')add({t:'ang',a,b:c,c:d});else add({t:tool,a,b:c});pick=[]}act()}}
+ const toast0=t=>{hint.textContent='⚠ '+t;setTimeout(()=>hint.textContent=HINTS[tool],2500)};
+ function onMove(e){const[sx,sy]=evp(e);cursor=[sx,sy];
+  if(drag){if(drag.pan){view.x=drag.vx+(sx-drag.x);view.y=drag.vy+(sy-drag.y);draw();return}drag.moved=true;const o=drag.o;let[wx,wy]=s2w(sx,sy);if(o.t==='pt'){if(snap){wx=Math.round(wx*10)/10;wy=Math.round(wy*10)/10}o.x=wx;o.y=wy}else{const f=G[o.o];if(f.k==='circ')o.u=Math.atan2(wy-f.y,wx-f.x);else{const a=f.dx*f.dx+f.dy*f.dy;let u=((wx-f.px)*f.dx+(wy-f.py)*f.dy)/a;if(f.kind==='ray')u=Math.max(0,u);if(f.kind==='seg')u=Math.max(0,Math.min(1,u));o.u=u}}evalAll();draw();return}
+  const o=hit(sx,sy,tool==='move'?'pt':undefined);const hv=o?o.id:null;if(hv!==hover){hover=hv;if(tool==='move')cv.style.cursor=hv&&isFree(o)?'pointer':'grab'}draw()}
+ function onUp(){if(drag&&!drag.pan&&!drag.moved)undo.pop();drag=null;if(tool==='move')cv.style.cursor='grab';evalAll();draw()}
+ cv.addEventListener('pointerdown',onDown);cv.addEventListener('pointermove',onMove);cv.addEventListener('pointerup',onUp);cv.addEventListener('pointercancel',onUp);
+ cv.addEventListener('pointerleave',()=>{cursor=null;hover=null;draw()});
+ cv.addEventListener('wheel',e=>{e.preventDefault();const[sx,sy]=evp(e);zoom(e.deltaY<0?1.12:.89,sx,sy)},{passive:false});
+ const onKey=e=>{if(!$('#panel').classList.contains('on')||/input|textarea|select/i.test(e.target.tagName))return;if(e.key==='Escape'){pick=[];draw()}else if((e.ctrlKey||e.metaKey)&&e.key==='z'){if(undo.length){redo.push(snap0());load(undo.pop())}e.preventDefault()}};
+ document.addEventListener('keydown',onKey);
+ const ro=window.ResizeObserver?new ResizeObserver(()=>draw()):null;
+ wrap.append(bar,bar2,hint,cv);b.append(wrap);
+ const sv=store.get('geo',null);if(sv&&sv.O){O=sv.O;nid=sv.nid;view=sv.view||view}else{
+  const A=add({t:'pt',x:2,y:5,c:COLS[2]}),B=add({t:'pt',x:8,y:5,c:COLS[2]}),C=add({t:'pt',x:5,y:1,c:COLS[2]});add({t:'poly',p:[A,B,C],c:COLS[2]})}
+ evalAll();setTool('move');if(ro)ro.observe(cv);setTimeout(draw,50);
+ return()=>{document.removeEventListener('keydown',onKey);if(ro)ro.disconnect()}}});
+})();
