@@ -60,7 +60,7 @@ tool({id:'toichos',g:0,icon:'📌',bg:'#fde68a',title:'Τοίχος ιδεών',
  notes.forEach(n=>board.append(mk(n)))}});
 
 /* ───────── Νοητικός χάρτης ───────── */
-tool({id:'noitikos',g:0,icon:'🕸️',bg:'#bbf7d0',title:'Νοητικός χάρτης',desc:'Κεντρική ιδέα με κλαδιά, χρώματα και εικονίδια.',run(b){
+tool({id:'noitikos',g:0,icon:'🕸️',bg:'#bbf7d0',img:"data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20fill='%23dcfce7'/%3E%3Cg%20fill='none'%20stroke='%231a1446'%20stroke-width='2.2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M25%2025Q21%2021%2019%2017.5M19%2017.5l.5%204.5M19%2017.5l4.5%20.5'/%3E%3Cpath%20d='M39%2025Q43%2021%2045%2017.5M45%2017.5l-.5%204.5M45%2017.5l-4.5%20.5'/%3E%3Cpath%20d='M25%2039Q21%2043%2019%2046.5M19%2046.5l.5-4.5M19%2046.5l4.5-.5'/%3E%3Cpath%20d='M39%2039Q43%2043%2045%2046.5M45%2046.5l-.5-4.5M45%2046.5l-4.5-.5'/%3E%3C/g%3E%3Cg%20stroke='%231a1446'%20stroke-width='2.6'%3E%3Cellipse%20cx='32'%20cy='32'%20rx='9'%20ry='7.5'%20fill='%23fb923c'/%3E%3Cellipse%20cx='12'%20cy='12'%20rx='8'%20ry='6'%20fill='%2386efac'/%3E%3Cellipse%20cx='52'%20cy='12'%20rx='8'%20ry='6'%20fill='%2367e8f9'/%3E%3Cellipse%20cx='12'%20cy='52'%20rx='8'%20ry='6'%20fill='%23e9a8e0'/%3E%3Cellipse%20cx='52'%20cy='52'%20rx='8'%20ry='6'%20fill='%23fde68a'/%3E%3C/g%3E%3C/svg%3E",title:'Νοητικός χάρτης',desc:'Κεντρική ιδέα με κλαδιά, χρώματα και εικονίδια.',run(b){
  let M=store.get('mindmap',null);if(!M||!M.nodes||!M.nodes.length)M={nodes:[{id:'r',p:null,x:450,y:260,t:'Η ιδέα μου',c:'#ffd23f'}]};
  let sel='r';const save=()=>store.set('mindmap',M);
  const SZ={w:900,h:560};const board=h('div',{class:'nv-board',style:'height:min(66vh,620px)'});
