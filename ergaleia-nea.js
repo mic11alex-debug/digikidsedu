@@ -140,4 +140,99 @@ tool({id:'theseis',g:0,icon:'🪑',bg:'#fbcfe8',title:'Θέσεις τάξης',
  const ta=h('textarea',{placeholder:'Ονόματα μαθητών, ένα σε κάθε γραμμή',style:'min-height:110px',oninput:()=>{S.names=ta.value;save()}});ta.value=S.names;
  b.append(h('div',{class:'card nv-noprint'},ta),h('div',{class:'nv-bar nv-noprint'},h('b',null,'Διάταξη:'),h('button',{class:'btn s',type:'button',onclick:()=>layout('rows')},'Σειρές'),h('button',{class:'btn s',type:'button',onclick:()=>layout('groups')},'Ομάδες των 4'),h('button',{class:'btn s',type:'button',onclick:()=>layout('U')},'Πεταλοειδής'),h('button',{class:'btn g',type:'button',onclick:shuffle},'🎲 Τυχαία τοποθέτηση'),h('button',{class:'btn s',type:'button',onclick:()=>{S.desks.push({id:uid(),x:40,y:120,n:''});save();draw()}},'➕ Θρανίο'),h('button',{class:'btn s',type:'button',onclick:()=>pr(board)},'🖨 Εκτύπωση')),board,h('p',{class:'mu nv-noprint'},'Σύρε τα θρανία όπου θέλεις. Πάτα ένα θρανίο για να γράψεις ή να αλλάξεις όνομα. Η τυχαία τοποθέτηση γεμίζει τα θρανία από μπροστά προς τα πίσω.'));
  if(!S.desks.length)layout('rows');else draw()}});
+
+/* ───────── Ημερολόγιο τάξης ───────── */
+tool({id:'imerologio',g:0,icon:'📅',bg:'#bae6fd',title:'Ημερολόγιο τάξης',desc:'Ημερομηνία, εποχή, καιρός και βοηθός της ημέρας.',run(b){
+ const d=new Date(),key=d.toISOString().slice(0,10);let D=store.get('cal',{});D[key]=D[key]||{w:'',h:'',n:''};const cur=D[key];const save=()=>store.set('cal',D);
+ const mo=d.getMonth(),SE=mo>=11||mo<=1?['❄️','Χειμώνας']:mo<=4?['🌸','Άνοιξη']:mo<=7?['☀️','Καλοκαίρι']:['🍂','Φθινόπωρο'];
+ const date=d.toLocaleDateString('el-GR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+ const W=['☀️','🌤️','☁️','🌧️','⛈️','❄️','💨','🌫️'],WN=['Ηλιοφάνεια','Λίγα σύννεφα','Συννεφιά','Βροχή','Καταιγίδα','Χιόνι','Αέρας','Ομίχλη'];
+ const big=h('div',{class:'card',style:'text-align:center'},h('div',{style:'font-size:clamp(28px,6vw,60px);font-weight:800;text-transform:capitalize'},date),h('div',{style:'font-size:clamp(22px,4vw,40px);margin-top:6px'},SE[0]+' '+SE[1]));
+ const wRow=h('div',{class:'row',style:'justify-content:center;gap:10px'});const wLbl=h('div',{style:'text-align:center;font-size:24px;font-weight:800;min-height:32px'});
+ const showW=()=>{wRow.querySelectorAll('button').forEach((x,i)=>x.style.outline=cur.w===W[i]?'4px solid var(--grape)':'none');wLbl.textContent=cur.w?WN[W.indexOf(cur.w)]:''};
+ W.forEach((e,i)=>wRow.append(h('button',{type:'button',class:'btn s',style:'font-size:44px;padding:4px 12px',title:WN[i],onclick:()=>{cur.w=e;save();showW()}},e)));
+ const names=h('textarea',{placeholder:'Ονόματα μαθητών, ένα σε κάθε γραμμή',style:'min-height:90px'});names.value=store.get('helpersN',null)??(store.get('seats',{names:''}).names||'');
+ names.oninput=()=>{store.set('helpersN',names.value);store.set('helpersPool',[])};
+ const hel=h('div',{style:'font-size:clamp(26px,5vw,48px);font-weight:800;text-align:center;min-height:56px'},cur.h||'—');
+ const pick=()=>{const all=names.value.split('\n').map(x=>x.trim()).filter(Boolean);if(!all.length){alert('Γράψε πρώτα τα ονόματα.');return}let pool=store.get('helpersPool',[]).filter(x=>all.includes(x));if(!pool.length)pool=all.slice();const i=Math.floor(Math.random()*pool.length);cur.h=pool[i];pool.splice(i,1);store.set('helpersPool',pool);save();hel.textContent='👑 '+cur.h;beep(660,120)};
+ if(cur.h)hel.textContent='👑 '+cur.h;
+ const note=h('input',{type:'text',placeholder:'π.χ. Σήμερα μαθαίνουμε για…',style:'width:100%;font-size:22px',value:cur.n||'',oninput:()=>{cur.n=note.value;save()}});
+ b.append(big,h('div',{class:'card'},h('b',null,'Πώς είναι ο καιρός σήμερα;'),wRow,wLbl),h('div',{class:'card'},h('b',null,'Βοηθός της ημέρας'),hel,h('div',{class:'row',style:'justify-content:center'},h('button',{class:'btn g',type:'button',onclick:pick},'🎲 Επόμενος βοηθός')),h('details',null,h('summary',null,'Λίστα μαθητών'),names),h('p',{class:'mu'},'Κανείς δεν επαναλαμβάνεται μέχρι να περάσει όλη η τάξη.')),h('div',{class:'card'},h('b',null,'Σημείωση ημέρας'),note));showW()}});
+
+/* ───────── Παρουσιολόγιο ───────── */
+tool({id:'parousiologio',g:1,icon:'✅',bg:'#bbf7d0',title:'Παρουσιολόγιο',desc:'Παρουσίες και απουσίες με στατιστικά και εκτύπωση.',run(b){
+ let A=store.get('att',{names:'',d:{}});const save=()=>store.set('att',A);const today=new Date().toISOString().slice(0,10);let date=today;
+ const names=()=>A.names.split('\n').map(x=>x.trim()).filter(Boolean);
+ const box=h('div',{class:'card'}),stat=h('div',{class:'card'});
+ const ST={p:['✅','Παρών','#bbf7d0'],a:['❌','Απών','#fecaca'],l:['⏰','Αργοπορία','#fde68a']};
+ function draw(){box.innerHTML='';const day=A.d[date]=A.d[date]||{};const nm=names();
+  if(!nm.length){box.append(h('p',{class:'mu'},'Γράψε πρώτα τα ονόματα των μαθητών στην παρακάτω λίστα.'))}
+  const g=h('div',{class:'row'});nm.forEach(n=>{const s=day[n]||'p';const bt=h('button',{type:'button',class:'btn s',style:`min-width:150px;background:${ST[s][2]};justify-content:space-between`,onclick:()=>{day[n]=s==='p'?'a':s==='a'?'l':'p';save();draw()}},ST[s][0]+' '+n);g.append(bt)});box.append(g);
+  const c={p:0,a:0,l:0};nm.forEach(n=>c[day[n]||'p']++);box.append(h('p',{style:'font-weight:800'},`Παρόντες: ${c.p}  ·  Απόντες: ${c.a}  ·  Αργοπορίες: ${c.l}`),h('p',{class:'mu'},'Πάτα το όνομα για να αλλάξει: παρών → απών → αργοπορία.'));
+  stat.innerHTML='';const days=Object.keys(A.d).sort();if(nm.length&&days.length){const rows=nm.map(n=>{let a=0,l=0;days.forEach(k=>{const v=A.d[k][n];if(v==='a')a++;if(v==='l')l++});return h('tr',null,h('td',null,n),h('td',null,String(a)),h('td',null,String(l)))});stat.append(h('b',null,`Σύνολο ημερών καταγραφής: ${days.length}`),h('table',{class:'t',style:'margin-top:8px'},h('tr',null,h('th',null,'Μαθητής'),h('th',null,'Απουσίες'),h('th',null,'Αργοπορίες')),rows))}}
+ const di=h('input',{type:'date',value:date,onchange:()=>{date=di.value||today;draw()}});
+ const ta=h('textarea',{placeholder:'Ονόματα μαθητών, ένα σε κάθε γραμμή',oninput:()=>{A.names=ta.value;save();draw()}});ta.value=A.names;
+ if(!A.names){const sn=store.get('seats',{names:''}).names;if(sn){ta.value=A.names=sn;save()}}
+ const csv=()=>{const nm=names(),days=Object.keys(A.d).sort();let s='\ufeffΜαθητής;'+days.join(';')+'\n';nm.forEach(n=>{s+=n+';'+days.map(k=>A.d[k][n]==='a'?'Α':A.d[k][n]==='l'?'Λ':'Π').join(';')+'\n'});const u=URL.createObjectURL(new Blob([s],{type:'text/csv;charset=utf-8'}));const a=h('a',{href:u,download:'parousiologio.csv'});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)};
+ b.append(h('div',{class:'nv-bar nv-noprint'},h('b',null,'Ημερομηνία:'),di,h('button',{class:'btn s',type:'button',onclick:()=>{di.value=date=today;draw()}},'Σήμερα'),h('button',{class:'btn s',type:'button',onclick:()=>pr(h('div',null,box.cloneNode(true),stat.cloneNode(true)))},'🖨 Εκτύπωση'),h('button',{class:'btn s',type:'button',onclick:csv},'⬇ Αρχείο CSV (Excel)')),box,stat,h('details',{class:'nv-noprint'},h('summary',null,'Λίστα μαθητών'),ta),h('p',{class:'mu nv-noprint'},'Τα στοιχεία μένουν μόνο σε αυτή τη συσκευή.'));draw()}});
+
+/* ───────── Ανάγνωση με χρονόμετρο ───────── */
+tool({id:'anagnosi',g:0,icon:'📖',bg:'#fde68a',title:'Ανάγνωση με χρονόμετρο',desc:'Μετράει λέξεις ανά λεπτό για την ευχέρεια ανάγνωσης.',run(b){
+ let R=store.get('reading',{text:'Ο ήλιος βγήκε πάνω από τα βουνά και το χωριό ξύπνησε σιγά σιγά. Τα παιδιά πήραν τα σακίδιά τους και περπάτησαν μαζί ως το σχολείο, γελώντας και μιλώντας για το παιχνίδι που θα έπαιζαν στο διάλειμμα.',hist:[]});const save=()=>store.set('reading',R);
+ let t0=0,run=false,iv=0,el=0;const clock=h('div',{class:'big',style:'font-size:clamp(40px,10vw,90px)'},'00:00');
+ const ta=h('textarea',{style:'min-height:130px'});ta.value=R.text;ta.oninput=()=>{R.text=ta.value;save();info()};
+ const nm=h('input',{type:'text',placeholder:'Όνομα μαθητή (προαιρετικά)',style:'width:240px'});const er=h('input',{type:'number',min:0,value:0,style:'width:80px'});
+ const view=h('div',{class:'card',style:'font-size:30px;line-height:1.7;display:none'});const info=()=>{cnt.textContent=words()+' λέξεις'};
+ const words=()=>R.text.trim().split(/\s+/).filter(Boolean).length;const cnt=h('span',{class:'mu'});
+ const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0');
+ const res=h('div',{class:'card',style:'display:none'}),hist=h('div',{class:'card'});
+ const startB=h('button',{class:'btn g',type:'button',onclick:()=>{if(run)return;if(!words()){alert('Γράψε ή επικόλλησε ένα κείμενο.');return}view.style.display='block';view.textContent=R.text;res.style.display='none';t0=performance.now();run=true;iv=setInterval(()=>{el=(performance.now()-t0)/1000;clock.textContent=fmt(el)},200)}},'▶ Έναρξη ανάγνωσης');
+ const stopB=h('button',{class:'btn r',type:'button',onclick:()=>{if(!run)return;run=false;clearInterval(iv);el=(performance.now()-t0)/1000;clock.textContent=fmt(el);showRes()}},'■ Τέλος');
+ function showRes(){res.style.display='block';res.innerHTML='';const calc=()=>{const e=Math.max(0,+er.value||0),w=Math.max(0,words()-e),wpm=Math.round(w/(el/60));out.textContent=`${wpm} σωστές λέξεις ανά λεπτό (${w} σωστές σε ${fmt(el)})`;return wpm};const out=h('div',{style:'font-size:28px;font-weight:800;margin:10px 0'});er.oninput=calc;calc();
+  res.append(h('b',null,'Αποτέλεσμα'),h('div',{class:'row',style:'margin-top:8px'},'Λάθη:',er,nm,h('button',{class:'btn',type:'button',onclick:()=>{R.hist.unshift({d:new Date().toLocaleDateString('el-GR'),n:nm.value.trim()||'—',w:calc(),s:Math.round(el)});R.hist=R.hist.slice(0,60);save();drawH();nm.value=''}},'💾 Αποθήκευση')),out)}
+ function drawH(){hist.innerHTML='';hist.append(h('b',null,'Αποθηκευμένα αποτελέσματα'));if(!R.hist.length){hist.append(h('p',{class:'mu'},'Κανένα ακόμα.'));return}hist.append(h('table',{class:'t',style:'margin-top:8px'},h('tr',null,h('th',null,'Ημ/νία'),h('th',null,'Μαθητής'),h('th',null,'Λέξεις/λεπτό')),R.hist.map(x=>h('tr',null,h('td',null,x.d),h('td',null,x.n),h('td',null,String(x.w))))),h('button',{class:'btn s',type:'button',style:'margin-top:8px',onclick:()=>{if(confirm('Να σβηστούν τα αποτελέσματα;')){R.hist=[];save();drawH()}}},'🗑 Καθαρισμός'))}
+ b.append(h('div',{class:'card'},h('b',null,'Κείμενο ανάγνωσης '),cnt,ta),h('div',{class:'card',style:'text-align:center'},clock,h('div',{class:'row',style:'justify-content:center'},startB,stopB)),view,res,hist);info();drawH();return()=>clearInterval(iv)}});
+
+/* ───────── Ηχογράφηση φωνής ───────── */
+tool({id:'ixografisi',g:0,icon:'🎙️',bg:'#fecaca',title:'Ηχογράφηση φωνής',desc:'Ηχογράφησε και άκουσε ξανά: προφορά, διάβασμα, ξένες γλώσσες.',run(b){
+ let mr=null,chunks=[],stream=null,t0=0,iv=0;const list=h('div'),clock=h('div',{class:'big',style:'font-size:48px'},'00:00'),msg=h('div',{class:'note',style:'display:none'});
+ const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0');
+ const stop=()=>{if(mr&&mr.state!=='inactive')mr.stop()};
+ const rec=h('button',{class:'btn r',type:'button',onclick:async()=>{if(mr&&mr.state==='recording'){stop();return}
+   if(!navigator.mediaDevices||!window.MediaRecorder){msg.style.display='block';msg.textContent='Ο browser δεν υποστηρίζει ηχογράφηση.';return}
+   try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){msg.style.display='block';msg.textContent='Δεν δόθηκε άδεια για το μικρόφωνο. Επέτρεψέ το από τις ρυθμίσεις του browser.';return}
+   msg.style.display='none';chunks=[];mr=new MediaRecorder(stream);mr.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+   mr.onstop=()=>{clearInterval(iv);stream.getTracks().forEach(t=>t.stop());rec.textContent='⏺ Νέα ηχογράφηση';const blob=new Blob(chunks,{type:mr.mimeType||'audio/webm'}),u=URL.createObjectURL(blob),ext=/ogg/.test(blob.type)?'ogg':/mp4/.test(blob.type)?'m4a':'webm';
+    const nm=h('input',{type:'text',value:'Ηχογράφηση '+(list.children.length+1),style:'width:200px'});
+    list.prepend(h('div',{class:'card'},h('div',{class:'row'},nm,h('span',{class:'mu'},fmt((performance.now()-t0)/1000))),h('audio',{controls:true,src:u,style:'width:100%;margin-top:8px'}),h('div',{class:'row',style:'margin-top:8px'},h('a',{class:'btn s',href:u,download:'ichografisi.'+ext,onclick:function(){this.download=(nm.value||'ichografisi')+'.'+ext}},'⬇ Λήψη αρχείου'))))};
+   mr.start();t0=performance.now();rec.textContent='■ Στοπ';iv=setInterval(()=>clock.textContent=fmt((performance.now()-t0)/1000),250)}},'⏺ Έναρξη ηχογράφησης');
+ b.append(h('div',{class:'card',style:'text-align:center'},clock,h('div',{class:'row',style:'justify-content:center'},rec),msg),list,h('p',{class:'mu'},'Οι ηχογραφήσεις μένουν μόνο μέχρι να κλείσεις τη σελίδα και δεν ανεβαίνουν πουθενά. Πάτα «Λήψη αρχείου» για να τις κρατήσεις.'));
+ return()=>{stop();clearInterval(iv);try{stream&&stream.getTracks().forEach(t=>t.stop())}catch(e){}}}});
+
+/* ───────── Εργαλεία PDF και εικόνας ───────── */
+tool({id:'pdfeikona',g:1,icon:'🗂️',bg:'#ddd6fe',title:'Εργαλεία PDF και εικόνας',desc:'Συγχώνευση και χωρισμός PDF, εικόνες σε PDF, σμίκρυνση φωτογραφιών. Όλα τοπικά.',run(b){
+ const lib=()=>window.PDFLib?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='/ek/vendor/pk/pdf-lib.min.js';s.onload=ok;s.onerror=()=>no(new Error('Δεν φορτώθηκε η βιβλιοθήκη PDF (χρειάζεται internet την πρώτη φορά).'));document.head.append(s)});
+ const dl=(blob,name)=>{const u=URL.createObjectURL(blob),a=h('a',{href:u,download:name});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000)};
+ const buf=f=>f.arrayBuffer();const say=h('div',{class:'note',style:'display:none'});const msg=(t,ok)=>{say.style.display='block';say.textContent=t;say.style.background=ok?'#dcfce7':''};
+ const fileIn=(acc,mul)=>h('input',{type:'file',accept:acc,multiple:!!mul});
+ const tabs=[];const panes=h('div');
+ const mkTab=(name,node)=>{const bt=h('button',{type:'button',onclick:()=>{tabs.forEach(t=>t[0].classList.remove('on'));bt.classList.add('on');panes.innerHTML='';panes.append(node,say);say.style.display='none'}},name);tabs.push([bt]);return bt};
+ /* συγχώνευση */
+ const mIn=fileIn('application/pdf',1),mList=h('ol');let mFiles=[];
+ const mDraw=()=>{mList.innerHTML='';mFiles.forEach((f,i)=>mList.append(h('li',null,f.name+' ',h('button',{type:'button',class:'btn s',style:'padding:0 8px',onclick:()=>{if(i>0){[mFiles[i-1],mFiles[i]]=[mFiles[i],mFiles[i-1]];mDraw()}}},'↑'),h('button',{type:'button',class:'btn s',style:'padding:0 8px',onclick:()=>{mFiles.splice(i,1);mDraw()}},'✕'))))};
+ mIn.onchange=()=>{mFiles=mFiles.concat([...mIn.files]);mIn.value='';mDraw()};
+ const merge=h('div',{class:'card'},h('b',null,'Διάλεξε PDF με τη σειρά που θέλεις να ενωθούν'),h('div',{style:'margin:8px 0'},mIn),mList,h('button',{class:'btn g',type:'button',onclick:async()=>{if(mFiles.length<2){msg('Διάλεξε τουλάχιστον 2 αρχεία.');return}try{await lib();const out=await PDFLib.PDFDocument.create();for(const f of mFiles){const d=await PDFLib.PDFDocument.load(await buf(f),{ignoreEncryption:true});(await out.copyPages(d,d.getPageIndices())).forEach(p=>out.addPage(p))}dl(new Blob([await out.save()],{type:'application/pdf'}),'synenomeno.pdf');msg('Έτοιμο: συγχωνεύτηκαν '+mFiles.length+' αρχεία.',1)}catch(e){msg('Σφάλμα: '+e.message)}}},'🔗 Συγχώνευση'));
+ /* χωρισμός */
+ const sIn=fileIn('application/pdf'),sR=h('input',{type:'text',placeholder:'π.χ. 1-3, 5, 8-10',style:'width:220px'});
+ const split=h('div',{class:'card'},h('b',null,'Εξαγωγή σελίδων από PDF'),h('div',{style:'margin:8px 0'},sIn),h('div',{class:'row'},'Σελίδες:',sR,h('button',{class:'btn g',type:'button',onclick:async()=>{const f=sIn.files[0];if(!f){msg('Διάλεξε PDF.');return}try{await lib();const d=await PDFLib.PDFDocument.load(await buf(f),{ignoreEncryption:true}),n=d.getPageCount();const idx=[];sR.value.split(',').forEach(p=>{p=p.trim();if(!p)return;const m=p.match(/^(\d+)\s*-\s*(\d+)$/);if(m){for(let i=+m[1];i<=+m[2];i++)idx.push(i-1)}else if(/^\d+$/.test(p))idx.push(+p-1)});const ok=idx.filter(i=>i>=0&&i<n);if(!ok.length){msg('Γράψε έγκυρες σελίδες (το αρχείο έχει '+n+').');return}const out=await PDFLib.PDFDocument.create();(await out.copyPages(d,ok)).forEach(p=>out.addPage(p));dl(new Blob([await out.save()],{type:'application/pdf'}),'selides.pdf');msg('Έτοιμο: '+ok.length+' σελίδες από '+n+'.',1)}catch(e){msg('Σφάλμα: '+e.message)}}},'✂️ Εξαγωγή')));
+ /* εικόνες σε PDF */
+ const iIn=fileIn('image/jpeg,image/png,image/webp',1);
+ const toPdf=h('div',{class:'card'},h('b',null,'Φωτογραφίες σε PDF (μία ανά σελίδα)'),h('div',{style:'margin:8px 0'},iIn),h('button',{class:'btn g',type:'button',onclick:async()=>{if(!iIn.files.length){msg('Διάλεξε εικόνες.');return}try{await lib();const out=await PDFLib.PDFDocument.create();for(const f of iIn.files){let img;if(f.type==='image/jpeg')img=await out.embedJpg(await buf(f));else if(f.type==='image/png')img=await out.embedPng(await buf(f));else{const bm=await createImageBitmap(f),c=document.createElement('canvas');c.width=bm.width;c.height=bm.height;c.getContext('2d').drawImage(bm,0,0);img=await out.embedJpg(await (await new Promise(r=>c.toBlob(r,'image/jpeg',.92))).arrayBuffer())}
+   const A4=[595,842],land=img.width>img.height,pw=land?A4[1]:A4[0],ph=land?A4[0]:A4[1],sc=Math.min((pw-40)/img.width,(ph-40)/img.height),w=img.width*sc,hh=img.height*sc,pg=out.addPage([pw,ph]);pg.drawImage(img,{x:(pw-w)/2,y:(ph-hh)/2,width:w,height:hh})}
+   dl(new Blob([await out.save()],{type:'application/pdf'}),'eikones.pdf');msg('Έτοιμο: '+iIn.files.length+' εικόνες σε PDF.',1)}catch(e){msg('Σφάλμα: '+e.message)}}},'📄 Δημιουργία PDF'));
+ /* σμίκρυνση εικόνων */
+ const zIn=fileIn('image/*',1),zW=h('input',{type:'number',value:1600,min:100,max:8000,style:'width:100px'}),zQ=h('input',{type:'range',min:30,max:100,value:80}),zF=h('select',null,h('option',{value:'image/jpeg'},'JPG'),h('option',{value:'image/webp'},'WebP'),h('option',{value:'image/png'},'PNG'));
+ const small=h('div',{class:'card'},h('b',null,'Σμίκρυνση και μετατροπή φωτογραφιών'),h('div',{style:'margin:8px 0'},zIn),h('div',{class:'row'},'Μέγιστο πλάτος:',zW,'px  Ποιότητα:',zQ,'Μορφή:',zF),h('button',{class:'btn g',type:'button',style:'margin-top:10px',onclick:async()=>{if(!zIn.files.length){msg('Διάλεξε εικόνες.');return}try{let n=0,before=0,after=0;for(const f of zIn.files){const bm=await createImageBitmap(f),sc=Math.min(1,(+zW.value||1600)/bm.width),c=document.createElement('canvas');c.width=Math.round(bm.width*sc);c.height=Math.round(bm.height*sc);const x=c.getContext('2d');if(zF.value==='image/jpeg'){x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height)}x.drawImage(bm,0,0,c.width,c.height);const bl=await new Promise(r=>c.toBlob(r,zF.value,(+zQ.value)/100));before+=f.size;after+=bl.size;n++;const ex=zF.value==='image/png'?'png':zF.value==='image/webp'?'webp':'jpg';dl(bl,f.name.replace(/\.[^.]+$/,'')+'-mikro.'+ex);await new Promise(r=>setTimeout(r,250))}msg(`Έτοιμο: ${n} εικόνες, από ${(before/1048576).toFixed(1)} MB σε ${(after/1048576).toFixed(1)} MB.`,1)}catch(e){msg('Σφάλμα: '+e.message)}}},'🖼 Σμίκρυνση'));
+ const bar=h('div',{class:'tabs'},mkTab('Συγχώνευση PDF',merge),mkTab('Εξαγωγή σελίδων',split),mkTab('Εικόνες → PDF',toPdf),mkTab('Σμίκρυνση εικόνων',small));
+ b.append(bar,panes,h('p',{class:'mu'},'Τα αρχεία δεν ανεβαίνουν πουθενά: όλα γίνονται μέσα στον browser σου. Η βιβλιοθήκη PDF φορτώνει την πρώτη φορά που θα τη χρειαστείς.'));tabs[0][0].click()}});
 })();
