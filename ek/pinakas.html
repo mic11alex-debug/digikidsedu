@@ -28,6 +28,14 @@ button{font:inherit;color:inherit;cursor:pointer}
 #bin.hot .lid{transform:rotate(-58deg) translate(-1px,-2px)}
 #cv{position:absolute;left:0;top:0;touch-action:none;display:block;z-index:2}
 #bot{flex:none;background:#fff;border-top:3px solid #1a1446;padding:6px 8px 8px;display:flex;flex-direction:column;gap:6px}
+#topt{display:none;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center}
+#topt .tg{display:flex;gap:3px;background:#eef0ff;border-radius:10px;padding:2px}
+#topt button{border:0;background:transparent;border-radius:8px;min-width:34px;height:34px;font:700 12px system-ui,sans-serif;color:#1a1446;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:4px;padding:0 6px}
+#topt button.on{background:#fff;box-shadow:0 0 0 2px #3b5bff inset}
+#topt .dt{display:block;background:#1a1446;border-radius:50%}
+#topt input[type=range]{width:70px}
+#topt .hlb{background:#fff3b0;border:2px solid #1a1446;border-radius:10px;padding:0 10px}
+#topt .hlb.on{background:#ffd23f;box-shadow:none}
 #props{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-height:40px;justify-content:center}
 #props::-webkit-scrollbar{display:none}
 .sw{width:34px;height:34px;border-radius:50%;border:3px solid #1a1446;flex:none;padding:0}
@@ -221,6 +229,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 <footer id="bot">
  <div id="props">
   <div class="seg" id="tgt"><button data-t="s" class="on">Περίγραμμα</button><button data-t="f">Γέμισμα</button></div>
+  <div id="topt"></div>
   <div id="cols" style="display:contents"></div>
   <input type="color" id="custcol" value="#3b82f6" title="Άλλο χρώμα">
   <input type="range" id="sz" min="1" max="80" value="4"><span id="szv">4</span>
@@ -248,6 +257,7 @@ const COLS=['#111827','#ef4444','#f97316','#facc15','#22c55e','#06b6d4','#3b82f6
 const BGC=['#ffffff','#fff8e1','#e3f2fd','#e8f5e9','#1f5f46','#111827'];
 const BGP=[['none','Απλό'],['grid','Τετράγωνα'],['lines','Γραμμές'],['dots','Τελείες'],['staff','Πεντάγραμμο'],['axes','Άξονες'],['note','Τετράδιο']];
 const S={tool:'pen',col:'#111827',fill:null,tgt:'s',shape:'rect',emode:'px',
+ opt:{pen:{tip:'round',a:1},marker:{tip:'round',a:1,hlm:false},hl:{tip:'round',a:.38},smart:{tip:'round',a:1},fade:{tip:'round',a:1}},
  sizes:{pen:4,marker:10,hl:26,smart:4,fade:5,erase:30,shape:4,text:32,sel:4}};
 let pages=[],pi=0,uid=1,clip=[];
 const newPage=(bg)=>({objs:[],bg:bg||{c:'#ffffff',p:'none'},view:{x:0,y:0,z:1},h:null,hi:0});
@@ -316,7 +326,8 @@ function drawObj(c,o){
  switch(o.t){
  case 'stroke':{const k=o.sx||1;if(k!==1)c.scale(k,k);c.lineCap=c.lineJoin='round';c.strokeStyle=c.fillStyle=o.col;c.lineWidth=o.w;c.globalAlpha=o.a==null?1:o.a;
   if(o.k==='erase')c.globalCompositeOperation='destination-out';
-  const p=o.pts;if(p.length===1){c.beginPath();c.arc(p[0][0],p[0][1],o.w/2,0,6.3);c.fill();break}
+  const p=o.pts;if(o.tip&&o.k!=='erase'){tipStroke(c,o);break}
+ if(p.length===1){c.beginPath();c.arc(p[0][0],p[0][1],o.w/2,0,6.3);c.fill();break}
   c.beginPath();c.moveTo(p[0][0],p[0][1]);for(let i=1;i<p.length-1;i++){const mx=(p[i][0]+p[i+1][0])/2,my=(p[i][1]+p[i+1][1])/2;c.quadraticCurveTo(p[i][0],p[i][1],mx,my)}c.lineTo(p[p.length-1][0],p[p.length-1][1]);c.stroke();break}
  case 'shape':{c.lineJoin='round';c.lineCap='round';c.lineWidth=o.sw;c.strokeStyle=o.col;shapePath(c,o);if(o.fill&&o.k!=='line'&&o.k!=='arrow'){c.fillStyle=o.fill;c.fill()}if(o.sw>0)c.stroke();if(o.k==='arrow')arrowHead(c,o);break}
  case 'text':{if(o._hide)break;c.font=tfont(o);c.textBaseline='top';const ls=String(o.txt).split('\n');if(o.bg){const[tw,th]=tsize(o),p=o.size*.15;c.fillStyle=o.bg;c.fillRect(-p,-p*.5,tw+2*p,th+p);c.font=tfont(o)}c.fillStyle=o.col;ls.forEach((l,i)=>{const y=i*o.size*1.25+o.size*.1;c.fillText(l,0,y);if(o.u){const w=c.measureText(l).width;c.fillRect(0,y+o.size*1.02,w,Math.max(1,o.size/15))}});break}
@@ -399,6 +410,13 @@ addEventListener('resize',resize);if(window.ResizeObserver)new ResizeObserver(()
 </script>
 <script>
 /* ---------- tools & input ---------- */
+const TIPS={square:{r:1,ang:0},flat:{r:.26,ang:-.7},cal:{r:.12,ang:-.6}};
+function tipStroke(c,o){const T=TIPS[o.tip]||TIPS.flat,hw=o.w/2,hh=Math.max(.6,o.w*T.r/2),ca=Math.cos(T.ang),sa=Math.sin(T.ang);
+ const st=Math.max(.7,hh*.7),pts=o.pts;c.beginPath();
+ const stamp=(x,y)=>{const ax=ca*hw,ay=sa*hw,bx=-sa*hh,by=ca*hh;c.moveTo(x-ax-bx,y-ay-by);c.lineTo(x+ax-bx,y+ay-by);c.lineTo(x+ax+bx,y+ay+by);c.lineTo(x-ax+bx,y-ay+by);c.closePath()};
+ stamp(pts[0][0],pts[0][1]);
+ for(let i=1;i<pts.length;i++){const x0=pts[i-1][0],y0=pts[i-1][1],x1=pts[i][0],y1=pts[i][1],d=Math.hypot(x1-x0,y1-y0),n=Math.max(1,Math.ceil(d/st));for(let j=1;j<=n;j++)stamp(x0+(x1-x0)*j/n,y0+(y1-y0)*j/n)}
+ c.fill('nonzero')}
 const TOOLS=[['sel','⬆️','Επιλογή'],['pen','✏️','Στυλό'],['marker','🖊️','Μαρκαδόρος'],['hl','🖍️','Τονισμός'],['smart','🪄','Έξυπνο στυλό'],['fade','✨','Ξεθωριάζει'],['erase','🧽','Γόμα'],['shape','🔷','Σχήματα'],['text','<b class="abg">αβγ</b>','Κείμενο'],['hand','✋','Χέρι']];
 const SHAPES=[['line','Γραμμή','<path d="M5 19L19 5" />'],['arrow','Βέλος','<path d="M4 20L19 5M10 5h9v9"/>'],['rect','Ορθογώνιο','<rect x="4" y="6" width="16" height="12"/>'],['round','Στρογγυλεμένο','<rect x="4" y="6" width="16" height="12" rx="4"/>'],['ellipse','Έλλειψη','<ellipse cx="12" cy="12" rx="8" ry="6"/>'],['tri','Τρίγωνο','<path d="M12 4L21 19H3z"/>'],['rtri','Ορθογώνιο τρίγωνο','<path d="M5 4V19H20z"/>'],['diamond','Ρόμβος','<path d="M12 3L21 12L12 21L3 12z"/>'],['trap','Τραπέζιο','<path d="M8 5H16L21 19H3z"/>'],['pent','Πεντάγωνο','<path d="M12 3L21 10L17.5 20H6.5L3 10z"/>'],['hex','Εξάγωνο','<path d="M7 4H17L22 12L17 20H7L2 12z"/>'],['star','Αστέρι','<path d="M12 3L14.6 9L21 9.5L16 14L17.8 20.5L12 17L6.2 20.5L8 14L3 9.5L9.4 9z"/>'],['heart','Καρδιά','<path d="M12 20C2 13 4 5 9 5C11 5 12 7 12 7C12 7 13 5 15 5C20 5 22 13 12 20z"/>'],['cross','Σταυρός','<path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/>'],['para','Παραλληλόγραμμο','<path d="M8 5H21L16 19H3z"/>'],['oct','Οκτάγωνο','<path d="M8 3H16L21 8V16L16 21H8L3 16V8z"/>'],['semi','Ημικύκλιο','<path d="M3 18A9 9 0 0121 18z"/>'],['sector','Κυκλικός τομέας','<path d="M4 19H20A16 16 0 004 3z"/>'],['cube','Κύβος','<path d="M3 9H16V21H3zM7 5H20V17M3 9L7 5M16 9L20 5"/>'],['cyl','Κύλινδρος','<ellipse cx="12" cy="6" rx="7" ry="2.5"/><path d="M5 6V18A7 2.5 0 0019 18V6"/>'],['cone','Κώνος','<path d="M12 3L5 18A7 2.5 0 0019 18z"/>'],['pyr','Πυραμίδα','<path d="M12 3L3 17L9 21L21 17zM12 3L9 21M3 17H21"/>'],['bubble','Συννεφάκι','<path d="M5 4H19Q21 4 21 6V14Q21 16 19 16H11L7 21V16H5Q3 16 3 14V6Q3 4 5 4z"/>']];
 const tools=$('#tools'),props=$('#props');
@@ -418,8 +436,23 @@ function pickCol(c){const dr=['pen','marker','hl','smart','fade','text'].include
  if(S.tool==='shape'&&S.tgt==='f'){S.fill=c}else if(c){S.col=c}ui()}
 function applySize(v){for(const o of sel){if(o.t==='stroke')o.w=v;else if(o.t==='shape'||o.t==='table')o.sw=v;else if(o.t==='text')o.size=Math.max(10,v*4);delete o._pb}inkDirty=true;need()}
 function curSize(){const t=S.tool;if(t==='sel'&&sel.length===1){const o=sel[0];return o.t==='stroke'?o.w:o.t==='text'?Math.round(o.size/4):o.sw||4}return S.sizes[t in S.sizes?t:'pen']}
+
+const TOPTD={tools:['pen','marker','hl','smart','fade']};
+const TIPLBL=[['round','Στρογγυλή μύτη','<circle cx="12" cy="12" r="6" fill="#1a1446"/>'],['square','Τετράγωνη μύτη','<rect x="6" y="6" width="12" height="12" fill="#1a1446"/>'],['flat','Πλακέ μύτη (λοξή)','<path d="M5 15L15 5l4 4L9 19z" fill="#1a1446"/>'],['cal','Καλλιγραφική μύτη','<path d="M4 17L16 5l3 3L7 20z" fill="#1a1446"/>']];
+const THK=[[2,'Λεπτό'],[4,'Μεσαίο'],[8,'Χοντρό'],[16,'Πολύ χοντρό']];
+function refreshTopt(){const t=S.tool,el=$('#topt'),on=TOPTD.tools.includes(t)&&!(t==='sel');el.style.display=on?'flex':'none';if(!on)return;
+ const o=S.opt[t],hlm=t==='marker'&&o.hlm,tipL=TIPLBL.map(([k,l,svg])=>`<button type="button" data-tip="${k}" title="${l}" class="${(o.tip||'round')===k?'on':''}"><svg viewBox="0 0 24 24" width="20" height="20">${svg}</svg></button>`).join('');
+ const th=THK.map(([v,l])=>`<button type="button" data-th="${v}" title="${l} (${v})" class="${S.sizes[t]===v?'on':''}"><i class="dt" style="width:${Math.max(3,v*.9)}px;height:${Math.max(3,v*.9)}px"></i></button>`).join('');
+ el.innerHTML=`<div class="tg">${tipL}</div><div class="tg">${th}</div>`+(t==='marker'?`<button type="button" class="hlb ${hlm?'on':''}" data-hlm="1" title="Λειτουργία τονιστή: ημιδιαφανές χρώμα, πλατιά μύτη">🖍 Τονιστής</button>`:'')+((t==='marker'||t==='hl')?`<label style="font-size:12px;font-weight:700;display:flex;align-items:center;gap:4px">Διαφάνεια<input type="range" min="15" max="100" value="${Math.round((o.a||1)*100)}" data-op="1"></label>`:'')}
+$('#topt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const t=S.tool,o=S.opt[t];if(!o)return;
+ if(b.dataset.tip)o.tip=b.dataset.tip;
+ else if(b.dataset.th){S.sizes[t]=+b.dataset.th;$('#sz').value=b.dataset.th}
+ else if(b.dataset.hlm){o.hlm=!o.hlm;if(o.hlm){o.prevTip=o.tip;o.prevA=o.a;o.tip='flat';o.a=.4;S.sizes.marker=Math.max(S.sizes.marker,22)}else{o.tip=o.prevTip||'round';o.a=1;S.sizes.marker=10;$('#sz').value=10}}
+ ui()});
+$('#topt').addEventListener('input',e=>{if(!e.target.dataset.op)return;const o=S.opt[S.tool];if(o){o.a=+e.target.value/100}});
 function ui(skip){
  document.querySelectorAll('#tools .tl').forEach(b=>b.classList.toggle('on',b.dataset.t===S.tool));
+ refreshTopt();
  const t=S.tool,isShape=t==='shape',isDraw=['pen','marker','hl','smart','fade','text'].includes(t),isSel=t==='sel'&&sel.length>0,isEr=t==='erase';
  const selCol=isSel&&sel.some(o=>['stroke','shape','text','table'].includes(o.t)&&!(o.k==='erase'));const showCols=isDraw||isShape||selCol;
  colsEl.style.display=showCols?'contents':'none';$('#custcol').style.display=showCols?'':'none';
@@ -459,8 +492,8 @@ cv.addEventListener('pointerdown',e=>{
  if(e.button===1||space||t==='hand'){mode='pan';g0={px,py,vx:P().view.x,vy:P().view.y};cv.style.cursor='grabbing';return}
  if(t==='sel'){selDown(px,py,wx,wy,e);return}
  if(['pen','marker','hl','smart','fade'].includes(t)){snapL=nearRuler(wx,wy);const [x,y]=snapPt(wx,wy);
-  const w=S.sizes[t];const k=t==='hl'?'hl':t==='marker'?'marker':'pen';
-  cur={t:'stroke',k,col:S.col,w,a:t==='hl'?.38:1,pts:[[x,y]],x:0,y:0,sm:t==='smart',fd:t==='fade'};mode='draw';need();return}
+  const w=S.sizes[t],op=S.opt[t]||{tip:'round',a:1};const k=t==='hl'||(t==='marker'&&op.hlm)?'hl':t==='marker'?'marker':'pen';
+  cur={t:'stroke',k,col:S.col,w,a:op.a,tip:op.tip==='round'?undefined:op.tip,pts:[[x,y]],x:0,y:0,sm:t==='smart',fd:t==='fade'};mode='draw';need();return}
  if(t==='erase'){mode='erase';g0={removed:false};if(S.emode==='px'){cur={t:'stroke',k:'erase',col:'#000',w:S.sizes.erase,pts:[[wx,wy]],x:0,y:0,_inobjs:true};O().push(cur);inkDirty=true}else eraseObj(wx,wy);need();return}
  if(t==='shape'){const k=S.shape;cur={t:'shape',k,col:S.col,fill:S.fill,sw:S.sizes.shape,x:wx,y:wy,w:0,h:0,_x0:wx,_y0:wy};mode='shape';need();return}
  if(t==='text'){g0={wx,wy};mode='text';return}
