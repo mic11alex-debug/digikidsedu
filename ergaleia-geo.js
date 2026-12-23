@@ -112,8 +112,9 @@ tool({id:'gewmetria',g:0,icon:'📐',bg:'#a5f3fc',title:'Γεωμετρία (δ�
  const inPoly=(o,wx,wy)=>{const P=o.p.map(id=>G[id]);let ins=false;for(let a=0,b=P.length-1;a<P.length;b=a++){if((P[a].y>wy)!==(P[b].y>wy)&&wx<(P[b].x-P[a].x)*(wy-P[a].y)/(P[b].y-P[a].y)+P[a].x)ins=!ins}return ins};
  function rigHandle(o){const P=o.p.map(id=>G[id]),n=P.length,cxw=P.reduce((t,q)=>t+q.x,0)/n,cyw=P.reduce((t,q)=>t+q.y,0)/n,mx=(P[0].x+P[1].x)/2,my=(P[0].y+P[1].y)/2;let dx=mx-cxw,dy=my-cyw;const L=Math.hypot(dx,dy)||1;dx/=L;dy/=L;if(L<1e-6){dx=0;dy=-1}return{m:[mx,my],h:[mx+dx*.9,my+dy*.9]}}
  const rigList=()=>O.filter(o=>o.rig&&(o.t==='poly'||o.t==='circ')&&G[o.id]);
+ const rotList=()=>O.filter(o=>o.t==='poly'&&G[o.id]&&!rigLocked(o));
  function rigHit(sx,sy){const[wx,wy]=s2w(sx,sy),rs=rigList().filter(o=>!rigLocked(o));
-  for(const o of rs)if(o.t==='poly'){const hd=rigHandle(o).h,[hx,hy]=w2s(hd[0],hd[1]);if(Math.hypot(hx-sx,hy-sy)<16)return{o,m:'rot'}}
+  for(const o of rotList())if(o.t==='poly'){const hd=rigHandle(o).h,[hx,hy]=w2s(hd[0],hd[1]);if(Math.hypot(hx-sx,hy-sy)<16)return{o,m:'rot'}}
   const pt=hit(sx,sy,'pt');if(pt){const o=rs.find(o=>grp(o).includes(pt.id));return o?{o,m:'move'}:null}
   for(let i=rs.length-1;i>=0;i--){const o=rs[i],f=G[o.id];if(o.t==='poly'?inPoly(o,wx,wy):Math.hypot(wx-f.x,wy-f.y)<=f.r+6/(U*view.s))return{o,m:'move'}}
   return null}
@@ -122,7 +123,7 @@ tool({id:'gewmetria',g:0,icon:'📐',bg:'#a5f3fc',title:'Γεωμετρία (δ�
   if(d.m==='move'){let dx=wx-d.w0[0],dy=wy-d.w0[1];if(snap){dx=Math.round((d.orig[0][0]+dx)*2)/2-d.orig[0][0];dy=Math.round((d.orig[0][1]+dy)*2)/2-d.orig[0][1]}d.ids.forEach((id,i)=>{const q=pOf(id);q.x=d.orig[i][0]+dx;q.y=d.orig[i][1]+dy})}
   else{let a=Math.atan2(wy-d.cen[1],wx-d.cen[0])-Math.atan2(d.w0[1]-d.cen[1],d.w0[0]-d.cen[0]);if(snap){const st=Math.PI/12,n=Math.round(a/st)*st;if(Math.abs(a-n)<Math.PI/60)a=n}const c=Math.cos(a),s=Math.sin(a);d.ids.forEach((id,i)=>{const q=pOf(id),ux=d.orig[i][0]-d.cen[0],uy=d.orig[i][1]-d.cen[1];q.x=d.cen[0]+ux*c-uy*s;q.y=d.cen[1]+ux*s+uy*c})}
   evalAll();draw()}
- function drawRig(){if(tool!=='move')return;for(const o of rigList()){if(o.t!=='poly'||rigLocked(o))continue;const r=rigHandle(o),[mx,my]=w2s(r.m[0],r.m[1]),[hx,hy]=w2s(r.h[0],r.h[1]);cx.strokeStyle='#1a1446';cx.lineWidth=2;cx.beginPath();cx.moveTo(mx,my);cx.lineTo(hx,hy);cx.stroke();cx.beginPath();cx.arc(hx,hy,12,0,7);cx.fillStyle='#9333ea';cx.fill();cx.lineWidth=2.5;cx.stroke();cx.fillStyle='#fff';cx.font='800 17px system-ui';cx.textAlign='center';cx.fillText('↻',hx,hy+6)}}
+ function drawRig(){if(tool!=='move')return;for(const o of rotList()){const r=rigHandle(o),[mx,my]=w2s(r.m[0],r.m[1]),[hx,hy]=w2s(r.h[0],r.h[1]);cx.strokeStyle='#1a1446';cx.lineWidth=2;cx.beginPath();cx.moveTo(mx,my);cx.lineTo(hx,hy);cx.stroke();cx.beginPath();cx.arc(hx,hy,12,0,7);cx.fillStyle='#9333ea';cx.fill();cx.lineWidth=2.5;cx.stroke();cx.fillStyle='#fff';cx.font='800 17px system-ui';cx.textAlign='center';cx.fillText('↻',hx,hy+6)}}
  /* ── σχεδίαση ── */
  function draw(){dpr=Math.min(window.devicePixelRatio||1,2);const r=cv.getBoundingClientRect();W=Math.max(300,Math.round(r.width));H=Math.max(240,Math.round(r.height));if(cv.width!==W*dpr||cv.height!==H*dpr){cv.width=W*dpr;cv.height=H*dpr}
   cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W,H);cx.fillStyle='#fff';cx.fillRect(0,0,W,H);
