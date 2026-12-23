@@ -20,7 +20,7 @@ import odigos_shots
 GUIDE = os.path.join(ROOT, 'ek', 'odigos-pinaka.html')
 PDF = os.path.join(ROOT, 'ek', 'odigos-pinaka.pdf')
 PORT = 8791
-MONTH = ['Ιανουαρίου', 'Φεβρουαρίου', 'Μαρτίου', 'Απριλίου', 'Μαΐου', 'Ιουνίου', 'Ιουλίου', 'Αυγούστου', 'Σεπτεμβρίου', 'Οκτωβρίου', 'Νοεμβρίου', 'Δεκεμβρίου']
+MONTH = ['Ιανουάριος', 'Φεβρουάριος', 'Μάρτιος', 'Απρίλιος', 'Μάιος', 'Ιούνιος', 'Ιούλιος', 'Αύγουστος', 'Σεπτέμβριος', 'Οκτώβριος', 'Νοέμβριος', 'Δεκέμβριος']
 
 
 def serve():
@@ -65,7 +65,7 @@ def collect(pw):
 
 def fill_auto(html, tools, groups):
     now = datetime.date.today()
-    date = '%d %s %d' % (now.day, MONTH[now.month - 1], now.year)
+    date = '%s %d' % (MONTH[now.month - 1], now.year)
     html = re.sub(r'<!--AUTO:DATE-->.*?<!--/AUTO:DATE-->', '<!--AUTO:DATE-->%s<!--/AUTO:DATE-->' % date, html, flags=re.S)
     out = []
     for gi, gname in enumerate(groups):
