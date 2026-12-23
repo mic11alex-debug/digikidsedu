@@ -274,7 +274,7 @@ function hit(o,wx,wy,tol){
  if(o.t==='stroke'){const p=o.pts,r=o.w/2+t;if(p.length===1)return Math.hypot(lx-p[0][0],ly-p[0][1])<=r;for(let i=1;i<p.length;i++)if(dseg(lx,ly,p[i-1][0],p[i-1][1],p[i][0],p[i][1])<=r)return true;return false}
  if(o.t==='shape'&&(o.k==='line'||o.k==='arrow'))return dseg(lx,ly,0,0,o.w,o.h)<=o.sw/2+t+4;
  const b=bbox(o);return lx>=b[0]-t&&lx<=b[2]+t&&ly>=b[1]-t&&ly<=b[3]+t}
-function topHit(wx,wy){const tol=10/P().view.z,a=O();
+function topHit(wx,wy,px=10){const tol=px/P().view.z,a=O();
  for(let i=a.length-1;i>=0;i--)if(a[i].t==='inst'&&hit(a[i],wx,wy,tol))return a[i];
  for(let i=a.length-1;i>=0;i--)if(a[i].t!=='inst'&&hit(a[i],wx,wy,tol))return a[i];return null}
 function setRot(o,r){const b=bbox(o),lc=[(b[0]+b[2])/2,(b[1]+b[3])/2],c=l2w(o,...lc);o.r=r;const c2=l2w(o,...lc);o.x+=c[0]-c2[0];o.y+=c[1]-c2[1]}
@@ -442,7 +442,7 @@ cv.addEventListener('pointerdown',e=>{
  if(ptrs.size>2)return;
  if(e.pointerType==='touch'&&penSeen){mode='ignore';return}
  const [wx,wy]=s2w(px,py);const t=S.tool;
- if(t==='hand'&&e.button!==1&&!space){const ho=topHit(wx,wy);if(ho){sel=[ho];dragS={moved:false,sx:wx,sy:wy,st:[{o:ho,x:ho.x,y:ho.y}]};mode='move';ui();need();cv.style.cursor='grabbing';return}}
+ if(t==='hand'&&e.button!==1&&!space){const ho=topHit(wx,wy,26);if(ho){sel=[ho];dragS={moved:false,sx:wx,sy:wy,st:[{o:ho,x:ho.x,y:ho.y}]};mode='move';ui();need();cv.style.cursor='grabbing';return}}
  if(e.button===1||space||t==='hand'){mode='pan';g0={px,py,vx:P().view.x,vy:P().view.y};cv.style.cursor='grabbing';return}
  if(t==='sel'){selDown(px,py,wx,wy,e);return}
  if(['pen','marker','hl','smart','fade'].includes(t)){snapL=nearRuler(wx,wy);const [x,y]=snapPt(wx,wy);
