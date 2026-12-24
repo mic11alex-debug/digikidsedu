@@ -279,5 +279,5 @@ tool({id:'orologio',g:0,icon:'🗂️',bg:'#c7d2fe',img:"data:image/svg+xml,"+en
  root.append(tabsEl,body);b.append(root);syncCards();paint();
  window.__orol=()=>({S:()=>S,generate:(k,ms)=>generate(k,ms),problems,place:(i,d,p)=>place(S.cards[i],d,p)});
  return()=>{}}});
-{const t=TOOLS.pop(),i=TOOLS.findIndex(x=>x.id==='programma');TOOLS.splice(i<0?TOOLS.length:i+1,0,t)}
+{const o=TOOLS.pop(),w=TOOLS.findIndex(x=>x.id==='evdomada');let wk=w>=0?TOOLS.splice(w,1)[0]:null;const i=TOOLS.findIndex(x=>x.id==='programma'),at=i<0?TOOLS.length:i+1;TOOLS.splice(at,0,...(wk?[wk]:[]),o)}
 })();
