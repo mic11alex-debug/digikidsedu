@@ -204,16 +204,18 @@ tool({id:'belonopinakas',g:0,icon:'📍',bg:'#fde68a',img:"data:image/svg+xml,"+
  const wrap=h('div',{class:'geo-wrap'}),bar=h('div',{class:'geo-bar'}),bar2=h('div',{class:'geo-bar'}),cv=h('canvas',{class:'geo-cv'}),hint=h('div',{class:'geo-hint'}),info=h('div',{class:'g3-info',style:'flex-direction:column;gap:3px'});
  const cx=cv.getContext('2d');let W=800,H=500,dpr=1;
  const COLS=['#e11d48','#2563eb','#16a34a','#f97316','#9333ea','#0891b2','#facc15'];
+ const shade=(hex,k)=>{const n=parseInt(hex.slice(1),16),f=v=>Math.max(0,Math.min(255,Math.round(v*k)));return 'rgb('+f(n>>16)+','+f((n>>8)&255)+','+f(n&255)+')'};
  let S=store.get('geoboard',null)||{};
- let kind=S.kind||'sq',N=S.N||11,bands=S.bands||[],col=COLS[0],mode='draw',cur=null,hover=-1,drag=null,showNum=!!S.showNum,showM=S.showM!==false,undo=[];
+ let kind=S.kind||'sq',N=S.N||11,bands=S.bands||[],col=COLS[0],mode='draw',cur=null,hover=-1,drag=null,wdrag=null,hl=null,showNum=!!S.showNum,showM=S.showM!==false,undo=[];
  const save=()=>store.set('geoboard',{kind,N,bands,showNum,showM});
  const snap=()=>JSON.stringify(bands),push=()=>{undo.push(snap());if(undo.length>60)undo.shift()};
  /* πείροι: συντεταγμένες σε μονάδες (απόσταση δύο γειτονικών πείρων = 1) */
  let pegs=[];
- const mk=()=>{pegs=[];
+ const mk=()=>{pegs=[];pegMap=new Map();
   if(kind==='sq')for(let j=0;j<N;j++)for(let i=0;i<N;i++)pegs.push({x:i,y:j,i,j});
   else if(kind==='iso'){const rows=Math.round(N*1.1);for(let j=0;j<rows;j++)for(let i=0;i<N;i++)pegs.push({x:i+(j%2?.5:0),y:j*Math.sqrt(3)/2,i,j})}
-  else{const n=12,R=5;pegs.push({x:0,y:0,i:0,j:0});for(let k=0;k<n;k++){const t=-Math.PI/2+2*Math.PI*k/n;pegs.push({x:R*Math.cos(t),y:R*Math.sin(t),i:k+1,j:0})}for(let k=0;k<n;k++){const t=-Math.PI/2+2*Math.PI*k/n;pegs.push({x:R/2*Math.cos(t),y:R/2*Math.sin(t),i:k+13,j:0})}}};
+  else{const n=12,R=5;pegs.push({x:0,y:0,i:0,j:0});for(let k=0;k<n;k++){const t=-Math.PI/2+2*Math.PI*k/n;pegs.push({x:R*Math.cos(t),y:R*Math.sin(t),i:k+1,j:0})}for(let k=0;k<n;k++){const t=-Math.PI/2+2*Math.PI*k/n;pegs.push({x:R/2*Math.cos(t),y:R/2*Math.sin(t),i:k+13,j:0})}}pegs.forEach((p,i)=>pegMap.set(pk(p.x,p.y),i))};
+ let pegMap=new Map();const pk=(x,y)=>Math.round(x*1000)+','+Math.round(y*1000);
  let sc=30,ox=20,oy=20;
  const layout=()=>{const xs=pegs.map(p=>p.x),ys=pegs.map(p=>p.y),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),pad=34;
   sc=Math.min((W-2*pad)/Math.max(.001,x1-x0),(H-2*pad)/Math.max(.001,y1-y0));ox=W/2-(x0+x1)/2*sc;oy=H/2-(y0+y1)/2*sc};
@@ -239,14 +241,22 @@ tool({id:'belonopinakas',g:0,icon:'📍',bg:'#fde68a',img:"data:image/svg+xml,"+
   cx.save();if(kind==='circ'){cx.beginPath();cx.arc((mx+Mx)/2,(my+My)/2,(Mx-mx)/2+pd-3,0,6.3);cx.clip()}
   cx.strokeStyle='#b9854388';cx.lineWidth=1;for(let y=my-pd+10;y<My+pd;y+=14){cx.beginPath();cx.moveTo(mx-pd+6,y);cx.lineTo(Mx+pd-6,y+3);cx.stroke()}
   cx.restore();
-  const drawBand=(pts,closed,c,live)=>{if(!pts.length)return;const q=pts.map(P);cx.beginPath();q.forEach((p,i)=>i?cx.lineTo(p.x,p.y):cx.moveTo(p.x,p.y));if(closed)cx.closePath();
-   if(closed&&q.length>2){cx.globalAlpha=.28;cx.fillStyle=c;cx.fill();cx.globalAlpha=1}
-   cx.lineWidth=Math.max(4,sc*.14);cx.lineJoin='round';cx.lineCap='round';cx.strokeStyle=c;cx.stroke();cx.lineWidth=1.2;cx.strokeStyle='#ffffff88';cx.stroke()};
-  bands.forEach(bd=>drawBand(bd.pts,bd.closed,bd.c));
+  const drawBand=(pts,closed,c,live,glow)=>{if(!pts.length)return;const q=pts.map(P),lw=Math.max(5,sc*.17);const path=()=>{cx.beginPath();q.forEach((p,i)=>i?cx.lineTo(p.x,p.y):cx.moveTo(p.x,p.y));if(closed)cx.closePath()};
+   cx.lineJoin='round';cx.lineCap='round';
+   if(closed&&q.length>2){path();cx.globalAlpha=.16;cx.fillStyle=c;cx.fill();cx.globalAlpha=1}
+   cx.save();cx.shadowColor='rgba(40,20,0,.45)';cx.shadowBlur=lw*.9;cx.shadowOffsetX=lw*.35;cx.shadowOffsetY=lw*.55;path();cx.lineWidth=lw;cx.strokeStyle=shade(c,.62);cx.stroke();cx.restore();
+   if(glow){path();cx.lineWidth=lw+8;cx.strokeStyle='rgba(255,255,255,.75)';cx.stroke()}
+   path();cx.lineWidth=lw;cx.strokeStyle=shade(c,.62);cx.stroke();
+   path();cx.lineWidth=lw*.72;cx.strokeStyle=c;cx.stroke();
+   cx.save();cx.translate(-lw*.12,-lw*.14);path();cx.lineWidth=Math.max(1.5,lw*.2);cx.strokeStyle='rgba(255,255,255,.55)';cx.stroke();cx.restore()};
+  bands.forEach(bd=>drawBand(bd.pts,bd.closed,bd.c,false,bd===hl));
   if(cur){drawBand(cur.pts,false,cur.c);const l=P(cur.pts[cur.pts.length-1]);if(cur.m){cx.setLineDash([6,5]);cx.lineWidth=3;cx.strokeStyle=cur.c;cx.beginPath();cx.moveTo(l.x,l.y);cx.lineTo(cur.m.x,cur.m.y);cx.stroke();cx.setLineDash([])}}
   /* πείροι */
   const used=new Set();bands.concat(cur?[cur]:[]).forEach(bd=>bd.pts.forEach(i=>used.add(i)));
-  pegs.forEach((p,i)=>{const q=P(i),r=Math.max(4,sc*.13);cx.beginPath();cx.arc(q.x,q.y,r,0,6.3);cx.fillStyle=i===hover?'#fde047':used.has(i)?'#fff7ed':'#f5e6c8';cx.fill();cx.lineWidth=2;cx.strokeStyle='#1a1446';cx.stroke();
+  pegs.forEach((p,i)=>{const q=P(i),r=Math.max(4,sc*.13);
+   cx.beginPath();cx.arc(q.x+r*.25,q.y+r*.4,r,0,6.3);cx.fillStyle='rgba(60,30,0,.35)';cx.fill();
+   const gr=cx.createRadialGradient(q.x-r*.35,q.y-r*.35,r*.1,q.x,q.y,r);gr.addColorStop(0,i===hover?'#fffbe0':'#ffffff');gr.addColorStop(1,i===hover?'#facc15':used.has(i)?'#d4d4d8':'#c9b79a');
+   cx.beginPath();cx.arc(q.x,q.y,r,0,6.3);cx.fillStyle=gr;cx.fill();cx.lineWidth=1.8;cx.strokeStyle='#1a1446';cx.stroke();
    if(i===hover||used.has(i)){cx.beginPath();cx.arc(q.x,q.y,r*.35,0,6.3);cx.fillStyle='#1a1446';cx.fill()}
    if(showNum&&kind==='sq'&&sc>22){cx.fillStyle='#1a1446';cx.font='700 10px system-ui';cx.textAlign='center';cx.fillText('('+p.i+','+(N-1-p.j)+')',q.x,q.y+r+11)}});
   info.textContent='';
@@ -254,17 +264,17 @@ tool({id:'belonopinakas',g:0,icon:'📍',bg:'#fde68a',img:"data:image/svg+xml,"+
    if(s.open)r.append('ανοιχτή γραμμή, μήκος '+fmt(s.per)+' μονάδες');else{r.append('Εμβαδόν ',h('b',{},fmt(s.area)),' τ.μ. · Περίμετρος ',h('b',{},fmt(s.per)),' μονάδες');if(s.cross)r.append(' · (το σχήμα τέμνει τον εαυτό του, το εμβαδόν είναι προσεγγιστικό)');if(s.B!=null)r.append(' · Pick: ',fmt(s.I)+' εσωτερικοί + '+s.B+'/2 − 1 = '+fmt(s.I+s.B/2-1))}
    r.append(h('button',{type:'button',style:'border:0;background:transparent;cursor:pointer;font-size:14px',title:'Σβήσιμο λάστιχου',onclick:()=>{push();bands.splice(i,1);save();draw()}},'✕'));info.append(r)})}
  };
- const fit=()=>{const r=cv.getBoundingClientRect();dpr=window.devicePixelRatio||1;W=Math.max(300,r.width);H=Math.max(260,r.height);cv.width=W*dpr;cv.height=H*dpr;layout();draw()};
- const HINTS={draw:'Πάτα καρφίτσες για να τεντώσεις λάστιχο. Για να κλείσει, πάτα ξανά την πρώτη καρφίτσα (ή «Κλείσιμο»). Esc = ακύρωση.',move:'Σύρε μια γωνία του λάστιχου πάνω σε άλλη καρφίτσα.',del:'Πάτα πάνω σε λάστιχο για να το σβήσεις.'};
+ const fit=()=>{let r=cv.getBoundingClientRect();if(r.width<700&&pegs.length){const xs=pegs.map(p=>p.x),ys=pegs.map(p=>p.y),rw=Math.max(...xs)-Math.min(...xs)+1.6,rh=Math.max(...ys)-Math.min(...ys)+1.6,hh=Math.round(Math.max(260,Math.min(innerHeight*.7,r.width*rh/rw)));if(cv.style.height!==hh+'px'){cv.style.height=hh+'px';cv.style.flex='none';r=cv.getBoundingClientRect()}}else if(cv.style.height){cv.style.height='';cv.style.flex='';r=cv.getBoundingClientRect()}dpr=window.devicePixelRatio||1;W=Math.max(300,r.width);H=Math.max(260,r.height);cv.width=W*dpr;cv.height=H*dpr;layout();draw()};
+ const HINTS={draw:'Πάτα καρφίτσες για να τεντώσεις λάστιχο. Για να κλείσει, πάτα ξανά την πρώτη καρφίτσα (ή «Κλείσιμο»). Esc = ακύρωση.',move:'Σύρε μια γωνία για να αλλάξεις το σχήμα, ή σύρε το ίδιο το λάστιχο για να το μετακινήσεις ολόκληρο.',del:'Πάτα πάνω σε λάστιχο για να το σβήσεις.'};
  const setMode=m=>{mode=m;cur=null;for(const k in mb)mb[k].classList.toggle('on',k===m);hint.textContent=HINTS[m];cv.style.cursor=m==='move'?'grab':m==='del'?'not-allowed':'crosshair';draw()};
  const mb={};const mkB=(k,t)=>mb[k]=h('button',{type:'button',onclick:()=>setMode(k)},t);
- const finish=close=>{if(!cur)return;if(cur.pts.length>=2){push();bands.push({pts:cur.pts,closed:close&&cur.pts.length>=3,c:cur.c});save()}cur=null;draw()};
+ const finish=close=>{if(!cur)return;if(cur.pts.length>=2){push();bands.push({pts:cur.pts,closed:close&&cur.pts.length>=3,c:cur.c});save();const us=bands.map(x=>x.c),nx=COLS.find(c=>!us.includes(c));if(nx){col=nx;colB.forEach((x,k)=>x.classList.toggle('on',COLS[k]===nx))}}cur=null;draw()};
  const colB=COLS.map(c=>h('button',{type:'button',class:'sw'+(c===col?' on':''),style:'background:'+c,title:'Χρώμα λάστιχου',onclick:e=>{col=c;colB.forEach(x=>x.classList.toggle('on',x===e.currentTarget));if(cur)cur.c=c;draw()}}));
  const kindSel=h('select',{},h('option',{value:'sq'},'Τετράγωνος'),h('option',{value:'iso'},'Τριγωνικός (ισομετρικός)'),h('option',{value:'circ'},'Κυκλικός')),nSel=h('select',{},...[5,6,7,8,9,10,11,12,15].map(n=>h('option',{value:n},n+'×'+n+' καρφίτσες')));
  kindSel.value=kind;nSel.value=String(N);
  const rebuild=()=>{kind=kindSel.value;N=+nSel.value;nSel.style.display=kind==='circ'?'none':'';if(bands.length&&!confirm('Αν αλλάξεις πίνακα θα σβηστούν τα λάστιχα. Συνέχεια;')){kindSel.value=S.kind||kind;return}bands=[];cur=null;mk();save();fit()};
  kindSel.onchange=rebuild;nSel.onchange=rebuild;
- bar.append(mkB('draw','🪢 Λάστιχο'),mkB('move','✥ Μετακίνηση γωνίας'),mkB('del','🗑 Σβήσιμο λάστιχου'),...colB,h('button',{type:'button',onclick:()=>finish(true),title:'Κλείνει το σχήμα που φτιάχνεις'},'⭕ Κλείσιμο'),h('button',{type:'button',onclick:()=>{if(!undo.length)return;bands=JSON.parse(undo.pop());cur=null;save();draw()}},'↶ Αναίρεση'));
+ bar.append(mkB('draw','🪢 Λάστιχο'),mkB('move','✥ Μετακίνηση'),mkB('del','🗑 Σβήσιμο λάστιχου'),...colB,h('button',{type:'button',onclick:()=>finish(true),title:'Κλείνει το σχήμα που φτιάχνεις'},'⭕ Κλείσιμο'),h('button',{type:'button',onclick:()=>{if(!undo.length)return;bands=JSON.parse(undo.pop());cur=null;save();draw()}},'↶ Αναίρεση'));
  bar2.append(kindSel,nSel,h('button',{type:'button',class:showNum?'on':'',onclick:e=>{showNum=!showNum;e.currentTarget.classList.toggle('on',showNum);save();draw()},title:'Συντεταγμένες καρφίτσας (μόνο στον τετράγωνο)'},'Αριθμοί'),h('button',{type:'button',class:showM?'on':'',onclick:e=>{showM=!showM;e.currentTarget.classList.toggle('on',showM);save();draw()}},'Μετρήσεις'),
   h('button',{type:'button',onclick:()=>{if(bands.length&&!confirm('Να σβηστούν όλα τα λάστιχα;'))return;push();bands=[];cur=null;save();draw()}},'🗑 Καθαρισμός'),
   h('button',{type:'button',onclick:()=>{const a=document.createElement('a');a.download='belonopinakas.png';a.href=cv.toDataURL('image/png');a.click()}},'💾 Εικόνα'));
@@ -279,12 +289,14 @@ tool({id:'belonopinakas',g:0,icon:'📍',bg:'#fde68a',img:"data:image/svg+xml,"+
    else if(i===cur.pts[0]&&cur.pts.length>=3){finish(true);return}
    else if(i!==cur.pts[cur.pts.length-1])cur.pts.push(i);
    draw()}
-  else if(mode==='move'){for(const bd of bands)for(let k=0;k<bd.pts.length;k++){const q=P(bd.pts[k]);if(Math.hypot(q.x-x,q.y-y)<Math.max(14,sc*.35)){push();drag={bd,k};cv.style.cursor='grabbing';return}}}
+  else if(mode==='move'){for(const bd of bands)for(let k=0;k<bd.pts.length;k++){const q=P(bd.pts[k]);if(Math.hypot(q.x-x,q.y-y)<Math.max(14,sc*.35)){push();drag={bd,k};cv.style.cursor='grabbing';return}}
+   for(let k=bands.length-1;k>=0;k--){const bd=bands[k],q=bd.pts.map(P);let hit=false;const m=bd.closed?q.length:q.length-1;for(let s=0;s<m;s++)if(distSeg({x,y},q[s],q[(s+1)%q.length])<Math.max(9,sc*.22))hit=true;
+    if(hit){let v=0,bdist=1e9;q.forEach((p,j)=>{const d=Math.hypot(p.x-x,p.y-y);if(d<bdist){bdist=d;v=j}});push();wdrag={bd,v,orig:bd.pts.slice(),ox:x-q[v].x,oy:y-q[v].y,moved:false};hl=bd;cv.style.cursor='grabbing';draw();return}}}
   else if(mode==='del'){for(let k=bands.length-1;k>=0;k--){const bd=bands[k],q=bd.pts.map(P);let hit=false;const m=bd.closed?q.length:q.length-1;for(let s=0;s<m;s++)if(distSeg({x,y},q[s],q[(s+1)%q.length])<Math.max(8,sc*.2))hit=true;if(bd.closed&&q.length>2&&inside({x,y},q))hit=true;if(hit){push();bands.splice(k,1);save();draw();return}}}});
- cv.addEventListener('pointerup',e=>{if(drag){const[x,y]=pos(e),i=near(x,y,sc*.7);if(i>=0&&!drag.bd.pts.some((p,k)=>k!==drag.k&&p===i))drag.bd.pts[drag.k]=i;else undo.pop();drag=null;cv.style.cursor='grab';save();draw()}});
+ cv.addEventListener('pointerup',e=>{if(wdrag){if(!wdrag.moved)undo.pop();wdrag=null;hl=null;cv.style.cursor='grab';save();draw();return}if(drag){const[x,y]=pos(e),i=near(x,y,sc*.7);if(i>=0&&!drag.bd.pts.some((p,k)=>k!==drag.k&&p===i))drag.bd.pts[drag.k]=i;else undo.pop();drag=null;cv.style.cursor='grab';save();draw()}});
  /* ζωντανή μετακίνηση γωνίας */
  const oldDraw=draw;
- cv.addEventListener('pointermove',e=>{if(!drag)return;const[x,y]=pos(e),i=near(x,y,sc*.7);if(i>=0&&!drag.bd.pts.some((p,k)=>k!==drag.k&&p===i))drag.bd.pts[drag.k]=i;oldDraw()});
+ cv.addEventListener('pointermove',e=>{if(wdrag){const[x,y]=pos(e),t=near(x-wdrag.ox,y-wdrag.oy,sc*.9);if(t>=0){const a=pegs[wdrag.orig[wdrag.v]],c=pegs[t],dx=c.x-a.x,dy=c.y-a.y,np=[];for(const i of wdrag.orig){const j=pegMap.get(pk(pegs[i].x+dx,pegs[i].y+dy));if(j==null)break;np.push(j)}if(np.length===wdrag.orig.length){wdrag.bd.pts=np;wdrag.moved=true}}oldDraw();return}if(!drag)return;const[x,y]=pos(e),i=near(x,y,sc*.7);if(i>=0&&!drag.bd.pts.some((p,k)=>k!==drag.k&&p===i))drag.bd.pts[drag.k]=i;oldDraw()});
  cv.addEventListener('dblclick',()=>{if(mode==='draw'&&cur)finish(cur.pts.length>=3)});
  const onKey=e=>{if(!cv.isConnected)return;if(e.key==='Escape'){cur=null;draw()}else if(e.key==='Enter')finish(true)};document.addEventListener('keydown',onKey);
  cv.style.touchAction='none';
