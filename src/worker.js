@@ -150,6 +150,54 @@ export class Room {
       await this.s.storage.put('r', r);
       return J(pub());
     }
+    if (op.startsWith('w')) {
+      const W = (r.w = r.w || { q: '', lock: false, max: 3, seq: 0, notes: [] });
+      const teacher = b.kh === r.kh;
+      const pub = () => ({ ok: true, now: t, q: W.q, lock: W.lock, max: W.max, np: Object.keys(r.p).length, teacher, notes: W.notes.map((x) => ({ id: x.id, n: x.n, h: x.h, t: x.t, c: x.c, x: x.x, y: x.y, mine: !!b.pid && x.pid === b.pid })) });
+      if (op === 'wstate') return J(pub());
+      if (op === 'wadd') {
+        const me = r.p[String(b.pid || '')];
+        if (!me) return J({ error: 'Μπες πρώτα στην τάξη.' }, 403);
+        if (W.lock) return J({ error: 'Ο δάσκαλος έκλεισε τη συμμετοχή.' }, 403);
+        const txt = String(b.wt || '').replace(/[\u0000-\u0008\u000b-\u001f<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 140);
+        if (!txt) return J({ error: 'Γράψε κάτι στο στικερ.' }, 400);
+        if (W.notes.filter((x) => x.pid === b.pid).length >= W.max) return J({ error: 'Έφτασες το όριο στικερ (' + W.max + '). Σβήσε ένα δικό σου για να γράψεις άλλο.' }, 429);
+        if (me.wl && t - me.wl < 1500) return J({ error: 'Λίγο πιο αργά.' }, 429);
+        if (W.notes.length >= 150) return J({ error: 'Ο τοίχος γέμισε.' }, 429);
+        const k = W.seq++;
+        W.notes.push({ id: [...crypto.getRandomValues(new Uint8Array(4))].map((x) => x.toString(16).padStart(2, '0')).join(''), pid: b.pid, n: me.n, h: me.h, t: txt, c: /^#[0-9a-fA-F]{6}$/.test(b.wc || '') ? b.wc : '#fde68a', x: Math.min(0.95, 0.02 + (k % 4) * 0.25 + Math.floor(k / 12) * 0.02 + Math.random() * 0.02), y: Math.min(0.95, 0.03 + (Math.floor(k / 4) % 3) * 0.32 + Math.floor(k / 12) * 0.02 + Math.random() * 0.02) });
+        me.wl = t;
+        await this.s.storage.put('r', r);
+        await this.s.storage.setAlarm(t + ROOM_TTL);
+        return J(pub());
+      }
+      if (op === 'wdel') {
+        const nt = W.notes.find((x) => x.id === b.wid);
+        if (nt && (teacher || (b.pid && nt.pid === b.pid))) { W.notes = W.notes.filter((x) => x !== nt); await this.s.storage.put('r', r); }
+        return J(pub());
+      }
+      if (!teacher) return J({ error: 'Λάθος κλειδί δασκάλου.' }, 403);
+      if (op === 'wmove') {
+        const nt = W.notes.find((x) => x.id === b.wid), cl = (v) => Math.max(0, Math.min(1, Number(v) || 0));
+        if (nt) { nt.x = cl(b.wx); nt.y = cl(b.wy); await this.s.storage.put('r', r); }
+        return J(pub());
+      }
+      if (op === 'wset') {
+        if (typeof b.wq === 'string') W.q = b.wq.replace(/[\u0000-\u0008\u000b-\u001f<>]/g, ' ').trim().slice(0, 140);
+        if (typeof b.wlock === 'boolean') W.lock = b.wlock;
+        if (Number.isInteger(b.wmax) && b.wmax >= 1 && b.wmax <= 10) W.max = b.wmax;
+        await this.s.storage.put('r', r);
+        await this.s.storage.setAlarm(t + ROOM_TTL);
+        return J(pub());
+      }
+      if (op === 'wlayout') {
+        const cl = (v) => Math.max(0, Math.min(1, Number(v) || 0));
+        for (const e of (Array.isArray(b.wl) ? b.wl : []).slice(0, 150)) { const nt = Array.isArray(e) && W.notes.find((x) => x.id === e[0]); if (nt) { nt.x = cl(e[1]); nt.y = cl(e[2]); } }
+        await this.s.storage.put('r', r);
+        return J(pub());
+      }
+      if (op === 'wclear') { W.notes = []; W.seq = 0; await this.s.storage.put('r', r); return J(pub()); }
+    }
     return J({ error: 'Δεν βρέθηκε.' }, 404);
   }
   // ── Σκουληκομαχίες online: ρελέ μηνυμάτων (WebSocket) για παίκτες της ίδιας τάξης ──
@@ -246,8 +294,8 @@ async function roomApi(env, path, url, b, ip) {
   }
   const code = String(b.code || url.searchParams.get('code') || '').toUpperCase().trim();
   if (!/^[A-Z2-9]{4}$/.test(code)) return J({ error: 'Ο κωδικός τάξης έχει 4 χαρακτήρες.' }, 400);
-  if (!['join', 'state', 'score', 'start', 'reset', 'kick'].includes(op)) return J({ error: 'Δεν βρέθηκε.' }, 404);
-  const body = { op, n: b.n, h: b.h, pid: b.pid || url.searchParams.get('pid'), s: b.s, d: b.d, game: b.game };
+  if (!['join', 'state', 'score', 'start', 'reset', 'kick', 'wstate', 'wadd', 'wdel', 'wmove', 'wset', 'wclear', 'wlayout'].includes(op)) return J({ error: 'Δεν βρέθηκε.' }, 404);
+  const body = { op, n: b.n, h: b.h, pid: b.pid || url.searchParams.get('pid'), s: b.s, d: b.d, game: b.game, wt: b.wt, wc: b.wc, wid: b.wid, wx: b.wx, wy: b.wy, wq: b.wq, wlock: b.wlock, wmax: b.wmax, wl: b.wl };
   if (b.key) body.kh = await sha(String(b.key));
   const r = await call(code, body);
   return new Response(r.body, { status: r.status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
