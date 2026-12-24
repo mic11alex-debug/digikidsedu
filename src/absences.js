@@ -3,7 +3,7 @@
 const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const rnd = (n) => [...crypto.getRandomValues(new Uint8Array(n))].map((x) => A[x % A.length]).join('');
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
-const CODE = /^[A-Z2-9]{6}$/;
+const CODE = /^[A-Z2-9]{4,6}$/;
 const str = (x, n) => String(x == null ? '' : x).replace(/[\u0000-\u001f<>]/g, ' ').trim().slice(0, n);
 
 const SCHEMA = [
@@ -32,7 +32,7 @@ export async function absApi(env, path, b, ip, h) {
   const { J, sha, now, limited } = h;
   await init(env);
   const op = path.slice('/api/abs/'.length);
-  const fail = async (msg, st = 403) => { await env.DB.prepare('INSERT INTO attempts(user_id,ip,ts) VALUES(0,?,?)').bind(ip, now()).run(); return J({ error: msg }, st); };
+  const fail = async (msg, st = 403) => { const t = now(); await env.DB.prepare('INSERT INTO attempts(user_id,ip,ts) VALUES(0,?,?)').bind(ip, t).run(); await env.DB.prepare('INSERT INTO attempts(user_id,ip,ts) VALUES(0,?,?)').bind('abs:' + String(b.code || '').toUpperCase().slice(0, 6), t).run(); return J({ error: msg }, st); };
 
   if (op === 'school/create') {
     if (await limited(env, ip)) return J({ error: 'Πολλές προσπάθειες. Δοκίμασε ξανά σε λίγα λεπτά.' }, 429);
@@ -40,9 +40,9 @@ export async function absApi(env, path, b, ip, h) {
     if (name.length < 2) return J({ error: 'Γράψε το όνομα του σχολείου.' }, 400);
     if (!b.consent) return J({ error: 'Χρειάζεται να επιβεβαιώσεις ότι το σχολείο έχει την ευθύνη των δεδομένων.' }, 400);
     await env.DB.prepare('INSERT INTO attempts(user_id,ip,ts) VALUES(0,?,?)').bind(ip, now()).run();
-    const ak = rnd(12), vk = rnd(12);
+    const ak = rnd(6), vk = rnd(6);
     for (let i = 0; i < 20; i++) {
-      const code = rnd(6);
+      const code = rnd(4);
       try {
         await env.DB.prepare('INSERT INTO abs_school(code,name,akh,vkh,created) VALUES(?,?,?,?,?)').bind(code, name, await sha(ak), await sha(vk), now()).run();
         return J({ ok: true, code, akey: ak, vkey: vk });
@@ -53,8 +53,10 @@ export async function absApi(env, path, b, ip, h) {
 
   const code = String(b.code || '').toUpperCase().trim();
   const key = String(b.key || '').toUpperCase().trim();
-  if (!CODE.test(code) || key.length < 8 || key.length > 40) return J({ error: 'Ο κωδικός δεν είναι σωστός.' }, 400);
+  if (!CODE.test(code) || key.length < 6 || key.length > 40) return J({ error: 'Ο κωδικός δεν είναι σωστός.' }, 400);
   if (await limited(env, ip)) return J({ error: 'Πολλές προσπάθειες. Δοκίμασε ξανά σε λίγα λεπτά.' }, 429);
+  const lk = await env.DB.prepare('SELECT COUNT(*) c FROM attempts WHERE ip=? AND ts>?').bind('abs:' + code, now() - 600).first();
+  if (lk.c >= 30) return J({ error: 'Πολλές λάθος προσπάθειες για αυτό το σχολείο. Δοκίμασε ξανά σε 10 λεπτά.' }, 429);
   const sc = await env.DB.prepare('SELECT name,akh,vkh FROM abs_school WHERE code=?').bind(code).first();
   if (!sc) return fail('Ο κωδικός δεν είναι σωστός.');
   const kh = await sha(key);
@@ -124,13 +126,13 @@ export async function absApi(env, path, b, ip, h) {
       const n = await env.DB.prepare('SELECT COUNT(*) c FROM abs_class WHERE school=?').bind(code).first();
       if (n.c >= 40) return J({ error: 'Έως 40 τάξεις ανά σχολείο.' }, 400);
       const roster = cleanRoster(b.roster, []);
-      cid = rnd(6); ckey = rnd(12);
+      cid = rnd(6); ckey = rnd(6);
       await env.DB.prepare('INSERT INTO abs_class(school,cid,name,kh,roster,pos) VALUES(?,?,?,?,?,?)').bind(code, cid, name, await sha(ckey), JSON.stringify(roster), n.c).run();
       return J({ ok: true, cid, ckey });
     } catch (e) { return J({ error: String(e.message || 'Μη έγκυρα δεδομένα.') }, 400); }
   }
   if (op === 'class/rekey') {
-    const cid = String(b.cid || ''), ck = rnd(12);
+    const cid = String(b.cid || ''), ck = rnd(6);
     const r = await env.DB.prepare('UPDATE abs_class SET kh=? WHERE school=? AND cid=?').bind(await sha(ck), code, cid).run();
     if (!r.meta || !r.meta.changes) return J({ error: 'Δεν βρέθηκε η τάξη.' }, 404);
     return J({ ok: true, ckey: ck });
@@ -142,7 +144,7 @@ export async function absApi(env, path, b, ip, h) {
     return J({ ok: true });
   }
   if (op === 'school/rekey') {
-    const nk = rnd(12), which = b.which === 'admin' ? 'akh' : 'vkh';
+    const nk = rnd(6), which = b.which === 'admin' ? 'akh' : 'vkh';
     await env.DB.prepare('UPDATE abs_school SET ' + which + '=? WHERE code=?').bind(await sha(nk), code).run();
     return J({ ok: true, key: nk, which: b.which === 'admin' ? 'admin' : 'view' });
   }

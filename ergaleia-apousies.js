@@ -49,7 +49,7 @@ tool({id:'apousiologio',g:1,icon:'📋',bg:'#fecaca',img:"data:image/svg+xml,"+e
  const dayOf=cid=>(data&&data.days.find(x=>x.cid===cid))||{absent:[],sub:0};
  /* ---------- οθόνη σύνδεσης ---------- */
  function viewLogin(){body.textContent='';
-  const code=h('input',{type:'text',placeholder:'π.χ. ABC234-XYZ789KLM345',style:'width:min(360px,100%)',autocapitalize:'characters'});
+  const code=h('input',{type:'text',placeholder:'π.χ. ABCD-K7M2PQ',style:'width:min(360px,100%)',autocapitalize:'characters'});
   const nm=h('input',{type:'text',placeholder:'Όνομα σχολείου',style:'width:min(360px,100%)'}),cons=h('input',{type:'checkbox'});
   body.append(h('div',{class:'ab-card'},h('h3',{},'Έχω κωδικό'),h('p',{class:'ab-note'},'Γράψε τον κωδικό που σου έδωσε η γραμματεία του σχολείου. Ο κωδικός δείχνει αυτόματα μόνο ό,τι σου αναλογεί (π.χ. μόνο την τάξη σου).'),h('div',{class:'ab-bar'},code,h('button',{type:'button',class:'b on',onclick:async()=>{const c=parseCode(code.value);if(!c){err='Γράψε τον κωδικό όπως τον πήρες (με παύλα στη μέση).';paint();return}conn={...c};store.set('abs_conn',conn);await load()}},'Σύνδεση'))),
    h('div',{class:'ab-card'},h('h3',{},'Δημιουργία νέου σχολείου (γραμματεία)'),h('p',{class:'ab-note'},'Το κάνει ένα μόνο άτομο ανά σχολείο. Θα πάρεις τους κωδικούς της γραμματείας και της διεύθυνσης. Μετά φτιάχνεις τις τάξεις και δίνεις στον κάθε εκπαιδευτικό τον κωδικό της τάξης του.'),
