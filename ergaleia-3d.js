@@ -3,6 +3,9 @@
 const st=document.createElement('style');st.textContent=`
 .g3-info{display:flex;flex-wrap:wrap;gap:6px 14px;font:700 13.5px "Anek Greek",system-ui;color:var(--tx);background:var(--card);border:3px solid var(--line);border-radius:12px;padding:6px 12px}
 .g3-info b{color:var(--grape)}
+.g3-md{margin-top:8px}
+.g3-md summary{cursor:pointer;font:800 14px "Anek Greek",system-ui;color:var(--tx);background:var(--sun);color:#1a1446;border:3px solid var(--line);border-radius:12px;padding:6px 12px;list-style:none;box-shadow:0 3px 0 var(--line)}
+.g3-md summary::-webkit-details-marker{display:none}
 .g3-meas{border:3px solid var(--line);border-radius:12px;background:var(--card);overflow:auto;margin-top:6px}
 .g3-meas table{border-collapse:collapse;width:100%;font:700 13.5px "Anek Greek",system-ui;color:var(--tx)}
 .g3-meas td,.g3-meas th{padding:4px 10px;border-top:2px solid var(--line);text-align:left}
@@ -23,7 +26,7 @@ const fmt=n=>{const r=Math.round(n*100)/100;return String(r).replace('.',',')};
 /* ===================== ΓΕΩΜΕΤΡΙΑ 3D ===================== */
 tool({id:'gewmetria3d',g:0,icon:'🧊',bg:'#c7d2fe',img:"data:image/svg+xml,"+encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='#e0e7ff'/><g stroke='#1a1446' stroke-width='3' stroke-linejoin='round'><path d='M10 24l12-9h30v30l-12 9H10z' fill='#fca5a5'/><path d='M10 24h30l12-9M40 24v30' fill='none'/><path d='M10 24l12-9h30l-12 9z' fill='#fecdd3'/><path d='M40 24l12-9v30l-12 9z' fill='#e11d48'/><path d='M10 24h30v30H10z' fill='#fb7185'/></g></svg>"),title:'Γεωμετρία 3D',desc:'Κύβος, πρίσμα, πυραμίδα, κύλινδρος, κώνος και σφαίρα με πραγματικές διαστάσεις. Σύρε για να τα γυρίσεις και δες όγκο και εμβαδόν.',run(b){
  const wrap=h('div',{class:'geo-wrap'}),bar=h('div',{class:'geo-bar'}),bar2=h('div',{class:'geo-bar'}),cv=h('canvas',{class:'geo-cv'}),hint=h('div',{class:'geo-hint'},'Σύρε για να γυρίσεις την εικόνα · ρόδα ή τσίμπημα για ζουμ · Shift+σύρσιμο ή δεξί κουμπί για μετακίνηση.');
- const info=h('div',{class:'g3-info'}),meas=h('div',{class:'g3-meas'}),chips=h('div',{class:'geo-bar'});
+ const info=h('div',{class:'g3-info'}),meas=h('div',{class:'g3-meas'}),measBox=h('details',{class:'g3-md'},h('summary',{},'📏 Μετρήσεις και τύποι (εμβαδόν βάσης, όγκος…)'),meas),chips=h('div',{class:'geo-bar'});
  const cx=cv.getContext('2d');let W=800,H=500,dpr=1;
  const COLS=['#e11d48','#2563eb','#16a34a','#f97316','#9333ea','#0891b2'];
  let S=store.get('geo3d',null)||{};
@@ -179,7 +182,7 @@ tool({id:'gewmetria3d',g:0,icon:'🧊',bg:'#c7d2fe',img:"data:image/svg+xml,"+en
   h('button',{type:'button',onclick:()=>{fitView();save();draw()},title:'Χωράει όλα τα στερεά στην οθόνη'},'⌂ Προσαρμογή'),
   h('button',{type:'button',onclick:()=>{const a=document.createElement('a');a.download='geometria-3d.png';a.href=cv.toDataURL('image/png');a.click()}},'💾 Εικόνα'),
   h('button',{type:'button',onclick:()=>{if(solids.length&&!confirm('Να σβηστούν όλα τα στερεά;'))return;solids=[];sel=-1;save();draw()}},'🗑 Καθαρισμός'));
- wrap.append(bar,bar2,chips,info,hint,cv,meas);b.append(wrap);
+ wrap.append(bar,bar2,chips,info,hint,cv);b.append(wrap,measBox);
  /* ---- αλληλεπίδραση ---- */
  const ptrs=new Map();let last=null,pinch=0;
  cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{x:e.offsetX,y:e.offsetY});if(ptrs.size===2){const [a,c]=[...ptrs.values()];pinch=Math.hypot(a.x-c.x,a.y-c.y)}last={x:e.offsetX,y:e.offsetY,pan:e.shiftKey||e.button===2||e.button===1};cv.style.cursor='grabbing'});
