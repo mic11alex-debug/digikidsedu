@@ -12,6 +12,7 @@
 .back{display:inline-block;margin-bottom:18px;font-weight:800;color:var(--tx);background:var(--sun);border:3px solid var(--line);border-radius:14px;padding:8px 16px;text-decoration:none;box-shadow:0 4px 0 var(--line);font-size:17px;cursor:pointer;font-family:inherit}
 h1{font-weight:800;font-size:clamp(28px,5vw,42px);line-height:1.15;margin:0 0 6px}
 h2{font-weight:800;font-size:clamp(21px,3.2vw,28px);margin:30px 0 4px}
+h3.sect{font-weight:800;font-size:clamp(16px,2.4vw,19px);margin:18px 0 0;color:var(--grape)}
 h3{font-weight:800;font-size:20px;margin:0 0 4px}
 .lead{color:var(--mu);margin:0 0 14px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;margin:14px 0}
@@ -83,7 +84,12 @@ function tool(o){TOOLS.push(o)}
 let curCleanup=null;
 function openTool(id,push){const t=TOOLS.find(x=>x.id===id);if(!t)return;closeTool(true);if(t.img){$('#pIco').innerHTML='';$('#pIco').append(h('img',{src:t.img,alt:'',style:'width:36px;height:36px;border-radius:8px;border:2px solid var(--line);display:block'}))}else $('#pIco').textContent=t.icon;$('#pTitle').textContent=t.title;const b=$('#pBody');b.innerHTML='';$('#panel').classList.add('on');document.body.style.overflow='hidden';$('#panel').scrollTop=0;try{curCleanup=t.run(b)||null}catch(e){b.append(h('div',{class:'note'},'Σφάλμα: '+e.message))}if(push!==false)try{history.pushState({t:id},'','#'+id)}catch(e){}}
 function closeTool(silent){if(curCleanup){try{curCleanup()}catch(e){}curCleanup=null}$('#panel').classList.remove('on');document.body.style.overflow='';if(!silent&&location.hash){try{history.pushState({},'',location.pathname+location.search)}catch(e){}}}
-function buildHome(){const home=$('#home');GROUPS.forEach((g,gi)=>{home.append(h('h2',null,g[0]),h('p',{class:'mu',style:'margin:0'},g[1]));const gr=h('div',{class:'grid'});TOOLS.filter(t=>t.g===gi).forEach(t=>{gr.append(h('button',{class:'tool',type:'button',onclick:()=>openTool(t.id)},h('div',{class:'ico',style:'background:'+t.bg+(t.img?';padding:0;overflow:hidden':'')},t.img?h('img',{src:t.img,alt:'',style:'width:100%;height:100%;display:block'}):t.icon),h('b',null,t.title),h('span',null,t.desc),t.badge?h('span',{class:'badge'},t.badge):null))});home.append(gr)})}
+const SECTS=[['Παρουσίαση και ιδέες',['pinakas','toichos','noitikos','xronogrammi']],['Διαχείριση τάξης',['klirosi','xronometro','thorivometro','vathmologia','dojo','theseis','imerologio']],['Προγράμματα',['programma','evdomada','orologio']],['Μαθηματικά και γεωμετρία',['gewmetria','gewmetria3d','belonopinakas']],['Γλώσσα και δραστηριότητες',['anagnosi','ixografisi','escape']]];
+function toolCard(t){return h('button',{class:'tool',type:'button',onclick:()=>openTool(t.id)},h('div',{class:'ico',style:'background:'+t.bg+(t.img?';padding:0;overflow:hidden':'')},t.img?h('img',{src:t.img,alt:'',style:'width:100%;height:100%;display:block'}):t.icon),h('b',null,t.title),h('span',null,t.desc),t.badge?h('span',{class:'badge'},t.badge):null)}
+function buildHome(){const home=$('#home');GROUPS.forEach((g,gi)=>{home.append(h('h2',null,g[0]),h('p',{class:'mu',style:'margin:0'},g[1]));const list=TOOLS.filter(t=>t.g===gi);
+ if(gi===0){const used=new Set();SECTS.forEach(([n,ids])=>{const ts=ids.map(id=>list.find(t=>t.id===id)).filter(Boolean);ts.forEach(t=>used.add(t.id));if(!ts.length)return;home.append(h('h3',{class:'sect'},n));const gr=h('div',{class:'grid'});ts.forEach(t=>gr.append(toolCard(t)));home.append(gr)});
+  const rest=list.filter(t=>!used.has(t.id));if(rest.length){home.append(h('h3',{class:'sect'},'Άλλα'));const gr=h('div',{class:'grid'});rest.forEach(t=>gr.append(toolCard(t)));home.append(gr)}return}
+ const gr=h('div',{class:'grid'});list.forEach(t=>gr.append(toolCard(t)));home.append(gr)})}
 addEventListener('pageshow',e=>{if(e.persisted)closeTool(true)});
 function initTools(){buildHome();$('#pClose').onclick=()=>closeTool();addEventListener('popstate',()=>{const id=(location.hash||'').slice(1);if(id&&TOOLS.find(x=>x.id===id))openTool(id,false);else closeTool(true)});const id=(location.hash||'').slice(1);if(id&&TOOLS.find(x=>x.id===id))openTool(id,false);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#panel').classList.contains('on'))closeTool()})}
 
