@@ -53,6 +53,7 @@ tool({id:'evdomada',g:0,icon:'📅',bg:'#fbcfe8',img:"data:image/svg+xml,"+encod
  const hin=(k,l,ph)=>h('label',{},l,h('input',{type:'text',value:S.head[k]||'',placeholder:ph,oninput:e=>{S.head[k]=e.target.value;save()}}));
  const head=h('div',{class:'wk-head'},hin('school','Σχολείο','π.χ. Δημοτικό Σχολείο …'),hin('cls','Τάξη','π.χ. Δ΄ 1'),hin('teacher','Εκπαιδευτικός','Όνομα'),hin('year','Σχολική χρονιά','2026-2027'));
  const isWed=(r,k)=>TYPES[k].wed&&S.wed&&mm(r.a)>=13*60+5;
+ const wedLab=(r,k)=>{const f=rowsOf(k).find(x=>!x.brk&&mm(x.a)>=13*60+5);return f&&f.id===r.id?'Συνεδρία προσωπικού':''};
  const todayIdx=()=>{const d=new Date().getDay();return d>=1&&d<=5?d-1:-1};
  function paint(){tabs.textContent='';Object.keys(TYPES).forEach(k=>tabs.append(h('button',{type:'button',class:S.type===k?'on':'',onclick:()=>{S.type=k;save();paint()}},TYPES[k].n)));
   const k=S.type,rows=rowsOf(k),cells=cellsOf(k),now=new Date(),nm=now.getHours()*60+now.getMinutes(),ti=todayIdx();
@@ -65,7 +66,7 @@ tool({id:'evdomada',g:0,icon:'📅',bg:'#fbcfe8',img:"data:image/svg+xml,"+encod
     const tr=h('tr',{class:'brk'+(cur?' now':'')},tmCell,h('td',{colspan:5},lab,edit?rowBtns(rows,ri):''));t.append(tr);return}
    const tr=h('tr',{class:cur?'now':''},tmCell);
    DAYS.forEach((d,di)=>{const key=r.id+'_'+di;
-    if(di===2&&isWed(r,k)){tr.append(h('td',{class:'wed'},'Σύλλογος διδασκόντων'));return}
+    if(di===2&&isWed(r,k)){tr.append(h('td',{class:'wed'},wedLab(r,k)));return}
     const inp=h('input',{type:'text',value:cells[key]||'',list:'wkSubj','aria-label':d+' '+r.a,oninput:e=>{cells[key]=e.target.value;td.style.background=bg(e.target.value);save()}});
     const td=h('td',{style:'background:'+bg(cells[key]||'')},inp);tr.append(td)});
    if(edit)tr.lastChild.append(rowBtns(rows,ri));
@@ -83,9 +84,9 @@ tool({id:'evdomada',g:0,icon:'📅',bg:'#fbcfe8',img:"data:image/svg+xml,"+encod
  const bar=h('div',{class:'wk-bar'});
  /* ---- εκτύπωση ---- */
  const titleLine=()=>{const k=S.type,x=[S.head.school,S.head.cls&&('Τάξη '+S.head.cls),S.head.teacher&&('Εκπαιδευτικός: '+S.head.teacher),S.head.year&&('Σχολική χρονιά '+S.head.year)].filter(Boolean).join(' · ');return x};
- const data=()=>{const k=S.type,rows=rowsOf(k),cells=cellsOf(k);return rows.map(r=>({r,brk:r.brk,cols:DAYS.map((d,di)=>r.brk?null:isWed(r,k)&&di===2?{wed:1}:{t:cells[r.id+'_'+di]||''})}))};
+ const data=()=>{const k=S.type,rows=rowsOf(k),cells=cellsOf(k);return rows.map(r=>({r,brk:r.brk,cols:DAYS.map((d,di)=>r.brk?null:isWed(r,k)&&di===2?{wed:1,lab:wedLab(r,k)}:{t:cells[r.id+'_'+di]||''})}))};
  const printable=()=>{let t='<style>.pr{font-family:Arial,sans-serif;color:#000}.pr h1{font-size:22px;margin:0 0 4px}.pr p{margin:0 0 10px;font-size:13px}.pr table{border-collapse:collapse;width:100%}.pr th,.pr td{border:1.5px solid #555;padding:6px 4px;text-align:center;font-size:13px}.pr th{background:#1a1446;color:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}.pr td{-webkit-print-color-adjust:exact;print-color-adjust:exact}.pr .b td{background:#e5e7eb;font-size:11px}.pr .tm{background:#f1f5f9;font-size:11.5px;white-space:nowrap}</style><div class="pr"><h1>Εβδομαδιαίο ωρολόγιο πρόγραμμα · '+esc(TYPES[S.type].n)+'</h1><p>'+esc(titleLine())+'</p><table><tr><th>Ώρα</th>'+DAYS.map(d=>'<th>'+d+'</th>').join('')+'</tr>';
-  data().forEach(({r,brk,cols})=>{if(brk)t+='<tr class="b"><td class="tm">'+r.a+'–'+r.z+'</td><td colspan="5">'+esc(r.t)+'</td></tr>';else t+='<tr><td class="tm">'+r.a+'–'+r.z+'</td>'+cols.map(c=>c.wed?'<td style="background:#f3f4f6;color:#888;font-size:10px">Σύλλογος διδασκόντων</td>':'<td'+(c.t.trim()?' style="background:hsl('+hue(norm(c.t))+',80%,86%)"':'')+'>'+esc(c.t)+'</td>').join('')+'</tr>'});
+  data().forEach(({r,brk,cols})=>{if(brk)t+='<tr class="b"><td class="tm">'+r.a+'–'+r.z+'</td><td colspan="5">'+esc(r.t)+'</td></tr>';else t+='<tr><td class="tm">'+r.a+'–'+r.z+'</td>'+cols.map(c=>c.wed?'<td style="background:#f3f4f6;color:#555;font-size:11px">'+esc(c.lab)+'</td>':'<td'+(c.t.trim()?' style="background:hsl('+hue(norm(c.t))+',80%,86%)"':'')+'>'+esc(c.t)+'</td>').join('')+'</tr>'});
   return t+'</table></div>'};
  /* ---- Word (.docx) ---- */
  const loadZip=()=>window.JSZip?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='/ek/vendor/pk/jszip.min.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)});
@@ -99,7 +100,7 @@ tool({id:'evdomada',g:0,icon:'📅',bg:'#fbcfe8',img:"data:image/svg+xml,"+encod
   x+='<w:tr><w:trPr><w:trHeight w:val="480"/><w:tblHeader/></w:trPr>'+tc(C0,'Ώρα',{b:1,c:'FFFFFF',fill:'1A1446'})+DAYS.map(d=>tc(CD,d,{b:1,c:'FFFFFF',fill:'1A1446',sz:24})).join('')+'</w:tr>';
   rows.forEach(({r,brk,cols})=>{
    if(brk)x+='<w:tr><w:trPr><w:trHeight w:val="300"/></w:trPr>'+tc(C0,r.a+' – '+r.z,{fill:'F1F5F9',sz:19})+tc(CD*5,r.t,{span:5,fill:'E5E7EB',sz:19,c:'475569'})+'</w:tr>';
-   else x+='<w:tr><w:trPr><w:cantSplit/><w:trHeight w:val="560" w:hRule="atLeast"/></w:trPr>'+tc(C0,r.a+' – '+r.z,{fill:'F1F5F9',sz:19,b:1})+cols.map(c=>c.wed?tc(CD,'Σύλλογος διδασκόντων',{fill:'F3F4F6',sz:17,c:'94A3B8'}):tc(CD,c.t,{fill:bgHex(c.t),b:1})).join('')+'</w:tr>'});
+   else x+='<w:tr><w:trPr><w:cantSplit/><w:trHeight w:val="560" w:hRule="atLeast"/></w:trPr>'+tc(C0,r.a+' – '+r.z,{fill:'F1F5F9',sz:19,b:1})+cols.map(c=>c.wed?tc(CD,c.lab,{fill:'F3F4F6',sz:17,c:'475569'}):tc(CD,c.t,{fill:bgHex(c.t),b:1})).join('')+'</w:tr>'});
   x+='</w:tbl>'+para('',{sb:120})+'<w:sectPr><w:pgSz w:w="16838" w:h="11906" w:orient="landscape"/><w:pgMar w:top="560" w:right="720" w:bottom="560" w:left="720" w:header="400" w:footer="400" w:gutter="0"/></w:sectPr></w:body></w:document>';return x};
  const toWord=async()=>{try{await loadZip();const z=new JSZip();
    z.file('[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>');
