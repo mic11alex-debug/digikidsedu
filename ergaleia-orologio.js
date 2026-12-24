@@ -51,7 +51,7 @@ const rowsFor=t=>D.TYPES[t].rows().map(r=>Object.assign({},r));
 const blockedFor=(t,rows)=>{const b={};if(D.TYPES[t].wed){const sl=slotsOf(rows);sl.forEach((s,p)=>{if(mm(s.a)>=13*60+5)b['2_'+p]=1})}return b};
 const slotsOf=rows=>{const out=[];let blk=0;rows.forEach(r=>{if(r.brk){blk++;return}out.push({a:r.a,z:r.z,t:r.t,blk})});return out};
 
-tool({id:'orologio',g:0,icon:'🗂️',bg:'#c7d2fe',img:"data:image/svg+xml,"+encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='#e0e7ff'/><rect x='5' y='8' width='54' height='48' rx='6' fill='#fff' stroke='#1a1446' stroke-width='3'/><rect x='5' y='8' width='54' height='9' rx='4' fill='#1a1446'/><g stroke='#1a1446' stroke-width='1.4'><rect x='9' y='20' width='14' height='10' fill='#fca5a5'/><rect x='25' y='20' width='14' height='10' fill='#fde68a'/><rect x='41' y='20' width='14' height='10' fill='#86efac'/><rect x='9' y='32' width='14' height='10' fill='#7dd3fc'/><rect x='25' y='32' width='14' height='10' fill='#d8b4fe'/><rect x='41' y='32' width='14' height='10' fill='#fca5a5'/><rect x='9' y='44' width='14' height='8' fill='#86efac'/><rect x='25' y='44' width='14' height='8' fill='#fde68a'/></g><g transform='translate(43 40) rotate(-20)'><path d='M0 0l5-3 12 12-5 3z' fill='#facc15' stroke='#1a1446' stroke-width='1.6'/></g></svg>"),title:'Ωρολόγιο σχολείου (δημιουργός)',desc:'Φτιάξε το ωρολόγιο όλου του σχολείου: μαθήματα, εκπαιδευτικοί, τμήματα, αίθουσες, περιορισμοί και αυτόματη δημιουργία. Εκτύπωση, Word και Excel.',run(b){
+tool({id:'orologio',g:0,icon:'🗂️',bg:'#c7d2fe',img:"data:image/svg+xml,"+encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='#e0e7ff'/><rect x='5' y='8' width='54' height='48' rx='6' fill='#fff' stroke='#1a1446' stroke-width='3'/><rect x='5' y='8' width='54' height='9' rx='4' fill='#1a1446'/><g stroke='#1a1446' stroke-width='1.4'><rect x='9' y='20' width='14' height='10' fill='#fca5a5'/><rect x='25' y='20' width='14' height='10' fill='#fde68a'/><rect x='41' y='20' width='14' height='10' fill='#86efac'/><rect x='9' y='32' width='14' height='10' fill='#7dd3fc'/><rect x='25' y='32' width='14' height='10' fill='#d8b4fe'/><rect x='41' y='32' width='14' height='10' fill='#fca5a5'/><rect x='9' y='44' width='14' height='8' fill='#86efac'/><rect x='25' y='44' width='14' height='8' fill='#fde68a'/></g><g transform='translate(43 40) rotate(-20)'><path d='M0 0l5-3 12 12-5 3z' fill='#facc15' stroke='#1a1446' stroke-width='1.6'/></g></svg>"),title:'Ωρολόγιο σχολείου (δημιουργός)',desc:'Ωρολόγιο όλου του σχολείου: αυτόματη δημιουργία, προγράμματα εκπαιδευτικών, συγκεντρωτικό, κενά και αναπληρώσεις. Εκτύπωση, Word και Excel.',run(b){
  let S=store.get('orol1',null)||emptyS();
  if(!S.rows){S.rows=rowsFor(S.type);S.blocked=blockedFor(S.type,S.rows)}
  const save=()=>store.set('orol1',S);
@@ -269,13 +269,116 @@ tool({id:'orologio',g:0,icon:'🗂️',bg:'#c7d2fe',img:"data:image/svg+xml,"+en
    box.append(h('button',{type:'button',class:'b',style:'min-height:28px;padding:0 8px;margin-left:6px',onclick:()=>{const all=chk[k].every(([c])=>c.checked);chk[k].forEach(([c])=>c.checked=!all)}},'όλα/κανένα'));body.append(box)});
   const pick=()=>{const r=[];sets.forEach(([,k])=>chk[k].forEach(([c,o])=>{if(c.checked)r.push([k,o])}));if(!r.length)alert('Διάλεξε τουλάχιστον ένα πρόγραμμα.');return r};
   body.append(h('div',{class:'or-bar'},h('button',{type:'button',class:'on',onclick:()=>{const s=pick();if(s.length)toWord(s)}},'📄 Κατέβασμα σε Word'),h('button',{type:'button',class:'on',onclick:()=>{const s=pick();if(s.length)toExcel(s)}},'📊 Κατέβασμα σε Excel'),h('button',{type:'button',onclick:()=>{const s=pick();if(s.length)printHTML(printAll(s),true)}},'🖨️ Εκτύπωση')));
+  {const mkS=h('select',{},...Object.keys(kindName).map(k=>h('option',{value:k},kindName[k])));body.append(h('h3',{},'Συγκεντρωτικό πρόγραμμα όλου του σχολείου'),h('p',{class:'mu'},'Όλα τα τμήματα, οι εκπαιδευτικοί ή οι αίθουσες σε έναν πίνακα, μία σελίδα ανά μέρα.'),h('div',{class:'or-bar'},mkS,h('button',{type:'button',class:'on',onclick:()=>masterWord(mkS.value)},'📄 Word'),h('button',{type:'button',class:'on',onclick:()=>masterExcel(mkS.value)},'📊 Excel'),h('button',{type:'button',onclick:()=>printHTML(masterHTML(mkS.value),true)},'🖨️ Εκτύπωση')))}
   body.append(h('h3',{},'Αποθήκευση και άνοιγμα έργου'),h('p',{class:'mu'},'Τα δεδομένα αποθηκεύονται αυτόματα σε αυτή τη συσκευή. Για αντίγραφο ασφαλείας ή για να συνεχίσεις αλλού, κατέβασε το αρχείο έργου.'),
    h('div',{class:'or-bar'},h('button',{type:'button',onclick:()=>dl(new Blob([JSON.stringify(S)],{type:'application/json'}),'Ωρολόγιο έργο.dke-orologio.json')},'💾 Αποθήκευση έργου (αρχείο)'),
     h('button',{type:'button',onclick:()=>{const i=h('input',{type:'file',accept:'.json,application/json',onchange:()=>{const f=i.files[0];if(!f)return;f.text().then(t=>{try{const d=JSON.parse(t);if(!d||!Array.isArray(d.cards)||!Array.isArray(d.lessons))throw 0;if(!confirm('Θα αντικατασταθούν τα τωρινά δεδομένα. Συνέχεια;'))return;S=d;save();tab='data';paint()}catch(e){alert('Το αρχείο δεν είναι έγκυρο αρχείο έργου.')}})}});i.click()}},'📂 Άνοιγμα έργου'),
     h('button',{type:'button',onclick:()=>{if(confirm('Να σβηστούν ΟΛΑ τα δεδομένα του ωρολογίου και να ξεκινήσεις από την αρχή;')){S=emptyS();S.rows=rowsFor(S.type);S.blocked=blockedFor(S.type,S.rows);save();tab='data';paint()}}},'🗑 Νέο κενό έργο')))}
- const TABS=[['data','1. Δεδομένα'],['grid','2. Ωρολόγιο'],['gen','3. Αυτόματη δημιουργία'],['check','4. Έλεγχος'],['exp','5. Εξαγωγή']];
+ /* ================= ΣΥΓΚΕΝΤΡΩΤΙΚΟ, ΚΕΝΑ, ΑΝΑΠΛΗΡΩΣΕΙΣ ================= */
+ const subS=c=>{const l=less(c.les),s=by(S.subjects,l.sub);return s?(s.s||s.n):'?'};
+ const clsS=c=>nameOf(S.classes,less(c.les).cls);
+ const tchS=c=>nameOf(S.teachers,less(c.les).tch);
+ const entsOf=k=>k==='c'?S.classes:k==='t'?S.teachers:S.rooms;
+ const kindName={c:'Τμήματα',t:'Εκπαιδευτικοί',r:'Αίθουσες'};
+ const masterData=(k,d)=>{const sl=slots();return entsOf(k).map(o=>({o,cells:sl.map((s,p)=>{if(S.blocked[d+'_'+p])return{blk:1};const cs=S.cards.filter(c=>c.d===d&&cres(c).includes(k+':'+o.id)&&p>=c.p&&p<c.p+clen(c));return{cards:cs,cont:cs.length&&cs[0].p<p}})}))};
+ const mLine=(c,k)=>subS(c)+' '+(k==='c'?tchS(c):k==='t'?clsS(c):clsS(c));
+ let mk='c',md=0;
+ function tabMaster(){body.textContent='';
+  const sel=h('select',{onchange:e=>{mk=e.target.value;paint()}},...Object.keys(kindName).map(k=>h('option',{value:k},'Ανά: '+kindName[k])));sel.value=mk;
+  const dsel=h('select',{onchange:e=>{md=+e.target.value;paint()}},...DAYS.map((d,i)=>h('option',{value:i},d)));dsel.value=String(md);
+  body.append(h('div',{class:'or-bar'},sel,dsel,h('span',{class:'mu'},'Όλο το σχολείο σε έναν πίνακα. Για εκτύπωση, Word και Excel δες την «Εξαγωγή».')));
+  if(!S.cards.length){body.append(h('p',{},'Δεν υπάρχουν κάρτες ακόμη.'));return}
+  const sl=slots(),t=h('table',{class:'og'});t.append(h('tr',{},h('th',{style:'width:110px'},kindName[mk].slice(0,-1)||''),...sl.map((s,p)=>h('th',{},(p+1)+'η',h('br'),h('small',{style:'font-weight:600;font-size:10.5px'},s.a)))));
+  masterData(mk,md).forEach(({o,cells})=>t.append(h('tr',{},h('td',{class:'tm'},h('b',{},o.n)),...cells.map(c=>{if(c.blk)return h('td',{class:'cell blk',style:'height:44px'});const td=h('td',{class:'cell',style:'height:44px;min-width:78px;font-size:11.5px'});(c.cards||[]).forEach(x=>{const sub=by(S.subjects,less(x.les).sub)||{c:'#e5e7eb'};td.append(h('div',{class:'oc'+(c.cont?' cont':''),style:'background:'+sub.c+';cursor:default'},c.cont?'↑':subS(x),c.cont?'':h('small',{},mk==='c'?tchS(x):clsS(x))))});return td}))));
+  body.append(h('div',{class:'or-grid'},t))}
+ /* ---- κενά ---- */
+ const dayInfo=(t,d)=>{const sl=slots(),occ=buildOcc(),busy=sl.map((s,p)=>(occ.get('t:'+t.id+'|'+d+'|'+p)||[]).length>0);const idx=busy.map((x,i)=>x?i:-1).filter(i=>i>=0);const f=idx[0],l=idx[idx.length-1];
+  return sl.map((s,p)=>{if(S.blocked[d+'_'+p])return'blk';if(busy[p])return'busy';if(avOf('t:'+t.id)[d+'_'+p])return'na';return idx.length&&p>f&&p<l?'gap':'free'})};
+ let fd=0;
+ function tabFree(){body.textContent='';
+  const dsel=h('select',{onchange:e=>{fd=+e.target.value;paint()}},...DAYS.map((d,i)=>h('option',{value:i},d)));dsel.value=String(fd);
+  body.append(h('div',{class:'or-bar'},dsel,h('span',{class:'mu'},'🟧 κενό = ελεύθερη ώρα ανάμεσα σε μαθήματα · 🟩 ελεύθερος = πριν ή μετά τα μαθήματα της μέρας')));
+  if(!S.teachers.length||!S.cards.length){body.append(h('p',{},'Συμπλήρωσε πρώτα εκπαιδευτικούς και ωρολόγιο.'));return}
+  const sl=slots(),occ=buildOcc(),t=h('table',{class:'og'});t.append(h('tr',{},h('th',{style:'width:120px'},'Εκπαιδευτικός'),...sl.map((s,p)=>h('th',{},(p+1)+'η',h('br'),h('small',{style:'font-weight:600;font-size:10.5px'},s.a))),h('th',{},'Ώρες'),h('th',{},'Κενά')));
+  const freeBy=sl.map(()=>[]);
+  S.teachers.forEach(tc=>{const inf=dayInfo(tc,fd);let hrs=0,gaps=0;
+   const tr=h('tr',{},h('td',{class:'tm'},h('b',{},tc.n)));
+   inf.forEach((st,p)=>{const td=h('td',{class:'cell',style:'height:40px;font-size:11.5px'});
+    if(st==='busy'){hrs++;const c=(occ.get('t:'+tc.id+'|'+fd+'|'+p)||[])[0];const sub=by(S.subjects,less(c.les).sub)||{c:'#e5e7eb'};td.style.background=sub.c;td.textContent=clsS(c)+' · '+subS(c)}
+    else if(st==='blk'){td.className='cell blk'}
+    else if(st==='na'){td.className='cell na';td.textContent='✕'}
+    else if(st==='gap'){gaps++;td.style.background='#fed7aa';td.textContent='κενό';freeBy[p].push(tc.s||tc.n)}
+    else{td.style.background='#dcfce7';td.textContent='ελεύθερος';td.style.color='#166534';freeBy[p].push(tc.s||tc.n)}
+    tr.append(td)});
+   tr.append(h('td',{class:'tm'},String(hrs)),h('td',{class:'tm',style:gaps?'background:#fed7aa;font-weight:800':''},String(gaps)));t.append(tr)});
+  t.append(h('tr',{},h('td',{class:'tm'},h('b',{},'Ελεύθεροι')),...freeBy.map(a=>h('td',{style:'font-size:11px;text-align:left;padding:3px;font-weight:600'},a.join(', '))),h('td',{}),h('td',{})));
+  body.append(h('div',{class:'or-grid'},t));
+  /* εβδομαδιαία κενά */
+  const w=h('table',{class:'og',style:'margin-top:14px;min-width:420px'});w.append(h('tr',{},h('th',{},'Κενά ανά εβδομάδα'),...DAYS.map(d=>h('th',{},d.slice(0,3))),h('th',{},'Σύνολο')));
+  S.teachers.forEach(tc=>{let tot=0;const tr=h('tr',{},h('td',{class:'tm'},h('b',{},tc.n)));DAYS.forEach((d,di)=>{const g=dayInfo(tc,di).filter(x=>x==='gap').length;tot+=g;tr.append(h('td',{style:g?'background:#fed7aa;font-weight:800':''},String(g)))});tr.append(h('td',{class:'tm'},String(tot)));w.append(tr)});
+  body.append(h('div',{class:'or-grid',style:'margin-top:14px'},w))}
+ /* ---- αναπληρώσεις ---- */
+ const SB=()=>S.subs||(S.subs={});
+ const todayStr=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+ let sdate=todayStr();
+ const dayIdx=s=>{const g=new Date(s+'T12:00:00').getDay();return g===0?6:g-1};
+ const fmtD=s=>{const d=new Date(s+'T12:00:00');return DAYS[dayIdx(s)]+' '+d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear()};
+ const subDay=s=>{if(!SB()[s])SB()[s]={abs:[],asg:{}};return SB()[s]};
+ const cumSubs=id=>{let n=0;Object.values(SB()).forEach(x=>Object.values(x.asg||{}).forEach(v=>{if(v===id)n++}));return n};
+ /* μπορεί ο εκπαιδευτικός t να αναπληρώσει την κάρτα c εκείνη τη μέρα; */
+ const canSub=(t,c,date,rec)=>{const d=c.d,L=clen(c),occ=buildOcc();if(rec.abs.includes(t.id))return false;
+  for(let k=0;k<L;k++){const p=c.p+k;if(S.blocked[d+'_'+p])return false;if((occ.get('t:'+t.id+'|'+d+'|'+p)||[]).length)return false;if(avOf('t:'+t.id)[d+'_'+p])return false;
+   for(const [cid,v] of Object.entries(rec.asg)){if(v!==t.id||cid===c.id)continue;const o=S.cards.find(x=>x.id===cid);if(o&&o.d===d&&p>=o.p&&p<o.p+clen(o))return false}}
+  return true};
+ const score=(t,c,rec)=>{const inf=dayInfo(t,c.d);const gap=inf.slice(c.p,c.p+clen(c)).every(x=>x==='gap')?0:inf.some(x=>x==='busy')?1:2;const sameCls=S.cards.some(x=>less(x.les).tch.includes(t.id)&&less(x.les).cls.some(i=>less(c.les).cls.includes(i)))?-1:0;return gap*10+cumSubs(t.id)+Object.values(rec.asg).filter(v=>v===t.id).length*2+sameCls*3};
+ function tabSubs(){body.textContent='';const di=dayIdx(sdate),rec=subDay(sdate);
+  const dp=h('input',{type:'date',value:sdate,onchange:e=>{if(e.target.value){sdate=e.target.value;paint()}}});
+  body.append(h('div',{class:'or-bar'},h('button',{type:'button',onclick:()=>{const d=new Date(sdate+'T12:00:00');d.setDate(d.getDate()-1);sdate=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');paint()}},'◀'),dp,h('button',{type:'button',onclick:()=>{const d=new Date(sdate+'T12:00:00');d.setDate(d.getDate()+1);sdate=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');paint()}},'▶'),h('button',{type:'button',onclick:()=>{sdate=todayStr();paint()}},'Σήμερα'),h('b',{},fmtD(sdate))));
+  if(di>4){body.append(h('p',{},'Σαββατοκύριακο: δεν υπάρχει μάθημα.'));return}
+  if(!S.cards.some(c=>c.d!=null)){body.append(h('p',{},'Φτιάξε πρώτα το ωρολόγιο.'));return}
+  body.append(h('b',{},'Απόντες εκπαιδευτικοί: '),chipSel(S.teachers,rec.abs,()=>{Object.keys(rec.asg).forEach(cid=>{const c=S.cards.find(x=>x.id===cid);if(!c||!rec.abs.some(a=>less(c.les).tch.includes(a)))delete rec.asg[cid]});save();paint()},'+ απών/ούσα'));
+  const cards=S.cards.filter(c=>c.d===di&&rec.abs.some(a=>less(c.les).tch.includes(a))).sort((a,b2)=>a.p-b2.p);
+  if(!rec.abs.length){body.append(h('p',{class:'mu'},'Διάλεξε ποιοι εκπαιδευτικοί λείπουν και θα εμφανιστούν τα μαθήματά τους εκείνη τη μέρα.'))}
+  else if(!cards.length){body.append(h('p',{},'Οι απόντες δεν έχουν μαθήματα αυτή τη μέρα.'))}
+  else{
+   const sl=slots(),tb=h('table',{class:'lst',style:'margin-top:10px'},h('tr',{},h('th',{},'Ώρα'),h('th',{},'Τμήμα'),h('th',{},'Μάθημα'),h('th',{},'Απών/ούσα'),h('th',{},'Αναπληρωτής')));
+   cards.forEach(c=>{const l=less(c.les),sub=by(S.subjects,l.sub)||{n:'?'},cur=rec.asg[c.id]||'';
+    const cand=S.teachers.filter(t=>canSub(t,c,sdate,rec)||t.id===cur).sort((a,b2)=>score(a,c,rec)-score(b2,c,rec));
+    const sel=h('select',{onchange:e=>{if(e.target.value)rec.asg[c.id]=e.target.value;else delete rec.asg[c.id];save();paint()}},h('option',{value:''},'— δεν ορίστηκε —'),h('option',{value:'x'},'Δεν γίνεται το μάθημα'),...cand.map(t=>{const inf=dayInfo(t,c.d);const tag=inf.slice(c.p,c.p+clen(c)).every(x=>x==='gap')?' · κενό':' · ελεύθερος';return h('option',{value:t.id},t.n+tag+' · '+cumSubs(t.id)+' αναπλ.')}));sel.value=cur;
+    tb.append(h('tr',{},h('td',{},(c.p+1)+'η'+(clen(c)>1?'–'+(c.p+clen(c))+'η':'')+' ('+sl[c.p].a+')'),h('td',{},clsS(c)),h('td',{},sub.n),h('td',{},tchS(c)),h('td',{},sel)))});
+   body.append(tb,h('div',{class:'or-bar'},h('button',{type:'button',class:'on',onclick:()=>{cards.forEach(c=>{if(rec.asg[c.id])return;const cand=S.teachers.filter(t=>canSub(t,c,sdate,rec)).sort((a,b2)=>score(a,c,rec)-score(b2,c,rec));if(cand[0])rec.asg[c.id]=cand[0].id});save();paint()}},'🪄 Αυτόματη πρόταση για τα κενά'),h('button',{type:'button',onclick:()=>{cards.forEach(c=>delete rec.asg[c.id]);save();paint()}},'🧹 Καθαρισμός'),h('button',{type:'button',onclick:()=>printSubs(sdate,cards,rec)},'🖨️ Εκτύπωση ημέρας'),h('button',{type:'button',onclick:subsExcel},'📊 Excel (όλες οι αναπληρώσεις)')));
+   const un=cards.filter(c=>!rec.asg[c.id]).length;if(un)body.append(h('p',{class:'or-msg'},'⚠️ '+un+' μάθημα/τα χωρίς αναπληρωτή.'))}
+  /* σύνολα */
+  const tot=S.teachers.map(t=>[t,cumSubs(t.id)]).filter(x=>x[1]>0).sort((a,b2)=>b2[1]-a[1]);
+  if(tot.length)body.append(h('h3',{},'Σύνολο αναπληρώσεων ανά εκπαιδευτικό'),h('p',{class:'mu'},tot.map(([t,n])=>t.n+': '+n).join(' · ')))}
+ const asgName=v=>v==='x'?'Δεν γίνεται':v?((by(S.teachers,v)||{}).n||'?'):'—';
+ function printSubs(date,cards,rec){let t='<style>.pr{font-family:Arial,sans-serif;color:#000}.pr h1{font-size:20px;margin:0}.pr p{margin:2px 0 10px;font-size:12px}.pr table{border-collapse:collapse;width:100%}.pr th,.pr td{border:1.5px solid #555;padding:5px;font-size:13px;text-align:left}.pr th{background:#ddd}</style><div class="pr"><h1>Αναπληρώσεις · '+esc(S.name||'')+'</h1><p>'+esc(fmtD(date))+'</p><table><tr><th>Ώρα</th><th>Τμήμα</th><th>Μάθημα</th><th>Απών/ούσα</th><th>Αναπληρωτής</th></tr>';
+  const sl=slots();cards.forEach(c=>{const sub=by(S.subjects,less(c.les).sub)||{n:'?'};t+='<tr><td>'+(c.p+1)+'η ('+sl[c.p].a+'–'+sl[c.p+clen(c)-1].z+')</td><td>'+esc(clsS(c))+'</td><td>'+esc(sub.n)+'</td><td>'+esc(tchS(c))+'</td><td><b>'+esc(asgName(rec.asg[c.id]))+'</b></td></tr>'});printHTML(t+'</table></div>',false)}
+ async function subsExcel(){try{await loadLib('/ek/vendor/pk/xlsx.full.min.js','XLSX');const sl=slots(),a=[['Ημερομηνία','Ώρα','Τμήμα','Μάθημα','Απών/ούσα','Αναπληρωτής']];
+   Object.keys(SB()).sort().forEach(date=>{const rec=SB()[date],di=dayIdx(date);S.cards.filter(c=>c.d===di&&rec.abs.some(x=>less(c.les).tch.includes(x))).sort((x,y)=>x.p-y.p).forEach(c=>a.push([fmtD(date),(c.p+1)+'η ('+sl[c.p].a+')',clsS(c),(by(S.subjects,less(c.les).sub)||{n:'?'}).n,tchS(c),asgName(rec.asg[c.id])]))});
+   const b2=[['Εκπαιδευτικός','Αναπληρώσεις']];S.teachers.forEach(t=>b2.push([t.n,cumSubs(t.id)]));
+   const wb=XLSX.utils.book_new(),w1=XLSX.utils.aoa_to_sheet(a);w1['!cols']=[{wch:22},{wch:14},{wch:10},{wch:22},{wch:22},{wch:24}];XLSX.utils.book_append_sheet(wb,w1,'Αναπληρώσεις');XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(b2),'Σύνολα');
+   dl(new Blob([XLSX.write(wb,{bookType:'xlsx',type:'array'})]),'Αναπληρώσεις.xlsx')}catch(e){alert('Δεν δημιουργήθηκε το Excel.')}}
+ /* ---- εξαγωγή συγκεντρωτικού ---- */
+ const masterHTML=k=>{const sl=slots();let t='<style>.pr{font-family:Arial,sans-serif;color:#000;page-break-after:always}.pr:last-child{page-break-after:auto}.pr h1{font-size:18px;margin:0 0 2px}.pr p{margin:0 0 6px;font-size:11px}.pr table{border-collapse:collapse;width:100%}.pr th,.pr td{border:1.2px solid #555;padding:2px;text-align:center;font-size:9px;-webkit-print-color-adjust:exact;print-color-adjust:exact}.pr th{background:#1a1446;color:#fff}.pr td.n{text-align:left;font-weight:700;background:#f1f5f9}.pr small{display:block;font-size:8px}</style>';
+  DAYS.forEach((dn,d)=>{t+='<div class="pr"><h1>Συγκεντρωτικό πρόγραμμα · '+esc(kindName[k])+' · '+dn+'</h1><p>'+esc([S.name,S.year&&('Σχολική χρονιά '+S.year)].filter(Boolean).join(' · '))+'</p><table><tr><th>&nbsp;</th>'+sl.map((s,p)=>'<th>'+(p+1)+'η<br>'+s.a+'</th>').join('')+'</tr>';
+   masterData(k,d).forEach(({o,cells})=>{t+='<tr><td class="n">'+esc(o.n)+'</td>'+cells.map(c=>{if(c.blk)return'<td style="background:#e5e7eb"></td>';const x=(c.cards||[])[0],sub=x?by(S.subjects,less(x.les).sub):null;return '<td'+(sub?' style="background:'+sub.c+'"':'')+'>'+(c.cards||[]).map(y=>c.cont?'↑':esc(subS(y))+'<small>'+esc(k==='c'?tchS(y):clsS(y))+'</small>').join('<hr>')+'</td>'}).join('')+'</tr>'});t+='</table></div>'});return t};
+ async function masterExcel(k){try{await loadLib('/ek/vendor/pk/xlsx.full.min.js','XLSX');const sl=slots(),wb=XLSX.utils.book_new();
+   DAYS.forEach((dn,d)=>{const a=[['Συγκεντρωτικό · '+kindName[k]+' · '+dn],[],[''].concat(sl.map((s,p)=>(p+1)+'η '+s.a))];masterData(k,d).forEach(({o,cells})=>a.push([o.n].concat(cells.map(c=>c.blk?'':(c.cards||[]).map(y=>c.cont?'↑':subS(y)+' '+(k==='c'?tchS(y):clsS(y))).join(' / ')))));const ws=XLSX.utils.aoa_to_sheet(a);ws['!cols']=[{wch:18}].concat(sl.map(()=>({wch:16})));XLSX.utils.book_append_sheet(wb,ws,dn)});
+   dl(new Blob([XLSX.write(wb,{bookType:'xlsx',type:'array'})]),'Συγκεντρωτικό '+kindName[k]+'.xlsx')}catch(e){alert('Δεν δημιουργήθηκε το Excel.')}}
+ async function masterWord(k){try{await loadLib('/ek/vendor/pk/jszip.min.js','JSZip');const sl=slots(),TW=16838-1000,C0=1700,CD=Math.floor((TW-C0)/Math.max(1,sl.length));let x='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>';
+   DAYS.forEach((dn,d)=>{x+=dxP('Συγκεντρωτικό πρόγραμμα · '+kindName[k]+' · '+dn,{b:1,sz:28,al:'left',sa:30})+dxP([S.name,S.year&&('Σχολική χρονιά '+S.year)].filter(Boolean).join(' · '),{sz:16,c:'475569',al:'left',sa:80});
+    x+='<w:tbl><w:tblPr><w:tblW w:w="'+(C0+CD*sl.length)+'" w:type="dxa"/><w:jc w:val="center"/><w:tblBorders>'+['top','left','bottom','right','insideH','insideV'].map(s=>'<w:'+s+' w:val="single" w:sz="6" w:space="0" w:color="64748B"/>').join('')+'</w:tblBorders><w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid><w:gridCol w:w="'+C0+'"/>'+sl.map(()=>'<w:gridCol w:w="'+CD+'"/>').join('')+'</w:tblGrid>';
+    x+='<w:tr><w:trPr><w:tblHeader/></w:trPr>'+dxTc(C0,[''],{fill:'1A1446'})+sl.map((s,p)=>dxTc(CD,[(p+1)+'η',s.a],{b:1,c:'FFFFFF',fill:'1A1446',sz:16,sz2:13})).join('')+'</w:tr>';
+    masterData(k,d).forEach(({o,cells})=>{x+='<w:tr><w:trPr><w:cantSplit/><w:trHeight w:val="360" w:hRule="atLeast"/></w:trPr>'+dxTc(C0,[o.n],{b:1,fill:'F1F5F9',sz:16})+cells.map(c=>{if(c.blk)return dxTc(CD,[''],{fill:'E5E7EB'});const y=(c.cards||[])[0],sub=y?by(S.subjects,less(y.les).sub):null,ln=[];(c.cards||[]).forEach(z=>{if(c.cont)ln.push('↑');else ln.push(subS(z),k==='c'?tchS(z):clsS(z))});return dxTc(CD,ln,{fill:sub?hex(sub.c):'',b:1,sz:15,sz2:12})}).join('')+'</w:tr>'});
+    x+='</w:tbl>'+(d<DAYS.length-1?'<w:p><w:r><w:br w:type="page"/></w:r></w:p>':dxP(''))});
+   x+='<w:sectPr><w:pgSz w:w="16838" w:h="11906" w:orient="landscape"/><w:pgMar w:top="560" w:right="500" w:bottom="560" w:left="500" w:header="400" w:footer="400" w:gutter="0"/></w:sectPr></w:body></w:document>';
+   const z=new JSZip();z.file('[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>');
+   z.file('_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>');z.file('word/document.xml',x);
+   dl(await z.generateAsync({type:'blob',mimeType:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}),'Συγκεντρωτικό '+kindName[k]+'.docx')}catch(e){alert('Δεν δημιουργήθηκε το Word.')}}
+ const TABS=[['data','1. Δεδομένα'],['grid','2. Ωρολόγιο'],['gen','3. Αυτόματη δημιουργία'],['check','4. Έλεγχος'],['master','5. Συγκεντρωτικό'],['free','6. Κενά'],['subs','7. Αναπληρώσεις'],['exp','8. Εξαγωγή']];
  function paint(){tabsEl.textContent='';TABS.forEach(([k,l])=>tabsEl.append(h('button',{type:'button',class:tab===k?'on':'',onclick:()=>{tab=k;selCard=null;msg='';paint()}},l)));
-  const bx=document.activeElement;({data:tabData,grid:tabGrid,gen:tabGen,check:tabCheck,exp:tabExport})[tab]()}
+  const bx=document.activeElement;({data:tabData,grid:tabGrid,gen:tabGen,check:tabCheck,master:tabMaster,free:tabFree,subs:tabSubs,exp:tabExport})[tab]()}
  root.append(tabsEl,body);b.append(root);syncCards();paint();
  window.__orol=()=>({S:()=>S,generate:(k,ms)=>generate(k,ms),problems,place:(i,d,p)=>place(S.cards[i],d,p)});
  return()=>{}}});
