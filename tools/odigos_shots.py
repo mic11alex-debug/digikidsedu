@@ -86,6 +86,24 @@ def run(pw, base):
     fr.locator('button:has-text("Μοιρογνωμόνιο")').click(); fr.locator('button:has-text("Χάρακας")').click()
     pg.wait_for_timeout(300); shot(pg, 'geometria')
 
+    # ---------- 5b. γεωμετρία 3D ----------
+    pg.reload(); pg.wait_for_timeout(900)
+    pg.click('#qb .qgrp >> nth=0 >> .qgh'); pg.click('.qt[data-q=geo3]'); pg.wait_for_timeout(1800)
+    fr = pg.frame_locator('iframe').first
+    for t in ('pyr', 'cyl'):
+        fr.locator('select').first.select_option(t); fr.locator('button:has-text("Προσθήκη")').click(); pg.wait_for_timeout(150)
+    pg.wait_for_timeout(300); shot(pg, 'geometria3d')
+
+    # ---------- 5c. βελονοπίνακας ----------
+    pg.reload(); pg.wait_for_timeout(900)
+    pg.click('#qb .qgrp >> nth=0 >> .qgh'); pg.click('.qt[data-q=bel]'); pg.wait_for_timeout(1800)
+    fr = pg.frame_locator('iframe').first
+    bb = fr.locator('canvas.geo-cv').bounding_box(); Wc, Hc = bb['width'], bb['height']
+    sc = min((Wc - 68) / 10, (Hc - 68) / 10); ox0 = Wc / 2 - 5 * sc; oy0 = Hc / 2 - 5 * sc
+    for (i, j) in [(2, 2), (7, 2), (7, 6), (2, 6), (2, 2)]:
+        pg.mouse.click(bb['x'] + ox0 + i * sc, bb['y'] + oy0 + j * sc); pg.wait_for_timeout(60)
+    pg.wait_for_timeout(300); shot(pg, 'belonopinakas')
+
     # ---------- 6. μοίρασμα οθόνης ----------
     pg.reload(); pg.wait_for_timeout(900)
     pg.click('#qb .qgrp >> nth=1 >> .qgh'); pg.click('.qt[data-q=split]'); pg.wait_for_timeout(400)

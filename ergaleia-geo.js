@@ -202,7 +202,7 @@ tool({id:'gewmetria',g:0,icon:'📐',bg:'#a5f3fc',title:'Γεωμετρία (δ�
   par:{n:'Παραλληλόγραμμο',f:[['Βάση',6,'εκ.'],['Πλευρά',4,'εκ.'],['Γωνία',60,'°']],v:([b,c,t])=>para(b,c,t),ang:2},
   rho:{n:'Ρόμβος',f:[['Πλευρά',4,'εκ.'],['Γωνία',60,'°']],v:([a,t])=>para(a,a,t),ang:1},
   trap:{n:'Ισοσκελές τραπέζιο',f:[['Μεγάλη βάση',7,'εκ.'],['Μικρή βάση',3,'εκ.'],['Ύψος',3,'εκ.']],v:([a,b,hh])=>[[0,hh],[a,hh],[(a+b)/2,0],[(a-b)/2,0]]},
-  reg:{n:'Κανονικό πολύγωνο',f:[['Πλευρές',6,''],['Πλευρά',3,'εκ.']],v:([n,a])=>reg(Math.round(n),a),poly:0},
+  reg:{n:'Πολύγωνο με Ν πλευρές (κανονικό)',f:[['Πλευρές = γωνίες',5,''],['Πλευρά',3,'εκ.']],v:([n,a])=>reg(Math.round(n),a),poly:0},
   circ:{n:'Κύκλος',f:[['Ακτίνα',3,'εκ.']],circle:1}};
  const shSel=h('select',{},...Object.keys(SH).map(k=>h('option',{value:k},SH[k].n))),shIn=h('span',{class:'geo-shin'}),shLen=h('input',{type:'checkbox',checked:true}),shLk=h('input',{type:'checkbox'}),shRig=h('input',{type:'checkbox',checked:true});
  const shFill=()=>{shIn.textContent='';SH[shSel.value].f.forEach(([l,v,u])=>shIn.append(h('label',{},l+' ',h('input',{type:'number',step:'any',min:'0',value:v}),u)))};
@@ -212,7 +212,7 @@ tool({id:'gewmetria',g:0,icon:'📐',bg:'#a5f3fc',title:'Γεωμετρία (δ�
   if(val.some(v=>!(v>0)))return bad('Βάλε θετικούς αριθμούς σε όλα τα πεδία.');
   if(val.some((v,i)=>d.f[i][2]==='εκ.'&&v>40))return bad('Μέχρι 40 εκ. για κάθε διάσταση.');
   if(d.ang!=null&&!(val[d.ang]>0&&val[d.ang]<180))return bad('Η γωνία πρέπει να είναι ανάμεσα στο 0° και στο 180°.');
-  if(d.poly===0&&(val[0]<3||val[0]>12||Math.round(val[0])!==val[0]))return bad('Οι πλευρές να είναι ακέραιος αριθμός από 3 ως 12.');
+  if(d.poly===0&&(val[0]<3||val[0]>30||Math.round(val[0])!==val[0]))return bad('Οι πλευρές να είναι ακέραιος αριθμός από 3 ως 30.');
   const[cxw,cyw]=s2w(W/2,H/2);push();let ids;
   if(d.circle){const x=Math.round(cxw),y=Math.round(cyw),a=add({t:'pt',x,y}),q=add({t:'pt',x:+(x+val[0]).toFixed(3),y});add({t:'circ',c:a,p:q,rig:shRig.checked?1:0});if(shLen.checked)add({t:'dist',a,b:q});if(shLk.checked)[a,q].forEach(i=>O.find(z=>z.id===i).lk=1);act();return}
   const P=d.v(val),xs=P.map(p=>p[0]),ys=P.map(p=>p[1]),mx=Math.min(...xs),my=Math.min(...ys),w=Math.max(...xs)-mx,hh=Math.max(...ys)-my,bx=Math.round(cxw-w/2),by=Math.round(cyw-hh/2);
