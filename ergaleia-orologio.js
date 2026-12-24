@@ -18,7 +18,7 @@ const st=document.createElement('style');st.textContent=`
 .or-chip button{border:0;background:transparent;cursor:pointer;font-size:12px;padding:0 3px}
 .or-banners{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin:6px 0}
 .or-banner{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border:4px solid var(--line);border-radius:18px;padding:18px;background:var(--card);box-shadow:0 5px 0 var(--line)}
-.or-banner.b1{background:linear-gradient(135deg,#fde68a,#fbcfe8);color:#1a1446}.or-banner.b2{background:linear-gradient(135deg,#bfdbfe,#c7d2fe);color:#1a1446}
+.or-banner.b1{background:linear-gradient(135deg,#fde68a,#fbcfe8);color:#1a1446}.or-banner.b2{background:linear-gradient(135deg,#bfdbfe,#c7d2fe);color:#1a1446}.or-banner.b3{background:linear-gradient(135deg,#bbf7d0,#a7f3d0);color:#1a1446}
 .or-banner .mu{color:#312e81!important}.or-banner button{font:800 15px "Anek Greek",system-ui;background:#fff;color:#1a1446;border:3px solid #1a1446;border-radius:12px;padding:6px 16px;cursor:pointer;box-shadow:0 3px 0 #1a1446}
 .or-banner .bic{font-size:40px}
 .or-gd{border:3px solid var(--line);border-radius:12px;background:var(--card);margin:5px 0;padding:2px 10px}.or-gd summary{cursor:pointer;font-weight:800;padding:6px 0}.or-gd p{margin:0 0 8px;color:var(--tx);font-weight:600;line-height:1.5}
@@ -401,20 +401,20 @@ tool({id:'orologio',g:0,icon:'🗂️',bg:'#c7d2fe',img:"data:image/svg+xml,"+en
  const homeView=()=>{const has=S.classes.length||S.teachers.length;
   return h('div',{},h('div',{class:'or-banners'},
    banner('🗂️','Η εφαρμογή',has?'Συνέχισε το ωρολόγιό σου εδώ, μέσα στη σελίδα.':'Φτιάξε το ωρολόγιο του σχολείου εδώ, μέσα στη σελίδα.','Άνοιγμα ▶',()=>{screen='app';paintAll()},'b1'),
-   banner('📲','Εγκατάσταση και οδηγός','Βάλ’ την στη συσκευή σου και δες πώς δουλεύει.','Άνοιγμα ▶',()=>{screen='install';paintAll()},'b2')))};
+   banner('📲','Εγκατάσταση','Βάλ’ την στη συσκευή σου, να δουλεύει και χωρίς ίντερνετ.','Άνοιγμα ▶',()=>{screen='install';paintAll()},'b2'),
+   banner('📖','Οδηγός χρήσης','Βήμα βήμα, πώς φτιάχνεται το ωρολόγιο.','Άνοιγμα ▶',()=>{screen='guide';paintAll()},'b3')))};
  const installView=()=>h('div',{},h('div',{class:'or-bar'},h('button',{type:'button',onclick:()=>{screen='home';paintAll()}},'← Πίσω')),
   h('h3',{style:'margin:6px 0'},'📲 Εγκατάσταση'),
   h('p',{class:'mu',style:'margin:0 0 6px'},h('a',{href:'/ek/orologio.html',target:'_blank',rel:'noopener',style:'font-weight:800'},'Άνοιξε πρώτα την εφαρμογή σε νέα καρτέλα'),', και μετά:'),
   h('ul',{style:'margin:0 0 8px;padding-left:20px;line-height:1.6;color:var(--tx);font-weight:700'},h('li',{},'Υπολογιστής (Chrome ή Edge): κουμπί «📲 Εγκατάσταση εφαρμογής» κάτω δεξιά.'),h('li',{},'Android (Chrome): μενού ⋮ → «Εγκατάσταση εφαρμογής».'),h('li',{},'iPhone και iPad (Safari): Κοινοποίηση → «Προσθήκη στην Αρχική οθόνη».')),
-  h('p',{class:'mu',style:'margin:0 0 12px'},'Μετά την εγκατάσταση δουλεύει και χωρίς ίντερνετ. Τα δεδομένα μένουν στη συσκευή.'),
-  h('h3',{style:'margin:6px 0'},'📖 Οδηγός χρήσης'),
-  ...GUIDE.map(([t,x])=>h('details',{class:'or-gd'},h('summary',{},t),h('p',{},x))),
-  h('div',{class:'or-bar'},h('button',{type:'button',onclick:()=>printHTML(guideHTML(),false)},'🖨️ Εκτύπωση οδηγού')));
+  h('p',{class:'mu',style:'margin:0'},'Μετά την εγκατάσταση δουλεύει και χωρίς ίντερνετ. Τα δεδομένα μένουν στη συσκευή.'));
+ const guideView=()=>h('div',{},h('div',{class:'or-bar'},h('button',{type:'button',onclick:()=>{screen='home';paintAll()}},'← Πίσω')),h('h3',{style:'margin:6px 0'},'📖 Οδηγός χρήσης'),...GUIDE.map(([t,x])=>h('details',{class:'or-gd'},h('summary',{},t),h('p',{},x))),h('div',{class:'or-bar'},h('button',{type:'button',onclick:()=>printHTML(guideHTML(),false)},'🖨️ Εκτύπωση οδηγού')));
  const backBar=h('div',{class:'or-bar'},h('button',{type:'button',onclick:()=>{screen='home';paintAll()}},'← Αρχή'));
  const holder=h('div');
  function paintAll(){holder.textContent='';
   if(screen==='home'){holder.append(homeView());return}
   if(screen==='install'){holder.append(installView());return}
+  if(screen==='guide'){holder.append(guideView());return}
   if(!emb)holder.append(backBar);holder.append(tabsEl,body);paint()}
  root.append(holder);b.append(root);syncCards();paintAll();
  window.__orol=()=>({S:()=>S,generate:(k,ms)=>generate(k,ms),problems,place:(i,d,p)=>place(S.cards[i],d,p)});
