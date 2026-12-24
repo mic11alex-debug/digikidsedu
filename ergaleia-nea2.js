@@ -172,7 +172,8 @@ tool({id:'paratiriseis',g:1,icon:'📝',bg:'#bbf7d0',img:lg('#dcfce7',"<g "+K+">
 /* ───────── Κράτηση αιθουσών και εξοπλισμού ───────── */
 tool({id:'kratisi',g:1,icon:'🔑',bg:'#fed7aa',img:lg('#ffedd5',"<g "+K+"><rect x='6' y='10' width='52' height='46' rx='6' fill='#fff'/><path d='M6 22h52' /></g><rect x='6' y='10' width='52' height='12' rx='6' fill='#7b4dff' stroke='#1a1446' stroke-width='2.5'/><g stroke='#1a1446' stroke-width='2'><rect x='11' y='27' width='10' height='9' fill='#fde047'/><rect x='27' y='27' width='10' height='9' fill='#fff'/><rect x='43' y='27' width='10' height='9' fill='#f9a8d4'/><rect x='11' y='41' width='10' height='9' fill='#fff'/><rect x='27' y='41' width='10' height='9' fill='#86efac'/><rect x='43' y='41' width='10' height='9' fill='#fff'/></g><g "+K+"><circle cx='50' cy='50' r='7' fill='#facc15'/><path d='M44 54L34 62M38 58l3 3' fill='none'/></g>"),title:'Κράτηση αιθουσών',desc:'Εβδομαδιαίος πίνακας για αίθουσες και εξοπλισμό.',run(b){
  const PER=['1η','2η','3η','4η','5η','6η','7η','8η'],DAYS=['Δευτέρα','Τρίτη','Τετάρτη','Πέμπτη','Παρασκευή'];
- const D=store.get('kratisi',null)||{res:['Εργαστήριο πληροφορικής','Αίθουσα πολλαπλών χρήσεων','Προτζέκτορας','Φορητοί υπολογιστές'],cur:0,bk:{}};const save=()=>store.set('kratisi',D);
+ const D=store.get('kratisi',null)||{res:['Εργαστήριο πληροφορικής','Αίθουσα πολλαπλών χρήσεων','Προτζέκτορας','Φορητοί υπολογιστές','Εργαστήριο σχεδιασμού και τεχνολογίας','Tablet','Ρομπότ εδάφους'],cur:0,bk:{},v:2};const save=()=>store.set('kratisi',D);
+ if(D.v!==2){['Εργαστήριο σχεδιασμού και τεχνολογίας','Tablet','Ρομπότ εδάφους'].forEach(n=>{if(!D.res.includes(n))D.res.push(n)});D.v=2;save()}
  let wk=mon(new Date());const box=h('div');
  const key=(d,p)=>D.res[D.cur]+'|'+iso(wk)+'|'+d+'|'+p;
  function draw(){box.innerHTML='';if(D.cur>=D.res.length)D.cur=0;
