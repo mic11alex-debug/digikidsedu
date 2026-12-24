@@ -27,6 +27,8 @@ table.wk td.ed input{font-size:12.5px}
 const DAYS=['Δευτέρα','Τρίτη','Τετάρτη','Πέμπτη','Παρασκευή'];
 const SUBJ_MAIN=['Ελληνικά','Μαθηματικά','Ιστορία','Θρησκευτικά','Γεωγραφία/Σχολικός Κήπος','Φυσικές Επιστήμες και Τεχνολογία','Φυσικές Επιστήμες','Τέχνη','Μουσική','Φυσική Αγωγή','Αγγλικά','Σχεδιασμός και Τεχνολογία-Ψηφιακές Τεχνολογίες / Αγωγή Υγείας-Οικιακή Οικονομία','Αγωγή Ζωής (Αγωγή Υγείας / Εκπαίδευση για την Αειφόρο Ανάπτυξη)','Εκπαίδευση για την Αειφόρο Ανάπτυξη','Ενισχυτική διδασκαλία'];
 const SUBJ_INT=['Εικαστική Αγωγή','Θεατρική Αγωγή','Εκμάθηση Μουσικού Οργάνου','Διεύθυνση Χορωδίας','Ρομποτική','Γενικές Αθλοπαιδιές','Αντισφαίριση','Σκάκι','Ρυθμική Γυμναστική','Καράτε','Τάε Κβο Ντο','Μπαλέτο','Παραδοσιακός Χορός'];
+const SUBJ_REG=SUBJ_MAIN.filter(x=>x!=='Ενισχυτική διδασκαλία');
+const suggest=k=>k==='dim'||k==='nip'?SUBJ_REG:k==='free'?SUBJ:[...SUBJ_MAIN,...SUBJ_INT,'Ελεύθερη μελέτη','Δραστηριότητες'];
 const SUBJ=[...SUBJ_MAIN,...SUBJ_INT,'Πληροφορική','Ελεύθερη μελέτη','Δραστηριότητες','Γαλλικά','Τεχνολογία','Κοινωνική Αγωγή','Αυτόνομη μάθηση'];
 const mm=x=>{const[a,c]=String(x).split(':').map(Number);return(a||0)*60+(c||0)};
 const R=(a,z,t,brk)=>({a,z,t:t||'',brk:!!brk});
@@ -49,13 +51,13 @@ tool({id:'evdomada',g:0,icon:'📅',bg:'#fbcfe8',img:"data:image/svg+xml,"+encod
  const cellsOf=k=>S.cells[k]||(S.cells[k]={});
  const save=()=>store.set('week2',S);
  let edit=false;
- const box=h('div'),tabs=h('div',{class:'wk-tabs'}),wrap=h('div',{class:'wk-wrap'}),dl=h('datalist',{id:'wkSubj'},...SUBJ.map(s=>h('option',{value:s})));
+ const box=h('div'),tabs=h('div',{class:'wk-tabs'}),wrap=h('div',{class:'wk-wrap'}),dl=h('datalist',{id:'wkSubj'});
  const hin=(k,l,ph)=>h('label',{},l,h('input',{type:'text',value:S.head[k]||'',placeholder:ph,oninput:e=>{S.head[k]=e.target.value;save()}}));
  const head=h('div',{class:'wk-head'},hin('school','Σχολείο','π.χ. Δημοτικό Σχολείο …'),hin('cls','Τάξη','π.χ. Δ΄ 1'),hin('teacher','Εκπαιδευτικός','Όνομα'),hin('year','Σχολική χρονιά','2026-2027'));
  const isWed=(r,k)=>TYPES[k].wed&&S.wed&&mm(r.a)>=13*60+5;
  const wedLab=(r,k)=>{const f=rowsOf(k).find(x=>!x.brk&&mm(x.a)>=13*60+5);return f&&f.id===r.id?'Συνεδρία προσωπικού':''};
  const todayIdx=()=>{const d=new Date().getDay();return d>=1&&d<=5?d-1:-1};
- function paint(){tabs.textContent='';Object.keys(TYPES).forEach(k=>tabs.append(h('button',{type:'button',class:S.type===k?'on':'',onclick:()=>{S.type=k;save();paint()}},TYPES[k].n)));
+ function paint(){tabs.textContent='';dl.textContent='';suggest(S.type).forEach(x=>dl.append(h('option',{value:x})));Object.keys(TYPES).forEach(k=>tabs.append(h('button',{type:'button',class:S.type===k?'on':'',onclick:()=>{S.type=k;save();paint()}},TYPES[k].n)));
   const k=S.type,rows=rowsOf(k),cells=cellsOf(k),now=new Date(),nm=now.getHours()*60+now.getMinutes(),ti=todayIdx();
   const t=h('table',{class:'wk'});
   t.append(h('tr',{},h('th',{style:'width:118px'},edit?'Ώρες':'Ώρα'),...DAYS.map((d,i)=>h('th',{class:i===ti?'today':''},d))));
@@ -114,5 +116,5 @@ tool({id:'evdomada',g:0,icon:'📅',bg:'#fbcfe8',img:"data:image/svg+xml,"+encod
  b.append(box);paint();
  const iv=setInterval(()=>{if(!box.isConnected){clearInterval(iv);return}if(!edit&&!box.contains(document.activeElement))paint()},60000);
  return()=>clearInterval(iv)}});
-window.DKE={esc,hue,norm,bgHex,TYPES,DAYS,SUBJ,SUBJ_MAIN,SUBJ_INT,mm,bg};
+window.DKE={esc,hue,norm,bgHex,TYPES,DAYS,SUBJ,SUBJ_MAIN,SUBJ_REG,SUBJ_INT,mm,bg};
 })();

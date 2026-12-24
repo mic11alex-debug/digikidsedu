@@ -45,7 +45,7 @@ const D=window.DKE,esc=D.esc,DAYS=D.DAYS,mm=D.mm;
 const uid=()=>Math.random().toString(36).slice(2,9);
 const PAL=['#fca5a5','#fdba74','#fde68a','#bef264','#86efac','#5eead4','#7dd3fc','#a5b4fc','#d8b4fe','#f9a8d4','#cbd5e1','#fcd34d'];
 const ab=n=>n.replace(/\(.*?\)/g,'').split(/[\s\/-]+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();
-const PRESET_SUBJ=D.SUBJ_MAIN.map(n=>[n,ab(n)]),PRESET_INT=D.SUBJ_INT.map(n=>[n,ab(n)]);
+const PRESET_SUBJ=D.SUBJ_MAIN.map(n=>[n,ab(n)]),PRESET_REG=D.SUBJ_REG.map(n=>[n,ab(n)]),PRESET_INT=D.SUBJ_INT.map(n=>[n,ab(n)]);
 const emptyS=()=>({v:1,type:'dim',rows:null,blocked:{},subjects:[],teachers:[],classes:[],rooms:[],lessons:[],cards:[],name:'',year:''});
 const rowsFor=t=>D.TYPES[t].rows().map(r=>Object.assign({},r));
 const blockedFor=(t,rows)=>{const b={};if(D.TYPES[t].wed){const sl=slotsOf(rows);sl.forEach((s,p)=>{if(mm(s.a)>=13*60+5)b['2_'+p]=1})}return b};
@@ -158,7 +158,7 @@ tool({id:'orologio',g:0,icon:'🗂️',bg:'#c7d2fe',img:"data:image/svg+xml,"+en
   body.append(h('h3',{},'📚 Μαθήματα'));
   const tS=h('table',{class:'lst'},h('tr',{},h('th',{},'Χρώμα'),h('th',{},'Όνομα'),h('th',{},'Σύντομο'),h('th',{title:'Μέγιστες ώρες τη μέρα στο ίδιο τμήμα (0 = χωρίς όριο)'},'Μέγ./μέρα'),h('th',{},'Διαθεσιμότητα'),h('th',{})));
   S.subjects.forEach(s=>{tS.append(h('tr',{},h('td',{},h('input',{type:'color',value:s.c,oninput:e=>{s.c=e.target.value;save()}})),h('td',{},ainp(s,'n','Μάθημα')),h('td',{},ainp(s,'s','π.χ. ΜΘ','70px')),h('td',{},h('input',{type:'number',min:'0',max:'8',value:s.maxDay||0,oninput:e=>{s.maxDay=+e.target.value||0;save()}})),h('td',{},h('details',{},h('summary',{},s.av&&Object.keys(s.av).length?'περιορισμένο':'όλες οι ώρες'),avGrid(s,'av'))),h('td',{},delB(S.subjects,s))))});
-  body.append(tS,h('div',{class:'or-bar'},h('button',{type:'button',class:'b',onclick:()=>{S.subjects.push({id:uid(),n:'',s:'',c:nextCol()});save();paint()}},'➕ Νέο μάθημα'),h('button',{type:'button',class:'b',onclick:()=>{PRESET_SUBJ.forEach(([n,s])=>{if(!S.subjects.some(x=>x.n===n))S.subjects.push({id:uid(),n,s,c:nextCol()})});save();paint()}},'➕ Μαθήματα αναλυτικού προγράμματος'),h('button',{type:'button',class:'b',title:'Μαθήματα επιλογής ενδιαφέροντος των ΕΟΣ',onclick:()=>{PRESET_INT.forEach(([n,s])=>{if(!S.subjects.some(x=>x.n===n))S.subjects.push({id:uid(),n,s,c:nextCol()})});save();paint()}},'➕ Ενδιαφέροντα ΕΟΣ')));
+  body.append(tS,h('div',{class:'or-bar'},h('button',{type:'button',class:'b',onclick:()=>{S.subjects.push({id:uid(),n:'',s:'',c:nextCol()});save();paint()}},'➕ Νέο μάθημα'),h('button',{type:'button',class:'b',onclick:()=>{(S.type==='dim'?PRESET_REG:PRESET_SUBJ).forEach(([n,s])=>{if(!S.subjects.some(x=>x.n===n))S.subjects.push({id:uid(),n,s,c:nextCol()})});save();paint()}},'➕ Μαθήματα αναλυτικού προγράμματος'),S.type==='dim'?'':h('button',{type:'button',class:'b',title:'Μαθήματα επιλογής ενδιαφέροντος των ΕΟΣ',onclick:()=>{PRESET_INT.forEach(([n,s])=>{if(!S.subjects.some(x=>x.n===n))S.subjects.push({id:uid(),n,s,c:nextCol()})});save();paint()}},'➕ Ενδιαφέροντα ΕΟΣ')));
   /* εκπαιδευτικοί */
   body.append(h('h3',{},'👩‍🏫 Εκπαιδευτικοί'));
   const tT=h('table',{class:'lst'},h('tr',{},h('th',{},'Όνομα'),h('th',{},'Σύντομο'),h('th',{},'Μέγ. ώρες/μέρα'),h('th',{},'Διαθεσιμότητα'),h('th',{},'Ώρες/εβδ.'),h('th',{})));
