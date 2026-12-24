@@ -35,7 +35,7 @@ const R=(a,z,t,brk)=>({a,z,t:t||'',brk:!!brk});
 const P=(a,z,n)=>R(a,z,n+'η περίοδος');const B=(a,z,t)=>R(a,z,t||'Διάλειμμα',1);
 const DIM=()=>[P('07:45','08:25',1),P('08:25','09:05',2),B('09:05','09:25'),P('09:25','10:05',3),P('10:05','10:45',4),B('10:45','10:55'),P('10:55','11:35',5),P('11:35','12:15',6),B('12:15','12:25'),P('12:25','13:05',7)];
 const EOS=()=>DIM().concat([B('13:05','13:45','Σίτιση'),P('13:45','14:25',8),P('14:25','15:05',9),B('15:05','15:20'),P('15:20','16:00',10)]);
-const TYPES={dim:{n:'Δημοτικό (έως 13:05)',rows:DIM},nip:{n:'Νηπιαγωγείο (έως 13:05)',rows:DIM,nip:1},eos:{n:'ΕΟΣ (έως 16:00)',rows:EOS,wed:1},eos15:{n:'ΕΟΣ (έως 15:05)',rows:()=>EOS().slice(0,13),wed:1},pos:{n:'ΠΟΣ (13:05–16:00)',rows:()=>EOS().slice(10)},free:{n:'Δικό μου (κενό)',rows:()=>[P('08:00','08:40',1),P('08:40','09:20',2),B('09:20','09:40'),P('09:40','10:20',3),P('10:20','11:00',4)]}};
+const TYPES={dim:{n:'Δημοτικό (έως 13:05)',rows:DIM},nip:{n:'Νηπιαγωγείο (έως 13:05)',rows:DIM,nip:1},eos:{n:'ΕΟΣ (έως 16:00)',rows:EOS,wed:1},eos15:{n:'ΕΟΣ (έως 15:05)',rows:()=>EOS().slice(0,13),wed:1},pos:{n:'ΠΟΣ (13:05–16:00)',rows:()=>EOS().slice(10)},free:{n:'Δικό μου (κενό)',rows:DIM}};
 let uid=1;
 const withId=rs=>rs.map(r=>Object.assign({id:'r'+(uid++)+Math.random().toString(36).slice(2,5)},r));
 const hue=t=>{let x=0;for(const ch of t)x=(x*31+ch.charCodeAt(0))>>>0;return x%360};
@@ -47,7 +47,7 @@ const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'
 tool({id:'evdomada',g:0,icon:'📅',bg:'#fbcfe8',img:"data:image/svg+xml,"+encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='#fce7f3'/><rect x='6' y='9' width='52' height='46' rx='6' fill='#fff' stroke='#1a1446' stroke-width='3'/><rect x='6' y='9' width='52' height='10' rx='5' fill='#1a1446'/><g stroke='#1a1446' stroke-width='1.6'><path d='M6 31h52M6 43h52M19 19v36M32 19v36M45 19v36' fill='none'/></g><g stroke='#1a1446' stroke-width='1.4'><rect x='20' y='20' width='11' height='10' fill='#fde68a'/><rect x='33' y='20' width='11' height='10' fill='#a7f3d0'/><rect x='46' y='20' width='11' height='10' fill='#bfdbfe'/><rect x='7' y='32' width='11' height='10' fill='#fbcfe8'/><rect x='33' y='32' width='11' height='10' fill='#fde68a'/><rect x='20' y='44' width='11' height='10' fill='#bfdbfe'/><rect x='46' y='44' width='11' height='10' fill='#a7f3d0'/></g></svg>"),title:'Πρόγραμμα εβδομάδας',desc:'Ωρολόγιο πρόγραμμα εβδομάδας για Δημοτικό, Νηπιαγωγείο, ΕΟΣ και ΠΟΣ. Εκτύπωση και κατέβασμα σε Word.',run(b){
  let S=store.get('week2',null);
  if(!S)S={type:'dim',rows:{},cells:{},head:{school:'',cls:'',teacher:'',year:''},wed:true};
- const rowsOf=k=>{if(!S.rows[k])S.rows[k]=withId(TYPES[k].rows());return S.rows[k]};
+ const rowsOf=k=>{if(k==='free'&&S.rows[k]&&S.rows[k].length===5&&S.rows[k][0].a==='08:00'&&S.rows[k][4].z==='11:00'&&S.rows[k][2].brk)delete S.rows[k];if(!S.rows[k])S.rows[k]=withId(TYPES[k].rows());return S.rows[k]};
  const cellsOf=k=>S.cells[k]||(S.cells[k]={});
  const save=()=>store.set('week2',S);
  let edit=false;
