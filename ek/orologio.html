@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ωρολόγιο σχολείου – DigiKidsEdu</title>
+<link rel="manifest" href="/ek/orologio.webmanifest"><meta name="theme-color" content="#1a1446"><link rel="icon" href="/ek/orologio-192.png"><link rel="apple-touch-icon" href="/ek/orologio-192.png">
+<style>html,body{margin:0;height:100%;background:#f3f0ff}iframe{border:0;width:100%;height:100%;display:block}
+#inst{position:fixed;right:12px;bottom:12px;z-index:5;display:none;font:800 14px system-ui,sans-serif;background:#ffd23f;color:#1a1446;border:3px solid #1a1446;border-radius:14px;padding:8px 14px;cursor:pointer;box-shadow:0 3px 0 #1a1446}</style></head><body>
+<iframe id="app" title="Ωρολόγιο σχολείου" src="/ergaleia.html?embed=1#orologio"></iframe>
+<button id="inst" type="button">📲 Εγκατάσταση εφαρμογής</button>
+<script>
+(function(){
+let dip=null;const b=document.getElementById('inst');
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();dip=e;if(!standalone)b.style.display='block'});
+addEventListener('appinstalled',()=>{b.style.display='none'});
+b.onclick=async()=>{if(!dip)return;dip.prompt();try{await dip.userChoice}catch(e){}dip=null;b.style.display='none'};
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){
+ navigator.serviceWorker.register('/ek/orologio-sw.js',{scope:'/ek/orologio.html'}).catch(()=>{});
+ /* γενικό service worker του site: κρατά αντίγραφο των σελίδων ώστε το εργαλείο να ανοίγει και χωρίς ίντερνετ */
+ navigator.serviceWorker.register('/sw.js').then(()=>navigator.serviceWorker.ready).then(async()=>{
+  try{const r=await fetch('/ergaleia.html?embed=1'),t=await r.text(),L=[...t.matchAll(/<script[^>]+src="([^"]+)"/g)].map(m=>m[1]);
+   L.concat(['/ek/vendor/pk/jszip.min.js','/ek/vendor/pk/xlsx.full.min.js']).forEach(u=>fetch(u.startsWith('/')?u:'/'+u).catch(()=>{}))}catch(e){}
+ }).catch(()=>{});
+}
+})();
+</script></body></html>
