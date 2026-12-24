@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>Ψήφισε — DigiKidsEdu</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Anek+Greek:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f3f0ff;--card:#fff;--grape:#7b4dff;--sun:#ffd23f;--mu:#5a5390;--dot:#d4cdf7;--tx:#1a1446;--line:#1a1446;--ok:#16a34a;--bad:#dc2626}
+@media(prefers-color-scheme:dark){:root{--paper:#130e35;--card:#241b5e;--tx:#f1eeff;--mu:#b3abe6;--dot:#2b2270;--line:#0a0622}}
+*{box-sizing:border-box}body{margin:0;font-family:"Anek Greek",system-ui,sans-serif;font-weight:500;color:var(--tx);background:var(--paper);background-image:radial-gradient(var(--dot) 2px,transparent 2.5px);background-size:28px 28px;min-height:100vh}
+.wrap{max-width:560px;margin:0 auto;padding:22px 16px 60px}
+h1{font-weight:800;font-size:clamp(26px,6vw,36px);margin:0 0 4px}
+.lead{color:var(--mu);margin:0 0 14px}
+.card{background:var(--card);border:4px solid var(--line);border-radius:22px;padding:18px;box-shadow:0 6px 0 var(--line);margin:14px 0}
+label{display:block;font-weight:800;margin:10px 0 4px}
+input[type=text],textarea{width:100%;font:700 20px "Anek Greek",system-ui;border:3px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--card);color:var(--tx)}
+textarea{min-height:120px;resize:vertical}
+.btn{font:800 20px "Anek Greek",system-ui;color:#fff;background:var(--ok);border:3px solid var(--line);border-radius:16px;padding:12px 22px;cursor:pointer;box-shadow:0 4px 0 var(--line);margin-top:12px}
+.btn.s{background:var(--card);color:var(--tx);font-size:15px;padding:4px 12px}
+.heroes{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.heroes button{font-size:28px;background:var(--card);border:3px solid var(--line);border-radius:12px;padding:4px 0;cursor:pointer}
+.heroes button.on{background:var(--sun);outline:3px solid var(--grape)}
+.sw{display:flex;gap:8px;flex-wrap:wrap}.sw button{width:42px;height:42px;border-radius:50%;border:3px solid var(--line);cursor:pointer}.sw button.on{outline:4px solid var(--grape)}
+.q{font-weight:800;font-size:clamp(20px,5vw,26px);margin:0 0 6px}
+.note{border:3px solid var(--line);border-radius:10px;padding:8px 10px;margin:8px 0;font-weight:700;color:#1a1446;display:flex;gap:8px;align-items:flex-start;justify-content:space-between}
+.msg{font-weight:800;margin:8px 0;min-height:24px}.msg.bad{color:var(--bad)}.msg.ok{color:var(--ok)}
+.mu{color:var(--mu);font-size:14px}
+.opt{display:block;width:100%;text-align:left;font:800 22px "Anek Greek",system-ui;color:#1a1446;border:3px solid var(--line);border-radius:16px;padding:14px 16px;margin:10px 0;cursor:pointer;box-shadow:0 4px 0 var(--line)}.opt.on{outline:5px solid var(--grape)}.opt:disabled{opacity:.6}</style></head><body><div class="wrap" id="app"></div>
+<script>
+const $=id=>document.getElementById(id);
+const HEROES=['🐶','🐱','🦊','🐼','🐸','🦁','🐵','🐯','🐰','🐧','🐙','🦄'];
+const OC=['#fecaca','#fde68a','#bbf7d0','#bfdbfe','#ddd6fe','#fed7aa'];
+const app=$('app');
+const api=(op,b)=>fetch('/api/room/'+op,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}).then(async r=>{let j={};try{j=await r.json()}catch(e){}if(!r.ok&&!j.error)j.error='Κάτι πήγε στραβά.';return j}).catch(()=>({error:'Δεν υπάρχει σύνδεση στο διαδίκτυο.'}));
+const SK='dke_vote_join';let J=null;try{J=JSON.parse(localStorage.getItem(SK)||'null')}catch(e){}
+const urlCode=(new URLSearchParams(location.search).get('c')||'').toUpperCase().replace(/[^A-Z2-9]/g,'').slice(0,4);
+if(J&&urlCode&&J.code!==urlCode)J=null;
+let err='',st=null,timer=0,hero=HEROES[0],sig='';
+const E=t=>String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+function viewJoin(){clearInterval(timer);
+ app.innerHTML='<h1>🗳️ Ψηφοφορία</h1><p class="lead">Γράψε τον κωδικό της τάξης που σου έδωσε ο δάσκαλος.</p><div class="card"><label>Κωδικός τάξης</label><input type="text" id="cd" maxlength="4" autocapitalize="characters" autocomplete="off" value="'+E(urlCode)+'" style="text-transform:uppercase;letter-spacing:6px;font-size:28px;text-align:center"><label>Το όνομά σου ή ένα παρατσούκλι</label><input type="text" id="nm" maxlength="14" autocomplete="off"><label>Διάλεξε ήρωα</label><div class="heroes" id="hr"></div><div class="msg bad" id="er">'+E(err)+'</div><button class="btn" id="go" type="button">Μπες στην τάξη</button></div>';
+ const hr=$('hr');HEROES.forEach(x=>{const b=document.createElement('button');b.type='button';b.textContent=x;if(x===hero)b.className='on';b.onclick=()=>{hero=x;[...hr.children].forEach(c=>c.classList.toggle('on',c===b))};hr.append(b)});
+ $('go').onclick=async()=>{const code=$('cd').value.trim().toUpperCase(),n=$('nm').value.trim();if(code.length!==4){$('er').textContent='Ο κωδικός έχει 4 χαρακτήρες.';return}if(n.length<2){$('er').textContent='Γράψε ένα όνομα ή παρατσούκλι.';return}
+  $('go').disabled=true;const r=await api('join',{code,n,h:hero});$('go').disabled=false;if(r.error){$('er').textContent=r.error;return}
+  J={code,pid:r.pid,n,h:hero};localStorage.setItem(SK,JSON.stringify(J));err='';view()}}
+async function poll(){if(!J)return;const r=await api('vstate',{code:J.code,pid:J.pid});if(r.error){if(/Δεν βρέθηκε/.test(r.error)){localStorage.removeItem(SK);J=null;err='Η τάξη έληξε ή ο κωδικός δεν είναι σωστός.';viewJoin()}return}st=r;paint()}
+function paint(){if(!st)return;const s2=JSON.stringify([st.q,st.o,st.open,st.mine]);if(s2===sig)return;sig=s2;
+ $('qq').textContent=st.q||'Διάλεξε την απάντησή σου';$('cl').style.display=st.open?'none':'';
+ const l=$('ops');l.innerHTML='';st.o.forEach((t,i)=>{const b=document.createElement('button');b.type='button';b.className='opt'+(st.mine===i?' on':'');b.style.background=OC[i%6];b.textContent=(st.mine===i?'✔ ':'')+t;b.disabled=!st.open;b.onclick=async()=>{const r=await api('vcast',{code:J.code,pid:J.pid,vi:i});if(r.error){$('ms').className='msg bad';$('ms').textContent=r.error;return}$('ms').className='msg ok';$('ms').textContent='Η ψήφος σου καταχωρήθηκε!';st=r;sig='';paint()};l.append(b)})}
+function view(){if(!J){viewJoin();return}
+ app.innerHTML='<h1>'+J.h+' '+E(J.n)+'</h1><p class="lead">Τάξη <b>'+J.code+'</b> · <a href="#" id="out" style="color:var(--mu)">Έξοδος</a></p><div class="card"><div class="q" id="qq"></div><div class="msg bad" id="cl" style="display:none">🔒 Η ψηφοφορία έκλεισε.</div><div id="ops"></div><div class="msg" id="ms"></div><div class="mu">Μπορείς να αλλάξεις την ψήφο σου όσο η ψηφοφορία είναι ανοιχτή.</div></div>';
+ $('out').onclick=e=>{e.preventDefault();localStorage.removeItem(SK);J=null;viewJoin()};
+ sig='';poll();clearInterval(timer);timer=setInterval(()=>{if(!document.hidden)poll()},3000)}
+view();
+</script></body></html>

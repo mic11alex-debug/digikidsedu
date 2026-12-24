@@ -150,6 +150,41 @@ export class Room {
       await this.s.storage.put('r', r);
       return J(pub());
     }
+    if (op.startsWith('v')) {
+      const V = (r.v = r.v || { q: '', o: ['Ναι', 'Όχι'], open: true, votes: {} });
+      const teacher = b.kh === r.kh;
+      const pub = () => {
+        const counts = V.o.map(() => 0);
+        for (const i of Object.values(V.votes)) if (counts[i] !== undefined) counts[i]++;
+        return { ok: true, now: t, q: V.q, o: V.o, open: V.open, np: Object.keys(r.p).length, teacher, counts, total: counts.reduce((a, x) => a + x, 0), mine: b.pid && V.votes[b.pid] !== undefined ? V.votes[b.pid] : -1 };
+      };
+      if (op === 'vstate') return J(pub());
+      if (op === 'vcast') {
+        if (!r.p[String(b.pid || '')]) return J({ error: 'Μπες πρώτα στην τάξη.' }, 403);
+        if (!V.open) return J({ error: 'Η ψηφοφορία έκλεισε.' }, 403);
+        const i = b.vi;
+        if (!Number.isInteger(i) || i < 0 || i >= V.o.length) return J({ error: 'Διάλεξε μία επιλογή.' }, 400);
+        V.votes[b.pid] = i;
+        await this.s.storage.put('r', r);
+        await this.s.storage.setAlarm(t + ROOM_TTL);
+        return J(pub());
+      }
+      if (!teacher) return J({ error: 'Λάθος κλειδί δασκάλου.' }, 403);
+      if (op === 'vset') {
+        const cl = (x, n) => String(x == null ? '' : x).replace(/[\u0000-\u0008\u000b-\u001f<>]/g, ' ').trim().slice(0, n);
+        if (typeof b.vq === 'string') V.q = cl(b.vq, 140);
+        if (Array.isArray(b.vo)) {
+          const o = b.vo.slice(0, 6).map((x) => cl(x, 40));
+          if (o.length >= 2) { V.o = o; for (const k of Object.keys(V.votes)) if (V.votes[k] >= o.length) delete V.votes[k]; }
+        }
+        if (typeof b.vopen === 'boolean') V.open = b.vopen;
+        await this.s.storage.put('r', r);
+        await this.s.storage.setAlarm(t + ROOM_TTL);
+        return J(pub());
+      }
+      if (op === 'vreset') { V.votes = {}; await this.s.storage.put('r', r); return J(pub()); }
+      return J({ error: 'Δεν βρέθηκε.' }, 404);
+    }
     if (op.startsWith('w')) {
       const W = (r.w = r.w || { q: '', lock: false, max: 3, seq: 0, notes: [] });
       const teacher = b.kh === r.kh;
@@ -294,8 +329,8 @@ async function roomApi(env, path, url, b, ip) {
   }
   const code = String(b.code || url.searchParams.get('code') || '').toUpperCase().trim();
   if (!/^[A-Z2-9]{4}$/.test(code)) return J({ error: 'Ο κωδικός τάξης έχει 4 χαρακτήρες.' }, 400);
-  if (!['join', 'state', 'score', 'start', 'reset', 'kick', 'wstate', 'wadd', 'wdel', 'wmove', 'wset', 'wclear', 'wlayout'].includes(op)) return J({ error: 'Δεν βρέθηκε.' }, 404);
-  const body = { op, n: b.n, h: b.h, pid: b.pid || url.searchParams.get('pid'), s: b.s, d: b.d, game: b.game, wt: b.wt, wc: b.wc, wid: b.wid, wx: b.wx, wy: b.wy, wq: b.wq, wlock: b.wlock, wmax: b.wmax, wl: b.wl };
+  if (!['join', 'state', 'score', 'start', 'reset', 'kick', 'wstate', 'wadd', 'wdel', 'wmove', 'wset', 'wclear', 'wlayout', 'vstate', 'vset', 'vcast', 'vreset'].includes(op)) return J({ error: 'Δεν βρέθηκε.' }, 404);
+  const body = { op, n: b.n, h: b.h, pid: b.pid || url.searchParams.get('pid'), s: b.s, d: b.d, game: b.game, wt: b.wt, wc: b.wc, wid: b.wid, wx: b.wx, wy: b.wy, wq: b.wq, wlock: b.wlock, wmax: b.wmax, wl: b.wl, vq: b.vq, vo: b.vo, vopen: b.vopen, vi: b.vi };
   if (b.key) body.kh = await sha(String(b.key));
   const r = await call(code, body);
   return new Response(r.body, { status: r.status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
