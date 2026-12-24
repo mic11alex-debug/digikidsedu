@@ -16,6 +16,12 @@ const st=document.createElement('style');st.textContent=`
 .or-box table.lst input[type=color]{width:42px;height:34px;padding:0;border-radius:8px}
 .or-chip{display:inline-flex;align-items:center;gap:3px;background:var(--sun);color:#1a1446;border-radius:10px;padding:0 4px 0 8px;font:800 12.5px "Anek Greek",system-ui;margin:1px 2px;border:2px solid #1a1446}
 .or-chip button{border:0;background:transparent;cursor:pointer;font-size:12px;padding:0 3px}
+.or-banners{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin:6px 0}
+.or-banner{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border:4px solid var(--line);border-radius:18px;padding:18px;background:var(--card);box-shadow:0 5px 0 var(--line)}
+.or-banner.b1{background:linear-gradient(135deg,#fde68a,#fbcfe8);color:#1a1446}.or-banner.b2{background:linear-gradient(135deg,#bfdbfe,#c7d2fe);color:#1a1446}
+.or-banner .mu{color:#312e81!important}.or-banner button{font:800 15px "Anek Greek",system-ui;background:#fff;color:#1a1446;border:3px solid #1a1446;border-radius:12px;padding:6px 16px;cursor:pointer;box-shadow:0 3px 0 #1a1446}
+.or-banner .bic{font-size:40px}
+.or-gd{border:3px solid var(--line);border-radius:12px;background:var(--card);margin:5px 0;padding:2px 10px}.or-gd summary{cursor:pointer;font-weight:800;padding:6px 0}.or-gd p{margin:0 0 8px;color:var(--tx);font-weight:600;line-height:1.5}
 .or-grid{overflow:auto;border:4px solid var(--line);border-radius:14px;background:#fff}
 table.og{border-collapse:collapse;width:100%;min-width:620px;color:#1a1446;font:700 13px "Anek Greek",system-ui}
 table.og th,table.og td{border:2px solid #cbd5e1;padding:2px;text-align:center;vertical-align:top}
@@ -379,8 +385,38 @@ tool({id:'orologio',g:0,icon:'🗂️',bg:'#c7d2fe',img:"data:image/svg+xml,"+en
  const TABS=[['data','1. Δεδομένα'],['grid','2. Ωρολόγιο'],['gen','3. Αυτόματη δημιουργία'],['check','4. Έλεγχος'],['master','5. Συγκεντρωτικό'],['free','6. Κενά'],['subs','7. Αναπληρώσεις'],['exp','8. Εξαγωγή']];
  function paint(){tabsEl.textContent='';TABS.forEach(([k,l])=>tabsEl.append(h('button',{type:'button',class:tab===k?'on':'',onclick:()=>{tab=k;selCard=null;msg='';paint()}},l)));
   const bx=document.activeElement;({data:tabData,grid:tabGrid,gen:tabGen,check:tabCheck,master:tabMaster,free:tabFree,subs:tabSubs,exp:tabExport})[tab]()}
- const appBar=document.documentElement.classList.contains('emb')?'':h('details',{style:'margin-bottom:8px'},h('summary',{style:'cursor:pointer;font-weight:800'},'📲 Εγκατάσταση ως εφαρμογή (λειτουργεί και χωρίς ίντερνετ)'),h('div',{class:'mu',style:'padding:6px 4px;line-height:1.5'},h('p',{style:'margin:0 0 6px'},h('a',{href:'/ek/orologio.html',target:'_blank',rel:'noopener',style:'font-weight:800'},'Άνοιξε την εφαρμογή σε νέα καρτέλα'),', και μετά:'),h('ul',{style:'margin:0;padding-left:20px'},h('li',{},'Υπολογιστής (Chrome ή Edge): πάτα το κουμπί «📲 Εγκατάσταση εφαρμογής» κάτω δεξιά, ή το εικονίδιο εγκατάστασης στη γραμμή διευθύνσεων.'),h('li',{},'Android (Chrome): μενού ⋮ → «Εγκατάσταση εφαρμογής» ή «Προσθήκη στην αρχική οθόνη».'),h('li',{},'iPhone και iPad (Safari): κουμπί Κοινοποίηση → «Προσθήκη στην Αρχική οθόνη».')),h('p',{style:'margin:6px 0 0'},'Τα δεδομένα σου είναι κοινά με αυτή τη σελίδα στην ίδια συσκευή και αποθηκεύονται μόνο εκεί.')));
- root.append(...(appBar?[appBar]:[]),tabsEl,body);b.append(root);syncCards();paint();
+ const emb=document.documentElement.classList.contains('emb');
+ let screen=emb?'app':'home';
+ const GUIDE=[
+  ['1. Δεδομένα','Διάλεξε τύπο σχολείου (Δημοτικό, ΕΟΣ ή ΠΟΣ). Πρόσθεσε μαθήματα, εκπαιδευτικούς και τμήματα. Το κουμπί «Τάξεις Α΄–ΣΤ΄ με Ν τμήματα» φτιάχνει γρήγορα τα τμήματα. Στις «Διδασκαλίες» δηλώνεις ποιος διδάσκει τι σε ποιο τμήμα και πόσες ώρες την εβδομάδα. Κάθε ώρα γίνεται μια «κάρτα».'],
+  ['2. Ωρολόγιο','Δες το πρόγραμμα ανά τμήμα, εκπαιδευτικό ή αίθουσα. Πάτα μια κάρτα και τα κελιά γίνονται πράσινα (επιτρέπεται) ή κόκκινα (δεν επιτρέπεται). Πάτα πράσινο κελί ή σύρε την κάρτα για να τη βάλεις. Το 🔒 την κλειδώνει.'],
+  ['3. Αυτόματη δημιουργία','Πάτα «Δημιουργία ωρολογίου». Ο υπολογιστής τοποθετεί όλες τις κάρτες χωρίς συγκρούσεις και προσπαθεί να αποφύγει τα κενά. Αν κάποιες δεν χωρέσουν, το λέει.'],
+  ['4. Έλεγχος','Λίστα με συγκρούσεις, μη τοποθετημένες κάρτες και κενά. Το «Δες» σε πηγαίνει στο σωστό πρόγραμμα.'],
+  ['5. Συγκεντρωτικό','Όλο το σχολείο σε έναν πίνακα, ανά τμήμα, εκπαιδευτικό ή αίθουσα, για κάθε μέρα.'],
+  ['6. Κενά','Ποιοι εκπαιδευτικοί έχουν ελεύθερες ώρες (🟧 κενό ανάμεσα σε μαθήματα, 🟩 ελεύθερος) και ποιοι είναι ελεύθεροι κάθε ώρα.'],
+  ['7. Αναπληρώσεις','Διάλεξε ημερομηνία και ποιοι λείπουν. Για κάθε μάθημα διάλεξε αναπληρωτή από όσους είναι ελεύθεροι, ή πάτα «Αυτόματη πρόταση». Εκτύπωση και Excel.'],
+  ['8. Εξαγωγή','Word, Excel και εκτύπωση για τα ατομικά προγράμματα και για το συγκεντρωτικό. Εδώ αποθηκεύεις και το έργο σε αρχείο, για αντίγραφο ασφαλείας ή για να το ανοίξεις σε άλλη συσκευή.']];
+ const guideHTML=()=>'<style>.pr{font-family:Arial,sans-serif;color:#000}.pr h1{font-size:22px}.pr h2{font-size:15px;margin:12px 0 2px}.pr p{margin:0;font-size:13px;line-height:1.45}</style><div class="pr"><h1>Οδηγός χρήσης · Ωρολόγιο σχολείου</h1>'+GUIDE.map(([t,x])=>'<h2>'+esc(t)+'</h2><p>'+esc(x)+'</p>').join('')+'<h2>Αποθήκευση</h2><p>Τα δεδομένα αποθηκεύονται αυτόματα στη συσκευή σου και δεν στέλνονται πουθενά.</p></div>';
+ const banner=(ic,t,d,btn,fn,cls)=>h('div',{class:'or-banner '+cls},h('div',{class:'bic'},ic),h('div',{style:'flex:1;min-width:160px'},h('b',{style:'font-size:18px;display:block'},t),h('span',{class:'mu'},d)),h('button',{type:'button',class:'on',onclick:fn},btn));
+ const homeView=()=>{const has=S.classes.length||S.teachers.length;
+  return h('div',{},h('div',{class:'or-banners'},
+   banner('🗂️','Η εφαρμογή',has?'Συνέχισε το ωρολόγιό σου εδώ, μέσα στη σελίδα.':'Φτιάξε το ωρολόγιο του σχολείου εδώ, μέσα στη σελίδα.','Άνοιγμα ▶',()=>{screen='app';paintAll()},'b1'),
+   banner('📲','Εγκατάσταση και οδηγός','Βάλ’ την στη συσκευή σου και δες πώς δουλεύει.','Άνοιγμα ▶',()=>{screen='install';paintAll()},'b2')))};
+ const installView=()=>h('div',{},h('div',{class:'or-bar'},h('button',{type:'button',onclick:()=>{screen='home';paintAll()}},'← Πίσω')),
+  h('h3',{style:'margin:6px 0'},'📲 Εγκατάσταση'),
+  h('p',{class:'mu',style:'margin:0 0 6px'},h('a',{href:'/ek/orologio.html',target:'_blank',rel:'noopener',style:'font-weight:800'},'Άνοιξε πρώτα την εφαρμογή σε νέα καρτέλα'),', και μετά:'),
+  h('ul',{style:'margin:0 0 8px;padding-left:20px;line-height:1.6;color:var(--tx);font-weight:700'},h('li',{},'Υπολογιστής (Chrome ή Edge): κουμπί «📲 Εγκατάσταση εφαρμογής» κάτω δεξιά.'),h('li',{},'Android (Chrome): μενού ⋮ → «Εγκατάσταση εφαρμογής».'),h('li',{},'iPhone και iPad (Safari): Κοινοποίηση → «Προσθήκη στην Αρχική οθόνη».')),
+  h('p',{class:'mu',style:'margin:0 0 12px'},'Μετά την εγκατάσταση δουλεύει και χωρίς ίντερνετ. Τα δεδομένα μένουν στη συσκευή.'),
+  h('h3',{style:'margin:6px 0'},'📖 Οδηγός χρήσης'),
+  ...GUIDE.map(([t,x])=>h('details',{class:'or-gd'},h('summary',{},t),h('p',{},x))),
+  h('div',{class:'or-bar'},h('button',{type:'button',onclick:()=>printHTML(guideHTML(),false)},'🖨️ Εκτύπωση οδηγού')));
+ const backBar=h('div',{class:'or-bar'},h('button',{type:'button',onclick:()=>{screen='home';paintAll()}},'← Αρχή'));
+ const holder=h('div');
+ function paintAll(){holder.textContent='';
+  if(screen==='home'){holder.append(homeView());return}
+  if(screen==='install'){holder.append(installView());return}
+  if(!emb)holder.append(backBar);holder.append(tabsEl,body);paint()}
+ root.append(holder);b.append(root);syncCards();paintAll();
  window.__orol=()=>({S:()=>S,generate:(k,ms)=>generate(k,ms),problems,place:(i,d,p)=>place(S.cards[i],d,p)});
  return()=>{}}});
 {const o=TOOLS.pop(),w=TOOLS.findIndex(x=>x.id==='evdomada');let wk=w>=0?TOOLS.splice(w,1)[0]:null;const i=TOOLS.findIndex(x=>x.id==='programma'),at=i<0?TOOLS.length:i+1;TOOLS.splice(at,0,...(wk?[wk]:[]),o)}
