@@ -81,7 +81,7 @@ def run(pw, base):
     pg.click('#qb .qgrp >> nth=0 >> .qgh'); pg.click('.qt[data-q=geo]'); pg.wait_for_timeout(1800)
     fr = pg.frame_locator('iframe').first
     fr.locator('button:has-text("Σχήματα με διαστάσεις")').click()
-    fr.locator('select').select_option('rtri'); fr.locator('button:has-text("Δημιουργία")').click()
+    fr.locator('select').select_option('rtri'); fr.locator('button:text-is("✔ Δημιουργία")').click()
     fr.locator('button:has-text("Σχήματα με διαστάσεις")').click()
     fr.locator('button:has-text("Μοιρογνωμόνιο")').click(); fr.locator('button:has-text("Χάρακας")').click()
     pg.wait_for_timeout(300); shot(pg, 'geometria')

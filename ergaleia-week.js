@@ -111,4 +111,5 @@ tool({id:'evdomada',g:0,icon:'📅',bg:'#fbcfe8',img:"data:image/svg+xml,"+encod
  b.append(box);paint();
  const iv=setInterval(()=>{if(!box.isConnected){clearInterval(iv);return}if(!edit&&!box.contains(document.activeElement))paint()},60000);
  return()=>clearInterval(iv)}});
+window.DKE={esc,hue,norm,bgHex,TYPES,DAYS,SUBJ,mm,bg};
 })();
