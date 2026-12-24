@@ -64,7 +64,14 @@ details.dtl>summary{font-weight:800;font-size:20px;cursor:pointer;list-style:non
 <h1>🧰 Χρήσιμα Εργαλεία</h1>
 <p class="lead">Δωρεάν εργαλεία για την τάξη και το εργαστήριο πληροφορικής. Πάτα πάνω σε ένα εργαλείο για να το ανοίξεις. Όσα αποθηκεύουν δεδομένα (ονόματα, βαθμούς) τα κρατούν μόνο στη δική σου συσκευή.</p>
 <div id="home"></div>
-<p class="mu" style="margin-top:30px">Έχεις ιδέα για κάποιο εργαλείο που θα βοηθούσε στο εργαστήριο; Πες το στον δημιουργό, Μιχάλη Αλεξόπουλο.</p>
+<section id="contact" style="margin-top:30px;border:3px solid var(--line);border-radius:16px;background:var(--card);padding:14px 16px;max-width:640px">
+<h2 style="margin:0 0 4px;font-size:20px">✉️ Επικοινωνία</h2>
+<p class="mu" style="margin:0 0 10px">Έχεις ιδέα για κάποιο εργαλείο που θα βοηθούσε στο εργαστήριο ή την τάξη; Πες το στον δημιουργό, Μιχάλη Αλεξόπουλο.</p>
+<form id="ctForm" style="display:grid;gap:8px">
+<input id="ctName" type="text" maxlength="60" placeholder="Όνομα (προαιρετικό)" autocomplete="name" style="font:700 15px inherit;border:3px solid var(--line);border-radius:10px;padding:7px 10px;background:var(--card);color:var(--tx)">
+<textarea id="ctMsg" rows="4" maxlength="1500" required placeholder="Το μήνυμά σου" style="font:700 15px inherit;border:3px solid var(--line);border-radius:10px;padding:7px 10px;background:var(--card);color:var(--tx);resize:vertical"></textarea>
+<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button type="submit" class="btn g" style="cursor:pointer">📧 Αποστολή</button><span class="mu" style="font-size:13px">Θα ανοίξει η εφαρμογή email σου με έτοιμο μήνυμα, να πατήσεις «Αποστολή».</span></div>
+</form></section>
 </div>
 <div id="panel"><div class="pbar"><span class="pi" id="pIco"></span><h2 id="pTitle"></h2><button type="button" id="pClose">✕ Κλείσιμο</button></div><div class="pbody" id="pBody"></div></div>
 <div id="printRoot"></div>
@@ -690,4 +697,8 @@ tool({id:'egkatastasi',g:2,icon:'📦',bg:'#c7d2fe',title:'Εγκατάστασ�
 
 </script><script src="ergaleia-nea.js"></script><script src="ergaleia-geo.js"></script><script src="ergaleia-3d.js"></script><script src="ergaleia-week.js"></script><script src="ergaleia-orologio.js"></script><script src="ergaleia-apousies.js"></script><script>
 initTools();
-</script></body></html>
+</script><script>
+(function(){const f=document.getElementById('ctForm');if(!f)return;f.addEventListener('submit',function(e){e.preventDefault();const to=['mic11alex','gmail.com'].join('@'),n=document.getElementById('ctName').value.trim(),m=document.getElementById('ctMsg').value.trim();if(!m)return;
+const body=m+(n?'\n\n— '+n:'');location.href='mailto:'+to+'?subject='+encodeURIComponent('DigiKidsEdu: μήνυμα από τα Εργαλεία')+'&body='+encodeURIComponent(body)})})();
+</script>
+</body></html>
