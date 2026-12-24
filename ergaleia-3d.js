@@ -3,6 +3,12 @@
 const st=document.createElement('style');st.textContent=`
 .g3-info{display:flex;flex-wrap:wrap;gap:6px 14px;font:700 13.5px "Anek Greek",system-ui;color:var(--tx);background:var(--card);border:3px solid var(--line);border-radius:12px;padding:6px 12px}
 .g3-info b{color:var(--grape)}
+.g3-meas{border:3px solid var(--line);border-radius:12px;background:var(--card);overflow:auto;margin-top:6px}
+.g3-meas table{border-collapse:collapse;width:100%;font:700 13.5px "Anek Greek",system-ui;color:var(--tx)}
+.g3-meas td,.g3-meas th{padding:4px 10px;border-top:2px solid var(--line);text-align:left}
+.g3-meas th{background:var(--sun);color:#1a1446;border-top:0}
+.g3-meas td.f{color:var(--mu);font-weight:600}
+.g3-meas td.v{color:var(--grape);white-space:nowrap}
 .g3-chip{display:inline-flex;align-items:center;gap:4px;border:3px solid var(--line);border-radius:12px;padding:1px 4px 1px 10px;font:800 13px "Anek Greek",system-ui;background:var(--card);color:var(--tx)}
 .g3-chip.on{background:var(--sun);color:#1a1446}.g3-chip button{border:0;background:transparent;cursor:pointer;font-size:14px;padding:0 4px;color:inherit}
 .g3-in{display:inline-flex;gap:8px;flex-wrap:wrap;align-items:center}
@@ -17,7 +23,7 @@ const fmt=n=>{const r=Math.round(n*100)/100;return String(r).replace('.',',')};
 /* ===================== ΓΕΩΜΕΤΡΙΑ 3D ===================== */
 tool({id:'gewmetria3d',g:0,icon:'🧊',bg:'#c7d2fe',img:"data:image/svg+xml,"+encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='#e0e7ff'/><g stroke='#1a1446' stroke-width='3' stroke-linejoin='round'><path d='M10 24l12-9h30v30l-12 9H10z' fill='#fca5a5'/><path d='M10 24h30l12-9M40 24v30' fill='none'/><path d='M10 24l12-9h30l-12 9z' fill='#fecdd3'/><path d='M40 24l12-9v30l-12 9z' fill='#e11d48'/><path d='M10 24h30v30H10z' fill='#fb7185'/></g></svg>"),title:'Γεωμετρία 3D',desc:'Κύβος, πρίσμα, πυραμίδα, κύλινδρος, κώνος και σφαίρα με πραγματικές διαστάσεις. Σύρε για να τα γυρίσεις και δες όγκο και εμβαδόν.',run(b){
  const wrap=h('div',{class:'geo-wrap'}),bar=h('div',{class:'geo-bar'}),bar2=h('div',{class:'geo-bar'}),cv=h('canvas',{class:'geo-cv'}),hint=h('div',{class:'geo-hint'},'Σύρε για να γυρίσεις την εικόνα · ρόδα ή τσίμπημα για ζουμ · Shift+σύρσιμο ή δεξί κουμπί για μετακίνηση.');
- const info=h('div',{class:'g3-info'}),chips=h('div',{class:'geo-bar'});
+ const info=h('div',{class:'g3-info'}),meas=h('div',{class:'g3-meas'}),chips=h('div',{class:'geo-bar'});
  const cx=cv.getContext('2d');let W=800,H=500,dpr=1;
  const COLS=['#e11d48','#2563eb','#16a34a','#f97316','#9333ea','#0891b2'];
  let S=store.get('geo3d',null)||{};
@@ -62,6 +68,20 @@ tool({id:'gewmetria3d',g:0,icon:'🧊',bg:'#c7d2fe',img:"data:image/svg+xml,"+en
   if(g.curved==='sph')return{vol:4/3*PI*p[0]**3,area:4*PI*p[0]*p[0],txt:'Διάμετρος: '+fmt(2*p[0])+' εκ.'};
   const{V,F}=g;let area=0,vol=0;F.forEach(f=>{area+=areaF(V,f);for(let i=1;i<f.length-1;i++){const a=V[f[0]],b=V[f[i]],c=V[f[i+1]];vol+=(a[0]*(b[1]*c[2]-b[2]*c[1])-a[1]*(b[0]*c[2]-b[2]*c[0])+a[2]*(b[0]*c[1]-b[1]*c[0]))/6}});
   const E=V.length+F.length-2;return{vol:Math.abs(vol),area,txt:'Κορυφές: '+V.length+' · Ακμές: '+E+' · Έδρες: '+F.length}};
+
+ /* ---- αναλυτικές μετρήσεις με τύπους ---- */
+ const details=s=>{const p=s.p,PI=Math.PI,n=Math.round(p[0]),R=[],f=fmt,sq=Math.sqrt;
+  const row=(a,b,v,u)=>R.push([a,b,f(v)+' '+(u||'εκ.')]);
+  const poly=(N,a)=>N*a*a/(4*Math.tan(PI/N));
+  if(s.t==='cube'){const a=p[0];row('Εμβαδόν βάσης','Εβ = α²',a*a,'εκ²');row('Περίμετρος βάσης','Π = 4·α',4*a);row('Ύψος','υ = α',a);row('Παράπλευρο εμβαδόν','Επ = 4·α²',4*a*a,'εκ²');row('Ολικό εμβαδόν','Ε = 6·α²',6*a*a,'εκ²');row('Όγκος','V = α³',a**3,'εκ³');row('Διαγώνιος έδρας','δ = α·√2',a*sq(2));row('Διαγώνιος στερεού','Δ = α·√3',a*sq(3))}
+  else if(s.t==='box'){const[a,b,c]=p;row('Εμβαδόν βάσης','Εβ = μ·π',a*b,'εκ²');row('Περίμετρος βάσης','Π = 2·(μ+π)',2*(a+b));row('Ύψος','υ',c);row('Παράπλευρο εμβαδόν','Επ = Π·υ',2*(a+b)*c,'εκ²');row('Ολικό εμβαδόν','Ε = 2·(μ·π+π·υ+μ·υ)',2*(a*b+b*c+a*c),'εκ²');row('Όγκος','V = Εβ·υ',a*b*c,'εκ³');row('Διαγώνιος βάσης','δ = √(μ²+π²)',Math.hypot(a,b));row('Διαγώνιος στερεού','Δ = √(μ²+π²+υ²)',Math.hypot(a,b,c))}
+  else if(s.t==='prism'){const a=p[1],h=p[2],Eb=poly(n,a),Pb=n*a;row('Εμβαδόν βάσης','Εβ = ν·α²/(4·εφ(π/ν))',Eb,'εκ²');row('Περίμετρος βάσης','Π = ν·α',Pb);row('Ύψος','υ',h);row('Παράπλευρο εμβαδόν','Επ = Π·υ',Pb*h,'εκ²');row('Ολικό εμβαδόν','Ε = 2·Εβ + Επ',2*Eb+Pb*h,'εκ²');row('Όγκος','V = Εβ·υ',Eb*h,'εκ³')}
+  else if(s.t==='pyr'){const a=p[1],h=p[2],Eb=poly(n,a),Pb=n*a,ap=a/(2*Math.tan(PI/n)),l=Math.hypot(h,ap);row('Εμβαδόν βάσης','Εβ = ν·α²/(4·εφ(π/ν))',Eb,'εκ²');row('Περίμετρος βάσης','Π = ν·α',Pb);row('Ύψος','υ',h);row('Απόστημα έδρας','λ = √(υ²+ρ²)',l);row('Παράπλευρο εμβαδόν','Επ = Π·λ/2',Pb*l/2,'εκ²');row('Ολικό εμβαδόν','Ε = Εβ + Επ',Eb+Pb*l/2,'εκ²');row('Όγκος','V = Εβ·υ/3',Eb*h/3,'εκ³')}
+  else if(s.t==='tet'){const a=p[0],Eb=sq(3)/4*a*a;row('Εμβαδόν βάσης','Εβ = α²·√3/4',Eb,'εκ²');row('Περίμετρος βάσης','Π = 3·α',3*a);row('Ύψος','υ = α·√(2/3)',a*sq(2/3));row('Παράπλευρο εμβαδόν','Επ = 3·Εβ',3*Eb,'εκ²');row('Ολικό εμβαδόν','Ε = α²·√3',4*Eb,'εκ²');row('Όγκος','V = α³·√2/12',a**3*sq(2)/12,'εκ³')}
+  else if(s.t==='cyl'){const r=p[0],h=p[1];row('Εμβαδόν βάσης','Εβ = π·r²',PI*r*r,'εκ²');row('Περιφέρεια βάσης','Π = 2·π·r',2*PI*r);row('Ύψος','υ',h);row('Παράπλευρο εμβαδόν','Επ = 2·π·r·υ',2*PI*r*h,'εκ²');row('Ολικό εμβαδόν','Ε = 2·π·r·(r+υ)',2*PI*r*(r+h),'εκ²');row('Όγκος','V = π·r²·υ',PI*r*r*h,'εκ³')}
+  else if(s.t==='cone'){const r=p[0],h=p[1],l=Math.hypot(r,h);row('Εμβαδόν βάσης','Εβ = π·r²',PI*r*r,'εκ²');row('Περιφέρεια βάσης','Π = 2·π·r',2*PI*r);row('Ύψος','υ',h);row('Γενέτειρα','λ = √(r²+υ²)',l);row('Παράπλευρο εμβαδόν','Επ = π·r·λ',PI*r*l,'εκ²');row('Ολικό εμβαδόν','Ε = π·r·(r+λ)',PI*r*(r+l),'εκ²');row('Όγκος','V = π·r²·υ/3',PI*r*r*h/3,'εκ³')}
+  else if(s.t==='sph'){const r=p[0];row('Διάμετρος','δ = 2·r',2*r);row('Μέγιστος κύκλος (εμβαδόν)','Ε = π·r²',PI*r*r,'εκ²');row('Μέγιστος κύκλος (περιφέρεια)','Π = 2·π·r',2*PI*r);row('Εμβαδόν επιφάνειας','Ε = 4·π·r²',4*PI*r*r,'εκ²');row('Όγκος','V = 4·π·r³/3',4/3*PI*r**3,'εκ³')}
+  return R};
  /* ---- κάμερα ---- */
  const proj=(p)=>{const c=Math.cos(cam.yaw),s=Math.sin(cam.yaw),x1=p[0]*c-p[1]*s,y1=p[0]*s+p[1]*c,cp=Math.cos(cam.pit),sp=Math.sin(cam.pit);
   return{x:W/2+cam.px+x1*cam.sc,y:H*.62+cam.py-(p[2]*cp+y1*sp)*cam.sc,d:y1*cp-p[2]*sp}};
@@ -131,6 +151,7 @@ tool({id:'gewmetria3d',g:0,icon:'🧊',bg:'#c7d2fe',img:"data:image/svg+xml,"+en
   info.textContent='';
   const s=solids[sel];if(s){const m=measure(s);info.append(h('span',{},h('b',{},TYPES[s.t].n+': '),TYPES[s.t].f.map((f,i)=>f[0].toLowerCase()+' '+fmt(s.p[i])+' εκ.').join(', ')),h('span',{},'Όγκος: ',h('b',{},fmt(m.vol)+' εκ³')),h('span',{},'Εμβαδόν επιφάνειας: ',h('b',{},fmt(m.area)+' εκ²')),h('span',{},m.txt))}
   else info.append('Διάλεξε στερεό και πάτησε «Προσθήκη».');
+  meas.textContent='';if(s){const t=h('table',{},h('tr',{},h('th',{},'Μέτρηση «'+TYPES[s.t].n+'»'),h('th',{},'Τύπος'),h('th',{},'Τιμή')));details(s).forEach(([x,y,z])=>t.append(h('tr',{},h('td',{},x),h('td',{class:'f'},y),h('td',{class:'v'},z))));meas.append(t)}
   chips.textContent='';solids.forEach((s2,i)=>{const c=h('span',{class:'g3-chip'+(i===sel?' on':'')},h('span',{style:'width:12px;height:12px;border-radius:50%;background:'+s2.c+';border:2px solid #1a1446;display:inline-block'}),h('button',{type:'button',onclick:()=>{sel=i;save();draw()}},TYPES[s2.t].n),h('button',{type:'button',title:'Σβήσιμο',onclick:()=>{solids.splice(i,1);sel=Math.min(sel,solids.length-1);save();draw()}},'✕'));chips.append(c)});
  };
  const ext=s=>{const p=s.p;if(s.t==='cube')return p[0]*.71;if(s.t==='box')return Math.hypot(p[0],p[1])/2;if(s.t==='tet'||s.t==='prism'||s.t==='pyr')return p[1===1&&s.t!=='tet'?1:0]/(2*Math.sin(Math.PI/(s.t==='tet'?3:Math.round(p[0]))));return p[0]};
@@ -158,7 +179,7 @@ tool({id:'gewmetria3d',g:0,icon:'🧊',bg:'#c7d2fe',img:"data:image/svg+xml,"+en
   h('button',{type:'button',onclick:()=>{fitView();save();draw()},title:'Χωράει όλα τα στερεά στην οθόνη'},'⌂ Προσαρμογή'),
   h('button',{type:'button',onclick:()=>{const a=document.createElement('a');a.download='geometria-3d.png';a.href=cv.toDataURL('image/png');a.click()}},'💾 Εικόνα'),
   h('button',{type:'button',onclick:()=>{if(solids.length&&!confirm('Να σβηστούν όλα τα στερεά;'))return;solids=[];sel=-1;save();draw()}},'🗑 Καθαρισμός'));
- wrap.append(bar,bar2,chips,info,hint,cv);b.append(wrap);
+ wrap.append(bar,bar2,chips,info,hint,cv,meas);b.append(wrap);
  /* ---- αλληλεπίδραση ---- */
  const ptrs=new Map();let last=null,pinch=0;
  cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{x:e.offsetX,y:e.offsetY});if(ptrs.size===2){const [a,c]=[...ptrs.values()];pinch=Math.hypot(a.x-c.x,a.y-c.y)}last={x:e.offsetX,y:e.offsetY,pan:e.shiftKey||e.button===2||e.button===1};cv.style.cursor='grabbing'});
