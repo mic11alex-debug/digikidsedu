@@ -1,4 +1,5 @@
 // DigiKidsEdu – λογαριασμοί χρηστών (Cloudflare Worker + D1)
+import { absApi } from './absences.js';
 const J = (o, s = 200, h = {}) => new Response(JSON.stringify(o), { status: s, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', ...h } });
 const enc = new TextEncoder();
 const hex = (b) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join('');
@@ -292,6 +293,7 @@ async function api(req, env, url) {
     if (m) await env.DB.prepare('DELETE FROM sessions WHERE token_hash=?').bind(await sha(m[1])).run();
     return J({ ok: true }, 200, { 'set-cookie': cookie('', 0) });
   }
+  if (path.startsWith('/api/abs/')) return absApi(env, path, b, ip, { J, sha, now, limited });
   if (path.startsWith('/api/room/')) return roomApi(env, path, url, b, ip);
   // ── Κοινή συλλογή ερωτηματολογίου (ανώνυμα, με κωδικό τάξης) ──
   if (path.startsWith('/api/class/')) {
