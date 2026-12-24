@@ -16,6 +16,9 @@ const st=document.createElement('style');st.textContent=`
 .or-box table.lst input[type=color]{width:42px;height:34px;padding:0;border-radius:8px}
 .or-chip{display:inline-flex;align-items:center;gap:3px;background:var(--sun);color:#1a1446;border-radius:10px;padding:0 4px 0 8px;font:800 12.5px "Anek Greek",system-ui;margin:1px 2px;border:2px solid #1a1446}
 .or-chip button{border:0;background:transparent;cursor:pointer;font-size:12px;padding:0 3px}
+.or-hero{display:flex;align-items:center;gap:18px;flex-wrap:wrap;background:linear-gradient(135deg,#1a1446,#4c1d95);border:4px solid #1a1446;border-radius:20px;padding:16px 22px;margin:4px 0 12px;overflow:hidden}
+.or-hero-t{flex:1;min-width:220px}.or-hero-h{font:800 clamp(24px,4vw,36px) "Anek Greek",system-ui;color:#fff;line-height:1.1}.or-hero-s{margin-top:8px;font:600 15px "Anek Greek",system-ui;color:#e0e7ff;line-height:1.45}
+.or-hero-i{width:min(330px,100%);flex:0 0 auto}
 .or-banners{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin:6px 0}
 .or-banner{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border:4px solid var(--line);border-radius:18px;padding:18px;background:var(--card);box-shadow:0 5px 0 var(--line)}
 .or-banner.b1{background:linear-gradient(135deg,#fde68a,#fbcfe8);color:#1a1446}.or-banner.b2{background:linear-gradient(135deg,#bfdbfe,#c7d2fe);color:#1a1446}.or-banner.b3{background:linear-gradient(135deg,#bbf7d0,#a7f3d0);color:#1a1446}
@@ -398,8 +401,15 @@ tool({id:'orologio',g:0,icon:'🗂️',bg:'#c7d2fe',img:"data:image/svg+xml,"+en
   ['8. Εξαγωγή','Word, Excel και εκτύπωση για τα ατομικά προγράμματα και για το συγκεντρωτικό. Εδώ αποθηκεύεις και το έργο σε αρχείο, για αντίγραφο ασφαλείας ή για να το ανοίξεις σε άλλη συσκευή.']];
  const guideHTML=()=>'<style>.pr{font-family:Arial,sans-serif;color:#000}.pr h1{font-size:22px}.pr h2{font-size:15px;margin:12px 0 2px}.pr p{margin:0;font-size:13px;line-height:1.45}</style><div class="pr"><h1>Οδηγός χρήσης · Ωρολόγιο σχολείου</h1>'+GUIDE.map(([t,x])=>'<h2>'+esc(t)+'</h2><p>'+esc(x)+'</p>').join('')+'<h2>Αποθήκευση</h2><p>Τα δεδομένα αποθηκεύονται αυτόματα στη συσκευή σου και δεν στέλνονται πουθενά.</p></div>';
  const banner=(ic,t,d,btn,fn,cls)=>h('div',{class:'or-banner '+cls},h('div',{class:'bic'},ic),h('div',{style:'flex:1;min-width:160px'},h('b',{style:'font-size:18px;display:block'},t),h('span',{class:'mu'},d)),h('button',{type:'button',class:'on',onclick:fn},btn));
+ const heroSVG=()=>{const P=['#fca5a5','#fdba74','#fde68a','#bef264','#86efac','#5eead4','#7dd3fc','#a5b4fc','#d8b4fe','#f9a8d4'];let seed=7;const rnd=()=>{seed=(seed*9301+49297)%233280;return seed/233280};
+  let cells='';for(let c=0;c<5;c++)for(let r=0;r<8;r++){const x=96+c*44,y=70+r*17;cells+='<rect x="'+x+'" y="'+y+'" width="40" height="14" rx="2" fill="'+P[Math.floor(rnd()*P.length)]+'"/>'}
+  let hd='';['Δ','Τ','Τ','Π','Π'].forEach((l,i)=>{hd+='<text x="'+(116+i*44)+'" y="64" font-size="9" font-weight="800" fill="#e0e7ff" text-anchor="middle" font-family="sans-serif">'+l+'</text>'});
+  return '<svg viewBox="0 0 440 300" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block" role="img" aria-label="Ωρολόγιο σχολείου"><g><polygon points="40,150 110,80 180,150 110,220" fill="#fde68a" opacity=".95"/><polygon points="20,215 70,165 120,215 70,265" fill="#7b4dff"/><polygon points="330,60 390,0 450,60 390,120" fill="#7dd3fc"/><polygon points="370,170 420,120 470,170 420,220" fill="#f9a8d4"/></g>'
+  +'<rect x="70" y="20" width="300" height="190" rx="14" fill="#f1f5f9" stroke="#1a1446" stroke-width="5"/><rect x="82" y="32" width="276" height="166" rx="6" fill="#1a1446"/><rect x="88" y="38" width="264" height="14" rx="3" fill="#312e81"/><circle cx="97" cy="45" r="3" fill="#f87171"/><circle cx="107" cy="45" r="3" fill="#fbbf24"/><circle cx="117" cy="45" r="3" fill="#4ade80"/>'
+  +'<g transform="translate(-4 0)">'+hd+cells+'</g><rect x="88" y="206" width="0" height="0"/><path d="M190 210h60l10 40h-80z" fill="#cbd5e1" stroke="#1a1446" stroke-width="4" stroke-linejoin="round"/><rect x="150" y="248" width="140" height="14" rx="7" fill="#e2e8f0" stroke="#1a1446" stroke-width="4"/></svg>'};
+ const hero=()=>h('div',{class:'or-hero'},h('div',{class:'or-hero-t'},h('div',{class:'or-hero-h'},'Ωρολόγιο σχολείου'),h('div',{class:'or-hero-s'},'Φτιάξε μόνος σου το πρόγραμμα όλου του σχολείου: αυτόματα, χωρίς συγκρούσεις και με αναπληρώσεις.')),h('div',{class:'or-hero-i',html:heroSVG()}));
  const homeView=()=>{const has=S.classes.length||S.teachers.length;
-  return h('div',{},h('div',{class:'or-banners'},
+  return h('div',{},hero(),h('div',{class:'or-banners'},
    banner('🗂️','Η εφαρμογή',has?'Συνέχισε το ωρολόγιό σου εδώ, μέσα στη σελίδα.':'Φτιάξε το ωρολόγιο του σχολείου εδώ, μέσα στη σελίδα.','Άνοιγμα ▶',()=>{screen='app';paintAll()},'b1'),
    banner('📲','Εγκατάσταση','Βάλ’ την στη συσκευή σου, να δουλεύει και χωρίς ίντερνετ.','Άνοιγμα ▶',()=>{screen='install';paintAll()},'b2'),
    banner('📖','Οδηγός χρήσης','Βήμα βήμα, πώς φτιάχνεται το ωρολόγιο.','Άνοιγμα ▶',()=>{screen='guide';paintAll()},'b3')))};
