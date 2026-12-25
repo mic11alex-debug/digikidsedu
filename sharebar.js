@@ -1,6 +1,6 @@
 (function(){
   if(window.top!==window||document.getElementById('shbar'))return;
-  var u=location.origin+'/',t='DigiKidsEdu',e=encodeURIComponent;
+  var cs=document.currentScript,u=(cs&&cs.hasAttribute('data-page'))?location.origin+location.pathname:location.origin+'/',t=(cs&&cs.getAttribute('data-title'))||'DigiKidsEdu',e=encodeURIComponent;
   var L=[['viber','viber://forward?text='+e(t+' '+u),'Viber'],
    ['whatsapp','https://wa.me/?text='+e(t+' '+u),'WhatsApp'],
    ['facebook','https://www.facebook.com/sharer/sharer.php?u='+e(u),'Facebook'],
