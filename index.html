@@ -329,6 +329,7 @@ let view='home',th=null,sb=null;
 function snap(){return{view,th,sb,kl,cat}}
 let popping=false;
 function show(v,t,s){window.LIMN=0;const prev=JSON.stringify(snap());view=v;th=t||null;sb=s||null;draw();scrollTo(0,v=='home'?0:document.getElementById('games').offsetTop-70);if(!popping&&JSON.stringify(snap())!=prev){try{history.pushState(snap(),'')}catch(e){}}}
+try{const hs=history.state;if(hs&&hs.view&&!hs.modal){view=hs.view;th=hs.th;sb=hs.sb;kl=hs.kl;cat=hs.cat}}catch(e){}
 try{history.replaceState(snap(),'')}catch(e){}
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="#"]');if(a&&a.getAttribute('onclick'))e.preventDefault()});
 let exitOK=false;
