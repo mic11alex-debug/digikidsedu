@@ -70,7 +70,7 @@ nav button{flex:1;border:0;background:none;font-family:inherit;font-weight:700;f
 .hand{display:grid;gap:10px}.hand .tl{box-shadow:none;cursor:default}
 .note{color:#d1fae5;font-size:14px;font-weight:600;text-align:center;margin:10px 4px}
 @media(prefers-reduced-motion:no-preference){.fade{animation:fd .28s ease}@keyframes fd{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}}
-</style></head><body><div id="app"></div><div id="mod"></div><script>
+</style><script src="/i18n.js"></script></head><body><div id="app"></div><div id="mod"></div><script>
 const $=s=>document.querySelector(s);
 const sto={get(k,d){try{const v=localStorage.getItem('ntk.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('ntk.'+k,JSON.stringify(v))}catch(e){}}};
 function dexSVG(mood){return `<svg viewBox="0 0 100 130" xmlns="http://www.w3.org/2000/svg" class="dx" aria-hidden="true">

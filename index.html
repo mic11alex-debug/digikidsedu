@@ -210,7 +210,7 @@ footer b{font:400 14px "Press Start 2P",monospace;color:#fff}
 #exq button{font:inherit;font-weight:800;font-size:20px;min-height:56px;border:4px solid #1a1446;border-radius:16px;cursor:pointer;color:#1a1446;box-shadow:0 5px 0 #1a1446}
 #exq button:active{transform:translateY(4px);box-shadow:0 1px 0 #1a1446}
 #exq .exg{background:#35e0a6}#exq .exs{background:#ff6fae}
-<style id="endc">.endb .cta{padding-top:14px;padding-bottom:14px}.endb .cta>img{height:3em;width:3em;margin:-12px 0 -12px -4px}.endb .kimb img{object-position:center}</style></head><body>
+<style id="endc">.endb .cta{padding-top:14px;padding-bottom:14px}.endb .cta>img{height:3em;width:3em;margin:-12px 0 -12px -4px}.endb .kimb img{object-position:center}</style><script src="/i18n.js"></script></head><body>
 <header><div class="wrap"><a class="logo" href="#top" onclick="show('home')" aria-label="DigiKidsEdu">
 <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="3" width="34" height="34" rx="9" fill="#3d5afe" stroke="#1a1446" stroke-width="3"/><path d="M13 10 L13 29 L18 24.5 L21.5 31 L25 29.5 L21.8 23.2 L28 23 Z" fill="#ffd23f" stroke="#1a1446" stroke-width="2.4" stroke-linejoin="round"/></svg>
 <b>DigiKidsEdu</b></a>
@@ -227,7 +227,7 @@ footer b{font:400 14px "Press Start 2P",monospace;color:#fff}
 <a class="mi" href="ergaleia.html" id="logiLink"><span>🧰</span>Χρήσιμα Εργαλεία</a>
 <a class="mi" href="#games" onclick="show('all')"><span>🎮</span>Παιχνίδια</a>
 <a class="mi" href="#more"><span>✨</span>Κι άλλα</a>
-</div></div><button class="accbtn" id="accbtn" onclick="accClick()">Σύνδεση</button></nav></div></header>
+</div></div><span data-lang-slot></span><button class="accbtn" id="accbtn" onclick="accClick()">Σύνδεση</button></nav></div></header>
 
 <div class="hero" id="top"><div class="wrap">
 <div><h1><span>Παίξε.</span><span>Μάθε.</span><span>Δημιούργησε.</span></h1>
@@ -391,7 +391,7 @@ const srN=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036
 function srOpen(){const o=document.getElementById('srov');o.classList.add('on');const q=document.getElementById('srq');q.value='';srGo();setTimeout(()=>q.focus(),30)}
 function srClose(){document.getElementById('srov').classList.remove('on')}
 function srGo(){const q=srN(document.getElementById('srq').value).split(/\s+/).filter(Boolean).map(w=>w.length>=6?w.slice(0,-2):w.length==5?w.slice(0,-1):w);const r=document.getElementById('srres');
- let L=GAMES.filter(g=>{const h=srN([g.t,g.d,g.cat,g.sub,(g.cls||[]).join(' ')].join(' '));return q.every(w=>h.includes(w))});
+ let L=GAMES.filter(g=>{const h=srN([g.t,g.d,g.cat,g.sub,(g.cls||[]).join(' ')].concat(window.DKE_LANG==='en'?[dkeT(g.t),dkeT(g.d),dkeT(g.cat)]:[]).join(' '));return q.every(w=>h.includes(w))});
  if(!q.length){r.innerHTML='<div class="sno">Γράψε μια λέξη, π.χ. «Ηρακλής», «ποντίκι», «γεωγραφία», «Γ΄».</div>';return}
  if(!L.length){r.innerHTML='<div class="sno">Δεν βρέθηκε τίποτα. Δοκίμασε άλλη λέξη 🙂</div>';return}
  r.innerHTML=L.slice(0,40).map(g=>`<button type="button" class="sit" onclick="srClose();openG('${g.id}')"><span class="si">${g.ic}</span><span><b>${g.t}</b><small>${g.cat}${g.sub?' · '+g.sub.replace('|',' · '):''} · ${(g.cls||[]).join(', ')}</small></span></button>`).join('')+(L.length>40?'<div class="sno">Και άλλα '+(L.length-40)+'… γράψε περισσότερες λέξεις.</div>':'')}
