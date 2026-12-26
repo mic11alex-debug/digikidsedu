@@ -16,7 +16,7 @@
   if(v===undefined)v=fb(k,0);
   return v===undefined?s:m[1]+v+m[3]};
  /* εφεδρική μετάφραση: σύμβολα στην αρχή, πρόταση-πρόταση, και «τίτλος: κείμενο» */
- function one(k){var v=window.DKE_EN[k];if(v!==undefined)return v;var nums=[],k2=k.replace(/\d+(?:[.,]\d+)?/g,function(x){nums.push(x);return '{n}'});if(nums.length){v=window.DKE_EN[k2];if(v!==undefined){var i=0;return v.replace(/\{n\}/g,function(){return nums[i++]!==undefined?nums[i-1]:'{n}'})}}return undefined}
+ function one(k){var v=window.DKE_EN[k];if(v!==undefined)return v;if(/:$/.test(k)){v=window.DKE_EN[k.slice(0,-1)];if(v!==undefined)return v+':'}else{v=window.DKE_EN[k+':'];if(v!==undefined)return v.replace(/:$/,'')}var nums=[],k2=k.replace(/\d+(?:[.,]\d+)?/g,function(x){nums.push(x);return '{n}'});if(nums.length){v=window.DKE_EN[k2];if(v!==undefined){var i=0;return v.replace(/\{n\}/g,function(){return nums[i++]!==undefined?nums[i-1]:'{n}'})}}return undefined}
  function fb(k,d){
   if(d>2)return undefined;var v=one(k);if(v!==undefined)return v;
   var e=k.match(/^([^\u0370-\u03ffA-Za-z0-9]+)(\S[\s\S]*)$/);
