@@ -28,6 +28,7 @@ body{background:radial-gradient(1.5px 1.5px at 12% 18%,#fff,transparent),radial-
 .cf{position:fixed;top:-30px;font-size:26px;z-index:60;pointer-events:none;animation:cf linear forwards}@keyframes cf{to{transform:translateY(110vh) rotate(360deg)}}
 </style><script src="/i18n.js"></script></head><body><div class="wrap" id="app"></div>
 <script>
+const _t=s=>window.dkeT?dkeT(s):s;
 const $=s=>document.querySelector(s),app=$('#app');
 const COL={r:'#ef4444',o:'#ff9f43',y:'#ffd84d',g:'#3ddc84',b:'#5aa9ff',p:'#a78bfa',k:'#ff8fc7',w:'#ffffff',d:'#2a2260',n:'#a0662f'};
 const PICS=[
@@ -57,7 +58,7 @@ function play(i){const p=PICS[i];hc=0;errs=0;let sel=p.cols[0];const fill={};con
  document.querySelectorAll('.sw').forEach(b=>b.onclick=()=>{sel=b.dataset.c;paint()});
  document.querySelectorAll('.c[data-k]').forEach(b=>b.onclick=()=>{if(fill[b.dataset.k])return;const c=cells.find(z=>z.x+','+z.y===b.dataset.k);if(c.ch===sel){fill[b.dataset.k]=1;paint();if(cells.every(z=>fill[z.x+','+z.y]))win(i)}else{errs++;say('Αυτό το κουτί έχει άλλον αριθμό. Δες τον αριθμό μέσα του!');b.classList.remove('shk');void b.offsetWidth;b.classList.add('shk')}});
  $('#mn').onclick=hub;$('#rs').onclick=()=>play(i);
- $('#hp').onclick=()=>{hc++;const c=cells.find(z=>!fill[z.x+','+z.y]);if(!c)return;sel=c.ch;paint();const b=document.querySelector(`.c[data-k="${c.x},${c.y}"]`),s=document.querySelector(`.sw[data-c="${c.ch}"]`);[b,s].forEach(e=>{e.classList.add('pulse');setTimeout(()=>e.classList.remove('pulse'),3200)});say('Διάλεξε το χρώμα '+num(c.ch)+' και πάτα εδώ.')};
+ $('#hp').onclick=()=>{hc++;const c=cells.find(z=>!fill[z.x+','+z.y]);if(!c)return;sel=c.ch;paint();const b=document.querySelector(`.c[data-k="${c.x},${c.y}"]`),s=document.querySelector(`.sw[data-c="${c.ch}"]`);[b,s].forEach(e=>{e.classList.add('pulse');setTimeout(()=>e.classList.remove('pulse'),3200)});say(_t('Διάλεξε το χρώμα')+' '+num(c.ch)+' '+_t('και πάτα εδώ.'))};
  paint()}
 function win(i){const s=Math.min(errs<=2?3:errs<=6?2:1,hc?2:3);PSset(i,s);const em=['🎉','⭐','🎊','✨'];for(let k=0;k<26;k++){const c=document.createElement('span');c.className='cf';c.textContent=em[k%4];c.style.left=Math.random()*100+'vw';c.style.animationDuration=(1.8+Math.random()*1.6)+'s';document.body.append(c);setTimeout(()=>c.remove(),4000)}
  setTimeout(()=>{const nx=(i+1)%PICS.length;const d=document.createElement('div');d.className='ov';d.innerHTML=`<div class="card"><div class="stt">${stars(s)}</div><h2>Μπράβο! 🎉</h2><p>Τελείωσες το «${PICS[i].n}» — δες το σε 3D!</p>${iso(PICS[i])}<p><button class="btn g" id="nx">Επόμενη εικόνα ▶</button> <button class="btn" id="mn2">Μενού</button></p></div>`;document.body.appendChild(d);$('#nx').onclick=()=>{d.remove();play(nx)};$('#mn2').onclick=()=>{d.remove();hub()}},700)}

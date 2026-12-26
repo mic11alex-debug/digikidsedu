@@ -70,6 +70,7 @@ h1{font-weight:900;font-size:clamp(28px,6vw,46px);line-height:1.05;margin:6px 0;
 <body>
 <div class="wrap" id="app"></div>
 <script>
+const _t=s=>window.dkeT?dkeT(s):s;
 const $=s=>document.querySelector(s),app=$('#app');
 const rnd=n=>Math.floor(Math.random()*n),sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a},pick=a=>a[rnd(a.length)];
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -92,7 +93,7 @@ function round(){H=null;$('#cn').textContent=(r+1)+' / '+G.R;G.round(r,{ok,bad,s
 function ok(msg){if(done)return;say(msg||'Μπράβο!');r++;if(r>=G.R)return setTimeout(finish,600);setTimeout(round,900)}
 function bad(msg){errs++;say(msg||'Δοκίμασε ξανά!')}
 function finish(){done=1;const s=Math.min(errs<=1?3:errs<=4?2:1,hc?2:3);PSset(G.k,s);confetti();const i=GAMES.indexOf(G),nx=i+1<GAMES.length?i+1:-1;
- setTimeout(()=>{const d=document.createElement('div');d.className='ov';d.innerHTML=`<div class="card"><div class="st">${stars(s)}</div><h2>Μπράβο! 🎉</h2><p>${hc?'Χρησιμοποίησες βοήθεια. ':''}${errs?'Λάθη: '+errs:'Χωρίς κανένα λάθος!'}</p><p><button class="btn g" id="nx">${nx>=0?'Επόμενο παιχνίδι ▶':'Στο μενού'}</button> <button class="btn" id="ag">Ξανά</button></p></div>`;document.body.appendChild(d);$('#nx').onclick=()=>{d.remove();nx>=0?start(nx):hub()};$('#ag').onclick=()=>{d.remove();start(i)}},500)}
+ setTimeout(()=>{const d=document.createElement('div');d.className='ov';d.innerHTML=`<div class="card"><div class="st">${stars(s)}</div><h2>Μπράβο! 🎉</h2><p>${hc?'<span>Χρησιμοποίησες βοήθεια.</span> ':''}${errs?'<span>Λάθη:</span> '+errs:'<span>Χωρίς κανένα λάθος!</span>'}</p><p><button class="btn g" id="nx">${nx>=0?'Επόμενο παιχνίδι ▶':'Στο μενού'}</button> <button class="btn" id="ag">Ξανά</button></p></div>`;document.body.appendChild(d);$('#nx').onclick=()=>{d.remove();nx>=0?start(nx):hub()};$('#ag').onclick=()=>{d.remove();start(i)}},500)}
 function confetti(){const em=['🎉','⭐','🎊','✨','🧠'];for(let i=0;i<28;i++){const c=document.createElement('span');c.className='cf';c.textContent=em[i%em.length];c.style.left=Math.random()*100+'vw';c.style.animationDuration=(1.8+Math.random()*1.6)+'s';c.style.animationDelay=Math.random()*.5+'s';document.body.append(c);setTimeout(()=>c.remove(),4200)}}
 const pls=(el)=>{el.classList.add('pulse');setTimeout(()=>el.classList.remove('pulse'),3200)};
 const opts=(list,cor,render)=>{const w=document.createElement('div');w.className='opts';list.forEach(o=>{const b=document.createElement('button');b.className='op';b.innerHTML=render?render(o):o;b.dataset.v=o;b.onclick=()=>{if(String(o)===String(cor))ctx_ok();else{bad();b.classList.remove('shk');void b.offsetWidth;b.classList.add('shk')}};w.append(b)});return w};

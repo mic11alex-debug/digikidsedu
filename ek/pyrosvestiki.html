@@ -163,9 +163,9 @@ function tile(x,y){const c=L.rows[y][x];let inner;
 function play(i){tk++;I=i;L=LV[i];prog=L.pre?JSON.parse(JSON.stringify(L.pre)):[];fnb=L.fn?(L.pref?[...L.pref]:[]):null;lane='m';act=null;sel=null;running=false;hc=0;
  const W=L.rows[0].length;let tl='';for(let y=0;y<L.rows.length;y++)for(let x=0;x<W;x++)tl+=tile(x,y);
  const sg=STG[L.st];
- app.innerHTML=`<div class="top"><button class="btn b" id="mn">☰ Μενού</button><h2>${sg.n} · Αποστολή ${lvIdx(L.st).indexOf(i)+1}</h2><span class="cn" id="cn"></span></div>
+ app.innerHTML=`<div class="top"><button class="btn b" id="mn">☰ Μενού</button><h2><span>${sg.n}</span> · <span>Αποστολή</span> ${lvIdx(L.st).indexOf(i)+1}</h2><span class="cn" id="cn"></span></div>
  <div class="row"><div class="col1"><div class="bd" id="bd" style="--w:${W};--s:${sizeVar()}">${tl}<div class="tk" id="tk"><div class="sp" id="sp">${truckSVG}</div></div></div></div>
- <div class="pn"><div class="say"><span class="face">${faceSVG}</span><div class="bub" id="bb">${L.dbg?'Βρες το λάθος!':'Σβήσε όλα τα σπίτια που καίγονται!'} ${L.t}</div></div>
+ <div class="pn"><div class="say"><span class="face">${faceSVG}</span><div class="bub" id="bb"><span>${L.dbg?'Βρες το λάθος!':'Σβήσε όλα τα σπίτια που καίγονται!'}</span> <span>${L.t}</span></div></div>
  <div class="pal" id="pal">${[...'FLRW'].map(m=>`<button class="cmd ${m==='W'?'w':''}" data-m="${m}">${IC[m]}<small>${NM[m]}</small></button>`).join('')}${L.rep?'<button class="cmd rr" id="rp">🔁<small>Επανάληψη</small></button>':''}${L.fn?'<button class="cmd k" data-m="K">🧩<small>Κόλπο</small></button>':''}</div>
  <div id="pgw" class="${L.dbg?'dbgm':''}"></div>
  <div class="bar"><button class="btn g" id="go">▶ Τρέξε</button><button class="btn r" id="rs">↺ Από την αρχή</button><button class="btn" id="del">⌫ Σβήσε</button><button class="btn" id="clr">🗑 Καθάρισε</button><button class="btn b" id="hp">💡 Βοήθεια</button></div></div></div>`;
@@ -237,7 +237,7 @@ function help(){if(running)return;hc++;clearRun();
  if(Ps===S){say('Το πρόγραμμά σου μοιάζει σωστό! Πάτα ▶ Τρέξε.');return}
  let k=0;while(k<Ps.length&&k<S.length&&Ps[k]===S[k])k++;
  if(L.dbg){if(k<P.length){say(`Το βήμα ${k+1} της εκτέλεσης δεν είναι σωστό. Το φώτισα!`);const e=document.querySelector(`[data-id="${P[k].id}"]`);if(e)e.classList.add('bug')}else say('Λείπει κάτι στο τέλος του προγράμματος.');return}
- if(k===Ps.length&&k<S.length){const m=S[k];say(`Η επόμενη εντολή είναι «${NM[m]}». Τη φώτισα!`);const c=document.querySelector(`.cmd[data-m="${m}"]`);if(c){c.classList.add('pulse');setTimeout(()=>c.classList.remove('pulse'),3200)}}
+ if(k===Ps.length&&k<S.length){const m=S[k];say(_t('Η επόμενη εντολή είναι «')+_t(NM[m])+_t('». Τη φώτισα!'));const c=document.querySelector(`.cmd[data-m="${m}"]`);if(c){c.classList.add('pulse');setTimeout(()=>c.classList.remove('pulse'),3200)}}
  else say('Η δική μου λύση ξεκινά αλλιώς από εδώ. Αν δεν δουλεύει το πρόγραμμά σου, σβήσε το τελευταίο κομμάτι με ⌫ και δοκίμασε ξανά.')}
 hub();
 </script>

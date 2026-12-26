@@ -64,6 +64,7 @@ h1{font-weight:900;font-size:clamp(28px,6vw,46px);line-height:1.05;margin:6px 0;
 <body>
 <div class="wrap" id="app"></div>
 <script>
+const _t=s=>window.dkeT?dkeT(s):s;
 const $=s=>document.querySelector(s),app=$('#app');
 const rnd=n=>Math.floor(Math.random()*n),sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -120,7 +121,7 @@ function wsBuild(words){for(let at=0;at<300;at++){const g=Array.from({length:N},
    if(!placed){ok=false;break}}
   if(ok){for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(!g[y][x])g[y][x]=ALPHA[rnd(ALPHA.length)];return{g,pl}}}return null}
 function wsStart(){const th=WS[T];const b=wsBuild(th.w);ST={g:b.g,pl:b.pl.map(p=>({...p,f:0})),sel:null};
- frame('Αναζήτηση λέξεων · '+th.n,`<div class="ws" id="ws"><svg viewBox="0 0 ${N*100} ${N*100}" id="ol"></svg><div class="wg" id="wg" style="--n:${N}">${b.g.map((r,y)=>r.map((c,x)=>`<div class="wc" data-x="${x}" data-y="${y}">${c}</div>`).join('')).join('')}</div></div>`,`<div class="wl" id="wl">${ST.pl.map(p=>`<span data-w="${p.w}">${p.w}</span>`).join('')}</div>`);
+ frame(_t('Αναζήτηση λέξεων ·')+' '+_t(th.n),`<div class="ws" id="ws"><svg viewBox="0 0 ${N*100} ${N*100}" id="ol"></svg><div class="wg" id="wg" style="--n:${N}">${b.g.map((r,y)=>r.map((c,x)=>`<div class="wc" data-x="${x}" data-y="${y}">${c}</div>`).join('')).join('')}</div></div>`,`<div class="wl" id="wl" data-noi18n="1">${ST.pl.map(p=>`<span data-w="${p.w}">${p.w}</span>`).join('')}</div>`);
  say('Βρες όλες τις λέξεις. Σύρε το δάχτυλο πάνω στα γράμματα.');help=wsHelp;
  const wg=$('#wg');let st=null;
  const cell=e=>{const el=document.elementFromPoint(e.clientX,e.clientY);return el&&el.classList.contains('wc')?{x:+el.dataset.x,y:+el.dataset.y}:null};
@@ -133,10 +134,10 @@ function wsLine(a,b,col,op,id){const cx=p=>p.x*100+50,cy=p=>p.y*100+50;return `<
 function draw(){let s='';ST.pl.forEach((p,i)=>{if(p.f)s+=wsLine({x:p.x0,y:p.y0},{x:p.x1,y:p.y1},LC[i%LC.length],.75)});if(ST.sel)s+=wsLine(ST.sel.a,ST.sel.b,'#5aa9ff',.5);$('#ol').innerHTML=s}
 function check(s){if(!s)return;const str=[];const dx=Math.sign(s.b.x-s.a.x),dy=Math.sign(s.b.y-s.a.y),L=Math.max(Math.abs(s.b.x-s.a.x),Math.abs(s.b.y-s.a.y));if(!L)return;for(let i=0;i<=L;i++)str.push(ST.g[s.a.y+dy*i][s.a.x+dx*i]);const w=str.join(''),r=[...str].reverse().join('');
  const p=ST.pl.find(p=>!p.f&&(p.w===w||p.w===r)&&((p.x0===s.a.x&&p.y0===s.a.y&&p.x1===s.b.x&&p.y1===s.b.y)||(p.x1===s.a.x&&p.y1===s.a.y&&p.x0===s.b.x&&p.y0===s.b.y)));
- if(p){p.f=1;document.querySelector(`#wl span[data-w="${p.w}"]`).classList.add('f');say('Βρήκες τη λέξη «'+p.w+'»!');if(ST.pl.every(q=>q.f))finish(errs<=2?3:errs<=5?2:1)}
+ if(p){p.f=1;document.querySelector(`#wl span[data-w="${p.w}"]`).classList.add('f');say(_t('Βρήκες τη λέξη «')+p.w+'»!');if(ST.pl.every(q=>q.f))finish(errs<=2?3:errs<=5?2:1)}
  else if(L>=1){errs++;say('Αυτή δεν είναι κάποια από τις λέξεις. Δοκίμασε ξανά!')}}
 function wsHelp(){hc++;const p=ST.pl.find(q=>!q.f);if(!p)return;if(hc===1){say('Κοίτα τη λίστα. Οι λέξεις είναι ίσια ή διαγώνια. Ψάξε πρώτα το πρώτο γράμμα.');return}
- say('Φώτισα το πρώτο γράμμα της λέξης «'+p.w+'».');const c=document.querySelector(`.wc[data-x="${p.x0}"][data-y="${p.y0}"]`);c.classList.add('pulse');setTimeout(()=>c.classList.remove('pulse'),3200)}
+ say(_t('Φώτισα το πρώτο γράμμα της λέξης «')+p.w+'».');const c=document.querySelector(`.wc[data-x="${p.x0}"][data-y="${p.y0}"]`);c.classList.add('pulse');setTimeout(()=>c.classList.remove('pulse'),3200)}
 /* ================= ΣΤΑΥΡΟΛΕΞΟ ================= */
 const G=15;
 function cwBuild(words){for(let at=0;at<500;at++){const g={},pl=[];const ws=sh(words).sort((a,b)=>b[0].length-a[0].length+(Math.random()<.4?2:0));
@@ -152,7 +153,7 @@ function cwStart(){const th=CW[T];const b=cwBuild(th.w);ST={...b,cells:{},cur:nu
  b.pl.forEach((p,i)=>{p.id=i;for(let k=0;k<p.w.length;k++){const key=(p.x+p.dx*k)+','+(p.y+p.dy*k);(ST.cells[key]=ST.cells[key]||{ch:p.w[k],ws:[],v:''}).ws.push(i)}});
  const letters=[...new Set(b.pl.flatMap(p=>[...p.w]))];const extra=sh([...ALPHA].filter(c=>!letters.includes(c))).slice(0,4);ST.kb=sh([...letters,...extra]);
  const nums={};b.pl.forEach((p,i)=>{p.n=i+1});
- frame('Σταυρόλεξο · '+th.n,`<div class="cw"><div class="cg" id="cg" style="grid-template-columns:repeat(${b.W},1fr)"></div></div>`,`<div class="cl" id="cl"></div><div class="kb" id="kb">${ST.kb.map(c=>`<button class="kk">${c}</button>`).join('')}</div>`);
+ frame(_t('Σταυρόλεξο ·')+' '+_t(th.n),`<div class="cw"><div class="cg" id="cg" style="grid-template-columns:repeat(${b.W},1fr)"></div></div>`,`<div class="cl" id="cl"></div><div class="kb" id="kb">${ST.kb.map(c=>`<button class="kk">${c}</button>`).join('')}</div>`);
  say('Διάλεξε μια εικόνα και γράψε τη λέξη με τα γράμματα από κάτω.');help=cwHelp;
  $('#kb').onclick=e=>{const k=e.target.closest('.kk');if(k)cwType(k.textContent)};
  document.onkeydown=e=>{if(!$('#cg'))return;const c=e.key.toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');if(c.length===1&&ALPHA.includes(c))cwType(c)};
@@ -172,16 +173,16 @@ function cwType(ch){if(done||!ST.cur)return;const c=ST.cells[ST.cur];if(c.v)retu
   cwDraw();say('Σωστά!');if(Object.values(ST.cells).every(c=>c.v))finish(errs<=2?3:errs<=5?2:1)}
  else{errs++;say('Όχι αυτό το γράμμα. Δες την εικόνα και δοκίμασε ξανά.');const el=document.querySelector(`.cc[data-k="${ST.cur}"]`);if(el){el.classList.remove('shk');void el.offsetWidth;el.classList.add('shk')}}}
 function cwHelp(){hc++;if(hc===1){say('Κοίτα την εικόνα και πες τη λέξη στο μυαλό σου. Πόσα γράμματα έχει; Δες τα κουτάκια.');return}
- if(!ST.cur)return;const c=ST.cells[ST.cur];say('Το γράμμα είναι το «'+c.ch+'». Το φώτισα!');const k=[...document.querySelectorAll('.kk')].find(b=>b.textContent===c.ch);if(k){k.classList.add('pulse');setTimeout(()=>k.classList.remove('pulse'),3200)}}
+ if(!ST.cur)return;const c=ST.cells[ST.cur];say(_t('Το γράμμα είναι το «')+c.ch+_t('». Το φώτισα!'));const k=[...document.querySelectorAll('.kk')].find(b=>b.textContent===c.ch);if(k){k.classList.add('pulse');setTimeout(()=>k.classList.remove('pulse'),3200)}}
 /* ================= ΓΛΙΣΤΡΩΝΤΑΣ ΓΡΑΜΜΑΤΑ ================= */
 function slStart(){const th=SL[T];ST={i:0,mv:0,sc:0,tot:0};slWord()}
 function slWord(){const [w,e]=SL[T].w[ST.i];let a;do{a=sh([...w])}while(a.join('')===w);ST.t=a.map((c,i)=>({c,col:LC[(c.charCodeAt(0)+i)%LC.length],id:i}));ST.w=w;ST.s=null;ST.mv=0;
  const ts=Math.min(64,Math.floor((Math.min(innerWidth,560)-60)/w.length)-6);
- frame('Γλιστρώντας γράμματα · '+SL[T].n+' '+(ST.i+1)+'/'+SL[T].w.length,`<div class="pic">${e}</div><div class="tiles" id="tl" style="--ts:${ts}px"></div>`,'');
+ frame(_t('Γλιστρώντας γράμματα ·')+' '+_t(SL[T].n)+' '+(ST.i+1)+'/'+SL[T].w.length,`<div class="pic">${e}</div><div class="tiles" id="tl" style="--ts:${ts}px"></div>`,'');
  say('Πάτα δύο γράμματα για να αλλάξουν θέση και φτιάξε τη λέξη.');help=slHelp;slDraw()}
 function slDraw(){$('#tl').innerHTML=ST.t.map((t,i)=>`<button class="tl ${ST.s===i?'sel':''} ${t.c===ST.w[i]?'ok':''}" style="background:${t.col}" data-i="${i}">${t.c}</button>`).join('');
  $('#tl').onclick=e=>{const b=e.target.closest('.tl');if(!b||done)return;const i=+b.dataset.i;if(ST.s===null)ST.s=i;else if(ST.s===i)ST.s=null;else{[ST.t[ST.s],ST.t[i]]=[ST.t[i],ST.t[ST.s]];ST.s=null;ST.mv++;if(ST.t.map(t=>t.c).join('')===ST.w){slDone();return}}slDraw()}}
-function slDone(){slDraw();const n=ST.w.length;const par=n-1;const s=ST.mv<=par?3:ST.mv<=par+3?2:1;ST.sc+=s;ST.tot++;say('Η λέξη είναι «'+ST.w+'»!');
+function slDone(){slDraw();const n=ST.w.length;const par=n-1;const s=ST.mv<=par?3:ST.mv<=par+3?2:1;ST.sc+=s;ST.tot++;say(_t('Η λέξη είναι «')+ST.w+'»!');
  if(ST.i+1<SL[T].w.length){setTimeout(()=>{ST.i++;slWord()},1100)}else{finish(Math.round(ST.sc/ST.tot))}}
 function slHelp(){hc++;if(hc===1){say('Κοίτα την εικόνα και πες τη λέξη. Με ποιο γράμμα αρχίζει;');return}
  const i=ST.t.findIndex((t,k)=>t.c!==ST.w[k]);if(i<0)return;const j=ST.t.findIndex((t,k)=>k>i&&t.c===ST.w[i]);say('Φώτισα δύο γράμματα που πρέπει να αλλάξουν θέση.');
