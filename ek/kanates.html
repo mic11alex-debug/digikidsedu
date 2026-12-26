@@ -7,12 +7,12 @@
 html,body{max-width:100%;overflow-x:hidden}body{margin:0;font-family:Fredoka,system-ui,sans-serif;background:var(--paper);color:var(--tx);font-size:19px;min-height:100vh}
 header{background:linear-gradient(135deg,#0ea5e9,#6366f1);color:#fff;padding:14px 16px;text-align:center}header h1{margin:0;font-size:clamp(26px,5vw,36px)}header p{margin:2px 0 0;opacity:.95;font-size:15px}
 main{max-width:680px;margin:0 auto;padding:10px 12px 34px}.hint{color:var(--mu);font-size:15px;margin:8px 4px;line-height:1.4}
-</style><script src="/i18n.js"></script></head><body>
+.pulse{outline:5px solid #facc15!important;outline-offset:2px;animation:hpl .5s 6}@keyframes hpl{50%{transform:scale(1.12)}}</style><script src="/i18n.js"></script></head><body>
 <header><h1>🫗 Οι κανάτες</h1><p>Μέτρησε ακριβώς τα λίτρα που ζητούνται!</p></header>
 <main>
 <style>.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0}.b{border:3px solid var(--line);background:#fff;font:700 17px Fredoka;border-radius:99px;padding:8px 16px;cursor:pointer;color:var(--tx)}.b.on{background:var(--sun)}.b:disabled{opacity:.4}.msg{text-align:center;font-weight:700;min-height:32px;font-size:20px;margin:8px}.hint{text-align:center}</style>
 <style>#jg{display:flex;gap:30px;justify-content:center;align-items:flex-end;margin:14px 0;min-height:260px}.j{text-align:center}.jb{width:92px;border:4px solid var(--line);border-top:none;border-radius:0 0 18px 18px;background:#fff;position:relative;overflow:hidden;margin:0 auto}.jf{position:absolute;bottom:0;left:0;right:0;background:#38bdf8;transition:height .4s;display:flex;align-items:center;justify-content:center;font:700 22px Fredoka}.j h3{margin:4px 0}.j .b{padding:5px 10px;font-size:15px;margin:3px}</style>
-<div class="row" id="lv"></div><div class="msg" id="g"></div><div id="jg"></div><div class="msg" id="m"></div><div class="row"><button class="b" id="nw">🔄 Από την αρχή</button></div>
+<div class="row" id="lv"></div><div class="msg" id="g"></div><div id="jg"></div><div class="msg" id="m"></div><div class="row"><button class="b" id="nw">🔄 Από την αρχή</button><button class="b" id="hp">💡 Βοήθεια</button></div>
 </main>
 <script>
 
@@ -24,6 +24,9 @@ $('jg').innerHTML=[0,1].map(i=>'<div class="j"><div class="jb" style="height:'+c
 document.querySelectorAll('#jg .b').forEach(b=>b.onclick=()=>act(b.dataset.a));
 $('m').textContent=v.includes(t)?'🎉 Μπράβο! Το κατάφερες σε '+mv+' κινήσεις!':'Κινήσεις: '+mv}
 function act(a){if(v.includes(t))return;const i=+a[1],j=1-i;if(a[0]=='f')v[i]=cap[i];else if(a[0]=='e')v[i]=0;else{const q=Math.min(v[i],cap[j]-v[j]);v[i]-=q;v[j]+=q}mv++;draw()}
+const _t=s=>window.dkeT?dkeT(s):s;$('hp').onclick=()=>{if(v.includes(t))return;const key=x=>x[0]+','+x[1];const A=['f0','f1','e0','e1','p0','p1'];const ap=(x,a)=>{const w=x.slice(),i=+a[1],j=1-i;if(a[0]=='f')w[i]=cap[i];else if(a[0]=='e')w[i]=0;else{const q=Math.min(w[i],cap[j]-w[j]);w[i]-=q;w[j]+=q}return w};
+ const seen=new Set([key(v)]);let q=[[v,null]],first=null;while(q.length&&!first){const nq=[];for(const[x,f]of q){for(const a of A){const y=ap(x,a);if(key(y)==key(x)||seen.has(key(y)))continue;seen.add(key(y));const ff=f||a;if(y.includes(t)){first=ff;break}nq.push([y,ff])}if(first)break}q=nq}
+ if(!first)return;const N0={f:'Γέμισε',e:'Άδειασε',p:'Ρίξε στην άλλη'};$('m').textContent=_t('💡 Δοκίμασε: «')+_t(N0[first[0]])+_t('» στην κανάτα')+' '+cap[+first[1]]+'L';const b=document.querySelector('#jg .b[data-a="'+first+'"]');if(b){b.classList.add('pulse');setTimeout(()=>b.classList.remove('pulse'),3200)}};
 $('nw').onclick=init;init();
 
 </script></body></html>

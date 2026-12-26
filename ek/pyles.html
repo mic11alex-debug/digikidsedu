@@ -7,12 +7,12 @@
 html,body{max-width:100%;overflow-x:hidden}body{margin:0;font-family:Fredoka,system-ui,sans-serif;background:var(--paper);color:var(--tx);font-size:19px;min-height:100vh}
 header{background:linear-gradient(135deg,#f59e0b,#3b82f6);color:#fff;padding:14px 16px;text-align:center}header h1{margin:0;font-size:clamp(26px,5vw,36px)}header p{margin:2px 0 0;opacity:.95;font-size:15px}
 main{max-width:680px;margin:0 auto;padding:10px 12px 34px}.hint{color:var(--mu);font-size:15px;margin:8px 4px;line-height:1.4}
-</style><script src="/i18n.js"></script></head><body>
+.pulse{outline:5px solid #facc15!important;outline-offset:2px;animation:hpl .5s 6}@keyframes hpl{50%{transform:scale(1.12)}}</style><script src="/i18n.js"></script></head><body>
 <header><h1>💡 Λογικές πύλες</h1><p>Βάλε τους διακόπτες στη σωστή θέση για να ανάψει (ή να σβήσει) η λάμπα!</p></header>
 <main>
 <style>.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0}.b{border:3px solid var(--line);background:#fff;font:700 17px Fredoka;border-radius:99px;padding:8px 16px;cursor:pointer;color:var(--tx)}.b.on{background:var(--sun)}.b:disabled{opacity:.4}.msg{text-align:center;font-weight:700;min-height:32px;font-size:20px;margin:8px}.hint{text-align:center}.sc{text-align:center;font-size:21px;font-weight:700}</style>
 <style>#ci{display:flex;align-items:center;justify-content:center;gap:10px;margin:14px 0;flex-wrap:nowrap;overflow:hidden}.gt{display:flex;align-items:center;gap:6px}.ins{display:flex;flex-direction:column;gap:10px}.gb{border:4px solid #94a3b8;border-radius:12px;padding:10px 8px;font:700 16px Fredoka;background:#fff;min-width:52px;text-align:center}.gb.on{border-color:#16a34a;background:#dcfce7}.wr{width:18px;height:6px;border-radius:3px;background:#cbd5e1}.wr.on{background:#16a34a}.swb{width:58px;height:58px;border-radius:14px;border:4px solid var(--line);font:700 18px Fredoka;cursor:pointer;background:#e2e8f0}.swb.on{background:#86efac}.lp{font-size:56px;filter:grayscale(1) opacity(.4)}.lp.on{filter:none}</style>
-<div class="row" id="lv"></div><div class="msg" id="m"></div><div id="ci"></div><div class="row"><button class="b" id="nx">➡️ Επόμενο</button></div>
+<div class="row" id="lv"></div><div class="msg" id="m"></div><div id="ci"></div><div class="row"><button class="b" id="nx">➡️ Επόμενο</button><button class="b" id="hp">💡 Βοήθεια</button></div>
 <p class="hint">ΚΑΙ: ανάβει μόνο αν ανάβουν και τα δύο. Ή: ανάβει αν ανάβει τουλάχιστον ένα. ΟΧΙ: αντιστρέφει (ό,τι μπαίνει αναποδογυρίζει). Πάτα τους διακόπτες Α, Β, Γ.</p>
 </main>
 <script>
@@ -26,6 +26,8 @@ function draw(){const t=LV[lvl],v=val(t);$('lv').innerHTML=LV.map((_,i)=>'<butto
 $('ci').innerHTML=ren(t)+'<span class="wr'+(v?' on':'')+'"></span><div class="lp'+(v?' on':'')+'">💡</div>';
 document.querySelectorAll('.swb').forEach(b=>b.onclick=()=>{if(done)return;sw[b.dataset.s]=!sw[b.dataset.s];draw()});
 done=v==goal;$('m').textContent=done?'🎉 Μπράβο! Η λάμπα '+(goal?'άναψε':'έσβησε')+'!':'Στόχος: '+(goal?'άναψε':'σβήσε')+' τη λάμπα'}
+const _t=s=>window.dkeT?dkeT(s):s;$('hp').onclick=()=>{if(done)return;const K=['A','B','C'];let best=null;for(let m=0;m<8;m++){const t={A:!!(m&1),B:!!(m&2),C:!!(m&4)};const save=sw;sw=t;const ok=val(LV[lvl])===goal;sw=save;if(!ok)continue;const d=K.filter(k=>t[k]!==sw[k]);if(!best||d.length<best.length)best=d}
+ if(!best||!best.length)return;const k=best[0];$('m').textContent=_t('💡 Δοκίμασε να πατήσεις τον διακόπτη')+' '+LB[k]+'!';const b=document.querySelector('.swb[data-s="'+k+'"]');if(b){b.classList.add('pulse');setTimeout(()=>b.classList.remove('pulse'),3200)}};
 $('nx').onclick=()=>{lvl=(lvl+1)%LV.length;init()};init();
 
 </script></body></html>

@@ -132,12 +132,12 @@ input.nm{font:600 15px Fredoka;border:2px solid #cbd5e1;border-radius:10px;paddi
 .app.big #stw{max-width:720px}
 .pick2{display:flex;gap:6px;justify-content:center;width:100%}
 .mini{font-size:12px;color:#475569}
-</style><script src="/i18n.js"></script></head><body>
+.pulse{outline:5px solid #facc15!important;outline-offset:2px;animation:hpl .5s 6}@keyframes hpl{50%{transform:scale(1.12)}}</style><script src="/i18n.js"></script></head><body>
 <header><h1>🧩 Προγραμματισμός με μπλοκ</h1><p>Σύρε μπλοκ, φτιάξε πρόγραμμα και δες το είδωλο να ζωντανεύει!</p></header>
 <div class="top">
  <button class="bt go" id="bgo">🏁 Εκκίνηση</button><button class="bt stop" id="bstop">⏹ Στοπ</button><button class="bt" id="brst">⟲ Καθάρισμα σκηνής</button>
  <select class="bt" id="bex" aria-label="Παραδείγματα"><option value="">📚 Παραδείγματα…</option></select>
- <button class="bt" id="bsave">💾 Σώσε</button><button class="bt" id="bopen">📂 Άνοιξε</button><button class="bt" id="bclr">🗑 Καθαρισμός</button>
+ <button class="bt" id="bsave">💾 Σώσε</button><button class="bt" id="bopen">📂 Άνοιξε</button><button class="bt" id="bclr">🗑 Καθαρισμός</button><button class="bt" id="bhelp">💡 Βοήθεια</button>
  <input type="file" id="fopen" accept=".json,application/json" hidden>
 </div>
 <div class="app" id="app">
@@ -1042,4 +1042,5 @@ $('bex').onchange=()=>{const k=$('bex').value;$('bex').value='';if(!k)return;con
  else{sprites=[mkSprite(16)];renderAll();pushU()}
  fitStage();requestAnimationFrame(tick);setTimeout(fitStage,300)})();
 window.addEventListener('beforeunload',()=>{try{localStorage.setItem('dk_blocks',JSON.stringify(ser()))}catch(e){}});
-</script><script src="imgsearch.js"></script></body></html>
+</script><script src="imgsearch.js"></script><script>document.getElementById('bhelp').onclick=()=>{const d=document.querySelector('details');if(d){d.open=true;d.scrollIntoView({behavior:'smooth',block:'center'})}const x=document.getElementById('bex');if(x){x.classList.add('pulse');setTimeout(()=>x.classList.remove('pulse'),3200)}};</script>
+</body></html>

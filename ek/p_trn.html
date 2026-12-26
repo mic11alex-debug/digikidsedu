@@ -229,10 +229,10 @@ function intro(){let r=0;const P=[['Πώς πλένω τα δόντια μου;'
  go()}
 
 const say=t=>{const b=$('#bb');if(b)b.textContent=t};
-let hc=0;const flat=p=>p.flatMap(b=>b.r?Array(b.r).fill(b.b).flat():[b.m]).join('');
+let hc=0;const _t=s=>window.dkeT?dkeT(s):s;const flat=p=>p.flatMap(b=>b.r?Array(b.r).fill(b.b).flat():[b.m]).join('');
 function help(){const b=$('#bb');if(!b||running)return;hc++;if(hc===1){say(L.t);return}
  const P=prog.flatMap(q=>q.r?Array(q.r).fill(q.b).flat():[q.m]).join(''),S=flat(L.sol);
- if(S.startsWith(P)&&P.length<S.length){const m=S[P.length];const lab=(L.rel?NMr[m]:NM[m]);say('Το επόμενο κομμάτι είναι «'+lab+'». Το φώτισα!'+(L.rep&&L.sol.some(q=>q.r)?' Αν βλέπεις κομμάτια που επαναλαμβάνονται, δοκίμασε την 🔁 Επανάληψη.':''));const c=document.querySelector('.cmd[data-m="'+m+'"]');if(c){c.classList.add('pulse');setTimeout(()=>c.classList.remove('pulse'),3200)}}
+ if(S.startsWith(P)&&P.length<S.length){const m=S[P.length];const lab=(L.rel?NMr[m]:NM[m]);say(_t('Το επόμενο κομμάτι είναι «')+_t(lab)+_t('». Το φώτισα!')+(L.rep&&L.sol.some(q=>q.r)?' '+_t('Αν βλέπεις κομμάτια που επαναλαμβάνονται, δοκίμασε την 🔁 Επανάληψη.'):''));const c=document.querySelector('.cmd[data-m="'+m+'"]');if(c){c.classList.add('pulse');setTimeout(()=>c.classList.remove('pulse'),3200)}}
  else if(S===P)say('Το πρόγραμμά σου μοιάζει σωστό! Πάτα ▶ Τρέξε.');
  else say('Η δική μου λύση ξεκινά αλλιώς. Αν το Ρόμπι δεν πάει εκεί που θες, σβήσε το τελευταίο κομμάτι με ⌫ ή ξεκίνα με 🗑 και ξαναδοκίμασε.')}
 function play(i){hc=0;tk++;I=i;L=LV[i];prog=[];act=null;running=false;
@@ -302,12 +302,12 @@ m:`<svg viewBox="0 0 80 100" aria-hidden="true"><path d="M16 96c0-26 8-40 24-40s
 
 function river(){let st,log,cross,over,anim,msg='',rh=0;const sc=new Set();
  const NMs={w:'τον λύκο',s:'το πρόβατο',c:'το μαρούλι'},NMn={w:'Λύκος',s:'Πρόβατο',c:'Μαρούλι'};
- const help=()=>{if(over)return;const K=['w','s','c'],o=x=>x==='L'?'R':'L';rh++;let a={w:st.w,s:st.s,c:st.c,b:st.b};if(st.p)a[st.p]=st.b;
+ const help=()=>{if(over)return;const _t=s=>window.dkeT?dkeT(s):s;const K=['w','s','c'],o=x=>x==='L'?'R':'L';rh++;let a={w:st.w,s:st.s,c:st.c,b:st.b};if(st.p)a[st.p]=st.b;
   const key=z=>z.w+z.s+z.c+z.b,seen=new Set([key(a)]);let q=[[a,null]];let first=null;
   while(q.length&&first===null){const nq=[];for(const [z,f] of q){for(const k of [null,...K]){if(k&&z[k]!==z.b)continue;const n={...z,b:o(z.b)};if(k)n[k]=n.b;const fr=z.b;if(n.w===fr&&n.s===fr||n.s===fr&&n.c===fr)continue;const ky=key(n);if(seen.has(ky))continue;seen.add(ky);const ff=f===null?{k}:f;if(K.every(x=>n[x]==='R')){first=ff;break}nq.push([n,ff])}if(first)break}q=nq}
-  if(!first)msg='Εδώ κάτι δεν βγαίνει. Πάτα «Από την αρχή» και ξαναδοκίμασε!';
-  else if(st.p){msg=first.k===st.p?'Σωστά τον πήρες! Τώρα πάτα «Πέρασε στην άλλη όχθη».':'Καλύτερα να μην πάρεις αυτόν τώρα. Πάτα πάνω του για να τον κατεβάσεις και σκέψου ποιον να πάρεις.'}
-  else msg=first.k?'Πάτα '+NMs[first.k]+' για να μπει στη βάρκα και μετά «Πέρασε στην άλλη όχθη».':'Πέρασε μόνος σου, χωρίς κανέναν στη βάρκα: πάτα «Πέρασε στην άλλη όχθη».';
+  if(!first)msg=_t('Εδώ κάτι δεν βγαίνει. Πάτα «Από την αρχή» και ξαναδοκίμασε!');
+  else if(st.p){msg=_t(first.k===st.p?'Σωστά τον πήρες! Τώρα πάτα «Πέρασε στην άλλη όχθη».':'Καλύτερα να μην πάρεις αυτόν τώρα. Πάτα πάνω του για να τον κατεβάσεις και σκέψου ποιον να πάρεις.')}
+  else msg=first.k?_t('Πάτα')+' '+_t(NMs[first.k])+' '+_t('για να μπει στη βάρκα και μετά «Πέρασε στην άλλη όχθη».'):_t('Πέρασε μόνος σου, χωρίς κανέναν στη βάρκα: πάτα «Πέρασε στην άλλη όχθη».');
   draw()};
  const init=()=>{st={w:'L',s:'L',c:'L',b:'L',p:null};log=[];cross=0;over='';msg='';anim=false;draw()};
  const check=()=>{if(['w','s','c'].every(k=>st[k]==='R')){ok();burst(innerWidth/2,innerHeight/3);const q=Math.min(cross<=7?3:cross<=9?2:1,rh?2:3);ST.set('river',q);CMP.done('river');over='Μπράβο! Πέρασαν όλοι! 🎉 '+stars(q)+' Με '+cross+' διαδρομές. Το λιγότερο που γίνεται είναι 7.';draw()}};

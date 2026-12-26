@@ -56,7 +56,7 @@ nav.n{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:3
 .cert{border:6px double var(--amber);border-radius:20px;padding:18px;text-align:center;background:var(--hl);margin-top:12px}
 .cert input{font:700 24px Fredoka;text-align:center;border:0;border-bottom:3px solid var(--amber);background:transparent;color:var(--tx);width:90%;outline:0}
 @media(max-width:560px){.mock .body{grid-template-columns:1fr}.side{flex-direction:row;flex-wrap:wrap}.f label{width:60px}}
-</style><style id="prcss">
+.pulse{outline:5px solid #facc15!important;outline-offset:2px;animation:hpl .5s 6}@keyframes hpl{50%{transform:scale(1.12)}}</style><style id="prcss">
 #prn{display:none}
 #prn .ph{margin:0 0 3mm;font-size:22pt;text-align:center}
 #prn .pn{display:flex;gap:6mm;align-items:flex-end;font-size:12pt;margin:0 0 6mm;color:#444}
@@ -106,7 +106,7 @@ input[type=range]{vertical-align:middle;max-width:160px}
 <div class="row"><label>🐢🐇 Ταχύτητα τέρατος:</label><select id="sp"><option value="700">αργή</option><option value="450" selected>μέτρια</option><option value="250">γρήγορη</option></select></div>
 <div class="row"><label>❤️ Ζωές:</label><select id="lv"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></div>
 <div class="row"><label>🏆 Νικάω όταν:</label><select id="wn"><option value="all">μαζέψω όλα τα αστέρια</option><option value="s10">φτάσω 10 πόντους</option><option value="s20">φτάσω 20 πόντους</option><option value="t30">επιβιώσω 30 δευτερόλεπτα</option></select></div></div>
-<div class="row" style="justify-content:center"><button class="btn" id="play">▶️ Παίξε!</button><button class="btn g" id="stop" style="display:none">✏️ Επεξεργασία</button></div>
+<div class="row" style="justify-content:center"><button class="btn" id="play">▶️ Παίξε!</button><button class="btn g" id="hlp">💡 Βοήθεια</button><button class="btn g" id="stop" style="display:none">✏️ Επεξεργασία</button></div>
 <div class="row" style="justify-content:center"><button class="bt" id="sv">💾 Αποθήκευση</button><button class="bt" id="ld">📂 Φόρτωση</button></div>
 </div></div><p class="hint2">👆 Διάλεξε εργαλείο και πάτα στο πλέγμα για να βάλεις παίκτη, αστέρια, βόμβες, τοίχους και τέρατα. Μετά διάλεξε τους κανόνες και πάτησε «Παίξε!». Το παιχνίδι που έφτιαξες είναι δικό σου!</p><div id="msg"></div></div></main>
 <script>
@@ -199,4 +199,5 @@ function prnOut(title,html,o){o=o||{};
   setTimeout(()=>{if(!started){const inner=p.innerHTML;end();prPop(title,inner)}else if(!ended){addEventListener('pointerdown',end,{once:true,capture:true});setTimeout(end,120000)}},500)},60)}
 
 function prDip(what,name){return '<div class="dip"><div style="font-size:60pt">🎓</div><div class="dt">Δίπλωμα</div><div class="dx">Απονέμεται στον/στην</div><div class="dn">'+(name?escP(name):'&nbsp;'.repeat(24))+'</div><div class="dx">'+escP(what)+'</div></div>'}
-</script></body></html>
+</script><script>document.getElementById('hlp').onclick=()=>{const h=document.getElementById('hud');if(h)h.textContent='💡 1. Σχεδίασε τον κόσμο · 2. Διάλεξε κανόνες · 3. Πάτα Παίξε! Θες έτοιμο; Πάτα 📋.';const b=document.getElementById('smp');if(b){b.classList.add('pulse');setTimeout(()=>b.classList.remove('pulse'),3200)}};</script>
+</body></html>

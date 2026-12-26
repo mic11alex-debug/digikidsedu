@@ -37,7 +37,7 @@ main{max-width:640px;margin:0 auto;padding:14px 14px 30px}
 <div class="row"><div class="lab">Πόσοι δίσκοι;</div><button class="ch" data-n="3">3</button><button class="ch on" data-n="4">4</button><button class="ch" data-n="5">5</button><button class="ch" data-n="6">6</button><button class="ch" data-n="7">7</button></div>
 <div class="row"><div class="pill"><small>Δίσκοι</small><b id="dn">4</b></div><div class="pill"><small>Κινήσεις</small><b id="mv">0</b></div><div class="pill"><small>Ελάχιστες</small><b id="mn">15</b></div><div class="pill"><small>Ρεκόρ</small><b id="bs">–</b></div></div>
 <div id="msg">Μετάφερε όλους τους δίσκους στον τρίτο στύλο!</div><div id="st"></div>
-<div class="row"><button class="btn g" id="un">↶ Αναίρεση</button><button class="btn g" id="rs">🔄 Ξανά</button><button class="btn g" id="sv">👀 Δείξε τη λύση</button></div>
+<div class="row"><button class="btn g" id="un">↶ Αναίρεση</button><button class="btn g" id="rs">🔄 Ξανά</button><button class="btn g" id="hp">💡 Βοήθεια</button><button class="btn g" id="sv">👀 Δείξε τη λύση</button></div>
 <p class="tip">Πάτα έναν στύλο για να σηκώσεις τον πάνω δίσκο και πάτα άλλον για να τον αφήσεις. Ένας μεγάλος δίσκος δεν κάθεται πάνω σε μικρότερο. Πλήκτρα 1 2 3 · U αναίρεση · R ξανά.</p>
 </main>
 <script>
@@ -56,6 +56,9 @@ function draw(){const st=$('st');st.innerHTML='';pegs.forEach((p,i)=>{const e=do
 function tap(i){if(over)return;if(sel0<0){if(!pegs[i].length){beep(200,.1,'square');return}sel0=i;beep(500,.05);draw();return}
  if(sel0===i){sel0=-1;draw();return}const d=pegs[sel0][pegs[sel0].length-1],t=pegs[i];if(t.length&&t[t.length-1]<d){$('msg').textContent='Ένας μεγάλος δίσκος δεν κάθεται πάνω σε μικρότερο! 🙅';beep(180,.2,'square');sel0=-1;draw();return}
  move(sel0,i);sel0=-1;$('msg').textContent='';draw();check()}
+const _t=s=>window.dkeT?dkeT(s):s;$('hp').onclick=()=>{if(over||busy)return;const enc=p=>{const a=new Array(N);p.forEach((pg,i)=>pg.forEach(d=>a[d-1]=i));return a.join('')};const mv=a=>{const o=[];const top=[-1,-1,-1];for(let d=a.length;d>=1;d--)top[+a[d-1]]=d;for(let f=0;f<3;f++)for(let t=0;t<3;t++){if(f==t||top[f]<0)continue;if(top[t]>=0&&top[t]<top[f])continue;const b=a.split('');b[top[f]-1]=String(t);o.push([f,t,b.join('')])}return o};
+ const goal='2'.repeat(N),s0=enc(pegs),seen=new Set([s0]);let q=[[s0,null]],first=null;if(s0===goal)return;while(q.length&&!first){const nq=[];for(const[x,f]of q){for(const[a,b,y]of mv(x)){if(seen.has(y))continue;seen.add(y);const ff=f||[a,b];if(y===goal){first=ff;break}nq.push([y,ff])}if(first)break}q=nq}
+ if(!first)return;sel0=-1;draw();const pe=$('st').children;pe[first[0]].classList.add('hint');pe[first[1]].classList.add('hint');$('msg').textContent=_t('💡 Σήκωσε τον πάνω δίσκο από τον στύλο')+' '+(first[0]+1)+' '+_t('και βάλ’ τον στον στύλο')+' '+(first[1]+1)+'.'};
 function move(a,b){pegs[b].push(pegs[a].pop());moves++;hist.push([a,b]);$('un').disabled=false;beep(380+pegs[b].length*40,.07)}
 function check(){if(pegs[2].length===N){over=true;const mn=(1<<N)-1,b=LS.get('hanoi'+N,0);let t='🎉 Μπράβο! Τα κατάφερες σε '+moves+' κινήσεις'+(moves===mn?' – τέλεια, ο μικρότερος δυνατός αριθμός! ⭐':'.');if(!b||moves<b){LS.set('hanoi'+N,moves);$('bs').textContent=moves;t+=' 🏆'}$('msg').textContent=t;fanfare()}}
 function undo(){if(over||!hist.length)return;const [a,b]=hist.pop();pegs[a].push(pegs[b].pop());moves--;sel0=-1;$('un').disabled=!hist.length;draw()}
