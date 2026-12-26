@@ -20,7 +20,7 @@ h1{font-weight:900;font-size:clamp(28px,6vw,46px);line-height:1.05;margin:6px 0;
 .gc{border-radius:22px;border:3px solid var(--ink);padding:12px 8px;text-align:center;cursor:pointer;color:var(--ink);box-shadow:0 6px 0 #0007;font:900 16px/1.15 Commissioner,sans-serif}
 .gc i{display:block;font-style:normal;font-size:44px;line-height:1.2}.gc small{display:block;font-size:11px;font-weight:700;opacity:.75;margin-top:2px}.gc em{display:block;font-style:normal;color:#e69a00;font-size:12px;height:14px;letter-spacing:-1px}
 .gc:active{transform:translateY(4px);box-shadow:0 2px 0 #0007}
-.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.top h2{margin:0;flex:1;font-size:clamp(18px,3vw,24px)}.cn{background:#ffffff22;border-radius:999px;padding:2px 14px}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.top h2{margin:0;flex:1;font-size:clamp(18px,3vw,24px)}.cn{background:#ffffff22;border-radius:999px;padding:2px 14px;margin-right:84px}
 .stage{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;align-items:flex-start}
 .board{flex:1;min-width:280px;max-width:520px;margin:0 auto}.side{flex:1;min-width:250px}
 .say{display:flex;gap:10px;align-items:flex-start;margin:0 0 12px}
@@ -176,6 +176,7 @@ const GAMES=[
   draw();say('Διάλεξε χρώμα και συμπλήρωσε τα κενά, ώστε να συνεχίζεται το μοτίβο.');
   c.set(()=>{const q=cell.find(z=>z.hid&&!cur[z.x+','+z.y]);if(!q)return;const b=document.querySelector(`.px[data-k="${q.x},${q.y}"]`),o=document.querySelector(`.op[data-c="${val(q.x,q.y)}"]`);pls(b);pls(o);say('Βάλε αυτό το χρώμα σε αυτό το κουτί.')})}},
 ];
+hub();
 </script>
 </body>
 </html>

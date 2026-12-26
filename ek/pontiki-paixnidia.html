@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ποντίκι και πληκτρολόγιο</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;700;900&display=swap">
+<style>
+:root{--ink:#1a1446;--y:#ffd84d;--g:#3ddc84;--r:#ff6b6b;--b:#5aa9ff;color-scheme:dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font:700 18px/1.35 Commissioner,system-ui,sans-serif;color:#fff;-webkit-user-select:none;user-select:none}
+body{background:radial-gradient(1.5px 1.5px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 78% 12%,#fff,transparent),radial-gradient(1.5px 1.5px at 40% 70%,#fff9,transparent),radial-gradient(1px 1px at 90% 60%,#fff,transparent),radial-gradient(ellipse at 85% 0%,#a83a7a 0,transparent 55%),radial-gradient(ellipse at 0% 100%,#2a4ca8 0,transparent 55%),#0b0f3a;background-attachment:fixed}
+.wrap{max-width:1000px;margin:0 auto;padding:14px 16px 28px}
+h1{font-weight:900;font-size:clamp(28px,6vw,46px);line-height:1.05;margin:6px 0;background:linear-gradient(90deg,#7fd6ff,#a78bfa,#ff8fc7);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{margin:0 0 10px;opacity:.9;font-weight:400}
+.btn{font:900 17px Commissioner,sans-serif;color:var(--ink);background:var(--y);border:0;border-radius:14px;padding:9px 16px;box-shadow:0 5px 0 #b8941c;cursor:pointer}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #b8941c}.btn:disabled{opacity:.5}
+.btn.g{background:var(--g);box-shadow:0 5px 0 #1d9a55}.btn.r{background:var(--r);box-shadow:0 5px 0 #b83a3a;color:#fff}.btn.b{background:var(--b);box-shadow:0 5px 0 #2b6cb8}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:10px}
+.gc{border-radius:22px;border:3px solid var(--ink);padding:12px 8px;text-align:center;cursor:pointer;color:var(--ink);box-shadow:0 6px 0 #0007;font:900 16px/1.15 Commissioner,sans-serif}
+.gc i{display:block;font-style:normal;font-size:44px;line-height:1.2}.gc small{display:block;font-size:11px;font-weight:700;opacity:.75;margin-top:2px}.gc em{display:block;font-style:normal;color:#e69a00;font-size:12px;height:14px;letter-spacing:-1px}
+.gc:active{transform:translateY(4px);box-shadow:0 2px 0 #0007}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.top h2{margin:0;flex:1;font-size:clamp(18px,3vw,24px)}.cn{background:#ffffff22;border-radius:999px;padding:2px 14px;margin-right:84px}
+.stage{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;align-items:flex-start}
+.board{flex:1;min-width:280px;max-width:520px;margin:0 auto}.side{flex:1;min-width:250px}
+.say{display:flex;gap:10px;align-items:flex-start;margin:0 0 12px}
+.bub{background:#fff;color:var(--ink);border-radius:18px;padding:10px 14px;position:relative;flex:1;font-size:17px}
+.bub:before{content:'';position:absolute;left:-10px;top:16px;border:10px solid transparent;border-left:0;border-right-color:#fff}
+.face{width:52px;flex:none}.face svg{width:100%;display:block}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.panel{background:#ffffff1c;border:3px solid #ffffff44;border-radius:24px;padding:12px;box-shadow:0 7px 0 #0005}
+.pulse{outline:5px solid #facc15!important;outline-offset:2px;animation:hpl .5s 6}@keyframes hpl{50%{transform:scale(1.1)}}
+.shk{animation:sk .3s}@keyframes sk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.ov{position:fixed;inset:0;background:#0b0f3acc;display:grid;place-items:center;z-index:50;padding:14px}
+.ov .card{background:#27237a;border:3px solid #ffffff55;border-radius:24px;padding:18px;max-width:420px;text-align:center}
+.st{font-size:44px;letter-spacing:6px;color:#ffd84d}
+.cf{position:fixed;top:-30px;font-size:26px;z-index:60;pointer-events:none;animation:cf linear forwards}@keyframes cf{to{transform:translateY(110vh) rotate(360deg)}}
+.opts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px}
+.op{font:900 24px Commissioner,sans-serif;min-width:64px;min-height:64px;border-radius:16px;border:4px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;box-shadow:0 5px 0 #0007;padding:4px 14px}
+.op:active{transform:translateY(4px);box-shadow:0 1px 0 #0007}
+/* κύπελλα */
+.cups{position:relative;height:210px;margin:0 auto;max-width:420px}
+.cup{position:absolute;bottom:20px;width:30%;transition:left .35s,transform .3s;cursor:pointer}.cup svg{width:100%;display:block}
+.ball{position:absolute;bottom:20px;width:11%;transition:left .35s;pointer-events:none}.ball svg{width:100%;display:block}
+.cup.up{transform:translateY(-70px)}
+/* κάθρεφτης / πλέγματα */
+.pg{display:grid;gap:4px;margin:0 auto;max-width:440px}
+.px{aspect-ratio:1;border-radius:8px;background:#eef2ff;border:2px solid #aab3e8;cursor:pointer;padding:0}
+.px.on{background:var(--c,#5aa9ff);border-color:#1a1446}.px.cur{outline:4px solid #fff}
+.mid{position:relative}.mid:after{content:'';position:absolute;top:-4px;bottom:-4px;left:50%;border-left:4px dashed #ffd84d}
+/* σωλήνες */
+.tl{aspect-ratio:1;background:#2b3a6b;border-radius:8px;cursor:pointer;padding:0;border:0;position:relative}.tl svg{width:100%;height:100%;display:block}
+/* ολίσθηση */
+.sl{display:grid;gap:3px;margin:0 auto;max-width:360px;background:#fff;border:4px solid var(--ink);border-radius:16px;padding:4px}
+.sl .t{aspect-ratio:1;cursor:pointer;border-radius:6px;overflow:hidden;background:#eef2ff;padding:0;border:0}.sl .t svg{width:100%;height:100%;display:block}.sl .t.em{background:#cbd2f5;cursor:default}
+/* κάρτες */
+.mem{display:grid;gap:8px;margin:0 auto;max-width:460px}
+.cd{aspect-ratio:1;border-radius:14px;border:4px solid var(--ink);cursor:pointer;display:grid;place-items:center;font-size:clamp(22px,8vw,44px);background:linear-gradient(135deg,#a78bfa,#ff8fc7);color:#fff;box-shadow:0 4px 0 #0007;padding:0;transition:transform .25s}
+.cd.o{background:#fff;transform:rotateY(0)}.cd.m{background:#c8f7d8}
+.hv{display:flex;gap:18px;justify-content:center}.hv>div{display:flex;flex-direction:column;gap:10px}
+.hp{width:84px;height:84px;border-radius:16px;border:4px solid var(--ink);background:#fff;cursor:pointer;padding:0;box-shadow:0 4px 0 #0007;position:relative;overflow:hidden}.hp svg{width:100%;height:100%;display:block}.hp.sel{outline:5px solid var(--b)}.hp.m{background:#c8f7d8;opacity:.6}
+.rb{display:flex;gap:16px;justify-content:center;align-items:flex-end;flex-wrap:wrap}.rb>div{text-align:center;font-size:14px}.rb svg{width:170px;height:auto;display:block;background:#fff;border:4px solid var(--ink);border-radius:20px}
+.rp{cursor:pointer}
+.seq{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:6px 0}
+.sq{min-width:56px;height:64px;border-radius:14px;border:4px solid var(--ink);background:#fff;color:var(--ink);display:grid;place-items:center;font-size:30px;font-weight:900;padding:0 8px}.sq.q{background:#ffd84d}
+.bead{width:52px;height:52px;border-radius:50%;border:4px solid var(--ink);box-shadow:inset -6px -6px 0 #0002}
+</style>
+<script src="/i18n.js"></script>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+const $=s=>document.querySelector(s),app=$('#app');
+const rnd=n=>Math.floor(Math.random()*n),sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a},pick=a=>a[rnd(a.length)];
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const stars=n=>'★'.repeat(n||0)+'☆'.repeat(3-(n||0));
+const KEY='dk_pontiki_v1',PS=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return{}}},PSset=(k,n)=>{try{const s=PS();s[k]=Math.max(s[k]||0,n);localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}};
+const faceSVG=`<svg viewBox="0 0 64 64"><circle cx="32" cy="38" r="20" fill="#ffcf9f" stroke="#1a1446" stroke-width="3.5"/><path d="M12 36c0-14 8-26 20-26s20 12 20 26z" fill="#a78bfa" stroke="#1a1446" stroke-width="3.5" stroke-linejoin="round"/><circle cx="32" cy="14" r="4" fill="#ffd84d" stroke="#1a1446" stroke-width="2.5"/><circle cx="24" cy="46" r="2.8" fill="#1a1446"/><circle cx="40" cy="46" r="2.8" fill="#1a1446"/><path d="M25 53q7 6 14 0" stroke="#1a1446" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`;
+const PAL=['#ef4444','#ff9f43','#ffd84d','#3ddc84','#5aa9ff','#a78bfa','#ff8fc7'];
+const SCENES=[`<rect width="300" height="300" fill="#8fd4ff"/><circle cx="240" cy="60" r="34" fill="#ffd84d" stroke="#1a1446" stroke-width="8"/><rect y="200" width="300" height="100" fill="#6fdc8c"/><rect x="70" y="120" width="130" height="100" fill="#ff8d6b" stroke="#1a1446" stroke-width="8"/><path d="M56 124L135 52l79 72z" fill="#ef4444" stroke="#1a1446" stroke-width="8" stroke-linejoin="round"/><rect x="116" y="160" width="40" height="60" fill="#8b5a2b" stroke="#1a1446" stroke-width="7"/><rect x="82" y="140" width="28" height="28" fill="#fff" stroke="#1a1446" stroke-width="6"/>`,
+ `<rect width="300" height="300" fill="#5aa9ff"/><path d="M0 250q40-24 80 0t80 0 80 0 60-10v60H0z" fill="#3a86d8"/><ellipse cx="150" cy="140" rx="90" ry="56" fill="#ff9f43" stroke="#1a1446" stroke-width="8"/><path d="M230 140l50-44v88z" fill="#ffd84d" stroke="#1a1446" stroke-width="8" stroke-linejoin="round"/><circle cx="108" cy="124" r="14" fill="#fff" stroke="#1a1446" stroke-width="6"/><circle cx="104" cy="124" r="5" fill="#1a1446"/><path d="M80 158q12 14 28 8" fill="none" stroke="#1a1446" stroke-width="7" stroke-linecap="round"/>`];
+/* ---------- πλαίσιο ---------- */
+let G,r,errs,hc,done,ctx,H,GEN=0;const alive=()=>{const g=GEN;return()=>g===GEN};
+function hub(){GEN++;document.onkeydown=null;const P=PS();
+ app.innerHTML=`<h1>Ποντίκι και πληκτρολόγιο</h1><p class="sub">Διάλεξε ένα παιχνίδι!</p><div class="grid">${GAMES.map((g,i)=>`<button class="gc" style="background:${g.bg}" data-i="${i}"><i>${g.e}</i>${g.n}<small>${g.cl}</small><em>${P[g.k]?stars(P[g.k]):''}</em></button>`).join('')}</div>`;
+ app.querySelectorAll('.gc').forEach(b=>b.onclick=()=>start(+b.dataset.i))}
+function start(i){G=GAMES[i];r=0;errs=0;hc=0;done=0;H=null;
+ app.innerHTML=`<div class="top"><button class="btn b" id="mn">☰ Μενού</button><h2>${G.n}</h2><span class="cn" id="cn"></span></div><div class="stage"><div class="board"><div class="panel" id="gm"></div></div><div class="side"><div class="say"><span class="face">${faceSVG}</span><div class="bub" id="bb"></div></div><div class="bar"><button class="btn b" id="hp">💡 Βοήθεια</button><button class="btn r" id="rs">↺ Από την αρχή</button></div></div></div>`;
+ $('#mn').onclick=()=>{H=null;hub()};$('#rs').onclick=()=>start(i);$('#hp').onclick=()=>{hc++;if(H)H(hc)};round()}
+const say=t=>{const b=$('#bb');if(b)b.textContent=t};
+function round(){GEN++;document.onkeydown=null;H=null;$('#cn').textContent=(r+1)+' / '+G.R;G.round(r,{ok,bad,say,set:f=>H=f})}
+function ok(msg){if(done)return;say(msg||'Μπράβο!');r++;if(r>=G.R)return setTimeout(finish,600);setTimeout(round,900)}
+function bad(msg){errs++;say(msg||'Δοκίμασε ξανά!')}
+function finish(){done=1;const s=Math.min(errs<=1?3:errs<=4?2:1,hc?2:3);PSset(G.k,s);confetti();const i=GAMES.indexOf(G),nx=i+1<GAMES.length?i+1:-1;
+ setTimeout(()=>{const d=document.createElement('div');d.className='ov';d.innerHTML=`<div class="card"><div class="st">${stars(s)}</div><h2>Μπράβο! 🎉</h2><p>${hc?'Χρησιμοποίησες βοήθεια. ':''}${errs?'Λάθη: '+errs:'Χωρίς κανένα λάθος!'}</p><p><button class="btn g" id="nx">${nx>=0?'Επόμενο παιχνίδι ▶':'Στο μενού'}</button> <button class="btn" id="ag">Ξανά</button></p></div>`;document.body.appendChild(d);$('#nx').onclick=()=>{d.remove();nx>=0?start(nx):hub()};$('#ag').onclick=()=>{d.remove();start(i)}},500)}
+function confetti(){const em=['🎉','⭐','🎊','✨','🎈'];for(let i=0;i<28;i++){const c=document.createElement('span');c.className='cf';c.textContent=em[i%em.length];c.style.left=Math.random()*100+'vw';c.style.animationDuration=(1.8+Math.random()*1.6)+'s';c.style.animationDelay=Math.random()*.5+'s';document.body.append(c);setTimeout(()=>c.remove(),4200)}}
+const pls=(el)=>{el.classList.add('pulse');setTimeout(()=>el.classList.remove('pulse'),3200)};
+const opts=(list,cor,render)=>{const w=document.createElement('div');w.className='opts';list.forEach(o=>{const b=document.createElement('button');b.className='op';b.innerHTML=render?render(o):o;b.dataset.v=o;b.onclick=()=>{if(String(o)===String(cor))ctx_ok();else{bad();b.classList.remove('shk');void b.offsetWidth;b.classList.add('shk')}};w.append(b)});return w};
+let ctx_ok=()=>{};
+/* ---------- παιχνίδια ---------- */
+
+const KB={KeyA:'Α',KeyB:'Β',KeyG:'Γ',KeyD:'Δ',KeyE:'Ε',KeyZ:'Ζ',KeyH:'Η',KeyU:'Θ',KeyI:'Ι',KeyK:'Κ',KeyL:'Λ',KeyM:'Μ',KeyN:'Ν',KeyJ:'Ξ',KeyO:'Ο',KeyP:'Π',KeyR:'Ρ',KeyS:'Σ',KeyT:'Τ',KeyY:'Υ',KeyF:'Φ',KeyX:'Χ',KeyC:'Ψ',KeyV:'Ω'};
+const keyL=e=>KB[e.code]||'';
+const mons=c=>`<svg viewBox="0 0 100 100"><path d="M14 94q-4-60 36-66 40 6 36 66z" fill="${c}" stroke="#1a1446" stroke-width="6" stroke-linejoin="round"/><path d="M26 34l-8-20 20 10M74 34l8-20-20 10" fill="${c}" stroke="#1a1446" stroke-width="6" stroke-linejoin="round"/><circle cx="38" cy="54" r="10" fill="#fff" stroke="#1a1446" stroke-width="5"/><circle cx="64" cy="54" r="10" fill="#fff" stroke="#1a1446" stroke-width="5"/><circle cx="40" cy="55" r="4" fill="#1a1446"/><circle cx="62" cy="55" r="4" fill="#1a1446"/><path d="M34 74q16 14 32 0z" fill="#fff" stroke="#1a1446" stroke-width="5" stroke-linejoin="round"/></svg>`;
+const GAMES=[
+{k:'bal',n:'Σκάσε τα μπαλόνια',e:'🎈',bg:'#ffc9d9',cl:'Α΄–ΣΤ΄ · πληκτρολόγιο',R:3,round(i,c){const set=i===0?'ΑΕΙΟΜΝΤΠΚ':'ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩ';const goal=6;let pop=0,sp=0;const al=alive();
+  $('#gm').innerHTML=`<div id="sky" style="position:relative;height:320px;overflow:hidden;border-radius:18px;background:linear-gradient(#7fd6ff,#d9f2ff);border:4px solid #1a1446"></div>`;const sky=$('#sky');
+  say('Πάτα το γράμμα που βλέπεις στο μπαλόνι, στο πληκτρολόγιο ή με το ποντίκι!');
+  const colors=PAL;
+  const spawn=()=>{if(!al()||pop>=goal)return;const live=[...sky.children].map(b=>b.dataset.l);let l;do{l=set[rnd(set.length)]}while(live.includes(l));const b=document.createElement('button');b.dataset.l=l;b.style.cssText=`position:absolute;left:${6+rnd(78)}%;top:300px;width:58px;height:70px;border-radius:50% 50% 48% 48%;border:4px solid #1a1446;background:${pick(colors)};font:900 26px Commissioner;color:#1a1446;cursor:pointer;transition:top ${7-i}s linear;padding:0`;b.textContent=l;sky.append(b);requestAnimationFrame(()=>requestAnimationFrame(()=>b.style.top='-90px'));setTimeout(()=>b.remove(),(7-i)*1000+200);b.onclick=()=>hit(b)};
+  const hit=b=>{if(!b.isConnected||!al())return;b.textContent='💥';b.dataset.l='';b.style.background='transparent';b.style.border='0';b.style.fontSize='38px';setTimeout(()=>b.remove(),250);pop++;if(pop>=goal)c.ok('Έσκασες όλα τα μπαλόνια!')};
+  document.onkeydown=e=>{const l=keyL(e);if(!l)return;const b=[...sky.children].filter(x=>x.dataset.l===l).sort((a,d)=>a.offsetTop-d.offsetTop)[0];if(b)hit(b);else bad('Δεν υπάρχει μπαλόνι με αυτό το γράμμα.')};
+  const t=setInterval(()=>{if(!al())return clearInterval(t);if(pop>=goal)return clearInterval(t);if(sky.children.length<5)spawn()},800);spawn();
+  c.set(()=>{const b=[...sky.children].find(x=>x.dataset.l);if(b){pls(b);say('Βρες το γράμμα '+b.dataset.l+' στο πληκτρολόγιο και πάτα το.')}})}},
+{k:'whack',n:'Χτύπα το τέρας',e:'👾',bg:'#d8c8ff',cl:'Α΄–ΣΤ΄ · ποντίκι',R:2,round(i,c){const goal=8+i*4,tm=1500-i*300;let hit=0;const al=alive();
+  $('#gm').innerHTML=`<div id="wk" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">${Array.from({length:9},()=>`<div class="hole" style="aspect-ratio:1;background:radial-gradient(ellipse at 50% 85%,#1a1446 0 45%,#6b4a2b 46% 100%);border-radius:20px;position:relative;overflow:hidden;border:4px solid #1a1446"><button class="m" style="position:absolute;inset:6% 12% 0;border:0;background:none;padding:0;transform:translateY(110%);transition:transform .2s;cursor:pointer">${mons(pick(PAL))}</button></div>`).join('')}</div>`;
+  const ms=[...document.querySelectorAll('.m')];let cur=-1;say('Χτύπα κάθε τέρας που βγαίνει από την τρύπα!');
+  ms.forEach((m,k)=>m.onclick=()=>{if(k!==cur||!al())return;cur=-1;m.style.transform='translateY(110%)';hit++;say('Χτυπήθηκε! '+hit+' / '+goal);if(hit>=goal)c.ok('Τα έδιωξες όλα!')});
+  (async()=>{while(al()&&hit<goal){await sleep(400+rnd(500));if(!al())return;let k;do{k=rnd(9)}while(k===cur);cur=k;ms[k].style.transform='translateY(0)';await sleep(tm);if(!al())return;if(cur===k){ms[k].style.transform='translateY(110%)';cur=-1}}})();
+  c.set(()=>{if(cur>=0){pls(ms[cur]);say('Πάτα εδώ τώρα!')}else say('Περίμενε να βγει ένα τέρας.')})}},
+{k:'react',n:'Πράσινο φως',e:'🚦',bg:'#c8f7d8',cl:'Α΄–ΣΤ΄ · ποντίκι',R:3,round(i,c){const al=alive();let go=false,t0=0,tm;
+  $('#gm').innerHTML=`<button id="lt" style="width:100%;height:260px;border-radius:24px;border:6px solid #1a1446;background:#ef4444;color:#fff;font:900 30px Commissioner;cursor:pointer">Περίμενε...</button>`;const lt=$('#lt');say('Περίμενε να γίνει πράσινο και μετά πάτα όσο πιο γρήγορα μπορείς!');
+  const arm=()=>{go=false;lt.style.background='#ef4444';lt.textContent='Περίμενε...';tm=setTimeout(()=>{if(!al())return;go=true;t0=performance.now();lt.style.background='#3ddc84';lt.textContent='ΤΩΡΑ!'},1500+rnd(2500))};arm();
+  lt.onclick=()=>{if(!go){clearTimeout(tm);bad('Πολύ νωρίς! Περίμενε το πράσινο.');arm();return}const ms=Math.round(performance.now()-t0);go=false;lt.textContent=(ms/1000).toFixed(2)+' δευτ.';c.ok('Μπράβο! '+(ms/1000).toFixed(2)+' δευτερόλεπτα')};
+  c.set(()=>say(go?'Πάτα τώρα!':'Είναι ακόμα κόκκινο. Περίμενε.'))}},
+{k:'shapes',n:'Σκάσε τα σχήματα',e:'🔷',bg:'#b8e8ff',cl:'Α΄–Γ΄ · ποντίκι',R:3,round(i,c){const T=[['κύκλους','c'],['τετράγωνα','s'],['τρίγωνα','t'],['αστέρια','a']];const tg=T[(i+rnd(2)*1)%4===0?0:rnd(4)];const sv=(t,col)=>({c:`<circle cx="50" cy="50" r="38" fill="${col}" stroke="#1a1446" stroke-width="7"/>`,s:`<rect x="14" y="14" width="72" height="72" rx="6" fill="${col}" stroke="#1a1446" stroke-width="7"/>`,t:`<path d="M50 12L90 86H10z" fill="${col}" stroke="#1a1446" stroke-width="7" stroke-linejoin="round"/>`,a:`<path d="M50 8l12 28 30 3-23 20 7 30-26-16-26 16 7-30L8 39l30-3z" fill="${col}" stroke="#1a1446" stroke-width="6" stroke-linejoin="round"/>`}[t]);
+  let list=[];const nt=4+i;for(let k=0;k<nt;k++)list.push(tg[1]);while(list.length<12)list.push(pick(['c','s','t','a'].filter(x=>x!==tg[1])));list=sh(list);let left=nt;
+  $('#gm').innerHTML=`<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">${list.map(t=>`<button class="shp" data-t="${t}" style="background:#fff;border:4px solid #1a1446;border-radius:16px;padding:4px;cursor:pointer;aspect-ratio:1"><svg viewBox="0 0 100 100">${sv(t,pick(PAL))}</svg></button>`).join('')}</div>`;
+  say('Βρες και σκάσε όλα τα '+tg[0]+'!');
+  document.querySelectorAll('.shp').forEach(b=>b.onclick=()=>{if(b.dataset.t===tg[1]){b.innerHTML='<div style="font-size:38px">💥</div>';b.disabled=true;b.dataset.t='x';left--;if(!left)c.ok('Τα έσκασες όλα!')}else if(b.dataset.t!=='x'){bad('Αυτό δεν είναι από τα '+tg[0]+'.');b.classList.remove('shk');void b.offsetWidth;b.classList.add('shk')}});
+  c.set(()=>{const b=[...document.querySelectorAll('.shp')].find(x=>x.dataset.t===tg[1]);if(b)pls(b)})}},
+{k:'dots',n:'Ένωσε τις τελείες',e:'🔢',bg:'#ffe28a',cl:'Α΄–Γ΄ · ποντίκι',R:3,round(i,c){const star=Array.from({length:10},(_,k)=>{const a=-Math.PI/2+k*Math.PI/5,r=k%2?55:125;return[150+r*Math.cos(a),155+r*Math.sin(a)]});
+  const house=[[150,40],[260,140],[225,140],[225,255],[75,255],[75,140],[40,140]];
+  const heart=Array.from({length:14},(_,k)=>{const t=k/14*Math.PI*2;return[150+9*16*Math.pow(Math.sin(t),3)/1.9*1.0,150-9*(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))/1.9*1.0+10]});
+  const P=[{p:star,col:'#ffd84d',nm:'αστέρι'},{p:house,col:'#ff8d6b',nm:'σπίτι'},{p:heart,col:'#ef4444',nm:'καρδιά'}][i];let nx=0;
+  $('#gm').innerHTML=`<svg id="dsv" viewBox="0 0 300 300" style="width:100%;background:#fff;border:4px solid #1a1446;border-radius:20px"><polygon id="pf" points="" fill="${P.col}" stroke="#1a1446" stroke-width="5" stroke-linejoin="round" opacity="0"/><polyline id="pl" points="" fill="none" stroke="#1a1446" stroke-width="5" stroke-linecap="round"/>${P.p.map(([x,y],k)=>`<g class="dt" data-k="${k}" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="15" fill="#ffd84d" stroke="#1a1446" stroke-width="4"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="16" font-weight="900" font-family="Commissioner" fill="#1a1446">${k+1}</text></g>`).join('')}</svg>`;
+  say('Πάτα τις τελείες με τη σειρά, από το 1. Θα φτιάξεις ένα '+P.nm+'!');
+  const dr=()=>{$('#pl').setAttribute('points',P.p.slice(0,nx).map(q=>q.join()).join(' '))};
+  document.querySelectorAll('.dt').forEach(g=>g.onclick=()=>{const k=+g.dataset.k;if(k===nx){nx++;g.querySelector('circle').setAttribute('fill','#3ddc84');dr();if(nx===P.p.length){$('#pl').setAttribute('points',P.p.map(q=>q.join()).join(' ')+' '+P.p[0].join());$('#pf').setAttribute('points',P.p.map(q=>q.join()).join(' '));$('#pf').setAttribute('opacity','1');c.ok('Φτιάξες ένα '+P.nm+'!')}}else if(k>nx){bad('Πρώτα βρες το '+(nx+1)+'!');g.classList.remove('shk');void g.getBoundingClientRect();}});
+  c.set(()=>{const g=document.querySelector(`.dt[data-k="${nx}"]`);if(g){g.querySelector('circle').setAttribute('r','22');setTimeout(()=>g.querySelector('circle').setAttribute('r','15'),2500);say('Πάτα το '+(nx+1)+'.')}})}},
+{k:'spell',n:'Η χελώνα γράφει',e:'🐢',bg:'#aef0c6',cl:'Α΄–Γ΄ · πληκτρολόγιο',R:5,round(i,c){const W=[['ΜΗΛΟ','🍎'],['ΓΑΤΑ','🐱'],['ΗΛΙΟΣ','☀️'],['ΨΑΡΙ','🐟'],['ΣΠΙΤΙ','🏠'],['ΠΟΝΤΙΚΙ','🐭'],['ΛΟΥΛΟΥΔΙ','🌸']].sort(()=>0);const w=[['ΜΗΛΟ','🍎'],['ΓΑΤΑ','🐱'],['ΗΛΙΟΣ','☀️'],['ΨΑΡΙ','🐟'],['ΣΠΙΤΙ','🏠']][i];let n=0;const word=w[0];
+  const letters=sh(word.split(''));
+  $('#gm').innerHTML=`<div style="text-align:center"><div style="font-size:80px;line-height:1.1">${w[1]}</div><div id="sl" class="seq">${word.split('').map(()=>`<div class="sq q" style="background:#fff">&nbsp;</div>`).join('')}</div><div style="text-align:left;position:relative;height:50px;margin:4px 8px;font-size:38px"><span id="tt" style="position:absolute;left:0;transition:left .4s">🐢</span><span style="position:absolute;right:0">🏁</span></div><div class="opts" id="lp">${letters.map(l=>`<button class="op" data-l="${l}">${l}</button>`).join('')}</div></div>`;
+  say('Γράψε τη λέξη! Πάτα τα γράμματα με τη σειρά, στην οθόνη ή στο πληκτρολόγιο.');
+  const put=l=>{if(l===word[n]){const b=[...document.querySelectorAll('.op')].find(x=>x.dataset.l===l&&!x.disabled);if(b)b.disabled=true,b.style.opacity='.3';document.querySelectorAll('#sl .sq')[n].textContent=l;n++;$('#tt').style.left=(n/word.length*82)+'%';if(n===word.length)c.ok('Μπράβο! Έγραψες: '+word)}else{bad('Όχι αυτό το γράμμα. Δες ποιο γράμμα ακολουθεί!')}};
+  document.querySelectorAll('.op').forEach(b=>b.onclick=()=>{if(!b.disabled)put(b.dataset.l)});
+  document.onkeydown=e=>{const l=keyL(e);if(l)put(l)};
+  c.set(()=>{const b=[...document.querySelectorAll('.op')].find(x=>x.dataset.l===word[n]&&!x.disabled);if(b)pls(b);say('Το επόμενο γράμμα είναι το '+word[n]+'.')})}},
+{k:'wash',n:'Πλύσιμο οχήματος',e:'🚿',bg:'#ffd0a8',cl:'Α΄–ΣΤ΄ · ποντίκι',R:3,round(i,c){const al=alive();const col=['#ef4444','#ffd84d','#3ddc84'][i];
+  const veh=[`<rect x="20" y="70" width="260" height="60" rx="18" fill="${col}" stroke="#1a1446" stroke-width="7"/><path d="M70 72l30-40h100l34 40z" fill="${col}" stroke="#1a1446" stroke-width="7" stroke-linejoin="round"/><path d="M92 70l20-30h40v30zM164 70V40h36l22 30z" fill="#bfe8ff" stroke="#1a1446" stroke-width="5" stroke-linejoin="round"/>`,`<rect x="14" y="30" width="272" height="100" rx="18" fill="${col}" stroke="#1a1446" stroke-width="7"/><g fill="#bfe8ff" stroke="#1a1446" stroke-width="5"><rect x="28" y="44" width="46" height="36" rx="6"/><rect x="84" y="44" width="46" height="36" rx="6"/><rect x="140" y="44" width="46" height="36" rx="6"/><rect x="196" y="44" width="72" height="50" rx="6"/></g>`,`<rect x="14" y="60" width="170" height="70" rx="10" fill="${col}" stroke="#1a1446" stroke-width="7"/><path d="M184 60h50l40 34v36H184z" fill="${col}" stroke="#1a1446" stroke-width="7" stroke-linejoin="round"/><path d="M198 70h30l26 24h-56z" fill="#bfe8ff" stroke="#1a1446" stroke-width="5" stroke-linejoin="round"/>`][i];
+  const wl=x=>`<circle cx="${x}" cy="132" r="22" fill="#2a2260" stroke="#1a1446" stroke-width="7"/><circle cx="${x}" cy="132" r="8" fill="#ccc"/>`;
+  const blobs=Array.from({length:12},(_,k)=>({x:8+(k%4)*23+rnd(6),y:20+Math.floor(k/4)*26+rnd(6),s:44+rnd(20)}));
+  $('#gm').innerHTML=`<div id="vh" style="position:relative;touch-action:none;border:4px solid #1a1446;border-radius:20px;background:linear-gradient(#bfe8ff 0 70%,#9bd37a 70%);padding:8px"><svg viewBox="0 0 300 170" style="width:100%;display:block">${veh}${wl(76)}${wl(224)}</svg>${blobs.map(b=>`<div class="mud" style="position:absolute;left:${b.x}%;top:${b.y}%;width:${b.s}px;height:${b.s*.8}px;border-radius:50% 45% 55% 50%;background:#7a5230;opacity:.92;box-shadow:inset -6px -6px 0 #0004;transition:opacity .25s,transform .25s"></div>`).join('')}</div>`;
+  say('Σύρε το ποντίκι (ή το δάχτυλο) πάνω στη λάσπη για να καθαρίσει το όχημα!');let left=blobs.length;const vh=$('#vh');
+  const wipe=(x,y)=>{document.querySelectorAll('.mud:not(.gone)').forEach(m=>{const r=m.getBoundingClientRect();if(x>=r.left-6&&x<=r.right+6&&y>=r.top-6&&y<=r.bottom+6){m.classList.add('gone');m.style.opacity='0';m.style.transform='scale(.3)';left--;if(!left&&al())setTimeout(()=>c.ok('Καθαρό και γυαλιστερό!'),300)}})};
+  vh.onpointermove=e=>wipe(e.clientX,e.clientY);vh.onpointerdown=e=>wipe(e.clientX,e.clientY);
+  c.set(()=>{const m=document.querySelector('.mud:not(.gone)');if(m){pls(m);say('Πέρνα το ποντίκι από εδώ.')}})}}
+];
+hub();
+</script></body></html>
