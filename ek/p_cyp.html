@@ -89,7 +89,8 @@ details li{font-weight:400;margin:6px 0}summary{cursor:pointer}
 .an svg{width:clamp(56px,12vw,76px);height:clamp(56px,12vw,76px);display:block}
 .an.pas{padding:2px;background:#ffffffaa;border-radius:12px}.an.pas svg{width:54px;height:54px}
 @media(max-width:560px){.boatw{width:130px}.crew{bottom:32px}.crew .man svg{width:38px;height:48px}.an.pas svg{width:42px;height:42px}}
-.btn.y#dp{animation:dpp 1s infinite alternate}@keyframes dpp{to{transform:scale(1.06);box-shadow:0 0 0 5px #ffd84d66}}.ban{display:flex;align-items:center;gap:18px;border-radius:24px;padding:18px 22px;margin:6px 0 16px;box-shadow:0 8px 0 #0004;position:relative;overflow:hidden}.ban:before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 85% 20%,#fff5,transparent 45%)}.ban .bsc svg{width:150px;height:60px;display:block;filter:drop-shadow(0 4px 0 #0003)}.ban .bsc{font-size:44px;letter-spacing:6px;white-space:nowrap;filter:drop-shadow(0 4px 0 #0003);position:relative}.ban h1{margin:0;background:none;-webkit-text-fill-color:#fff;color:#fff;font-size:32px;text-shadow:0 3px 0 #0004;position:relative}.ban p{margin:4px 0 0;font-size:18px;position:relative}@media(max-width:600px){.ban{flex-direction:column;text-align:center}.ban .bsc{font-size:36px}.ban .bsc svg{width:104px;height:42px}.ban h1{font-size:25px}}</style>
+.btn.y#dp{animation:dpp 1s infinite alternate}@keyframes dpp{to{transform:scale(1.06);box-shadow:0 0 0 5px #ffd84d66}}.ban{display:flex;align-items:center;gap:18px;border-radius:24px;padding:18px 22px;margin:6px 0 16px;box-shadow:0 8px 0 #0004;position:relative;overflow:hidden}.ban:before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 85% 20%,#fff5,transparent 45%)}.ban .bsc svg{width:150px;height:60px;display:block;filter:drop-shadow(0 4px 0 #0003)}.ban .bsc{font-size:44px;letter-spacing:6px;white-space:nowrap;filter:drop-shadow(0 4px 0 #0003);position:relative}.ban h1{margin:0;background:none;-webkit-text-fill-color:#fff;color:#fff;font-size:32px;text-shadow:0 3px 0 #0004;position:relative}.ban p{margin:4px 0 0;font-size:18px;position:relative}@media(max-width:600px){.ban{flex-direction:column;text-align:center}.ban .bsc{font-size:36px}.ban .bsc svg{width:104px;height:42px}.ban h1{font-size:25px}}.pulse{outline:5px solid #facc15!important;outline-offset:2px;animation:hpl .5s 6}@keyframes hpl{50%{transform:scale(1.12)}}
+</style>
 <style>.jks{font-size:84px;display:flex;gap:18px;justify-content:center}.jks.bob span{animation:jb .6s infinite alternate}.jks.shake span{animation:js .25s infinite alternate}.jks.spin span:first-child{animation:jp 1.4s linear infinite}.jks.dance span{animation:jd .5s infinite alternate}@keyframes jb{to{transform:translateY(-14px)}}@keyframes js{from{transform:rotate(-12deg)}to{transform:rotate(12deg)}}@keyframes jp{to{transform:rotate(360deg)}}@keyframes jd{from{transform:rotate(-15deg)}to{transform:rotate(15deg) translateY(-12px)}}</style>
 <script src="/i18n.js"></script></head>
 <body>
@@ -216,8 +217,9 @@ function intro(){let r=0;const P=[['Πώς πλένω τα δόντια μου;'
  const go=()=>{const [q,steps]=R[r];let n=0;
   app.innerHTML=`<div class="wrap"><button class="btn b" id="mn">☰ Μενού</button><h1>Τι είναι αλγόριθμος;</h1>
   <div class="say"><span class="face">🤖</span><div class="bub">Ο <b>αλγόριθμος</b> είναι μια σειρά από οδηγίες, βήμα βήμα, με τη σωστή σειρά, για να κάνουμε κάτι. Πάτα τις κάρτες με τη σωστή σειρά!</div></div>
-  <div class="card"><h2>${q}</h2><div class="cards" id="cd">${sh(steps.map((s,i)=>[s,i])).map(([s,i])=>`<button class="cdb" data-i="${i}">${s}</button>`).join('')}</div><ol class="sq" id="sq"></ol><div id="ms"></div></div></div>`;
+  <div class="card"><h2>${q}</h2><div class="cards" id="cd">${sh(steps.map((s,i)=>[s,i])).map(([s,i])=>`<button class="cdb" data-i="${i}">${s}</button>`).join('')}</div><ol class="sq" id="sq"></ol><div id="ms"></div><p><button class="btn b" id="hp">💡 Βοήθεια</button></p></div></div>`;
   $('#mn').onclick=menu;
+  $('#hp').onclick=()=>{const c=document.querySelector('.cdb[data-i="'+n+'"]');if(c&&!c.disabled){c.classList.add('pulse');setTimeout(()=>c.classList.remove('pulse'),3200);$('#ms').textContent='Η κάρτα που φώτισα είναι το επόμενο βήμα!'}};
   $('#cd').onclick=e=>{const b=e.target.closest('.cdb');if(!b||b.disabled)return;
    if(+b.dataset.i===n){CMP.add('intro',10);b.disabled=true;b.classList.add('used');$('#sq').insertAdjacentHTML('beforeend',`<li>${n+1}. ${steps[n]}</li>`);n++;ok();$('#ms').textContent='';
     if(n===steps.length){r++;burst(innerWidth/2,innerHeight/2);
@@ -227,7 +229,13 @@ function intro(){let r=0;const P=[['Πώς πλένω τα δόντια μου;'
  go()}
 
 const say=t=>{const b=$('#bb');if(b)b.textContent=t};
-function play(i){tk++;I=i;L=LV[i];prog=[];act=null;running=false;
+let hc=0;const flat=p=>p.flatMap(b=>b.r?Array(b.r).fill(b.b).flat():[b.m]).join('');
+function help(){const b=$('#bb');if(!b||running)return;hc++;if(hc===1){say(L.t);return}
+ const P=prog.flatMap(q=>q.r?Array(q.r).fill(q.b).flat():[q.m]).join(''),S=flat(L.sol);
+ if(S.startsWith(P)&&P.length<S.length){const m=S[P.length];const lab=(L.rel?NMr[m]:NM[m]);say('Το επόμενο κομμάτι είναι «'+lab+'». Το φώτισα!'+(L.rep&&L.sol.some(q=>q.r)?' Αν βλέπεις κομμάτια που επαναλαμβάνονται, δοκίμασε την 🔁 Επανάληψη.':''));const c=document.querySelector('.cmd[data-m="'+m+'"]');if(c){c.classList.add('pulse');setTimeout(()=>c.classList.remove('pulse'),3200)}}
+ else if(S===P)say('Το πρόγραμμά σου μοιάζει σωστό! Πάτα ▶ Τρέξε.');
+ else say('Η δική μου λύση ξεκινά αλλιώς. Αν το Ρόμπι δεν πάει εκεί που θες, σβήσε το τελευταίο κομμάτι με ⌫ ή ξεκίνα με 🗑 και ξαναδοκίμασε.')}
+function play(i){hc=0;tk++;I=i;L=LV[i];prog=[];act=null;running=false;
  const cy=L.th==='cy';let tl='';for(let y=0;y<L.h;y++)for(let x=0;x<L.w;x++){const o=L.o.some(a=>a[0]===x&&a[1]===y),g=L.g&&L.g[0]===x&&L.g[1]===y,k=L.it?L.it.findIndex(q=>q.x===x&&q.y===y):-1,lb=(L.ls||[]).find(q=>q.x===x&&q.y===y);
   tl+=`<div class="t ${cy?(o?'sea':'land'):((x+y)%2?'a':'')} ${g?'gl':''}">${o?(cy?'':`<i>${L.ob||'☄️'}</i>`):g?'🔋':''}${k>=0?`<b class="it" data-k="${k}">${L.it[k].e}${L.it[k].n?`<small>${L.it[k].n}</small>`:''}</b>`:''}${lb?`<b class="lb">${lb.e}<small>${lb.n}</small></b>`:''}</div>`}
  app.innerHTML=`<div class="wrap"><div class="top"><button class="btn b" id="mn">☰ Μενού</button><h2>Αποστολή ${AL().indexOf(i)+1} από ${AL().length}</h2><span class="cn" id="cn"></span></div>
@@ -235,7 +243,7 @@ function play(i){tk++;I=i;L=LV[i];prog=[];act=null;running=false;
  <div class="pn"><div class="say"><span class="face">🤖</span><div class="bub" id="bb">${L.t}</div></div>
  ${L.it&&!L.any?`<div class="ord">Σειρά: ${L.it.map((q,k)=>`<span id="o${k}">${q.e}${q.n?' '+q.n:''}</span>`).join(' → ')}</div>`:''}<div class="pal">${[...L.a].map(m=>`<button class="cmd" data-m="${m}">${icn(m)}<small>${L.rel?NMr[m]:NM[m]}</small></button>`).join('')}${L.rep?'<button class="cmd" id="rp">🔁<small>Επανάληψη</small></button>':''}</div>
  <div class="pgm" id="pg"></div>
- <div class="bar"><button class="btn g" id="go">▶ Τρέξε</button><button class="btn r" id="rs">↺ Από την αρχή</button><button class="btn" id="del">⌫ Σβήσε</button><button class="btn" id="clr">🗑 Καθάρισε</button></div></div></div></div>`;
+ <div class="bar"><button class="btn g" id="go">▶ Τρέξε</button><button class="btn r" id="rs">↺ Από την αρχή</button><button class="btn" id="del">⌫ Σβήσε</button><button class="btn" id="clr">🗑 Καθάρισε</button><button class="btn b" id="hp">💡 Βοήθεια</button></div></div></div></div>`;
  rr();rend();
  $('#mn').onclick=menu;
  app.querySelectorAll('.cmd[data-m]').forEach(b=>b.onclick=()=>{if(running)return;
@@ -252,6 +260,7 @@ function play(i){tk++;I=i;L=LV[i];prog=[];act=null;running=false;
  $('#del').onclick=()=>{if(running)return;if(act!==null){const q=prog[act];if(q.b.length)q.b.pop();else{prog.splice(act,1);act=null}}else prog.pop();rend()};
  $('#clr').onclick=()=>{if(running)return;prog=[];act=null;rend()};
  $('#rs').onclick=()=>{tk++;running=false;$('#go').disabled=false;document.querySelectorAll('.run').forEach(e=>e.classList.remove('run'));rr()};
+ $('#hp').onclick=help;
  $('#go').onclick=run}
 
 function nudge(d){const r=$('#rb'),k=r.offsetWidth*.3,v=DVd[d];return r.animate([{transform:'translate(0,0)'},{transform:`translate(${v[0]*k}px,${v[1]*k}px)`},{transform:'translate(0,0)'}],{duration:250,iterations:2}).finished.catch(()=>{})}
@@ -279,7 +288,7 @@ async function run(){if(running||!prog.length)return;rr();running=true;const my=
  CMP.add('L'+I,-5);say(res==='bump'?'Ωχ! Χτύπησα σε εμπόδιο ή στην άκρη του χάρτη. Διόρθωσε τον αλγόριθμο και ξαναδοκίμασε!':res==='order'?`Ωχ! Πρώτα έπρεπε να πάω στο ${L.it[col.size].e}${L.it[col.size].n?' '+L.it[col.size].n:''}. Κοίτα ξανά τη σειρά!`:L.it?'Δεν πέρασα από όλα τα σημεία με τη σωστή σειρά. Πρόσθεσε ή άλλαξε εντολές!':'Δεν έφτασα στη μπαταρία. Πρόσθεσε ή άλλαξε εντολές!');
  await sleep(1100);if(my!==tk)return;rr();running=false;$('#go').disabled=false}
 
-function win(){running=false;const used=cnt(),par=bl(L.sol),s=used<=par?3:used<=par+2?2:1;ST.set('l'+I,s);CMP.add('L'+I,10+s*5);CMP.done('L'+I);ok();
+function win(){running=false;const used=cnt(),par=bl(L.sol),s=Math.min(used<=par?3:used<=par+2?2:1,hc?2:3);ST.set('l'+I,s);CMP.add('L'+I,10+s*5);CMP.done('L'+I);ok();
  const r=$('#rb');r.classList.add('win');const q=r.getBoundingClientRect();burst(q.x+q.width/2,q.y);
  setTimeout(()=>{const d=document.createElement('div');d.className='ov';
   d.innerHTML=`<div class="card"><h2>Η αποστολή ολοκληρώθηκε! 🎉</h2><div class="st">${stars(s)}</div><p>Χρησιμοποίησες ${used} κομμάτια${used>par?` (η καλύτερη λύση έχει ${par})`:''}.</p><p><button class="btn g" id="nx">${NX(I)>=0?'Επόμενη αποστολή ▶':'Τέλος! Στο μενού'}</button> <button class="btn" id="ag">Ξανά</button></p></div>`;
@@ -291,10 +300,17 @@ c:`<svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="94" rx="30
 b:`<svg viewBox="0 0 220 120" aria-hidden="true"><path d="M8 66h204c-6 28-30 44-62 44H70C38 110 14 94 8 66z" fill="#b8742f" stroke="#4a2a0c" stroke-width="5" stroke-linejoin="round"/><path d="M14 74h192" stroke="#e6a45c" stroke-width="5" stroke-linecap="round"/><path d="M52 86h116M80 98h60" stroke="#8a5420" stroke-width="4" stroke-linecap="round"/><path d="M8 66h204" stroke="#4a2a0c" stroke-width="7" stroke-linecap="round"/><line x1="172" y1="62" x2="206" y2="102" stroke="#6b3d12" stroke-width="6" stroke-linecap="round"/><ellipse cx="208" cy="106" rx="10" ry="4" fill="#6b3d12"/></svg>`,
 m:`<svg viewBox="0 0 80 100" aria-hidden="true"><path d="M16 96c0-26 8-40 24-40s24 14 24 40z" fill="#e8484d" stroke="#4a1020" stroke-width="4" stroke-linejoin="round"/><path d="M20 78h40M18 90h44" stroke="#fff" stroke-width="5"/><path d="M10 64l-4 22M70 64l4 22" stroke="#e8484d" stroke-width="9" stroke-linecap="round"/><circle cx="40" cy="38" r="16" fill="#f5c9a0" stroke="#4a1020" stroke-width="4"/><path d="M22 34q18-26 36 0z" fill="#2b4aa8" stroke="#10204f" stroke-width="4" stroke-linejoin="round"/><path d="M20 34h40" stroke="#10204f" stroke-width="5" stroke-linecap="round"/><circle cx="34" cy="40" r="2.2" fill="#1d1f2b"/><circle cx="46" cy="40" r="2.2" fill="#1d1f2b"/><path d="M33 47q7 5 14 0" fill="none" stroke="#1d1f2b" stroke-width="2.5" stroke-linecap="round"/></svg>`};
 
-function river(){let st,log,cross,over,anim,msg='';const sc=new Set();
+function river(){let st,log,cross,over,anim,msg='',rh=0;const sc=new Set();
  const NMs={w:'τον λύκο',s:'το πρόβατο',c:'το μαρούλι'},NMn={w:'Λύκος',s:'Πρόβατο',c:'Μαρούλι'};
+ const help=()=>{if(over)return;const K=['w','s','c'],o=x=>x==='L'?'R':'L';rh++;let a={w:st.w,s:st.s,c:st.c,b:st.b};if(st.p)a[st.p]=st.b;
+  const key=z=>z.w+z.s+z.c+z.b,seen=new Set([key(a)]);let q=[[a,null]];let first=null;
+  while(q.length&&first===null){const nq=[];for(const [z,f] of q){for(const k of [null,...K]){if(k&&z[k]!==z.b)continue;const n={...z,b:o(z.b)};if(k)n[k]=n.b;const fr=z.b;if(n.w===fr&&n.s===fr||n.s===fr&&n.c===fr)continue;const ky=key(n);if(seen.has(ky))continue;seen.add(ky);const ff=f===null?{k}:f;if(K.every(x=>n[x]==='R')){first=ff;break}nq.push([n,ff])}if(first)break}q=nq}
+  if(!first)msg='Εδώ κάτι δεν βγαίνει. Πάτα «Από την αρχή» και ξαναδοκίμασε!';
+  else if(st.p){msg=first.k===st.p?'Σωστά τον πήρες! Τώρα πάτα «Πέρασε στην άλλη όχθη».':'Καλύτερα να μην πάρεις αυτόν τώρα. Πάτα πάνω του για να τον κατεβάσεις και σκέψου ποιον να πάρεις.'}
+  else msg=first.k?'Πάτα '+NMs[first.k]+' για να μπει στη βάρκα και μετά «Πέρασε στην άλλη όχθη».':'Πέρασε μόνος σου, χωρίς κανέναν στη βάρκα: πάτα «Πέρασε στην άλλη όχθη».';
+  draw()};
  const init=()=>{st={w:'L',s:'L',c:'L',b:'L',p:null};log=[];cross=0;over='';msg='';anim=false;draw()};
- const check=()=>{if(['w','s','c'].every(k=>st[k]==='R')){ok();burst(innerWidth/2,innerHeight/3);const q=cross<=7?3:cross<=9?2:1;ST.set('river',q);CMP.done('river');over='Μπράβο! Πέρασαν όλοι! 🎉 '+stars(q)+' Με '+cross+' διαδρομές. Το λιγότερο που γίνεται είναι 7.';draw()}};
+ const check=()=>{if(['w','s','c'].every(k=>st[k]==='R')){ok();burst(innerWidth/2,innerHeight/3);const q=Math.min(cross<=7?3:cross<=9?2:1,rh?2:3);ST.set('river',q);CMP.done('river');over='Μπράβο! Πέρασαν όλοι! 🎉 '+stars(q)+' Με '+cross+' διαδρομές. Το λιγότερο που γίνεται είναι 7.';draw()}};
  const go=()=>{if(over)return;const from=st.b,to=from==='L'?'R':'L';cross++;log.push(`${st.p?'Πέρασα '+NMs[st.p]:'Πέρασα μόνος μου'} στην ${to==='R'?'δεξιά':'αριστερή'} όχθη`);st.b=to;anim=true;beep(400,.1);
   const at=k=>st[k]===from;
   if(at('w')&&at('s'))over='Ο λύκος έφαγε το πρόβατο! 😱 Δοκίμασε ξανά από την αρχή.';else if(at('s')&&at('c'))over='Το πρόβατο έφαγε το μαρούλι! 😱 Δοκίμασε ξανά από την αρχή.';
@@ -306,9 +322,9 @@ function river(){let st,log,cross,over,anim,msg='';const sc=new Set();
   app.innerHTML=`<div class="wrap"><button class="btn b" id="mn">☰ Μενού</button><h1>Ο βαρκάρης και το πέρασμα</h1>
   <div class="say"><span class="face">🤖</span><div class="bub" id="bb">${over||msg||'Ο βαρκάρης πρέπει να περάσει τον λύκο, το πρόβατο και το μαρούλι στην απέναντι όχθη. Η βάρκα χωράει τον βαρκάρη και ένα ακόμα. Πάτα ένα ζωάκι ή το μαρούλι για να μπει στη βάρκα. Όταν φτάσεις, πάτα «Άφησέ το στην όχθη». Αν μείνουν μόνα τους, ο λύκος τρώει το πρόβατο και το πρόβατο τρώει το μαρούλι!'}</div></div>
   <div class="rv" id="rvb"><div class="sun"></div><div class="bk bkL"><div class="bkc">${side('L')}</div></div><div class="wt"><div class="bt ${st.b} ${anim?'mv':''}"><div class="boatw"><div class="crew"><span class="man">${SPR.m}</span>${pass}</div>${SPR.b}</div></div></div><div class="bk bkR"><div class="bkc">${side('R')}</div></div></div>
-  <div class="bar"><button class="btn g" id="go" ${over?'disabled':''}>🚣 Πέρασε στην άλλη όχθη</button>${full?`<button class="btn y" id="dp">⬇️ Άφησε ${NMs[st.p]} στην ${st.b==='R'?'δεξιά':'αριστερή'} όχθη</button>`:''}<button class="btn r" id="rs">↺ Από την αρχή</button></div>
+  <div class="bar"><button class="btn g" id="go" ${over?'disabled':''}>🚣 Πέρασε στην άλλη όχθη</button>${full?`<button class="btn y" id="dp">⬇️ Άφησε ${NMs[st.p]} στην ${st.b==='R'?'δεξιά':'αριστερή'} όχθη</button>`:''}<button class="btn r" id="rs">↺ Από την αρχή</button><button class="btn b" id="hp">💡 Βοήθεια</button></div>
   <div class="card"><b>Ο αλγόριθμός σου:</b><ol class="sq">${log.map(t=>`<li>${t}</li>`).join('')||'<li>Δεν έκανες ακόμα καμία διαδρομή.</li>'}</ol></div></div>`;
-  $('#mn').onclick=menu;$('#rs').onclick=init;$('#go').onclick=go;if($('#dp'))$('#dp').onclick=drop;
+  $('#mn').onclick=menu;$('#rs').onclick=init;$('#hp').onclick=help;$('#go').onclick=go;if($('#dp'))$('#dp').onclick=drop;
   $('#rvb').onclick=e=>{const b=e.target.closest('.an');if(!b||over)return;const k=b.dataset.k;
    if(b.dataset.u){drop();return}
    if(st[k]!==st.b)return;

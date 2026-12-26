@@ -55,6 +55,7 @@ h2{font-size:clamp(19px,3vw,25px);margin:0}
 .jug{text-align:center}.jug .tube{position:relative;width:80px;border:4px solid #fff;border-top:0;border-radius:0 0 18px 18px;background:#ffffff15;overflow:hidden}
 .jug .w{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(#38bdf8,#0369a1);transition:height .5s}
 .jug .tk{position:absolute;left:0;right:0;border-top:1px dashed #fff8;font-size:10px;text-align:right;padding-right:3px;opacity:.7}
+.rice .w{background:linear-gradient(#fff3c4,#e2c06d)!important}.sack{text-align:center;font-size:12px}.sack svg{width:110px;height:auto;display:block;margin:0 auto 4px}
 .jug b{font-size:22px;display:block;margin-top:4px}
 .hn{display:flex;gap:14px;justify-content:center;width:100%}
 .peg{flex:1;max-width:210px;height:190px;position:relative;display:flex;flex-direction:column-reverse;align-items:center;padding-bottom:6px;border-radius:14px;cursor:pointer;border:2px solid transparent}
@@ -206,7 +207,24 @@ const TSP={id:'tsp',t:'Βόλτα στις πόλεις',em:'🗺️',unit:'χλ
   el.innerHTML=`<svg class="map" viewBox="0 0 160 62"><path d="${CY}" fill="#e8a45a" stroke="#1a1446" stroke-width="1.1" stroke-linejoin="round"/>${ln}${c}</svg>`;
   el.querySelectorAll('.c').forEach(g=>g.onclick=()=>{const i=+g.dataset.i;ctx.cmd(i==0?'h':''+i)})}};
 
-const PUZ=[FOX,MISS,BRIDGE,JUGS,HANOI,FROGS,TSP];
+const RICE={id:'rice',t:'Το ρύζι του μπακάλη',em:'🍚',unit:'κινήσεις',
+ story:'Ο μπακάλης έχει έναν μεγάλο σάκο με ρύζι και δύο δοχεία χωρίς σημάδια. Ένα παιδί ζητά ΑΚΡΙΒΩΣ όσα κιλά γράφει ο στόχος! Μπορείς να γεμίσεις ένα δοχείο από τον σάκο, να το αδειάσεις πίσω στον σάκο ή να χύσεις από το ένα δοχείο στο άλλο. «Μην κοιτάς, βρες τον τρόπο!»',
+ tip:'Γέμισε το μεγάλο δοχείο και χύσε στο μικρό. Άδειασε το μικρό πίσω στον σάκο και ξαναχύσε. Επανάλαβε και δες πόσο ρύζι μένει στο μεγάλο!',
+ fact:'Ο ίδιος αλγόριθμος με επανάληψη λύνει πολλούς γρίφους με δύο δοχεία: γέμισε, χύσε, άδειασε και ξανά από την αρχή!',
+ levels:[{n:'13 και 5 → 11 κιλά',c:[13,5],t:11},{n:'7 και 3 → 5 κιλά',c:[7,3],t:5},{n:'9 και 4 → 6 κιλά',c:[9,4],t:6}],
+ init:()=>({a:0,b:0}),
+ cmds:lv=>[{k:'fa',l:'🍚 Γέμισε το Α ('+lv.c[0]+' κιλά)'},{k:'fb',l:'🍚 Γέμισε το Β ('+lv.c[1]+' κιλά)'},{k:'ea',l:'↩️ Άδειασε το Α στον σάκο'},{k:'eb',l:'↩️ Άδειασε το Β στον σάκο'},{k:'ab',l:'Α ➜ Β'},{k:'ba',l:'Β ➜ Α'}],
+ label:k=>({fa:'🍚Α',fb:'🍚Β',ea:'↩️Α',eb:'↩️Β',ab:'Α➜Β',ba:'Β➜Α'})[k],
+ step(s,k,lv){const [A,B]=lv.c;let a=s.a,b=s.b;
+  if(k=='fa')a=A;else if(k=='fb')b=B;else if(k=='ea')a=0;else if(k=='eb')b=0;
+  else if(k=='ab'){const m=Math.min(a,B-b);a-=m;b+=m}else{const m=Math.min(b,A-a);b-=m;a+=m}
+  if(a==s.a&&b==s.b)return{err:'Αυτό δεν αλλάζει τίποτα!'};return{s:{a,b},c:1}},
+ win:(s,lv)=>s.a==lv.t||s.b==lv.t,key:s=>s.a+','+s.b,
+ render(s,el,_,lv){const mx=Math.max(...lv.c),u=130/mx;const j=(n,cap,v)=>{let tk='';for(let i=1;i<=cap;i++)tk+=`<div class="tk" style="bottom:${i*u}px">${i}</div>`;return `<div class="jug rice"><div class="tube" style="height:${cap*u}px"><div class="w" style="height:${v*u}px"></div>${tk}</div><b>${n}: ${v} / ${cap}</b></div>`};
+  const sack=`<div class="sack"><svg viewBox="0 0 120 110" aria-hidden="true"><path d="M30 104c-6-30-8-52 4-70h52c12 18 10 40 4 70z" fill="#b8742f" stroke="#1a1446" stroke-width="4" stroke-linejoin="round"/><path d="M26 40c10-30 58-30 68 0z" fill="#f3e3a6" stroke="#1a1446" stroke-width="4" stroke-linejoin="round"/><path d="M34 40h52" stroke="#1a1446" stroke-width="5" stroke-linecap="round"/><g fill="#1a1446" opacity=".35"><ellipse cx="50" cy="28" rx="3" ry="1.6"/><ellipse cx="64" cy="22" rx="3" ry="1.6"/><ellipse cx="76" cy="30" rx="3" ry="1.6"/></g></svg>Σάκος (όσο ρύζι θες)</div>`;
+  el.innerHTML=`<div style="text-align:center"><div style="margin-bottom:8px">🧒 «Θέλω <span style="color:var(--y)">${lv.t} κιλά</span> ρύζι!» · 🧓 «Μην κοιτάς, βρες τον τρόπο!»</div><div class="jugs" style="align-items:flex-end">${sack}${j('Α',lv.c[0],s.a)}${j('Β',lv.c[1],s.b)}</div></div>`}};
+
+const PUZ=[FOX,MISS,BRIDGE,JUGS,RICE,HANOI,FROGS,TSP];
 
 /* ---- βέλτιστη λύση (Dijkstra στο χώρο καταστάσεων) ---- */
 function solve(P,lv,from){const ks=P.cmds(lv).map(c=>c.k),kf=s=>P.key(s,lv);
