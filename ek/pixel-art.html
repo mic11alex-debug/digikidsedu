@@ -1,41 +1,66 @@
 <!doctype html>
-<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Πίξελ άρτ — ζωγραφίζω με τετραγωνάκια</title>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
-<style>:root{--line:#334155;--g:#22c55e;--g2:#bbf7d0;--sun:#fbbf24;--tx:#1e293b;--mu:#64748b;--paper:#f0f9ff;--card:#fff}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{max-width:100%;overflow-x:hidden}body{margin:0;font-family:Fredoka,system-ui,sans-serif;background:var(--paper);color:var(--tx);font-size:19px;min-height:100vh}
-header{background:linear-gradient(135deg,#2563eb,#ec4899);color:#fff;padding:14px 16px;text-align:center}header h1{margin:0;font-size:clamp(26px,5vw,36px)}header p{margin:2px 0 0;opacity:.95;font-size:15px}
-main{max-width:680px;margin:0 auto;padding:10px 12px 34px}.hint{color:var(--mu);font-size:15px;margin:8px 4px;line-height:1.4}
-</style><script src="/i18n.js"></script></head><body>
-<header><h1>🟦 Πίξελ άρτ</h1><p>Ζωγράφισε με πίξελ και φτιάξε εικόνες από τετραγωνάκια</p></header>
-<main>
-<style>.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0}.b{border:3px solid var(--line);background:#fff;font:700 17px Fredoka;border-radius:99px;padding:8px 16px;cursor:pointer;color:var(--tx);min-height:44px}.b.on{background:var(--sun)}.b:disabled{opacity:.4;cursor:default}.msg{text-align:center;font-weight:700;min-height:32px;font-size:19px;margin:8px;line-height:1.35}.sc{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:8px 0}.tc{padding:5px 12px;border-radius:99px;border:3px solid transparent;font:700 16px Fredoka;color:#fff}.tc.cur{border-color:#1e293b;box-shadow:0 0 0 3px #fde68a}.card{background:#fff;border:3px solid var(--line);border-radius:16px;padding:12px;margin:10px 0}svg{max-width:100%;height:auto;display:block;margin:0 auto;touch-action:manipulation}.ok{color:#15803d}.no{color:#b91c1c}</style><style>.sw{width:36px;height:36px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #94a3b8;cursor:pointer;padding:0}.sw.on{box-shadow:0 0 0 4px #1e293b}canvas.cv{display:block;width:min(520px,100%);height:auto;margin:8px auto;border:4px solid var(--line);border-radius:14px;background:#fff;touch-action:none}.sl{display:flex;align-items:center;gap:8px;justify-content:center;font-weight:700;flex-wrap:wrap;margin:6px 0}.sl input[type=range]{width:min(220px,50vw)}.tb{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:6px 0}</style><div class="tb" id="sz"></div><div class="tb" id="tl"></div><div class="tb" id="pl"></div><canvas class="cv" id="cv" width="512" height="512"></canvas><div class="tb"><button class="b" id="un">↩ Πίσω</button><button class="b" id="cl">🗑 Καθαρισμός</button><button class="b on" id="sv">💾 Σώσε εικόνα</button></div><p class="hint">Διάλεξε χρώμα και ζωγράφισε τετραγωνάκια (πίξελ). Με τη «Συμμετρία» ό,τι ζωγραφίζεις αριστερά εμφανίζεται και δεξιά!</p>
-</main>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Pixel art</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;700;900&display=swap">
+<style>
+:root{--ink:#1a1446;--y:#ffd84d;--g:#3ddc84;--r:#ff6b6b;--b:#5aa9ff;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font:700 18px/1.3 Commissioner,system-ui,sans-serif;color:#fff;-webkit-user-select:none;user-select:none}
+body{background:radial-gradient(1.5px 1.5px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 78% 12%,#fff,transparent),radial-gradient(1px 1px at 90% 60%,#fff,transparent),radial-gradient(ellipse at 85% 0%,#a83a7a 0,transparent 55%),radial-gradient(ellipse at 0% 100%,#2a4ca8 0,transparent 55%),#0b0f3a;background-attachment:fixed}
+.wrap{max-width:960px;margin:0 auto;padding:14px 16px 28px}h1{font-weight:900;font-size:clamp(28px,6vw,44px);margin:4px 0;background:linear-gradient(90deg,#7fd6ff,#a78bfa,#ff8fc7);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{font:900 17px Commissioner,sans-serif;color:var(--ink);background:var(--y);border:0;border-radius:14px;padding:9px 16px;box-shadow:0 5px 0 #b8941c;cursor:pointer}.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #b8941c}.btn.g{background:var(--g);box-shadow:0 5px 0 #1d9a55}.btn.b{background:var(--b);box-shadow:0 5px 0 #2b6cb8}.btn.r{background:var(--r);color:#fff;box-shadow:0 5px 0 #b83a3a}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-top:12px}
+.gc{border-radius:22px;border:3px solid var(--ink);padding:10px 8px;text-align:center;cursor:pointer;color:var(--ink);background:#fff;box-shadow:0 6px 0 #0007;font:900 16px Commissioner,sans-serif}.gc:active{transform:translateY(4px);box-shadow:0 2px 0 #0007}.gc em{display:block;font-style:normal;color:#e69a00;font-size:12px;height:14px;letter-spacing:-1px}
+.mini{display:grid;grid-template-columns:repeat(12,1fr);gap:0;width:100px;margin:0 auto 6px}.mini i{aspect-ratio:1}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.top h2{margin:0;flex:1;font-size:clamp(18px,3vw,24px)}
+.stage{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;align-items:flex-start}.board{flex:1;min-width:280px;max-width:500px;margin:0 auto}.side{flex:1;min-width:250px}
+.panel{background:#ffffff1c;border:3px solid #ffffff44;border-radius:24px;padding:10px;box-shadow:0 7px 0 #0005}
+.pix{display:grid;grid-template-columns:repeat(12,1fr);gap:2px;background:#cfd6f5;padding:2px;border-radius:10px}
+.c{aspect-ratio:1;border:0;padding:0;border-radius:3px;background:#fff;color:#7c86c0;font:900 clamp(9px,2.6vw,15px) Commissioner;cursor:pointer;display:grid;place-items:center}
+.c.e{background:transparent;cursor:default}.c.hl{background:#fff3b0}
+.c.f{color:transparent;box-shadow:inset 3px 3px 0 #ffffff66,inset -3px -3px 0 #0003,0 2px 0 #0003}
+.pal{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+.sw{width:50px;height:50px;border-radius:14px;border:4px solid var(--ink);font:900 20px Commissioner;cursor:pointer;color:var(--ink);box-shadow:0 4px 0 #0007;padding:0}.sw.on{outline:5px solid #fff}
+.sw.d{color:#fff}.sw.dn{opacity:.35}
+.bub{background:#fff;color:var(--ink);border-radius:16px;padding:10px 14px;margin-bottom:10px}
+.bar{display:flex;gap:8px;flex-wrap:wrap}
+.pulse{outline:5px solid #facc15!important;outline-offset:1px;animation:hpl .5s 6}@keyframes hpl{50%{transform:scale(1.15)}}
+.shk{animation:sk .3s}@keyframes sk{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.ov{position:fixed;inset:0;background:#0b0f3acc;display:grid;place-items:center;z-index:50;padding:14px}.ov .card{background:#27237a;border:3px solid #ffffff55;border-radius:24px;padding:18px;max-width:420px;text-align:center}.stt{font-size:44px;letter-spacing:6px;color:#ffd84d}
+.cf{position:fixed;top:-30px;font-size:26px;z-index:60;pointer-events:none;animation:cf linear forwards}@keyframes cf{to{transform:translateY(110vh) rotate(360deg)}}
+</style><script src="/i18n.js"></script></head><body><div class="wrap" id="app"></div>
 <script>
-const $=i=>document.getElementById(i);
-const PAL=['#111827','#ef4444','#f97316','#facc15','#22c55e','#06b6d4','#3b82f6','#8b5cf6','#ec4899','#92400e','#ffffff','#94a3b8'];
-function pal(id,cur,cb,cols){const h=$(id);cols=cols||PAL;h.innerHTML=cols.map(c=>'<button class="sw'+(c==cur?' on':'')+'" data-c="'+c+'" style="background:'+c+'" aria-label="χρώμα '+c+'"></button>').join('');h.querySelectorAll('.sw').forEach(b=>b.onclick=()=>{h.querySelectorAll('.sw').forEach(x=>x.classList.remove('on'));b.classList.add('on');cb(b.dataset.c)})}
-function saveC(cv,name,bg){const o=document.createElement('canvas');o.width=cv.width;o.height=cv.height;const x=o.getContext('2d');if(bg){x.fillStyle=bg;x.fillRect(0,0,o.width,o.height)}x.drawImage(cv,0,0);o.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name+'.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000)})}
-function ptr(cv,fn){const g=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]};let d=false;cv.style.touchAction='none';
- cv.addEventListener('pointerdown',e=>{e.preventDefault();d=true;try{cv.setPointerCapture(e.pointerId)}catch(_){}fn.down&&fn.down(...g(e),e)});
- cv.addEventListener('pointermove',e=>{if(d)fn.move&&fn.move(...g(e),e)});
- const up=e=>{if(d){d=false;fn.up&&fn.up(...g(e),e)}};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up)}
-function hist(cv){const s=[];return{push(){s.push(cv.getContext('2d').getImageData(0,0,cv.width,cv.height));if(s.length>25)s.shift()},undo(){const p=s.pop();if(p)cv.getContext('2d').putImageData(p,0,0)}}}
-const shuf=a=>a.slice().sort(()=>Math.random()-.5);
-
-let N=16,G=[],col='#ef4444',tool='d',sym=false,H=[];const cv=$('cv'),cx=cv.getContext('2d');
-function init(n){N=n;G=Array(N*N).fill(null);H=[];draw();bar()}
-function draw(){const s=cv.width/N;cx.fillStyle='#fff';cx.fillRect(0,0,512,512);G.forEach((c,i)=>{if(c){cx.fillStyle=c;cx.fillRect(i%N*s,Math.floor(i/N)*s,s,s)}});cx.strokeStyle='#e2e8f0';cx.lineWidth=1;cx.beginPath();for(let i=0;i<=N;i++){cx.moveTo(i*s,0);cx.lineTo(i*s,512);cx.moveTo(0,i*s);cx.lineTo(512,i*s)}cx.stroke()}
-function bar(){$('sz').innerHTML=[16,24,32].map(n=>'<button class="b'+(n==N?' on':'')+'" data-n="'+n+'">'+n+'×'+n+'</button>').join('');$('sz').querySelectorAll('.b').forEach(b=>b.onclick=()=>init(+b.dataset.n));
- $('tl').innerHTML=[['d','✏️ Ζωγραφίζω'],['e','🧽 Σβήνω'],['f','🪣 Γεμίζω']].map(a=>'<button class="b'+(tool==a[0]?' on':'')+'" data-t="'+a[0]+'">'+a[1]+'</button>').join('')+'<button class="b'+(sym?' on':'')+'" id="sy">🪞 Συμμετρία</button>';
- $('tl').querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tool=b.dataset.t;bar()});$('sy').onclick=()=>{sym=!sym;bar()}}
-function put(i,c){G[i]=c}
-function cellAt(x,y){const s=512/N;return[Math.min(N-1,Math.max(0,Math.floor(x/s))),Math.min(N-1,Math.max(0,Math.floor(y/s)))]}
-function paint(x,y){const[cxl,cy]=cellAt(x,y);const c=tool=='e'?null:col;put(cy*N+cxl,c);if(sym)put(cy*N+(N-1-cxl),c);draw()}
-function fill(x,y){const[a,b]=cellAt(x,y);const t=G[b*N+a],c=col;if(t===c)return;const st=[[a,b]];while(st.length){const[p,q]=st.pop();if(p<0||q<0||p>=N||q>=N||G[q*N+p]!==t)continue;G[q*N+p]=c;st.push([p+1,q],[p-1,q],[p,q+1],[p,q-1])}draw()}
-ptr(cv,{down(x,y){H.push(G.slice());if(H.length>30)H.shift();if(tool=='f')fill(x,y);else paint(x,y)},move(x,y){if(tool!='f')paint(x,y)}});
-pal('pl',col,c=>{col=c;if(tool=='e'){tool='d';bar()}});$('un').onclick=()=>{const p=H.pop();if(p){G=p;draw()}};$('cl').onclick=()=>{H.push(G.slice());G=Array(N*N).fill(null);draw()};$('sv').onclick=()=>saveC(cv,'pixel-art','#fff');
-init(16);
-
-</script><script src="kx.js?v=1"></script><script>KX.attach("#sv")</script></body></html>
+const $=s=>document.querySelector(s),app=$('#app');
+const COL={r:'#ef4444',o:'#ff9f43',y:'#ffd84d',g:'#3ddc84',b:'#5aa9ff',p:'#a78bfa',k:'#ff8fc7',w:'#ffffff',d:'#2a2260',n:'#a0662f'};
+const PICS=[
+{n:'Καρδιά',g:['............','.rrr....rrr.','rrrrr..rrrrr','rrwrrrrrrrrr','rrrrrrrrrrrr','.rrrrrrrrrr.','..rrrrrrrr..','...rrrrrr...','....rrrr....','.....rr.....']},
+{n:'Γατούλα',g:['.d........d.','.od......do.','.ooddddddoo.','.oooooooooo.','.owdoooodwo.','.ooookkooooo.'.slice(0,12),'.oooddddooo.','..oooooooo..','...oooooo...']},
+{n:'Πύραυλος',g:['.....bb.....','....bbbb....','...bbwwbb...','...bwwwwb...','...bbwwbb...','...bbbbbb...','..rbbbbbbr..','.rrbbbbbbrr.','.rr.dddd.rr.','....yyyy....','.....yy.....']},
+{n:'Δέντρο',g:['.....gg.....','....gggg....','...gggggg...','..gggggggg..','....gggg....','...gggggg...','..gggggggg..','.gggggggggg.','.....nn.....','.....nn.....','.....nn.....']},
+{n:'Ψαράκι',g:['....bbbb....','..bbbbbb..y.','.bbbbbbbbyyy','.bwdbbbbbbyy','.bbbbbbbbyyy','..bbbbbb..y.','....bbbb....']},
+{n:'Παγωτό',g:['....kkkk....','...kkkkkk...','..kkwkkkkk..','..kkkkkkkk..','..oooooooo..','...oyoyoy...','...oooooo...','....oyoy....','.....oo.....','.....oo.....']}];
+PICS.forEach(p=>{p.g=p.g.map(r=>(r+'............').slice(0,12));const off=Math.floor((12-p.g.length)/2);p.g=[...Array(off).fill('............'),...p.g];while(p.g.length<12)p.g.push('............');p.cols=[...new Set(p.g.join('').replace(/\./g,''))]});
+const KEY='dk_pixel_v1',PS=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return{}}},PSset=(k,n)=>{try{const s=PS();s[k]=Math.max(s[k]||0,n);localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}};
+const stars=n=>'★'.repeat(n||0)+'☆'.repeat(3-(n||0));
+const mini=p=>`<div class="mini">${p.g.join('').split('').map(ch=>`<i style="background:${ch==='.'?'transparent':COL[ch]}"></i>`).join('')}</div>`;
+function hub(){const P=PS();app.innerHTML=`<h1>Pixel art</h1><p style="margin:0 0 4px;font-weight:400">Διάλεξε μια εικόνα και χρωμάτισε τα κουτάκια με τον σωστό αριθμό!</p><div class="grid">${PICS.map((p,i)=>`<button class="gc" data-i="${i}">${mini(p)}${p.n}<em>${P[i]?stars(P[i]):''}</em></button>`).join('')}<button class="gc" data-i="free"><div class="mini" style="background:#eef2ff;border-radius:8px;aspect-ratio:1;font-size:46px;display:grid;place-items:center;height:100px">🖌️</div>Ελεύθερο σχέδιο<em></em></button></div>`;app.querySelectorAll('.gc').forEach(b=>b.onclick=()=>b.dataset.i==='free'?free():play(+b.dataset.i))}
+let hc,errs;
+function play(i){const p=PICS[i];hc=0;errs=0;let sel=p.cols[0];const fill={};const cells=[];p.g.forEach((row,y)=>[...row].forEach((ch,x)=>{if(ch!=='.')cells.push({x,y,ch})}));
+ const num=ch=>p.cols.indexOf(ch)+1;
+ app.innerHTML=`<div class="top"><button class="btn b" id="mn">☰ Μενού</button><h2>${p.n}</h2></div><div class="stage"><div class="board"><div class="panel"><div class="pix" id="px">${p.g.map((row,y)=>[...row].map((ch,x)=>ch==='.'?`<div class="c e"></div>`:`<button class="c" data-k="${x},${y}">${num(ch)}</button>`).join('')).join('')}</div><div class="pal" id="pl">${p.cols.map(ch=>`<button class="sw ${['d','n','r','b','p'].includes(ch)?'d':''}" data-c="${ch}" style="background:${COL[ch]}">${num(ch)}</button>`).join('')}</div></div></div><div class="side"><div class="bub" id="bb">Διάλεξε ένα χρώμα και πάτα στα κουτάκια με τον ίδιο αριθμό.</div><div class="bar"><button class="btn b" id="hp">💡 Βοήθεια</button><button class="btn r" id="rs">↺ Από την αρχή</button></div></div></div>`;
+ const say=t=>$('#bb').textContent=t;
+ const paint=()=>{document.querySelectorAll('.sw').forEach(b=>{b.classList.toggle('on',b.dataset.c===sel);b.classList.toggle('dn',!cells.some(c=>c.ch===b.dataset.c&&!fill[c.x+','+c.y]))});document.querySelectorAll('.c[data-k]').forEach(b=>{const c=cells.find(z=>z.x+','+z.y===b.dataset.k);const f=fill[b.dataset.k];b.classList.toggle('f',!!f);b.style.background=f?COL[c.ch]:'';b.classList.toggle('hl',!f&&c.ch===sel)})};
+ document.querySelectorAll('.sw').forEach(b=>b.onclick=()=>{sel=b.dataset.c;paint()});
+ document.querySelectorAll('.c[data-k]').forEach(b=>b.onclick=()=>{if(fill[b.dataset.k])return;const c=cells.find(z=>z.x+','+z.y===b.dataset.k);if(c.ch===sel){fill[b.dataset.k]=1;paint();if(cells.every(z=>fill[z.x+','+z.y]))win(i)}else{errs++;say('Αυτό το κουτί έχει άλλον αριθμό. Δες τον αριθμό μέσα του!');b.classList.remove('shk');void b.offsetWidth;b.classList.add('shk')}});
+ $('#mn').onclick=hub;$('#rs').onclick=()=>play(i);
+ $('#hp').onclick=()=>{hc++;const c=cells.find(z=>!fill[z.x+','+z.y]);if(!c)return;sel=c.ch;paint();const b=document.querySelector(`.c[data-k="${c.x},${c.y}"]`),s=document.querySelector(`.sw[data-c="${c.ch}"]`);[b,s].forEach(e=>{e.classList.add('pulse');setTimeout(()=>e.classList.remove('pulse'),3200)});say('Διάλεξε το χρώμα '+num(c.ch)+' και πάτα εδώ.')};
+ paint()}
+function win(i){const s=Math.min(errs<=2?3:errs<=6?2:1,hc?2:3);PSset(i,s);const em=['🎉','⭐','🎊','✨'];for(let k=0;k<26;k++){const c=document.createElement('span');c.className='cf';c.textContent=em[k%4];c.style.left=Math.random()*100+'vw';c.style.animationDuration=(1.8+Math.random()*1.6)+'s';document.body.append(c);setTimeout(()=>c.remove(),4000)}
+ setTimeout(()=>{const nx=(i+1)%PICS.length;const d=document.createElement('div');d.className='ov';d.innerHTML=`<div class="card"><div class="stt">${stars(s)}</div><h2>Μπράβο! 🎉</h2><p>Τελείωσες το «${PICS[i].n}»!</p><p><button class="btn g" id="nx">Επόμενη εικόνα ▶</button> <button class="btn" id="mn2">Μενού</button></p></div>`;document.body.appendChild(d);$('#nx').onclick=()=>{d.remove();play(nx)};$('#mn2').onclick=()=>{d.remove();hub()}},700)}
+function free(){let sel='r';const PC=Object.keys(COL);const g={};
+ app.innerHTML=`<div class="top"><button class="btn b" id="mn">☰ Μενού</button><h2>Ελεύθερο σχέδιο</h2></div><div class="stage"><div class="board"><div class="panel"><div class="pix" id="px">${Array.from({length:144},(_,k)=>`<button class="c" data-k="${k}" style="background:#fff"></button>`).join('')}</div><div class="pal" id="pl">${PC.map(ch=>`<button class="sw" data-c="${ch}" style="background:${COL[ch]}"></button>`).join('')}<button class="sw" data-c="x" style="background:#fff">🧽</button></div></div></div><div class="side"><div class="bub" id="bb">Διάλεξε χρώμα και ζωγράφισε! Η σφουγγαράκι σβήνει.</div><div class="bar"><button class="btn b" id="hp">💡 Βοήθεια</button><button class="btn r" id="cl">🗑️ Καθάρισμα</button></div></div></div>`;
+ const pa=()=>document.querySelectorAll('.sw').forEach(b=>b.classList.toggle('on',b.dataset.c===sel));
+ document.querySelectorAll('.sw').forEach(b=>b.onclick=()=>{sel=b.dataset.c;pa()});
+ let down=false;const set=b=>{const k=b.dataset.k;if(sel==='x'){delete g[k];b.style.background='#fff';b.classList.remove('f')}else{g[k]=sel;b.style.background=COL[sel];b.classList.add('f')}};
+ const px=$('#px');px.onpointerdown=e=>{const b=e.target.closest('.c');if(b){down=true;set(b);e.preventDefault()}};px.onpointermove=e=>{if(!down)return;const el=document.elementFromPoint(e.clientX,e.clientY);const b=el&&el.closest&&el.closest('.c');if(b&&px.contains(b))set(b)};addEventListener('pointerup',()=>down=false);px.style.touchAction='none';
+ $('#mn').onclick=hub;$('#cl').onclick=()=>free();$('#hp').onclick=()=>{const b=document.querySelector(`.sw[data-c="${PC[Math.floor(Math.random()*PC.length)]}"]`);b.classList.add('pulse');setTimeout(()=>b.classList.remove('pulse'),3200);$('#bb').textContent='Δοκίμασε αυτό το χρώμα! Σύρε το δάχτυλο για να ζωγραφίσεις πολλά κουτάκια.'};pa()}
+hub();
+</script></body></html>
