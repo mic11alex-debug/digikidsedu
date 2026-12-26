@@ -13,7 +13,17 @@
   if(v===undefined){var nums=[];var k2=k.replace(/\d+(?:[.,]\d+)?/g,function(x){nums.push(x);return '{n}'});
    if(nums.length){v=D[k2];if(v!==undefined){var i=0;v=v.replace(/\{n\}/g,function(){return nums[i++]!==undefined?nums[i-1]:'{n}'})}}}
   if(v===undefined&&/ · |, | – | \| /.test(k)){var ch=0,parts=k.split(/( · |, | – | \| )/).map(function(x,i){if(i%2)return x;var y=D[x];if(y===undefined&&G.test(x)){var ns=[],x2=x.replace(/\d+(?:[.,]\d+)?/g,function(z){ns.push(z);return '{n}'});if(ns.length){y=D[x2];if(y!==undefined){var j=0;y=y.replace(/\{n\}/g,function(){return ns[j++]})}}}if(y===undefined)return x;ch=1;return y});if(ch)v=parts.join('')}
+  if(v===undefined)v=fb(k,0);
   return v===undefined?s:m[1]+v+m[3]};
+ /* εφεδρική μετάφραση: σύμβολα στην αρχή, πρόταση-πρόταση, και «τίτλος: κείμενο» */
+ function one(k){var v=window.DKE_EN[k];if(v!==undefined)return v;var nums=[],k2=k.replace(/\d+(?:[.,]\d+)?/g,function(x){nums.push(x);return '{n}'});if(nums.length){v=window.DKE_EN[k2];if(v!==undefined){var i=0;return v.replace(/\{n\}/g,function(){return nums[i++]!==undefined?nums[i-1]:'{n}'})}}return undefined}
+ function fb(k,d){
+  if(d>2)return undefined;var v=one(k);if(v!==undefined)return v;
+  var e=k.match(/^([^\u0370-\u03ffA-Za-z0-9]+)(\S[\s\S]*)$/);
+  if(e&&G.test(e[2])){var r=fb(e[2],d+1);if(r!==undefined)return e[1]+r}
+  var seps=[/(?<=[.!?…])\s+/,/(: )/,/( · )/],cap=[0,1,1];
+  for(var q=0;q<seps.length;q++){var ps=k.split(seps[q]);if(ps.length>1){var ok=1,out=ps.map(function(x,ix){if(cap[q]&&ix%2)return x;if(!G.test(x))return x;var y=fb(x.trim(),d+1);if(y===undefined){ok=0;return x}return y});if(ok)return out.join(cap[q]?'':' ')}}
+  return undefined}
  window.dkeT=function(s){return L==='en'?tr(String(s)):s};
  function setLang(x){try{localStorage.setItem(KEY,x)}catch(e){}if(x!==L)location.reload()}
  function build(){
