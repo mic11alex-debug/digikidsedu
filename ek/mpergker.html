@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Φτιάξε μπέργκερ</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;700;900&display=swap">
+<style>
+:root{--ink:#1a1446;--y:#ffd84d;--g:#3ddc84;--r:#ff6b6b;--b:#5aa9ff;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font:700 18px/1.3 Commissioner,system-ui,sans-serif;color:#fff;-webkit-user-select:none;user-select:none}
+body{background:radial-gradient(1.5px 1.5px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 78% 12%,#fff,transparent),radial-gradient(ellipse at 85% 0%,#a83a7a 0,transparent 55%),radial-gradient(ellipse at 0% 100%,#2a4ca8 0,transparent 55%),#0b0f3a;background-attachment:fixed}
+.wrap{max-width:960px;margin:0 auto;padding:14px 16px 28px}.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}h1{font-weight:900;font-size:clamp(24px,5vw,38px);margin:0;flex:1;background:linear-gradient(90deg,#7fd6ff,#a78bfa,#ff8fc7);-webkit-background-clip:text;background-clip:text;color:transparent}.cn{background:#ffffff22;border-radius:999px;padding:2px 14px}
+.btn{font:900 17px Commissioner,sans-serif;color:var(--ink);background:var(--y);border:0;border-radius:14px;padding:9px 16px;box-shadow:0 5px 0 #b8941c;cursor:pointer}.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #b8941c}.btn.g{background:var(--g);box-shadow:0 5px 0 #1d9a55}.btn.b{background:var(--b);box-shadow:0 5px 0 #2b6cb8}.btn.r{background:var(--r);color:#fff;box-shadow:0 5px 0 #b83a3a}
+.st{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px}.col{flex:1;min-width:230px}.panel{background:#ffffff1c;border:3px solid #ffffff44;border-radius:24px;padding:10px;box-shadow:0 7px 0 #0005;text-align:center}
+.panel svg{width:100%;max-width:240px;display:block;margin:0 auto}.panel h3{margin:0 0 4px;font-size:16px}
+.ing{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}.ib{background:#fff;border:4px solid var(--ink);border-radius:16px;cursor:pointer;padding:4px;box-shadow:0 4px 0 #0007;color:var(--ink);font:900 12px Commissioner}.ib:active{transform:translateY(3px)}.ib svg{width:100%;display:block}
+.bub{background:#fff;color:var(--ink);border-radius:16px;padding:10px 14px;margin:10px 0}.bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;justify-content:center}
+.pulse{outline:5px solid #facc15!important;outline-offset:2px;animation:hpl .5s 6}@keyframes hpl{50%{transform:scale(1.08)}}
+.ov{position:fixed;inset:0;background:#0b0f3acc;display:grid;place-items:center;z-index:50;padding:14px}.ov .card{background:#27237a;border:3px solid #ffffff55;border-radius:24px;padding:18px;max-width:420px;text-align:center}.stt{font-size:44px;letter-spacing:6px;color:#ffd84d}
+.cf{position:fixed;top:-30px;font-size:26px;z-index:60;pointer-events:none;animation:cf linear forwards}@keyframes cf{to{transform:translateY(110vh) rotate(360deg)}}
+</style><script src="/i18n.js"></script></head><body><div class="wrap">
+<div class="top"><h1>Φτιάξε μπέργκερ</h1><span class="cn" id="cn"></span></div>
+<div class="bub" id="bb"></div>
+<div class="st"><div class="col"><div class="panel"><h3>🧾 Παραγγελία</h3><div id="ord"></div></div></div><div class="col"><div class="panel"><h3>🍽️ Το μπέργκερ σου</h3><div id="mine"></div><div class="bar"><button class="btn r" id="un">↩ Αναίρεση</button><button class="btn g" id="sv">🔔 Σέρβιρε!</button></div></div></div></div>
+<div class="panel" style="margin-top:12px"><h3>Υλικά</h3><div class="ing" id="ing"></div></div>
+<div class="bar"><button class="btn b" id="hp">💡 Βοήθεια</button><button class="btn r" id="rs">↺ Από την αρχή</button></div></div>
+<script>
+const $=s=>document.querySelector(s);
+const L={bb:['Ψωμάκι κάτω','#e8a54b'],pt:['Μπιφτέκι','#7a3f1d'],ch:['Τυρί','#ffd84d'],lt:['Μαρούλι','#3ddc84'],tm:['Ντομάτα','#ef4444'],on:['Κρεμμύδι','#e9c4ff'],pk:['Αγγουράκι','#6bbf3a'],bt:['Ψωμάκι πάνω','#e8a54b']};
+const ORD=[['bb','pt','bt'],['bb','pt','ch','bt'],['bb','pt','lt','tm','bt'],['bb','pt','ch','lt','tm','bt'],['bb','pt','ch','pk','pt','on','lt','bt']];
+function layer(t,y){const[,c]=L[t];const S='stroke="#1a1446" stroke-width="4"';
+ switch(t){case'bb':return `<path d="M30 ${y+2}h140v10q0 8-10 8H40q-10 0-10-8z" fill="${c}" ${S} stroke-linejoin="round"/>`;
+ case'bt':return `<path d="M30 ${y+22}q0-34 70-34t70 34z" fill="${c}" ${S} stroke-linejoin="round"/><g fill="#fff3c4"><ellipse cx="78" cy="${y-2}" rx="4" ry="2"/><ellipse cx="100" cy="${y-8}" rx="4" ry="2"/><ellipse cx="122" cy="${y-2}" rx="4" ry="2"/></g>`;
+ case'pt':return `<rect x="26" y="${y+2}" width="148" height="18" rx="9" fill="${c}" ${S}/>`;
+ case'ch':return `<path d="M26 ${y+3}h148l-14 8 -14 -8 -14 10 -14 -10 -14 10 -14 -10 -14 8z" fill="${c}" ${S} stroke-linejoin="round"/>`;
+ case'lt':return `<path d="M22 ${y+14}q10-14 20 0t20 0 20 0 20 0 20 0 20 0 20 0q-4 8-14 6H36q-10 2-14-6z" fill="${c}" ${S} stroke-linejoin="round"/>`;
+ case'tm':return `<rect x="34" y="${y+4}" width="132" height="13" rx="6" fill="${c}" ${S}/>`;
+ case'on':return `<path d="M34 ${y+8}q66-12 132 0" stroke="#1a1446" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M34 ${y+8}q66-12 132 0" stroke="${c}" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+ case'pk':return `<rect x="40" y="${y+5}" width="120" height="11" rx="5" fill="${c}" ${S}/>`}}
+const step=t=>t==='bt'?30:t==='bb'?22:t==='tm'||t==='pk'?17:20;
+function stack(a){let y=0;const H=[...a];const total=a.reduce((s,t)=>s+step(t),0)+30;let cy=total-20;const parts=[];a.forEach(t=>{parts.push(layer(t,cy));cy-=step(t)});return `<svg viewBox="0 0 200 ${Math.max(total+30,110)}" style="${a.length?'':'opacity:.4'}">${a.length?'':'<text x="100" y="60" fill="#fff" text-anchor="middle" font-size="16" font-family="Commissioner" font-weight="900">Βάλε υλικά</text>'}${parts.join('')}<ellipse cx="100" cy="${Math.max(total+30,110)-8}" rx="80" ry="8" fill="#fff" stroke="#1a1446" stroke-width="4" transform="translate(0,0)" opacity=".0"/></svg>`}
+const KEY='dk_burger_v1',PS=()=>{try{return +localStorage.getItem(KEY)||0}catch(e){return 0}};
+let r=0,cur=[],errs=0,hc=0;
+const say=t=>$('#bb').textContent=t;
+function round(){cur=[];$('#cn').textContent=(r+1)+' / '+ORD.length;$('#ord').innerHTML=stack(ORD[r]);draw();say('Φτιάξε το μπέργκερ ακριβώς όπως στην παραγγελία, από κάτω προς τα πάνω!')}
+function draw(){$('#mine').innerHTML=stack(cur)}
+$('#ing').innerHTML=Object.keys(L).map(t=>`<button class="ib" data-t="${t}"><svg viewBox="0 0 200 60">${layer(t,t==='bt'?34:18)}</svg>${L[t][0]}</button>`).join('');
+document.querySelectorAll('.ib').forEach(b=>b.onclick=()=>{if(cur.length>=10)return;cur.push(b.dataset.t);draw()});
+$('#un').onclick=()=>{cur.pop();draw()};
+$('#sv').onclick=()=>{const w=ORD[r];if(cur.length===w.length&&cur.every((t,i)=>t===w[i])){say('Ο πελάτης χαίρεται! 😋');r++;if(r>=ORD.length)return setTimeout(finish,500);setTimeout(round,1000)}else{errs++;const i=cur.findIndex((t,k)=>t!==w[k]);say(cur.length<w.length&&i<0?'Λείπουν υλικά! Κοίτα ξανά την παραγγελία.':'Κάτι δεν είναι σωστό. Κοίτα τη σειρά των υλικών!')}};
+$('#rs').onclick=()=>{r=0;errs=0;hc=0;round()};
+$('#hp').onclick=()=>{hc++;const w=ORD[r];const i=cur.findIndex((t,k)=>t!==w[k]);let el,m;if(i>=0||cur.length>w.length){el=$('#un');m='Αυτό το υλικό δεν είναι σωστό. Πάτα Αναίρεση.'}else if(cur.length===w.length){el=$('#sv');m='Τέλειο! Πάτα Σέρβιρε.'}else{el=document.querySelector(`.ib[data-t="${w[cur.length]}"]`);m='Βάλε το επόμενο υλικό: '+L[w[cur.length]][0]+'.'}el.classList.add('pulse');setTimeout(()=>el.classList.remove('pulse'),3200);say(m)};
+function finish(){const s=Math.min(errs<=1?3:errs<=4?2:1,hc?2:3);try{localStorage.setItem(KEY,Math.max(PS(),s))}catch(e){}const em=['🍔','⭐','🎉','🍟'];for(let k=0;k<26;k++){const c=document.createElement('span');c.className='cf';c.textContent=em[k%4];c.style.left=Math.random()*100+'vw';c.style.animationDuration=(1.8+Math.random()*1.6)+'s';document.body.append(c);setTimeout(()=>c.remove(),4000)}
+ const d=document.createElement('div');d.className='ov';d.innerHTML=`<div class="card"><div class="stt">${'★'.repeat(s)+'☆'.repeat(3-s)}</div><h2>Μπράβο, σεφ! 🍔</h2><p>Σέρβιρες όλες τις παραγγελίες!</p><p><button class="btn g" id="ag">Ξανά</button></p></div>`;document.body.appendChild(d);$('#ag').onclick=()=>{d.remove();r=0;errs=0;hc=0;round()}}
+round();
+</script></body></html>
