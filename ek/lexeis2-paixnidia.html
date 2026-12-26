@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Λέξεις και γράμματα</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;700;900&display=swap">
+<style>
+:root{--ink:#1a1446;--y:#ffd84d;--g:#3ddc84;--r:#ff6b6b;--b:#5aa9ff;color-scheme:dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font:700 18px/1.35 Commissioner,system-ui,sans-serif;color:#fff;-webkit-user-select:none;user-select:none}
+body{background:radial-gradient(1.5px 1.5px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 78% 12%,#fff,transparent),radial-gradient(1.5px 1.5px at 40% 70%,#fff9,transparent),radial-gradient(1px 1px at 90% 60%,#fff,transparent),radial-gradient(ellipse at 85% 0%,#a83a7a 0,transparent 55%),radial-gradient(ellipse at 0% 100%,#2a4ca8 0,transparent 55%),#0b0f3a;background-attachment:fixed}
+.wrap{max-width:1000px;margin:0 auto;padding:14px 16px 28px}
+h1{font-weight:900;font-size:clamp(28px,6vw,46px);line-height:1.05;margin:6px 0;background:linear-gradient(90deg,#7fd6ff,#a78bfa,#ff8fc7);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{margin:0 0 10px;opacity:.9;font-weight:400}
+.btn{font:900 17px Commissioner,sans-serif;color:var(--ink);background:var(--y);border:0;border-radius:14px;padding:9px 16px;box-shadow:0 5px 0 #b8941c;cursor:pointer}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #b8941c}.btn:disabled{opacity:.5}
+.btn.g{background:var(--g);box-shadow:0 5px 0 #1d9a55}.btn.r{background:var(--r);box-shadow:0 5px 0 #b83a3a;color:#fff}.btn.b{background:var(--b);box-shadow:0 5px 0 #2b6cb8}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:10px}
+.gc{border-radius:22px;border:3px solid var(--ink);padding:12px 8px;text-align:center;cursor:pointer;color:var(--ink);box-shadow:0 6px 0 #0007;font:900 16px/1.15 Commissioner,sans-serif}
+.gc i{display:block;font-style:normal;font-size:44px;line-height:1.2}.gc small{display:block;font-size:11px;font-weight:700;opacity:.75;margin-top:2px}.gc em{display:block;font-style:normal;color:#e69a00;font-size:12px;height:14px;letter-spacing:-1px}
+.gc:active{transform:translateY(4px);box-shadow:0 2px 0 #0007}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.top h2{margin:0;flex:1;font-size:clamp(18px,3vw,24px)}.cn{background:#ffffff22;border-radius:999px;padding:2px 14px;margin-right:84px}
+.stage{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;align-items:flex-start}
+.board{flex:1;min-width:280px;max-width:520px;margin:0 auto}.side{flex:1;min-width:250px}
+.say{display:flex;gap:10px;align-items:flex-start;margin:0 0 12px}
+.bub{background:#fff;color:var(--ink);border-radius:18px;padding:10px 14px;position:relative;flex:1;font-size:17px}
+.bub:before{content:'';position:absolute;left:-10px;top:16px;border:10px solid transparent;border-left:0;border-right-color:#fff}
+.face{width:52px;flex:none}.face svg{width:100%;display:block}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.panel{background:#ffffff1c;border:3px solid #ffffff44;border-radius:24px;padding:12px;box-shadow:0 7px 0 #0005}
+.pulse{outline:5px solid #facc15!important;outline-offset:2px;animation:hpl .5s 6}@keyframes hpl{50%{transform:scale(1.1)}}
+.shk{animation:sk .3s}@keyframes sk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.ov{position:fixed;inset:0;background:#0b0f3acc;display:grid;place-items:center;z-index:50;padding:14px}
+.ov .card{background:#27237a;border:3px solid #ffffff55;border-radius:24px;padding:18px;max-width:420px;text-align:center}
+.st{font-size:44px;letter-spacing:6px;color:#ffd84d}
+.cf{position:fixed;top:-30px;font-size:26px;z-index:60;pointer-events:none;animation:cf linear forwards}@keyframes cf{to{transform:translateY(110vh) rotate(360deg)}}
+.opts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px}
+.op{font:900 24px Commissioner,sans-serif;min-width:64px;min-height:64px;border-radius:16px;border:4px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;box-shadow:0 5px 0 #0007;padding:4px 14px}
+.op:active{transform:translateY(4px);box-shadow:0 1px 0 #0007}
+/* κύπελλα */
+.cups{position:relative;height:210px;margin:0 auto;max-width:420px}
+.cup{position:absolute;bottom:20px;width:30%;transition:left .35s,transform .3s;cursor:pointer}.cup svg{width:100%;display:block}
+.ball{position:absolute;bottom:20px;width:11%;transition:left .35s;pointer-events:none}.ball svg{width:100%;display:block}
+.cup.up{transform:translateY(-70px)}
+/* κάθρεφτης / πλέγματα */
+.pg{display:grid;gap:4px;margin:0 auto;max-width:440px}
+.px{aspect-ratio:1;border-radius:8px;background:#eef2ff;border:2px solid #aab3e8;cursor:pointer;padding:0}
+.px.on{background:var(--c,#5aa9ff);border-color:#1a1446}.px.cur{outline:4px solid #fff}
+.mid{position:relative}.mid:after{content:'';position:absolute;top:-4px;bottom:-4px;left:50%;border-left:4px dashed #ffd84d}
+/* σωλήνες */
+.tl{aspect-ratio:1;background:#2b3a6b;border-radius:8px;cursor:pointer;padding:0;border:0;position:relative}.tl svg{width:100%;height:100%;display:block}
+/* ολίσθηση */
+.sl{display:grid;gap:3px;margin:0 auto;max-width:360px;background:#fff;border:4px solid var(--ink);border-radius:16px;padding:4px}
+.sl .t{aspect-ratio:1;cursor:pointer;border-radius:6px;overflow:hidden;background:#eef2ff;padding:0;border:0}.sl .t svg{width:100%;height:100%;display:block}.sl .t.em{background:#cbd2f5;cursor:default}
+/* κάρτες */
+.mem{display:grid;gap:8px;margin:0 auto;max-width:460px}
+.cd{aspect-ratio:1;border-radius:14px;border:4px solid var(--ink);cursor:pointer;display:grid;place-items:center;font-size:clamp(22px,8vw,44px);background:linear-gradient(135deg,#a78bfa,#ff8fc7);color:#fff;box-shadow:0 4px 0 #0007;padding:0;transition:transform .25s}
+.cd.o{background:#fff;transform:rotateY(0)}.cd.m{background:#c8f7d8}
+.hv{display:flex;gap:18px;justify-content:center}.hv>div{display:flex;flex-direction:column;gap:10px}
+.hp{width:84px;height:84px;border-radius:16px;border:4px solid var(--ink);background:#fff;cursor:pointer;padding:0;box-shadow:0 4px 0 #0007;position:relative;overflow:hidden}.hp svg{width:100%;height:100%;display:block}.hp.sel{outline:5px solid var(--b)}.hp.m{background:#c8f7d8;opacity:.6}
+.rb{display:flex;gap:16px;justify-content:center;align-items:flex-end;flex-wrap:wrap}.rb>div{text-align:center;font-size:14px}.rb svg{width:170px;height:auto;display:block;background:#fff;border:4px solid var(--ink);border-radius:20px}
+.rp{cursor:pointer}
+.seq{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:6px 0}
+.sq{min-width:56px;height:64px;border-radius:14px;border:4px solid var(--ink);background:#fff;color:var(--ink);display:grid;place-items:center;font-size:30px;font-weight:900;padding:0 8px}.sq.q{background:#ffd84d}
+.bead{width:52px;height:52px;border-radius:50%;border:4px solid var(--ink);box-shadow:inset -6px -6px 0 #0002}
+</style>
+<script src="/i18n.js"></script>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+const _t=s=>window.dkeT?dkeT(s):s;
+const $=s=>document.querySelector(s),app=$('#app');
+const rnd=n=>Math.floor(Math.random()*n),sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a},pick=a=>a[rnd(a.length)];
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const stars=n=>'★'.repeat(n||0)+'☆'.repeat(3-(n||0));
+const KEY='dk_lexeis2_v1',PS=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return{}}},PSset=(k,n)=>{try{const s=PS();s[k]=Math.max(s[k]||0,n);localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}};
+const faceSVG=`<svg viewBox="0 0 64 64"><circle cx="32" cy="38" r="20" fill="#ffcf9f" stroke="#1a1446" stroke-width="3.5"/><path d="M12 36c0-14 8-26 20-26s20 12 20 26z" fill="#a78bfa" stroke="#1a1446" stroke-width="3.5" stroke-linejoin="round"/><circle cx="32" cy="14" r="4" fill="#ffd84d" stroke="#1a1446" stroke-width="2.5"/><circle cx="24" cy="46" r="2.8" fill="#1a1446"/><circle cx="40" cy="46" r="2.8" fill="#1a1446"/><path d="M25 53q7 6 14 0" stroke="#1a1446" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`;
+const PAL=['#ef4444','#ff9f43','#ffd84d','#3ddc84','#5aa9ff','#a78bfa','#ff8fc7'];
+const SCENES=[`<rect width="300" height="300" fill="#8fd4ff"/><circle cx="240" cy="60" r="34" fill="#ffd84d" stroke="#1a1446" stroke-width="8"/><rect y="200" width="300" height="100" fill="#6fdc8c"/><rect x="70" y="120" width="130" height="100" fill="#ff8d6b" stroke="#1a1446" stroke-width="8"/><path d="M56 124L135 52l79 72z" fill="#ef4444" stroke="#1a1446" stroke-width="8" stroke-linejoin="round"/><rect x="116" y="160" width="40" height="60" fill="#8b5a2b" stroke="#1a1446" stroke-width="7"/><rect x="82" y="140" width="28" height="28" fill="#fff" stroke="#1a1446" stroke-width="6"/>`,
+ `<rect width="300" height="300" fill="#5aa9ff"/><path d="M0 250q40-24 80 0t80 0 80 0 60-10v60H0z" fill="#3a86d8"/><ellipse cx="150" cy="140" rx="90" ry="56" fill="#ff9f43" stroke="#1a1446" stroke-width="8"/><path d="M230 140l50-44v88z" fill="#ffd84d" stroke="#1a1446" stroke-width="8" stroke-linejoin="round"/><circle cx="108" cy="124" r="14" fill="#fff" stroke="#1a1446" stroke-width="6"/><circle cx="104" cy="124" r="5" fill="#1a1446"/><path d="M80 158q12 14 28 8" fill="none" stroke="#1a1446" stroke-width="7" stroke-linecap="round"/>`];
+/* ---------- πλαίσιο ---------- */
+let G,r,errs,hc,done,ctx,H,GEN=0;const alive=()=>{const g=GEN;return()=>g===GEN};
+function hub(){const P=PS();
+ app.innerHTML=`<h1>Λέξεις και γράμματα</h1><p class="sub">Διάλεξε ένα παιχνίδι!</p><div class="grid">${GAMES.map((g,i)=>`<button class="gc" style="background:${g.bg}" data-i="${i}"><i>${g.e}</i>${g.n}<small>${g.cl}</small><em>${P[g.k]?stars(P[g.k]):''}</em></button>`).join('')}</div>`;
+ app.querySelectorAll('.gc').forEach(b=>b.onclick=()=>start(+b.dataset.i))}
+function start(i){G=GAMES[i];r=0;errs=0;hc=0;done=0;H=null;
+ app.innerHTML=`<div class="top"><button class="btn b" id="mn">☰ Μενού</button><h2>${G.n}</h2><span class="cn" id="cn"></span></div><div class="stage"><div class="board"><div class="panel" id="gm" data-noi18n="1"></div></div><div class="side"><div class="say"><span class="face">${faceSVG}</span><div class="bub" id="bb"></div></div><div class="bar"><button class="btn b" id="hp">💡 Βοήθεια</button><button class="btn r" id="rs">↺ Από την αρχή</button></div></div></div>`;
+ $('#mn').onclick=()=>{H=null;hub()};$('#rs').onclick=()=>start(i);$('#hp').onclick=()=>{hc++;if(H)H(hc)};round()}
+const say=t=>{const b=$('#bb');if(b)b.textContent=t};
+function round(){GEN++;document.onkeydown=null;H=null;$('#cn').textContent=(r+1)+' / '+G.R;G.round(r,{ok,bad,say,set:f=>H=f})}
+function ok(msg){if(done)return;say(msg||'Μπράβο!');r++;if(r>=G.R)return setTimeout(finish,600);setTimeout(round,900)}
+function bad(msg){errs++;say(msg||'Δοκίμασε ξανά!')}
+function finish(){done=1;const s=Math.min(errs<=1?3:errs<=4?2:1,hc?2:3);PSset(G.k,s);confetti();const i=GAMES.indexOf(G),nx=i+1<GAMES.length?i+1:-1;
+ setTimeout(()=>{const d=document.createElement('div');d.className='ov';d.innerHTML=`<div class="card"><div class="st">${stars(s)}</div><h2>Μπράβο! 🎉</h2><p>${hc?'<span>Χρησιμοποίησες βοήθεια.</span> ':''}${errs?'<span>Λάθη:</span> '+errs:'<span>Χωρίς κανένα λάθος!</span>'}</p><p><button class="btn g" id="nx">${nx>=0?'Επόμενο παιχνίδι ▶':'Στο μενού'}</button> <button class="btn" id="ag">Ξανά</button></p></div>`;document.body.appendChild(d);$('#nx').onclick=()=>{d.remove();nx>=0?start(nx):hub()};$('#ag').onclick=()=>{d.remove();start(i)}},500)}
+function confetti(){const em=['🎉','⭐','🎊','✨','🧠'];for(let i=0;i<28;i++){const c=document.createElement('span');c.className='cf';c.textContent=em[i%em.length];c.style.left=Math.random()*100+'vw';c.style.animationDuration=(1.8+Math.random()*1.6)+'s';c.style.animationDelay=Math.random()*.5+'s';document.body.append(c);setTimeout(()=>c.remove(),4200)}}
+const pls=(el)=>{el.classList.add('pulse');setTimeout(()=>el.classList.remove('pulse'),3200)};
+const opts=(list,cor,render)=>{const w=document.createElement('div');w.className='opts';list.forEach(o=>{const b=document.createElement('button');b.className='op';b.innerHTML=render?render(o):o;b.dataset.v=o;b.onclick=()=>{if(String(o)===String(cor))ctx_ok();else{bad();b.classList.remove('shk');void b.offsetWidth;b.classList.add('shk')}};w.append(b)});return w};
+let ctx_ok=()=>{};
+/* ---------- παιχνίδια ---------- */
+document.head.insertAdjacentHTML('beforeend','<style>.big{font-size:clamp(70px,22vw,120px);line-height:1.1;text-align:center}.wd{font:900 clamp(34px,10vw,56px) Commissioner,sans-serif;text-align:center;letter-spacing:4px;margin:6px 0 10px;color:#fff}.wd b{color:#ffd84d;border-bottom:5px solid #ffd84d;display:inline-block;min-width:1ch}.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:10px 0;min-height:70px}.built{background:#ffffff18;border:3px dashed #fff8;border-radius:18px;padding:8px;min-height:80px}.tk{font:900 24px Commissioner,sans-serif;border-radius:14px;border:4px solid var(--ink);background:#fff;color:var(--ink);padding:8px 16px;cursor:pointer;box-shadow:0 5px 0 #0007}.tk.g{background:#c8f7d8}.tk.s{outline:5px solid var(--b)}.tk[disabled]{opacity:.35;pointer-events:none}.cols{display:flex;gap:26px;justify-content:center}.cols>div{display:flex;flex-direction:column;gap:10px}.oo{font-size:48px;line-height:1}.oo small{display:block;font:700 13px Commissioner;margin-top:2px}</style>');
+const nf=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const GRK='αβγδεζηθικλμνξοπρστυφχψω',GRU='ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩ';
+const PICS=[['🍎','μήλο'],['🐶','σκύλος'],['🐱','γάτα'],['🌞','ήλιος'],['🏠','σπίτι'],['🚲','ποδήλατο'],['🐟','ψάρι'],['🌳','δέντρο'],['⚽','μπάλα'],['🍌','μπανάνα'],['🐘','ελέφαντας'],['🚗','αυτοκίνητο'],['🦋','πεταλούδα'],['🍇','σταφύλι'],['📖','βιβλίο'],['🌙','φεγγάρι'],['⭐','αστέρι'],['🐢','χελώνα'],['🍞','ψωμί'],['🎈','μπαλόνι'],['🐝','μέλισσα'],['🌹','τριαντάφυλλο'],['🐴','άλογο'],['🍓','φράουλα'],['🎒','τσάντα']];
+const hintOp=(c,cor,msg)=>c.set(()=>{const b=[...document.querySelectorAll('.op')].find(b=>b.dataset.v===String(cor));if(b){pls(b);say(msg||'Δοκίμασε αυτό!')}});
+/* σειρά: κουμπιά που πατιούνται με τη σωστή σειρά */
+function order(parts,c,done){const exp=parts;let n=0;$('#gm').insertAdjacentHTML('beforeend','<div class="row built" id="bt"></div><div class="row" id="bk"></div>');
+ sh(parts.map((t,i)=>({t,i}))).forEach(o=>{const b=document.createElement('button');b.className='tk';b.textContent=o.t;b.onclick=()=>{if(b.disabled)return;if(o.t===exp[n]){b.disabled=true;const k=document.createElement('span');k.className='tk g';k.textContent=o.t;$('#bt').append(k);n++;if(n===exp.length)done()}else{bad('Όχι ακόμα αυτό!');b.classList.remove('shk');void b.offsetWidth;b.classList.add('shk')}};$('#bk').append(b)});
+ c.set(()=>{const b=[...document.querySelectorAll('#bk .tk')].find(b=>!b.disabled&&b.textContent===exp[n]);if(b){pls(b);say('Αυτό είναι το επόμενο!')}})}
+const GAMES=[
+{k:'miss',n:'Βρες το γράμμα',e:'🔤',bg:'#ffe28a',cl:'Α΄–Γ΄',R:5,round(i,c){const [em,w]=pick(PICS);const idx=[...w].map((ch,j)=>nf(ch)===ch&&ch!=='ς'?j:-1).filter(j=>j>=0),h=pick(idx),cor=w[h];
+  const o=sh([cor,...sh([...GRK].filter(x=>x!==cor&&x!=='ς')).slice(0,3)]);
+  $('#gm').innerHTML=`<div class="big">${em}</div><div class="wd">${[...w].map((ch,j)=>j===h?'<b>&nbsp;</b>':ch).join('')}</div>`;say('Ποιο γράμμα λείπει;');ctx_ok=()=>c.ok('Μπράβο!');$('#gm').append(opts(o,cor));hintOp(c,cor)}},
+{k:'first',n:'Με ποιο γράμμα αρχίζει;',e:'🅰️',bg:'#c8f7d8',cl:'Α΄–Β΄',R:5,round(i,c){const [em,w]=pick(PICS);const cor=nf(w[0]).toUpperCase();
+  const o=sh([cor,...sh([...GRU].filter(x=>x!==cor)).slice(0,3)]);
+  $('#gm').innerHTML=`<div class="big">${em}</div><div class="wd">${w}</div>`;say('Με ποιο γράμμα αρχίζει η λέξη;');ctx_ok=()=>c.ok('Σωστά!');$('#gm').append(opts(o,cor));hintOp(c,cor)}},
+{k:'syl',n:'Φτιάξε τη λέξη από συλλαβές',e:'🧩',bg:'#ffd0e6',cl:'Α΄–Γ΄',R:4,round(i,c){const L=[['πο','δή','λα','το','🚲'],['μπα','λό','νι','🎈'],['πε','τα','λού','δα','🦋'],['χε','λώ','να','🐢'],['ο','μπρέ','λα','☂️'],['πορ','το','κά','λι','🍊'],['σα','λι','γκά','ρι','🐌'],['φε','γγά','ρι','🌙'],['τρα','πέ','ζι','🍽️'],['κα','ρέ','κλα','🪑'],['με','λι','τζά','να','🍆'],['α','στέ','ρι','⭐']];
+  const s=pick(L),em=s.pop();$('#gm').innerHTML=`<div class="big">${em}</div>`;say('Βάλε τις συλλαβές με τη σειρά.');order(s,c,()=>{say(s.join(''));setTimeout(()=>c.ok('Η λέξη είναι: '+s.join('')),300)})}},
+{k:'spell',n:'Πώς γράφεται;',e:'✏️',bg:'#d8c8ff',cl:'Β΄–ΣΤ΄',R:6,round(i,c){const L=[['ποδήλατο','ποδύλατο'],['θάλασσα','θάλασα'],['παιδί','πεδί'],['κουζίνα','κουζήνα'],['χειμώνας','χιμώνας'],['γράμμα','γράμα'],['ελληνικά','ελενικά'],['καλοκαίρι','καλοκέρι'],['σχολείο','σχολίο'],['αυτοκίνητο','αυτοκίνιτο'],['πρωί','προί'],['βιβλίο','βυβλίο'],['γιατρός','γειατρός'],['ζωγραφική','ζογραφική'],['φεγγάρι','φεγάρι'],['κουτάλι','κουτάλη'],['μολύβι','μολίβι'],['ουρανός','ουρανώς']];
+  const [a,b]=pick(L);$('#gm').innerHTML='<div class="big">🧐</div>';say('Ποια λέξη είναι γραμμένη σωστά;');ctx_ok=()=>c.ok('Σωστά!');$('#gm').append(opts(sh([a,b]),a));hintOp(c,a)}},
+{k:'rhyme',n:'Βρες τη ρίμα',e:'🎶',bg:'#bde7ff',cl:'Β΄–Δ΄',R:5,round(i,c){const Gp=[['γάτα','ντομάτα','πατάτα'],['φεγγάρι','σαλιγκάρι','ποδάρι'],['μπαλόνι','χιόνι','παντελόνι'],['κουζίνα','βιτρίνα','πισίνα'],['φωτιά','ματιά','πορτοκαλιά'],['κοριτσάκι','παιδάκι','μωράκι']];
+  const g=pick(Gp),t=pick(g),cor=pick(g.filter(x=>x!==t)),oth=sh(Gp.filter(x=>x!==g)).slice(0,2).map(pick);
+  $('#gm').innerHTML=`<div class="big">🎤</div><div class="wd">${t}</div>`;say('Ποια λέξη κάνει ρίμα με αυτήν;');ctx_ok=()=>c.ok('Ταιριάζουν!');$('#gm').append(opts(sh([cor,...oth]),cor));hintOp(c,cor)}},
+{k:'opp',n:'Αντίθετες λέξεις',e:'↔️',bg:'#ffd9a8',cl:'Α΄–Δ΄',R:3,round(i,c){const P=[['μεγάλο','μικρό'],['ψηλό','χαμηλό'],['μέρα','νύχτα'],['ζεστό','κρύο'],['γρήγορο','αργό'],['ανοιχτό','κλειστό'],['πάνω','κάτω'],['καθαρό','βρώμικο'],['γεμάτο','άδειο'],['βαρύ','ελαφρύ'],['φως','σκοτάδι'],['παλιό','καινούργιο'],['μακριά','κοντά'],['εύκολο','δύσκολο']];
+  const ps=sh(P).slice(0,4),R=sh(ps.map(p=>p[1]));let sel=null,left=4;
+  $('#gm').innerHTML=`<div class="cols"><div id="cl">${ps.map((p,j)=>`<button class="tk" data-a="${j}">${p[0]}</button>`).join('')}</div><div id="cr">${R.map(w=>`<button class="tk" data-w="${w}">${w}</button>`).join('')}</div></div>`;say('Πάτα μια λέξη και μετά το αντίθετό της.');
+  const L=[...document.querySelectorAll('#cl .tk')],Rr=[...document.querySelectorAll('#cr .tk')];
+  L.forEach(b=>b.onclick=()=>{L.forEach(x=>x.classList.remove('s'));sel=b;b.classList.add('s')});
+  Rr.forEach(b=>b.onclick=()=>{if(!sel){say('Διάλεξε πρώτα μια λέξη αριστερά.');return}const p=ps[+sel.dataset.a];if(p[1]===b.dataset.w){sel.classList.remove('s');sel.classList.add('g');b.classList.add('g');sel.disabled=b.disabled=true;sel=null;if(--left===0)c.ok('Τα βρήκες όλα!')}else{bad('Δεν είναι αντίθετες!');b.classList.remove('shk');void b.offsetWidth;b.classList.add('shk')}});
+  c.set(()=>{const j=sel?+sel.dataset.a:ps.findIndex((p,k)=>!L[k].disabled);if(j<0)return;const a=L[j];pls(a);const b=Rr.find(x=>x.dataset.w===ps[j][1]);pls(b);say('Αυτές οι δύο ταιριάζουν!')})}},
+{k:'plur',n:'Ενικός και πληθυντικός',e:'👯',bg:'#c8f7d8',cl:'Β΄–Δ΄',R:6,round(i,c){const P=[['το παιδί','τα παιδιά'],['η γάτα','οι γάτες'],['το σπίτι','τα σπίτια'],['το λουλούδι','τα λουλούδια'],['ο δάσκαλος','οι δάσκαλοι'],['η καρέκλα','οι καρέκλες'],['το βιβλίο','τα βιβλία'],['ο φίλος','οι φίλοι'],['το ποντίκι','τα ποντίκια'],['η μέλισσα','οι μέλισσες'],['ο σκύλος','οι σκύλοι'],['η θάλασσα','οι θάλασσες']];
+  const p=pick(P),o=sh([p[1],...sh(P.filter(x=>x!==p)).slice(0,2).map(x=>x[1])]);
+  $('#gm').innerHTML=`<div class="big">👆</div><div class="wd">${p[0]}</div>`;say('Ποιος είναι ο πληθυντικός;');ctx_ok=()=>c.ok('Σωστά!');$('#gm').append(opts(o,p[1]));hintOp(c,p[1])}},
+{k:'sent',n:'Φτιάξε την πρόταση',e:'📝',bg:'#ffd0e6',cl:'Β΄–ΣΤ΄',R:4,round(i,c){const S=['η γάτα πίνει γάλα','το παιδί παίζει μπάλα στην αυλή','ο ήλιος λάμπει στον ουρανό','η Μαρία διαβάζει ένα βιβλίο','το ποντίκι τρώει το τυρί','τα πουλιά πετούν ψηλά','ο σκύλος τρέχει στον κήπο','η μαμά μαγειρεύει νόστιμο φαγητό'];
+  const s=pick(S),w=s.split(' ');$('#gm').innerHTML='<div class="big">💬</div>';say('Βάλε τις λέξεις με τη σειρά, για να φτιάξεις πρόταση.');order(w,c,()=>setTimeout(()=>c.ok('Η πρόταση είναι σωστή!'),300))}},
+{k:'odd',n:'Ποιο δεν ταιριάζει;',e:'🧐',bg:'#bde7ff',cl:'Α΄–Γ΄',R:5,round(i,c){const C=[['ζώα',[['🐶','σκύλος'],['🐱','γάτα'],['🐴','άλογο'],['🐘','ελέφαντας'],['🦁','λιοντάρι']]],['φρούτα',[['🍎','μήλο'],['🍌','μπανάνα'],['🍇','σταφύλι'],['🍓','φράουλα'],['🍊','πορτοκάλι']]],['οχήματα',[['🚗','αυτοκίνητο'],['🚌','λεωφορείο'],['🚲','ποδήλατο'],['✈️','αεροπλάνο'],['🚂','τρένο']]],['ρούχα',[['👕','μπλούζα'],['👖','παντελόνι'],['🧦','κάλτσες'],['🧥','μπουφάν'],['👗','φόρεμα']]],['όργανα',[['🎸','κιθάρα'],['🎹','πιάνο'],['🥁','τύμπανο'],['🎺','τρομπέτα'],['🎻','βιολί']]]];
+  const [a,b]=sh(C).slice(0,2),three=sh(a[1]).slice(0,3),odd=pick(b[1]);
+  $('#gm').innerHTML='<div class="big">🤔</div>';say('Ποιο από τα τέσσερα δεν ταιριάζει με τα άλλα;');ctx_ok=()=>c.ok('Μπράβο! Είναι '+b[0]+'.');
+  $('#gm').append(opts(sh([...three,odd]).map(x=>x[1]),odd[1],n=>{const x=[...three,odd].find(y=>y[1]===n);return `<span class="oo">${x[0]}<small>${n}</small></span>`}));hintOp(c,odd[1],'Δες τι δεν είναι σαν τα άλλα!')}},
+
+];
+hub();
+</script></body></html>
