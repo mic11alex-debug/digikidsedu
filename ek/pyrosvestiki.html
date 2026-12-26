@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Πυροσβέστες προγραμματιστές</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;700;900&display=swap">
+<style>
+:root{--ink:#1a1446;--y:#ffd84d;--g:#3ddc84;--r:#ff6b6b;--b:#5aa9ff;color-scheme:dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font:700 18px/1.35 Commissioner,system-ui,sans-serif;color:#fff;-webkit-user-select:none;user-select:none}
+body{background:radial-gradient(1.5px 1.5px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 78% 12%,#fff,transparent),radial-gradient(1.5px 1.5px at 40% 70%,#fff9,transparent),radial-gradient(1px 1px at 90% 60%,#fff,transparent),radial-gradient(2px 2px at 60% 35%,#fffc,transparent),radial-gradient(ellipse at 85% 0%,#7a2a62 0,transparent 55%),radial-gradient(ellipse at 0% 100%,#0f4c9c 0,transparent 55%),#0b0f3a;background-attachment:fixed}
+.wrap{max-width:1000px;margin:0 auto;padding:14px 16px 28px}
+h1{font-weight:900;font-size:clamp(28px,6vw,48px);line-height:1.05;margin:6px 0;background:linear-gradient(90deg,#ffd84d,#ff9f7a,#ff8fc7);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:clamp(19px,3vw,25px);margin:10px 0 6px}
+.sub{margin:0 0 10px;opacity:.9;font-weight:400}
+.btn{font:900 17px Commissioner,sans-serif;color:var(--ink);background:var(--y);border:0;border-radius:14px;padding:9px 16px;box-shadow:0 5px 0 #b8941c;cursor:pointer}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #b8941c}
+.btn.g{background:var(--g);box-shadow:0 5px 0 #1d9a55}.btn.r{background:var(--r);box-shadow:0 5px 0 #b83a3a;color:#fff}.btn.b{background:var(--b);box-shadow:0 5px 0 #2b6cb8}
+.btn.sm{font-size:14px;padding:4px 12px;box-shadow:0 3px 0 #b8941c}.btn:disabled{opacity:.5}
+.hero{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.hero svg{width:96px;height:96px;flex:none;filter:drop-shadow(0 6px 0 #0005)}
+.stg{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:10px}
+.sc{border-radius:24px;padding:14px;border:3px solid var(--ink);box-shadow:0 7px 0 #0007;color:var(--ink)}
+.sc h3{margin:0;font-size:22px;display:flex;align-items:center;gap:10px}.sc h3 svg{width:46px;height:46px;flex:none}
+.sc p{margin:4px 0 10px;font-weight:700;font-size:15px;line-height:1.25}
+.lvs{display:flex;gap:8px}
+.lb{flex:1;aspect-ratio:1;max-width:58px;border-radius:50%;border:3px solid var(--ink);background:#fff;color:var(--ink);font:900 22px Commissioner,sans-serif;cursor:pointer;box-shadow:0 4px 0 #0005;display:grid;place-items:center;align-content:center;line-height:1;padding:0}
+.lb small{font-size:9px;letter-spacing:-1px;color:#e69a00;height:10px}.lb.done{background:#c8f7d8}.lb:active{transform:translateY(3px);box-shadow:0 1px 0 #0005}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.top h2{margin:0;flex:1}.cn{background:#ffffff22;border-radius:999px;padding:2px 14px}
+.row{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start;margin-top:10px}
+.col1{flex:none;margin:0 auto}.pn{flex:1;min-width:290px}
+.bd{position:relative;display:grid;grid-template-columns:repeat(var(--w),var(--s));grid-auto-rows:var(--s);padding:8px;border-radius:22px;background:#9be8a8;border:4px solid var(--ink);box-shadow:0 7px 0 #0007}
+.t svg{display:block;width:100%;height:100%}
+.tk{position:absolute;left:calc(8px + var(--x)*var(--s));top:calc(8px + var(--y)*var(--s));width:var(--s);height:var(--s);transition:left .4s,top .4s;pointer-events:none;z-index:3}
+.tk .sp{width:100%;height:100%;transform:rotate(var(--a,0deg));transition:transform .35s}.tk svg{width:100%;height:100%;display:block;filter:drop-shadow(0 3px 1px #0004)}
+.tk.bump{animation:bp .25s 2}@keyframes bp{50%{translate:4px 0}}
+.fl{transform-origin:32px 54px;animation:fl .45s infinite alternate}@keyframes fl{to{transform:scale(1.1,.92) rotate(-3deg)}}
+.smk{animation:smk 1.6s infinite}@keyframes smk{0%{transform:translateY(4px);opacity:.9}100%{transform:translateY(-10px);opacity:0}}
+.lt{animation:lt .5s infinite alternate}@keyframes lt{to{fill:#3a7bff}}
+.jet{position:absolute;z-index:4;height:9px;border-radius:9px;background:linear-gradient(90deg,#bfe4ff,#5aa9ff);transform-origin:0 50%;pointer-events:none;animation:jt .5s forwards}
+@keyframes jt{0%{transform:rotate(var(--ja)) scaleX(0);opacity:1}60%{transform:rotate(var(--ja)) scaleX(1);opacity:1}100%{transform:rotate(var(--ja)) scaleX(1);opacity:0}}
+.dr{position:absolute;z-index:4;width:10px;height:10px;border-radius:50%;background:#7fc4ff;border:2px solid var(--ink);pointer-events:none;animation:dp .6s forwards}
+@keyframes dp{to{transform:translate(var(--dx),var(--dy)) scale(.4);opacity:0}}
+.say{display:flex;gap:10px;align-items:flex-start;margin:6px 0 12px}.face{width:56px;flex:none}.face svg{width:100%;height:auto;display:block}
+.bub{background:#fff;color:var(--ink);border-radius:18px;padding:10px 14px;position:relative;flex:1;font-size:17px}
+.bub:before{content:'';position:absolute;left:-10px;top:16px;border:10px solid transparent;border-left:0;border-right-color:#fff}
+.pal{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.cmd{font:900 26px Commissioner,sans-serif;background:#fff;color:var(--ink);border:0;border-radius:14px;padding:6px 12px;box-shadow:0 5px 0 #9aa3d6;cursor:pointer;min-width:78px}
+.cmd:active{transform:translateY(4px);box-shadow:0 1px 0 #9aa3d6}.cmd small{display:block;font-size:12px}
+.cmd.w{background:#cfe9ff;box-shadow:0 5px 0 #6aa8e0}.cmd.k{background:#e6d9ff;box-shadow:0 5px 0 #a58fe0}.cmd.rr{background:#ffd9a8;box-shadow:0 5px 0 #d0914a}
+.lane{margin-bottom:8px}
+.lane>b{display:block;font-size:14px;margin:0 0 3px;opacity:.9}
+.pgm{min-height:74px;display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start;padding:10px;border-radius:16px;background:#0006;border:3px dashed #ffffff55}
+.lane.on .pgm{border-color:var(--y);border-style:solid}
+.pgm em,.inn em{font-weight:400;font-size:14px;opacity:.8}
+.blk.mv{font-size:26px;line-height:1.2;background:#fff;border-radius:12px;padding:2px 8px;color:var(--ink);box-shadow:0 3px 0 #9aa3d6;height:max-content;cursor:default}
+.blk.mv.w{background:#cfe9ff}.blk.mv.k{background:#e6d9ff;font-size:20px;padding:5px 9px}
+.blk.run{background:var(--y)!important;transform:scale(1.2)}
+.blk.sel{outline:4px solid var(--b);outline-offset:1px}.dbgm .blk.mv{cursor:pointer}
+.blk.bug{outline:4px solid var(--r);animation:bg .4s 4}@keyframes bg{50%{transform:scale(1.25)}}
+.rp{background:#ff9f43;border-radius:16px;padding:6px 8px;color:var(--ink);box-shadow:0 3px 0 #b3661a;cursor:pointer}.rp.act{outline:3px solid #fff}
+.rp button{font:900 18px sans-serif;border:0;border-radius:8px;background:#fff;width:28px;height:28px;cursor:pointer;color:var(--ink)}
+.inn{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px;min-height:36px;padding:4px;background:#ffffff55;border-radius:10px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.pulse{outline:5px solid #facc15!important;outline-offset:2px;animation:hpl .5s 6}@keyframes hpl{50%{transform:scale(1.12)}}
+.ov{position:fixed;inset:0;background:#0b0f3acc;display:grid;place-items:center;z-index:50;padding:14px}
+.ov .card{background:#27237a;border:3px solid #ffffff55;border-radius:24px;padding:18px;max-width:420px;text-align:center}
+.st{font-size:44px;letter-spacing:6px}
+.cf{position:fixed;top:-30px;font-size:26px;z-index:60;pointer-events:none;animation:cf linear forwards}@keyframes cf{to{transform:translateY(110vh) rotate(360deg)}}
+.tabs{display:flex;gap:6px;margin-bottom:8px}
+</style>
+<script src="/i18n.js"></script>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+const $=s=>document.querySelector(s),app=$('#app');
+const DV=[[0,-1],[1,0],[0,1],[-1,0]];
+const IC={F:'⬆️',L:'↶',R:'↷',W:'💦',K:'🧩'},NM={F:'Μπροστά',L:'Στρίψε αριστερά',R:'Στρίψε δεξιά',W:'Σβήσε',K:'Κόλπο'};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const RP=(r,s)=>({r,b:[...s]}),M=s=>[...s];
+const STG=[
+ {n:'Ακολουθία',d:'Βάλε τις εντολές με τη σωστή σειρά και σβήσε τις φωτιές.',h:200},
+ {n:'Επανάληψη',d:'Μην γράφεις το ίδιο ξανά και ξανά. Δοκίμασε το 🔁.',h:28},
+ {n:'Κόλπο',d:'Φτιάξε ένα δικό σου κόλπο και χρησιμοποίησέ το όσες φορές θες.',h:265},
+ {n:'Βρες το λάθος',d:'Το πρόγραμμα έχει ένα λάθος. Βρες το και διόρθωσέ το!',h:350}];
+const RING=['.....','.#H#.','.H#H.','.#H#.','.....'];
+const LV=[
+ // Α
+ {st:0,rows:['#####','...H#','#####'],s:[0,1],d:1,sol:M('FFW'),t:'Το Πυροσβεστικό κοιτάζει προς τα δεξιά. Πάτα ⬆️ δύο φορές και μετά 💦 για να σβήσεις το σπίτι που καίγεται.'},
+ {st:0,rows:['#####','..H##','.####','.####','.####'],s:[0,4],d:0,sol:M('FFFRFW'),t:'Πρώτα ανέβα τρία βήματα. Μετά στρίψε δεξιά, ένα βήμα και 💦.'},
+ {st:0,rows:['#H#H##','......','######'],s:[0,1],d:1,sol:M('FLWRFFLW'),t:'Τα σπίτια είναι πάνω από τον δρόμο. Στρίψε αριστερά για να κοιτάξεις προς τα πάνω, σβήσε και στρίψε πάλι δεξιά.'},
+ {st:0,rows:['##H##','##.##','....H','#####'],s:[0,2],d:1,sol:M('FFLFWRRFLFW'),t:'Σβήσε πρώτα το σπίτι από πάνω. Για να γυρίσεις πίσω στρίψε δύο φορές.'},
+ {st:0,rows:['#H#H#','.....','#.#.#','#H#H#','#####'],s:[0,1],d:1,sol:M('FLWRRFWRRFRFFLWRRFW'),t:'Τέσσερα σπίτια! Κάνε το ίδιο κόλπο σε κάθε δρομάκι. Πρόσεξε προς τα πού κοιτάζεις.'},
+ // Β
+ {st:1,rows:['#########','........H','#########'],s:[0,1],d:1,sol:[RP(7,'F'),'W'],max:3,rep:1,t:'Μην πατήσεις ⬆️ εφτά φορές! Βάλε 🔁, γράψε μέσα ⬆️ και άλλαξε τον αριθμό με το + και το −.'},
+ {st:1,rows:['####H','###..','##..#','#..##','..###','.####'],s:[0,5],d:0,sol:[RP(4,'FRFL'),'W'],max:7,rep:1,t:'Σκάλα! Τα ίδια βήματα ξανά και ξανά: μπροστά, δεξιά, μπροστά, αριστερά.'},
+ {st:1,rows:['###H##H##H','..........','##########'],s:[0,1],d:1,sol:[RP(3,'FFFLWR')],max:8,rep:1,t:'Τρία σπίτια με την ίδια απόσταση. Τρία βήματα, αριστερά, 💦, δεξιά: και ξανά!'},
+ {st:1,rows:RING,s:[0,0],d:1,sol:[RP(4,'FFRWLFFR')],max:10,rep:1,t:'Γύρω γύρω! Κάθε πλευρά του τετραγώνου είναι ίδια. Βρες τι κάνεις στην πρώτη πλευρά και επανάλαβέ το 4 φορές.'},
+ {st:1,rows:['##H###H##','.........','####H###H'],s:[0,1],d:1,sol:[RP(2,'FFLWRFFRWL')],max:12,rep:1,t:'Ένα σπίτι πάνω, ένα κάτω, και ξανά. Το κομμάτι που επαναλαμβάνεται έχει δύο σπίτια.'},
+ // Γ
+ {st:2,rows:['##H#H#H','.......','#######'],s:[0,1],d:1,sol:M('FFKFFKFFK'),solf:M('LWR'),fn:1,max:12,t:'Το «κόλπο» 🧩 είναι: στρίψε αριστερά, 💦, στρίψε δεξιά. Φτιάξε το στη λωρίδα «Το κόλπο μου» και μετά κάλεσέ το με 🧩.'},
+ {st:2,rows:['##H##H##','........','##H##H##'],s:[0,1],d:1,sol:M('FFKFFFK'),solf:M('LWRRWL'),fn:1,max:14,t:'Σπίτια πάνω και κάτω! Το κόλπο σβήνει και τα δύο: αριστερά, 💦, δύο φορές δεξιά, 💦, αριστερά.'},
+ {st:2,rows:['###H###','###.###','###.###','H.....H','###.###','###.###','###H###'],s:[3,3],d:0,sol:M('KLKLKLK'),solf:M('FFWRRFF'),fn:1,max:15,t:'Σταυροδρόμι! Το κόλπο είναι: δύο βήματα, 💦, γύρνα πίσω. Μετά στρίψε και ξανά το κόλπο.'},
+ {st:2,rows:['##H##H##H#','..........','##H##H##H#'],s:[0,1],d:1,sol:M('FFKFFFKFFFK'),solf:M('LWRRWL'),fn:1,max:18,t:'Τρεις φορές το ίδιο κόλπο. Τρία βήματα ανάμεσά τους.'},
+ {st:2,rows:RING,s:[0,0],d:1,sol:M('KKKK'),solf:M('FFRWLFFR'),fn:1,max:13,t:'Μια πλευρά του τετραγώνου είναι ένα κόλπο. Φτιάξε το και κάλεσέ το τέσσερις φορές.'},
+ // Δ
+ {st:3,dbg:1,rows:['#####','..H##','.####','.####','.####'],s:[0,4],d:0,pre:M('FFFLFW'),sol:M('FFFRFW'),t:'Πάτα ▶ και δες πού χτυπάει. Το κόκκινο μπλοκ είναι ύποπτο. Πάτα πάνω του και διάλεξε άλλη εντολή.'},
+ {st:3,dbg:1,rows:['#H#H##','......','######'],s:[0,1],d:1,pre:M('FLWRFFFLW'),sol:M('FLWRFFLW'),t:'Το πρόγραμμα πάει πολύ μακριά. Μία εντολή περισσεύει. Πάτα πάνω της και σβήσε την με ⌫.'},
+ {st:3,dbg:1,rows:['##H##','##.##','....H','#####'],s:[0,2],d:1,pre:M('FFLFWRRFRFW'),sol:M('FFLFWRRFLFW'),t:'Μετά το πρώτο σπίτι γυρνάει σωστά πίσω. Ύστερα στρίβει λάθος προς τα πού.'},
+ {st:3,dbg:1,rep:1,rows:['###H##H##H','..........','##########'],s:[0,1],d:1,pre:[RP(2,'FFFLWR')],sol:[RP(3,'FFFLWR')],t:'Το κόλπο γίνεται λιγότερες φορές από όσες χρειάζονται. Άλλαξε τον αριθμό με το + και το −.'},
+ {st:3,dbg:1,fn:1,rows:['##H#H#H','.......','#######'],s:[0,1],d:1,pre:M('FFKFFKFFK'),pref:M('LWL'),sol:M('FFKFFKFFK'),solf:M('LWR'),t:'Το λάθος είναι μέσα στο κόλπο 🧩. Πάτα πάνω σε μια εντολή του και άλλαξέ την.'}
+];
+const KEY='dk_pyro_v1',PS=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return{}}},PSset=(i,n)=>{try{const s=PS();s[i]=Math.max(s[i]||0,n);localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}};
+const stars=n=>'★'.repeat(n||0)+'☆'.repeat(3-(n||0));
+/* ---------- γραφικά ---------- */
+const HC=[['#ef5b5b','#ff8d8d'],['#5aa9ff','#9ccaff'],['#ffd84d','#ffe78f'],['#a78bfa','#c9b8ff'],['#ff9f43','#ffc47f']];
+const hash=(x,y)=>(x*7+y*13+x*y)%10;
+function roadSVG(L,x,y){const r=(a,b)=>L.rows[b]&&L.rows[b][a]==='.';const n=[r(x,y-1),r(x+1,y),r(x,y+1),r(x-1,y)];
+ let e='<rect x="12" y="12" width="40" height="40" rx="8" fill="#3d4560"/>',i='<rect x="16" y="16" width="32" height="32" rx="5" fill="#6f7a96"/>',d='';
+ if(n[0]){e+='<rect x="12" y="0" width="40" height="20" fill="#3d4560"/>';i+='<rect x="16" y="0" width="32" height="22" fill="#6f7a96"/>';d+='<rect x="30" y="2" width="4" height="10" rx="2" fill="#fff"/>'}
+ if(n[1]){e+='<rect x="44" y="12" width="20" height="40" fill="#3d4560"/>';i+='<rect x="42" y="16" width="22" height="32" fill="#6f7a96"/>';d+='<rect x="52" y="30" width="10" height="4" rx="2" fill="#fff"/>'}
+ if(n[2]){e+='<rect x="12" y="44" width="40" height="20" fill="#3d4560"/>';i+='<rect x="16" y="42" width="32" height="22" fill="#6f7a96"/>';d+='<rect x="30" y="52" width="4" height="10" rx="2" fill="#fff"/>'}
+ if(n[3]){e+='<rect x="0" y="12" width="20" height="40" fill="#3d4560"/>';i+='<rect x="0" y="16" width="22" height="32" fill="#6f7a96"/>';d+='<rect x="2" y="30" width="10" height="4" rx="2" fill="#fff"/>'}
+ return e+i+d}
+const grass=(x,y)=>`<rect width="64" height="64" fill="#9be8a8"/><path d="M${8+(x*9)%20} ${54-(y*5)%6}q2-7 4 0M${40-(y*7)%14} ${12+(x*3)%8}q2-7 4 0" stroke="#5fc47a" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+function houseSVG(x,y,burn){const c=HC[(x*3+y*5)%5];
+ let s=`<rect x="8" y="12" width="48" height="44" rx="8" fill="#1a1446" opacity=".25" transform="translate(3 4)"/><rect x="8" y="10" width="48" height="44" rx="8" fill="${c[0]}" stroke="#1a1446" stroke-width="3.5"/><rect x="11" y="13" width="42" height="18" rx="5" fill="${c[1]}"/><path d="M8 32H56" stroke="#1a1446" stroke-width="3"/><rect x="40" y="14" width="8" height="10" rx="2" fill="#c3c8da" stroke="#1a1446" stroke-width="2.5"/><path d="M16 40h12M32 40h14M20 46h14" stroke="#1a1446" stroke-opacity=".28" stroke-width="3" stroke-linecap="round"/>`;
+ if(burn)s+=`<ellipse cx="30" cy="36" rx="20" ry="14" fill="#1a1446" opacity=".38" class="ch"/><g class="fl fr"><path d="M32 6c9 9 14 16 14 25a14 14 0 0 1-28 0c0-6 3-9 6-14 1 5 4 6 5 7 0-7 0-11 3-18z" fill="#ff7a1a" stroke="#1a1446" stroke-width="3.5" stroke-linejoin="round"/><path d="M32 24c5 5 7 8 7 12a7 7 0 0 1-14 0c0-3 2-6 3-8 1 2 2 3 3 3 0-3 0-5 1-7z" fill="#ffd84d"/></g><g class="smk fr"><circle cx="50" cy="10" r="5" fill="#e6e9f5" stroke="#1a1446" stroke-width="2"/></g>`;
+ return grass(x,y)+s+`<g class="ok" style="display:none"><circle cx="48" cy="14" r="10" fill="#3ddc84" stroke="#1a1446" stroke-width="3"/><path d="M43 14l4 4 7-8" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`}
+function treeSVG(x,y){return grass(x,y)+`<circle cx="32" cy="36" r="20" fill="#2f9e5c" stroke="#1a1446" stroke-width="3.5"/><circle cx="24" cy="28" r="13" fill="#3cb371" stroke="#1a1446" stroke-width="3.5"/><circle cx="40" cy="30" r="12" fill="#46c47f" stroke="#1a1446" stroke-width="3.5"/><circle cx="28" cy="24" r="4" fill="#9af0b8"/>`}
+const truckSVG=`<svg viewBox="0 0 64 64"><rect x="14" y="9" width="7" height="14" rx="2" fill="#2b2b3d" stroke="#1a1446" stroke-width="2"/><rect x="43" y="9" width="7" height="14" rx="2" fill="#2b2b3d" stroke="#1a1446" stroke-width="2"/><rect x="14" y="41" width="7" height="14" rx="2" fill="#2b2b3d" stroke="#1a1446" stroke-width="2"/><rect x="43" y="41" width="7" height="14" rx="2" fill="#2b2b3d" stroke="#1a1446" stroke-width="2"/><rect x="19" y="5" width="26" height="55" rx="8" fill="#ff4f4f" stroke="#1a1446" stroke-width="3.5"/><rect x="22" y="8" width="20" height="13" rx="4" fill="#ff8a8a"/><rect x="23" y="11" width="18" height="6" rx="2" fill="#9fd8ff" stroke="#1a1446" stroke-width="2"/><rect x="26" y="26" width="12" height="29" rx="2" fill="#ffd84d" stroke="#1a1446" stroke-width="2.5"/><path d="M26 33h12M26 40h12M26 47h12" stroke="#1a1446" stroke-width="2"/><circle cx="24" cy="9" r="3" fill="#ff2b2b" class="lt" stroke="#1a1446" stroke-width="1.5"/><circle cx="40" cy="9" r="3" fill="#5aa9ff" stroke="#1a1446" stroke-width="1.5"/></svg>`;
+const faceSVG=`<svg viewBox="0 0 64 64"><circle cx="32" cy="38" r="20" fill="#ffcf9f" stroke="#1a1446" stroke-width="3.5"/><path d="M10 34c0-16 10-24 22-24s22 8 22 24z" fill="#ff4f4f" stroke="#1a1446" stroke-width="3.5" stroke-linejoin="round"/><rect x="6" y="32" width="52" height="7" rx="3.5" fill="#ff4f4f" stroke="#1a1446" stroke-width="3.5"/><circle cx="32" cy="22" r="5" fill="#ffd84d" stroke="#1a1446" stroke-width="2.5"/><circle cx="24" cy="46" r="2.8" fill="#1a1446"/><circle cx="40" cy="46" r="2.8" fill="#1a1446"/><path d="M25 53q7 6 14 0" stroke="#1a1446" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`;
+const ICO=[
+ `<svg viewBox="0 0 48 48"><g fill="none" stroke="#1a1446" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"><path d="M6 12l10 8-10 8z" fill="#ffd84d"/><path d="M19 12l10 8-10 8z" fill="#ff9f43"/><path d="M32 12l10 8-10 8z" fill="#ff6b6b"/></g><rect x="6" y="36" width="36" height="4" rx="2" fill="#1a1446"/></svg>`,
+ `<svg viewBox="0 0 48 48" fill="none" stroke="#1a1446" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M38 20a15 15 0 0 0-27-5" stroke="#3ddc84" stroke-width="6"/><path d="M8 6v11h11" fill="#3ddc84"/><path d="M10 28a15 15 0 0 0 27 5" stroke="#ffd84d" stroke-width="6"/><path d="M40 42V31H29" fill="#ffd84d"/></svg>`,
+ `<svg viewBox="0 0 48 48" stroke="#1a1446" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"><rect x="7" y="20" width="34" height="22" rx="4" fill="#a78bfa"/><rect x="4" y="13" width="40" height="9" rx="3" fill="#c9b8ff"/><path d="M24 13v29" fill="none"/><path d="M24 13c-5-9-14-7-11-1 2 3 9 1 11 1zM24 13c5-9 14-7 11-1-2 3-9 1-11 1z" fill="#ffd84d"/></svg>`,
+ `<svg viewBox="0 0 48 48" stroke="#1a1446" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"><path d="M15 12L9 5M33 12l6-7" fill="none"/><ellipse cx="24" cy="28" rx="15" ry="16" fill="#ff6b6b"/><path d="M24 12v32" fill="none"/><circle cx="24" cy="12" r="7" fill="#1a1446"/><circle cx="17" cy="26" r="3" fill="#1a1446"/><circle cx="31" cy="26" r="3" fill="#1a1446"/><circle cx="18" cy="36" r="2.5" fill="#1a1446"/><circle cx="30" cy="36" r="2.5" fill="#1a1446"/></svg>`];
+const SBG=['#ffe28a','#aef0c6','#d8c8ff','#ffb8b8'];
+/* ---------- λογική ---------- */
+function expand(prog,fn){const o=[];prog.forEach((b,i)=>{if(typeof b==='string'){if(b==='K'){o.push({m:'K',id:'m'+i});(fn||[]).forEach((c,j)=>o.push({m:c,id:'f'+j,call:'m'+i}))}else o.push({m:b,id:'m'+i})}else for(let k=0;k<b.r;k++)b.b.forEach((c,j)=>o.push({m:c,id:`m${i}.${j}`}))});return o}
+const cnt=(p,f)=>p.reduce((n,b)=>n+(typeof b==='string'?1:1+b.b.length),0)+(f?f.length:0);
+const grid=L=>L.rows.map(r=>[...r]);
+function sim(L,prog,fn){const g=grid(L);let [x,y]=L.s,d=L.d;const ex=expand(prog,fn);let n=0;
+ for(const s of ex){n++;if(s.m==='K')continue;
+  if(s.m==='L')d=(d+3)%4;else if(s.m==='R')d=(d+1)%4;
+  else{const nx=x+DV[d][0],ny=y+DV[d][1];if(s.m==='F'){if(!(g[ny]&&g[ny][nx]==='.'))return{ok:0,why:'bump',id:s.id,n};x=nx;y=ny}else if(g[ny]&&g[ny][nx]==='H')g[ny][nx]='O'}}
+ return{ok:!g.some(r=>r.includes('H')),why:'left',n}}
+/* ---------- κατάσταση ---------- */
+let L,I=0,prog,fnb,lane,act,sel,running,tk=0,hc=0,an=0,dr=0,tx,ty,gm;
+const lvIdx=(st)=>LV.map((q,i)=>i).filter(i=>LV[i].st===st);
+const _t=s=>window.dkeT?dkeT(s):s;
+function hub(){tk++;const P=PS();
+ app.innerHTML=`<div class="hero">${truckSVG.replace('<svg','<svg style="transform:rotate(90deg)"')}<div><h1>Πυροσβέστες προγραμματιστές</h1><p class="sub">Οδήγησε το πυροσβεστικό με εντολές και σβήσε τις φωτιές στην πόλη!</p></div></div>
+ <div class="stg">${STG.map((s,k)=>`<div class="sc" style="background:${SBG[k]}"><h3>${ICO[k]}${s.n}</h3><p>${s.d}</p><div class="lvs">${lvIdx(k).map((i,j)=>`<button class="lb ${P[i]?'done':''}" data-i="${i}"><b>${j+1}</b><small>${P[i]?stars(P[i]):''}</small></button>`).join('')}</div></div>`).join('')}</div>`;
+ app.querySelectorAll('.lb').forEach(b=>b.onclick=()=>play(+b.dataset.i))}
+function sizeVar(){return `min(64px,calc((100vw - 64px) / ${L.rows[0].length}))`}
+function tile(x,y){const c=L.rows[y][x];let inner;
+ if(c==='.')inner=`<rect width="64" height="64" fill="#9be8a8"/>`+roadSVG(L,x,y);
+ else if(c==='H')inner=houseSVG(x,y,1);
+ else inner=hash(x,y)%3===0?treeSVG(x,y):hash(x,y)%3===1?houseSVG(x,y,0):grass(x,y)+`<circle cx="32" cy="34" r="14" fill="#2f9e5c" stroke="#1a1446" stroke-width="3.5"/><circle cx="27" cy="29" r="5" fill="#9af0b8"/>`;
+ return `<div class="t" data-x="${x}" data-y="${y}"><svg viewBox="0 0 64 64">${inner}</svg></div>`}
+function play(i){tk++;I=i;L=LV[i];prog=L.pre?JSON.parse(JSON.stringify(L.pre)):[];fnb=L.fn?(L.pref?[...L.pref]:[]):null;lane='m';act=null;sel=null;running=false;hc=0;
+ const W=L.rows[0].length;let tl='';for(let y=0;y<L.rows.length;y++)for(let x=0;x<W;x++)tl+=tile(x,y);
+ const sg=STG[L.st];
+ app.innerHTML=`<div class="top"><button class="btn b" id="mn">☰ Μενού</button><h2>${sg.n} · Αποστολή ${lvIdx(L.st).indexOf(i)+1}</h2><span class="cn" id="cn"></span></div>
+ <div class="row"><div class="col1"><div class="bd" id="bd" style="--w:${W};--s:${sizeVar()}">${tl}<div class="tk" id="tk"><div class="sp" id="sp">${truckSVG}</div></div></div></div>
+ <div class="pn"><div class="say"><span class="face">${faceSVG}</span><div class="bub" id="bb">${L.dbg?'Βρες το λάθος!':'Σβήσε όλα τα σπίτια που καίγονται!'} ${L.t}</div></div>
+ <div class="pal" id="pal">${[...'FLRW'].map(m=>`<button class="cmd ${m==='W'?'w':''}" data-m="${m}">${IC[m]}<small>${NM[m]}</small></button>`).join('')}${L.rep?'<button class="cmd rr" id="rp">🔁<small>Επανάληψη</small></button>':''}${L.fn?'<button class="cmd k" data-m="K">🧩<small>Κόλπο</small></button>':''}</div>
+ <div id="pgw" class="${L.dbg?'dbgm':''}"></div>
+ <div class="bar"><button class="btn g" id="go">▶ Τρέξε</button><button class="btn r" id="rs">↺ Από την αρχή</button><button class="btn" id="del">⌫ Σβήσε</button><button class="btn" id="clr">🗑 Καθάρισε</button><button class="btn b" id="hp">💡 Βοήθεια</button></div></div></div>`;
+ reset();rend();
+ $('#mn').onclick=hub;
+ $('#pal').onclick=e=>{const b=e.target.closest('.cmd');if(!b||running)return;if(b.id==='rp')addRep();else press(b.dataset.m)};
+ $('#del').onclick=del;$('#clr').onclick=()=>{if(running)return;prog=[];if(fnb)fnb=[];act=null;sel=null;rend()};
+ $('#rs').onclick=()=>{tk++;running=false;reset();$('#go').disabled=false;clearRun()};
+ $('#go').onclick=run;$('#hp').onclick=help;
+ $('#pgw').onclick=pgClick}
+function say(t){const b=$('#bb');if(b)b.textContent=t}
+function reset(){gm=grid(L);[tx,ty]=L.s;dr=L.d;an=dr*90;const k=$('#tk');k.style.setProperty('--x',tx);k.style.setProperty('--y',ty);const sp=$('#sp');sp.style.transition='none';sp.style.setProperty('--a',an+'deg');void sp.offsetWidth;sp.style.transition='';
+ document.querySelectorAll('.t').forEach(t=>{const x=+t.dataset.x,y=+t.dataset.y;if(L.rows[y][x]==='H'){t.querySelectorAll('.fr,.ch').forEach(e=>e.style.display='');t.querySelector('.ok').style.display='none'}})}
+function clearRun(){document.querySelectorAll('.run,.bug').forEach(e=>e.classList.remove('run','bug'))}
+const blkHTML=(c,id)=>`<span class="blk mv ${c==='W'?'w':c==='K'?'k':''} ${sel===id?'sel':''}" data-id="${id}">${c==='K'?'🧩 Κόλπο':IC[c]}</span>`;
+function rend(){let h='';
+ const main=prog.length?prog.map((b,i)=>typeof b==='string'?blkHTML(b,'m'+i):`<div class="blk rp ${act===i?'act':''}" data-rid="${i}"><span>🔁 Επανάλαβε <button data-a="-">−</button> <b>${b.r}</b> <button data-a="+">+</button> φορές</span><div class="inn">${b.b.length?b.b.map((c,j)=>blkHTML(c,`m${i}.${j}`)).join(''):'<em>Βάλε εδώ μέσα τις εντολές</em>'}</div></div>`).join(''):'<em>Πάτα τις εντολές για να φτιάξεις το πρόγραμμα…</em>';
+ h+=`<div class="lane ${lane==='m'?'on':''}" data-l="m"><b>🚒 Πρόγραμμα</b><div class="pgm">${main}${act!==null?'<button class="btn sm" id="out">↩ Έξω από την επανάληψη</button>':''}</div></div>`;
+ if(fnb)h+=`<div class="lane ${lane==='f'?'on':''}" data-l="f"><b>🧩 Το κόλπο μου (πάτα εδώ για να βάλεις εντολές)</b><div class="pgm">${fnb.length?fnb.map((c,j)=>blkHTML(c,'f'+j)).join(''):'<em>Εδώ φτιάχνεις το κόλπο…</em>'}</div></div>`;
+ $('#pgw').innerHTML=h;$('#cn').textContent='🧩 '+cnt(prog,fnb)+(L.max?'/'+L.max:'')}
+function pgClick(e){if(running)return;
+ if(e.target.id==='out'){act=null;rend();return}
+ const bt=e.target.closest('.rp button[data-a]');
+ if(bt){const r=bt.closest('.rp'),k=+r.dataset.rid;prog[k].r=Math.max(2,Math.min(9,prog[k].r+(bt.dataset.a==='+'?1:-1)));rend();return}
+ const lf=e.target.closest('.blk.mv');
+ if(lf&&L.dbg){sel=sel===lf.dataset.id?null:lf.dataset.id;if(sel)say('Διάλεξε μια εντολή για να την αλλάξεις, ή πάτα ⌫ για να τη σβήσεις.');rend();return}
+ const rp=e.target.closest('.rp');if(rp){const k=+rp.dataset.rid;act=act===k?null:k;lane='m';rend();return}
+ const ln=e.target.closest('.lane');if(ln){lane=ln.dataset.l;if(lane==='f')act=null;rend()}}
+function parse(id){if(id[0]==='f')return{f:+id.slice(1)};const [a,b]=id.slice(1).split('.');return b===undefined?{i:+a}:{i:+a,j:+b}}
+function press(c){if(L.max&&!sel&&cnt(prog,fnb)>=L.max){say('Έφτασες το όριο κομματιών! Δοκίμασε να σβήσεις κάτι.');return}
+ if(sel){const p=parse(sel);if(c==='K'&&(p.f!==undefined||p.j!==undefined)){say('Το κόλπο μπαίνει μόνο στο κυρίως πρόγραμμα.');return}
+  if(p.f!==undefined)fnb[p.f]=c;else if(p.j!==undefined)prog[p.i].b[p.j]=c;else prog[p.i]=c;sel=null;rend();return}
+ if(lane==='f'){if(c==='K'){say('Μέσα στο κόλπο δεν βάζουμε άλλο κόλπο.');return}fnb.push(c)}
+ else if(act!==null){if(c==='K'){say('Το κόλπο δεν μπαίνει μέσα σε επανάληψη. Πάτα «Έξω από την επανάληψη».');return}prog[act].b.push(c)}
+ else prog.push(c);rend()}
+function addRep(){if(act!==null){say('Η επανάληψη δεν χωράει μέσα σε άλλη επανάληψη.');return}if(L.max&&cnt(prog,fnb)>=L.max){say('Έφτασες το όριο κομματιών!');return}lane='m';prog.push(RP(3,''));act=prog.length-1;say('Μέσα στην επανάληψη βάλε τις εντολές που θες να γίνονται πολλές φορές. Με το + και το − αλλάζεις πόσες φορές.');rend()}
+function del(){if(running)return;
+ if(sel){const p=parse(sel);if(p.f!==undefined)fnb.splice(p.f,1);else if(p.j!==undefined)prog[p.i].b.splice(p.j,1);else{prog.splice(p.i,1);if(act!==null&&act>=prog.length)act=null}sel=null;rend();return}
+ if(lane==='f'&&fnb){fnb.pop();rend();return}
+ if(act!==null){const q=prog[act];if(q.b.length)q.b.pop();else{prog.splice(act,1);act=null}}else prog.pop();rend()}
+function nudge(){const k=$('#tk');k.classList.remove('bump');void k.offsetWidth;k.classList.add('bump')}
+function spray(){const bd=$('#bd'),s=bd.querySelector('.t').offsetWidth,cx=8+tx*s+s/2,cy=8+ty*s+s/2,a=(dr-1)*90;
+ const j=document.createElement('div');j.className='jet';j.style.cssText=`left:${cx}px;top:${cy-4}px;width:${s*.95}px;--ja:${a}deg`;bd.appendChild(j);setTimeout(()=>j.remove(),600);
+ for(let k=0;k<6;k++){const d=document.createElement('div');d.className='dr';const ex=cx+DV[dr][0]*s,ey=cy+DV[dr][1]*s;d.style.cssText=`left:${ex-5}px;top:${ey-5}px;--dx:${(Math.random()-.5)*s}px;--dy:${(Math.random()-.5)*s}px;animation-delay:${.25+k*.03}s`;bd.appendChild(d);setTimeout(()=>d.remove(),1000)}}
+function confetti(){const em=['🎉','⭐','🎊','✨','🔥','💦'];for(let i=0;i<30;i++){const c=document.createElement('span');c.className='cf';c.textContent=em[i%em.length];c.style.left=Math.random()*100+'vw';c.style.animationDuration=(1.8+Math.random()*1.6)+'s';c.style.animationDelay=Math.random()*.5+'s';document.body.append(c);setTimeout(()=>c.remove(),4200)}}
+async function run(){if(running||!prog.length)return;sel=null;rend();reset();clearRun();running=true;const my=++tk;$('#go').disabled=true;
+ const ex=expand(prog,fnb);let res='';
+ for(const s of ex){if(my!==tk)return;
+  clearRun();if(s.call){const c=document.querySelector(`[data-id="${s.call}"]`);if(c)c.classList.add('run')}
+  const el=document.querySelector(`[data-id="${s.id}"]`);if(el)el.classList.add('run');
+  if(s.m==='K'){await sleep(350);continue}
+  if(s.m==='L'||s.m==='R'){const q=s.m==='R'?1:-1;dr=(dr+q+4)%4;an+=90*q;$('#sp').style.setProperty('--a',an+'deg');await sleep(450);continue}
+  if(s.m==='F'){const nx=tx+DV[dr][0],ny=ty+DV[dr][1];if(!(gm[ny]&&gm[ny][nx]==='.')){res='bump';nudge();if(el)el.classList.add('bug');await sleep(500);break}tx=nx;ty=ny;const k=$('#tk');k.style.setProperty('--x',tx);k.style.setProperty('--y',ty);await sleep(520);continue}
+  spray();await sleep(450);const nx=tx+DV[dr][0],ny=ty+DV[dr][1];
+  if(gm[ny]&&gm[ny][nx]==='H'){gm[ny][nx]='O';const t=document.querySelector(`.t[data-x="${nx}"][data-y="${ny}"]`);if(t){t.querySelectorAll('.fr,.ch').forEach(e=>e.style.display='none');t.querySelector('.ok').style.display=''}}
+  await sleep(250)}
+ if(my!==tk)return;document.querySelectorAll('.run').forEach(e=>e.classList.remove('run'));running=false;$('#go').disabled=false;
+ if(!gm.some(r=>r.includes('H')))return win();
+ say(res==='bump'?'Ωχ! Το πυροσβεστικό δεν μπορεί να περάσει από εκεί. Το κόκκινο μπλοκ είναι εκεί που χτύπησε.':'Ακόμα καίγεται κάποιο σπίτι! Έλεγξε το πρόγραμμά σου.');
+ if(L.dbg&&res!=='bump')say('Ακόμα καίγεται κάποιο σπίτι. Πάτα 💡 για να βρεις πού είναι το λάθος.')}
+function win(){const used=cnt(prog,fnb),par=cnt(L.sol,L.solf);let s=used<=par?3:used<=par+2?2:1;if(hc)s=Math.min(s,2);PSset(I,s);confetti();
+ const nx=I+1<LV.length?I+1:-1;
+ setTimeout(()=>{const d=document.createElement('div');d.className='ov';
+  d.innerHTML=`<div class="card"><div class="st" style="color:#ffd84d">${stars(s)}</div><h2>Μπράβο! Όλα τα σπίτια σώθηκαν! 🎉</h2><p>Χρησιμοποίησες ${used} κομμάτια${used>par?` (η καλύτερη λύση έχει ${par})`:''}.${hc?` Χρησιμοποίησες βοήθεια.`:''}</p><p><button class="btn g" id="nx">${nx>=0?'Επόμενη αποστολή ▶':'Τέλος! Στο μενού'}</button> <button class="btn" id="ag">Ξανά</button></p></div>`;
+  document.body.appendChild(d);$('#nx').onclick=()=>{d.remove();nx>=0?play(nx):hub()};$('#ag').onclick=()=>{d.remove();play(I)}},900)}
+function help(){if(running)return;hc++;clearRun();
+ if(hc===1){say(L.t);return}
+ const S=expand(L.sol,L.solf).filter(s=>s.m!=='K').map(s=>s.m).join(''),P=expand(prog,fnb).filter(s=>s.m!=='K'),Ps=P.map(s=>s.m).join('');
+ if(Ps===S){say('Το πρόγραμμά σου μοιάζει σωστό! Πάτα ▶ Τρέξε.');return}
+ let k=0;while(k<Ps.length&&k<S.length&&Ps[k]===S[k])k++;
+ if(L.dbg){if(k<P.length){say(`Το βήμα ${k+1} της εκτέλεσης δεν είναι σωστό. Το φώτισα!`);const e=document.querySelector(`[data-id="${P[k].id}"]`);if(e)e.classList.add('bug')}else say('Λείπει κάτι στο τέλος του προγράμματος.');return}
+ if(k===Ps.length&&k<S.length){const m=S[k];say(`Η επόμενη εντολή είναι «${NM[m]}». Τη φώτισα!`);const c=document.querySelector(`.cmd[data-m="${m}"]`);if(c){c.classList.add('pulse');setTimeout(()=>c.classList.remove('pulse'),3200)}}
+ else say('Η δική μου λύση ξεκινά αλλιώς από εδώ. Αν δεν δουλεύει το πρόγραμμά σου, σβήσε το τελευταίο κομμάτι με ⌫ και δοκίμασε ξανά.')}
+hub();
+</script>
+</body>
+</html>
