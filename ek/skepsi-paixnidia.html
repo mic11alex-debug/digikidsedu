@@ -131,6 +131,33 @@ const GAMES=[
   const scale=sc2=>sc2;
   draw();say('Σύρε τα κομμάτια στο κενό για να φτιάξεις την εικόνα.');
   c.set(()=>{const e=t.indexOf(8),m=[];const x=e%n,y=Math.floor(e/n);[[x-1,y],[x+1,y],[x,y-1],[x,y+1]].forEach(([a,b])=>{if(a>=0&&b>=0&&a<n&&b<n)m.push(b*n+a)});const k=m.find(q=>t[q]===e)??m[0];const el=document.querySelector(`.t[data-k="${k}"]`);if(el)pls(el);say('Αυτό το κομμάτι μπορεί να κινηθεί.')})}},
+
+{k:'series',n:'Βρες τη σειρά',e:'🔢',bg:'#ffd0a8',cl:'Α΄–Δ΄',R:6,round(i,c){let seq,ans,ch;
+  if(i%2===0){const sets=[['🍎','🍌'],['🐱','🐶','🐭'],['🔴','🔵','🟢'],['⭐','🌙'],['🐟','🐟','🐙'],['🚗','🚲','🚀']];const st=pick(sets),L=st.length;const full=Array.from({length:L*2+2},(_,k)=>st[k%L]);const q=full.length-1;ans=full[q];seq=full.slice(0,q);ch=sh(st.concat(pick(['🍇','🌸','🐸','🍪']).split(' ')));ch=[...new Set(ch)].slice(0,4);if(!ch.includes(ans))ch[0]=ans;ch=sh([...new Set(ch)])}
+  else{const a=1+rnd(5),d=pick([1,2,2,3,5,10]);seq=[0,1,2,3].map(k=>a+d*k);ans=a+d*4;const o=new Set([ans]);while(o.size<4)o.add(ans+pick([-3,-2,-1,1,2,3,d,-d]));ch=sh([...o].filter(v=>v>0)).slice(0,4);if(!ch.includes(ans))ch[0]=ans}
+  $('#gm').innerHTML=`<div class="seq">${seq.map(v=>`<div class="sq">${v}</div>`).join('')}<div class="sq q" id="qq">?</div></div><div id="ow"></div>`;
+  say(i%2===0?'Ποιο θα είναι το επόμενο;':'Ποιος αριθμός συνεχίζει τη σειρά;');
+  ctx_ok=()=>{$('#qq').textContent=ans;c.ok('Σωστά!')};
+  const w=opts(ch,ans);$('#ow').append(w);
+  c.set(()=>{const b=[...w.children].find(x=>String(x.dataset.v)===String(ans));pls(b);say(i%2===0?'Δες πώς επαναλαμβάνονται τα σχήματα.':'Δες πόσο μεγαλώνει ο κάθε αριθμός από τον προηγούμενο.')})}},
+{k:'memory',n:'Βρες τα ζευγάρια',e:'🃏',bg:'#b8e8ff',cl:'Α΄–Γ΄',R:2,round(i,c){const em=sh(['🐶','🐱','🐸','🦁','🐙','🦋','🍎','🚀']),n=i?8:6,cols=i?4:3;const deck=sh(em.slice(0,n).flatMap(x=>[x,x]));
+  $('#gm').innerHTML=`<div class="mem" style="grid-template-columns:repeat(${i?4:3},1fr)">${deck.map((x,k)=>`<button class="cd" data-k="${k}">?</button>`).join('')}</div>`;
+  const cds=[...document.querySelectorAll('.cd')];let op=[],lock=false,found=0;say('Γύρνα δύο κάρτες. Βρες ίδιες!');
+  cds.forEach((b,k)=>b.onclick=async()=>{if(lock||b.classList.contains('o')||b.classList.contains('m'))return;b.classList.add('o');b.textContent=deck[k];op.push(k);if(op.length===2){lock=true;const[a,d]=op;if(deck[a]===deck[d]){cds[a].classList.add('m');cds[d].classList.add('m');found++;op=[];lock=false;if(found===n)c.ok('Βρήκες όλα τα ζευγάρια!')}else{bad('Όχι ίδιες. Θυμήσου πού είναι!');await sleep(900);[a,d].forEach(q=>{cds[q].classList.remove('o');cds[q].textContent='?'});op=[];lock=false}}});
+  c.set(()=>{const o=cds.filter(x=>x.classList.contains('o')&&!x.classList.contains('m'));let tgt;if(o.length){const k=cds.indexOf(o[0]);const m=deck.findIndex((x,q)=>x===deck[k]&&q!==k&&!cds[q].classList.contains('m'));tgt=cds[m]}else{const k=deck.findIndex((x,q)=>!cds[q].classList.contains('m'));tgt=cds[k]}pls(tgt);say(o.length?'Η ίδια κάρτα είναι εδώ.':'Ξεκίνα από αυτή την κάρτα.')})}},
+{k:'pipes',n:'Σωλήνες',e:'🚰',bg:'#c8f7d8',cl:'Β΄–Δ΄',R:3,round(i,c){const n=4+(i>1?1:0);const DX=[0,1,0,-1],DY=[-1,0,1,0];
+  let path;do{path=[[0,rnd(n)]];let x=0,y=path[0][1];while(x<n-1){const mv=[];mv.push('r');if(y>0&&path[path.length-1][1]===y&&(path.length<2||path[path.length-2][1]!==y+1))mv.push('u');if(y<n-1&&(path.length<2||path[path.length-2][1]!==y-1))mv.push('d');const m=pick(mv);if(m==='r')x++;else y+=m==='u'?-1:1;path.push([x,y]);if(x===n-1&&m!=='r')break}
+   if(path[path.length-1][0]!==n-1)path=null;else{const seen=new Set(path.map(q=>q.join()));if(seen.size!==path.length)path=null}}while(!path||path.length<n+1);
+  const T=Array.from({length:n},()=>Array(n).fill(null));
+  path.forEach(([x,y],k)=>{const pv=k?path[k-1]:[x-1,y],nx=k<path.length-1?path[k+1]:[x+1,y];const dir=(a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1];return DX.findIndex((v,q)=>v===dx&&DY[q]===dy)};const d1=dir([x,y],pv),d2=dir([x,y],nx);T[y][x]={d:[d1,d2],rot:rnd(4)}});
+  const dirs=t=>t.d.map(q=>(q+t.rot)%4);
+  const flow=()=>{let [x,y]=path[0],from=3,ok=[],all=true;for(let g=0;g<n*n+2;g++){const t=T[y][x];if(!t)break;const d=dirs(t);if(!d.includes(from))return{ok,fin:false,bad:[x,y]};ok.push(x+','+y);const out=d.find(q=>q!==from);if(d[0]===d[1])break;const nx=x+DX[out],ny=y+DY[out];if(x===n-1&&y===path[path.length-1][1]&&out===1)return{ok,fin:true};if(nx<0||ny<0||nx>=n||ny>=n)return{ok,fin:false,bad:[x,y]};x=nx;y=ny;from=(out+2)%4}return{ok,fin:false,bad:[x,y]}};
+  const seg=(d,col)=>{const m={0:'M50 50V0',1:'M50 50H100',2:'M50 50V100',3:'M50 50H0'};return `<path d="${m[d]}" stroke="${col}" stroke-width="30" stroke-linecap="butt" fill="none"/>`};
+  const draw=()=>{const f=flow(),on=new Set(f.ok);
+   $('#gm').innerHTML=`<div class="pg" style="grid-template-columns:repeat(${n},1fr);gap:3px"><style>.tl svg{transition:transform .2s}</style>${T.map((row,y)=>row.map((t,x)=>{const col=on.has(x+','+y)?'#3fa9ff':'#9aa4c8';return `<button class="tl" data-x="${x}" data-y="${y}">${t?`<svg viewBox="0 0 100 100">${dirs(t).map(d=>seg(d,'#1a1446').replace('30','40')).join('')}${dirs(t).map(d=>seg(d,col)).join('')}<circle cx="50" cy="50" r="15" fill="${col}"/></svg>`:''}</button>`}).join('')).join('')}</div><p style="text-align:center;margin:8px 0 0">💧 ➜ από αριστερά προς τα δεξιά</p>`;
+   document.querySelectorAll('.tl').forEach(b=>{const t=T[+b.dataset.y][+b.dataset.x];if(!t)return;b.onclick=()=>{t.rot=(t.rot+1)%4;draw();if(flow().fin)setTimeout(()=>c.ok('Το νερό περνάει!'),300)}})};
+  draw();say('Γύρνα τα κομμάτια ώστε το νερό να περάσει.');
+  c.set(()=>{const q=path.find(([x,y])=>{const t=T[y][x],st=(t.d[0]+2)%4===t.d[1];return st?t.rot%2!==0:t.rot!==0});if(q){const el=document.querySelector(`.tl[data-x="${q[0]}"][data-y="${q[1]}"]`);if(el)pls(el);say('Γύρνα αυτό το κομμάτι.')}})}},
 ];
 </script>
 </body>
