@@ -155,6 +155,34 @@ const GAMES=[
   const wipe=(x,y)=>{document.querySelectorAll('.mud:not(.gone)').forEach(m=>{const r=m.getBoundingClientRect();if(x>=r.left-6&&x<=r.right+6&&y>=r.top-6&&y<=r.bottom+6){m.classList.add('gone');m.style.opacity='0';m.style.transform='scale(.3)';left--;if(!left&&al())setTimeout(()=>c.ok('Καθαρό και γυαλιστερό!'),300)}})};
   vh.onpointermove=e=>wipe(e.clientX,e.clientY);vh.onpointerdown=e=>wipe(e.clientX,e.clientY);
   c.set(()=>{const m=document.querySelector('.mud:not(.gone)');if(m){pls(m);say('Πέρνα το ποντίκι από εδώ.')}})}}
+,{k:'flags',n:'Ποια σημαία;',e:'🚩',bg:'#ffd0d0',cl:'Β΄–ΣΤ΄ · ποντίκι',R:6,round(i,c){
+  const F={'Ελλάδα':`<rect width="90" height="60" fill="#0d5eaf"/><g fill="#fff"><rect y="6.6" width="90" height="6.6"/><rect y="20" width="90" height="6.6"/><rect y="33.3" width="90" height="6.6"/><rect y="46.6" width="90" height="6.7"/></g><rect width="33" height="33.4" fill="#0d5eaf"/><rect x="13" width="7" height="33.4" fill="#fff"/><rect y="13" width="33" height="7" fill="#fff"/>`,
+  'Ιταλία':`<rect width="30" height="60" fill="#1b9a4a"/><rect x="30" width="30" height="60" fill="#fff"/><rect x="60" width="30" height="60" fill="#d62d2d"/>`,
+  'Γαλλία':`<rect width="30" height="60" fill="#1f4aa8"/><rect x="30" width="30" height="60" fill="#fff"/><rect x="60" width="30" height="60" fill="#d62d2d"/>`,
+  'Γερμανία':`<rect width="90" height="20" fill="#222"/><rect y="20" width="90" height="20" fill="#d62d2d"/><rect y="40" width="90" height="20" fill="#ffcc2f"/>`,
+  'Ιρλανδία':`<rect width="30" height="60" fill="#1b9a4a"/><rect x="30" width="30" height="60" fill="#fff"/><rect x="60" width="30" height="60" fill="#ff8a1f"/>`,
+  'Σουηδία':`<rect width="90" height="60" fill="#1f6bb5"/><rect x="24" width="12" height="60" fill="#ffd23f"/><rect y="24" width="90" height="12" fill="#ffd23f"/>`,
+  'Ουκρανία':`<rect width="90" height="30" fill="#2f6fd6"/><rect y="30" width="90" height="30" fill="#ffd23f"/>`,
+  'Ολλανδία':`<rect width="90" height="20" fill="#d62d2d"/><rect y="20" width="90" height="20" fill="#fff"/><rect y="40" width="90" height="20" fill="#1f4aa8"/>`,
+  'Πολωνία':`<rect width="90" height="30" fill="#fff"/><rect y="30" width="90" height="30" fill="#d62d2d"/>`,
+  'Κύπρος':`<rect width="90" height="60" fill="#fff"/><path d="M24 30q6-8 16-6t14-6q8 4 12 8-6 4-10 8t-14 2-14-2z" fill="#e8913a"/><path d="M30 44q16 6 30 0M32 48q14 6 26 0" stroke="#3a9a4a" stroke-width="3" fill="none" stroke-linecap="round"/>`};
+  const names=Object.keys(F);const ans=names[(i*3+rnd(3))%names.length];const o=new Set([ans]);while(o.size<4)o.add(pick(names));const ch=sh([...o]);
+  $('#gm').innerHTML=`<svg viewBox="0 0 90 60" style="width:100%;max-width:340px;display:block;margin:0 auto;border:5px solid #1a1446;border-radius:10px;background:#fff">${F[ans]}</svg><div id="ow"></div>`;
+  say('Ποια χώρα έχει αυτή τη σημαία;');ctx_ok=()=>c.ok('Σωστά! '+ans);const w=opts(ch,ans);$('#ow').append(w);
+  c.set(()=>{const bs=[...w.children];const wr=bs.filter(b=>b.dataset.v!==ans);const x=wr[rnd(wr.length)];x.style.opacity='.25';x.disabled=true;say('Έκρυψα μια λάθος απάντηση.')})}}
+,{k:'popit',n:'Pop it',e:'🫧',bg:'#c8f7d8',cl:'Α΄–ΣΤ΄ · ποντίκι',R:2,round(i,c){const n=i?6:5;let left=n*n;let ac=null;const tone=f=>{try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.15,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.15);o.start();o.stop(ac.currentTime+.16)}catch(e){}};
+  const cols=sh(PAL);$('#gm').innerHTML=`<div style="display:grid;grid-template-columns:repeat(${n},1fr);gap:8px;background:#fff3;padding:10px;border-radius:24px">${Array.from({length:n*n},(_,k)=>`<button class="pp" style="aspect-ratio:1;border-radius:50%;border:4px solid #1a1446;background:radial-gradient(circle at 35% 30%,#fff9,transparent 35%),${cols[(Math.floor(k/n)+k%n)%7]};box-shadow:inset -6px -8px 0 #0003,0 5px 0 #0006;cursor:pointer;padding:0;transition:transform .12s"></button>`).join('')}</div>`;
+  say('Πάτα όλες τις φουσκίτσες για να σκάσουν!');
+  document.querySelectorAll('.pp').forEach((b,k)=>b.onclick=()=>{if(b.dataset.p)return;b.dataset.p=1;b.style.transform='scale(.82)';b.style.boxShadow='inset 6px 8px 0 #0004';b.style.filter='brightness(.8)';tone(300+(k%8)*60);left--;if(!left)c.ok('Έσκασαν όλες!')});
+  c.set(()=>{const b=[...document.querySelectorAll('.pp')].find(x=>!x.dataset.p);if(b)pls(b)})}}
+,{k:'music',n:'Μουσικά μπαλόνια',e:'🎵',bg:'#e0d0ff',cl:'Α΄–ΣΤ΄ · ποντίκι',R:3,round(i,c){const al=alive();const NO=[['ντο',262],['ρε',294],['μι',330],['φα',349],['σολ',392],['λα',440]];let ac=null;const tone=f=>{try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.2,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.5);o.start();o.stop(ac.currentTime+.55)}catch(e){}};
+  const seq=Array.from({length:3+i},()=>rnd(6));let pos=0,can=false;
+  $('#gm').innerHTML=`<div class="opts" id="bl" style="gap:8px">${NO.map((nt,k)=>`<button class="bln" data-k="${k}" style="width:64px;height:78px;border-radius:50% 50% 48% 48%;border:4px solid #1a1446;background:${PAL[k]};font:900 16px Commissioner;color:#1a1446;cursor:pointer;padding:0;transition:transform .15s">${nt[0]}</button>`).join('')}</div>`;
+  const bl=[...document.querySelectorAll('.bln')];const lit=async k=>{bl[k].style.transform='scale(1.25)';tone(NO[k][1]);await sleep(380);bl[k].style.transform='';await sleep(120)};
+  const play=async()=>{can=false;say('Άκου και κοίτα τη μελωδία...');await sleep(500);for(const k of seq){if(!al())return;await lit(k)}if(!al())return;pos=0;can=true;say('Τώρα εσύ! Παίξε την ίδια μελωδία.')};play();
+  bl.forEach((b,k)=>b.onclick=async()=>{if(!can)return;lit(k);if(k===seq[pos]){pos++;if(pos===seq.length){can=false;c.ok('Μπράβο! Παίζεις μουσική!')}}else{can=false;bad('Όχι αυτό. Άκου ξανά!');await sleep(900);play()}});
+  c.set(()=>{if(can){pls(bl[seq[pos]]);say('Πάτα αυτό το μπαλόνι.')}else say('Περίμενε να τελειώσει η μελωδία.')})}}
+
 ];
 hub();
 </script></body></html>
