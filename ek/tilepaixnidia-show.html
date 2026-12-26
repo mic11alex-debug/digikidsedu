@@ -86,7 +86,7 @@ function hub(){const P=PS();
  app.innerHTML=`<h1>Στο στούντιο</h1><p class="sub">Διάλεξε ένα παιχνίδι!</p><div class="grid">${GAMES.map((g,i)=>`<button class="gc" style="background:${g.bg}" data-i="${i}"><i>${g.e}</i>${g.n}<small>${g.cl}</small><em>${P[g.k]?stars(P[g.k]):''}</em></button>`).join('')}</div>`;
  app.querySelectorAll('.gc').forEach(b=>b.onclick=()=>start(+b.dataset.i))}
 function start(i){G=GAMES[i];r=0;errs=0;hc=0;done=0;H=null;
- app.innerHTML=`<div class="top"><button class="btn b" id="mn">☰ Μενού</button><h2>${G.n}</h2><span class="cn" id="cn"></span></div><div class="stage"><div class="board"><div class="panel" id="gm" data-noi18n="1"></div></div><div class="side"><div class="say"><span class="face">${faceSVG}</span><div class="bub" id="bb"></div></div><div class="bar"><button class="btn b" id="hp">💡 Βοήθεια</button><button class="btn r" id="rs">↺ Από την αρχή</button></div></div></div>`;
+ app.innerHTML=`<div class="top"><button class="btn b" id="mn">☰ Μενού</button><h2>${G.n}</h2><span class="cn" id="cn"></span></div><div class="stage"><div class="board"><div class="panel" id="gm"></div></div><div class="side"><div class="say"><span class="face">${faceSVG}</span><div class="bub" id="bb"></div></div><div class="bar"><button class="btn b" id="hp">💡 Βοήθεια</button><button class="btn r" id="rs">↺ Από την αρχή</button></div></div></div>`;
  $('#mn').onclick=()=>{H=null;hub()};$('#rs').onclick=()=>start(i);$('#hp').onclick=()=>{hc++;if(H)H(hc)};round()}
 const say=t=>{const b=$('#bb');if(b)b.textContent=t};
 function round(){GEN++;document.onkeydown=null;H=null;$('#cn').textContent=(r+1)+' / '+G.R;G.round(r,{ok,bad,say,set:f=>H=f})}
@@ -121,7 +121,7 @@ const GAMES=[
   cells.forEach(b=>b.onclick=()=>{if(cur)return;const q=grid[+b.dataset.j][+b.dataset.r],val=(+b.dataset.r+1)*100;cur=b;b.classList.add('d');
    ask($('#qb'),q,(okk)=>{const fin=()=>{cur=null;$('#qb').innerHTML='';c.set(dflt);if(--left===0)setTimeout(()=>c.ok('Τελείωσε ο πίνακας! '+money(score)),300)};
     if(okk){score+=val;$('#sc').textContent=money(score);say('Σωστά! +'+val+' €');$('#qb').querySelectorAll('.op').forEach(x=>x.disabled=true);setTimeout(fin,700)}
-    else{bad('Λάθος! Η σωστή απάντηση: '+q[1]);cur.style.background='#ff6b6b';$('#qb').querySelectorAll('.op').forEach(x=>x.disabled=true);setTimeout(fin,1700)}});
+    else{bad(_t('Λάθος! Η σωστή απάντηση:')+' '+_t(q[1]));cur.style.background='#ff6b6b';$('#qb').querySelectorAll('.op').forEach(x=>x.disabled=true);setTimeout(fin,1700)}});
    hintQ(c,q[1])});
   const dflt=()=>{const b=cells.find(x=>!x.classList.contains('d'));if(b){pls(b);say('Διάλεξε αυτό το κουτί!')}};c.set(dflt)}},
 {k:'safe',n:'Το χρηματοκιβώτιο',e:'🔐',bg:'#d8c8ff',cl:'Γ΄–ΣΤ΄',R:2,round(i,c){const N=3+i,code=sh([1,2,3,4,5,6,7,8,9]).slice(0,N),cur=Array(N).fill(1);
@@ -154,13 +154,13 @@ const GAMES=[
   const play=async()=>{can=false;say('Κοίτα και άκου τη σειρά…');await sleep(700);for(const j of seq){if(!al())return;await flash(j)}if(!al())return;can=true;pos=0;say('Τώρα εσύ! Επανέλαβε τη σειρά.')};
   bt.forEach((b,j)=>b.onclick=async()=>{if(!can)return;await flash(j);if(!al())return;if(j===seq[pos]){pos++;if(pos===N){can=false;c.ok('Τέλεια μνήμη!')}}else{can=false;bad('Λάθος σειρά! Δες την ξανά.');await sleep(900);if(al())play()}});
   c.set(()=>{if(!can)return;say('Ξαναδείξε τη σειρά!');play()});play()}},
-{k:'bank',n:'Τράπεζα!',e:'🏦',bg:'#bde7ff',cl:'Γ΄–ΣΤ΄',R:1,round(i,c){const V=[10,20,40,80,160];let ch=0,bk=0,goal=200;
+{k:'bank',n:'Τράπεζα!',e:'🏦',bg:'#bde7ff',cl:'Γ΄–ΣΤ΄',R:1,round(i,c){const V=[10,20,40,80,160];let ch=0,bk=0,goal=200,curQ=null;
   $('#gm').innerHTML=`<div class="ch" id="ch">${V.map(v=>`<span>${v}</span>`).join('')}</div><div class="sc" id="sc"></div><p style="text-align:center"><button class="btn g" id="bkb">🏦 Τράπεζα!</button></p><div id="qb"></div>`;
   const draw=()=>{[...document.querySelectorAll('#ch span')].forEach((s,j)=>s.classList.toggle('a',j===ch));$('#sc').textContent='Στην τράπεζα: '+bk+' / '+goal+' €'};
-  const next=()=>{if(bk>=goal)return c.ok('Γέμισες την τράπεζα! '+bk+' €');draw();ask($('#qb'),pick(QB),(okk)=>{if(okk){ch=Math.min(ch+1,V.length-1);$('#qb').querySelectorAll('.op').forEach(x=>x.disabled=true);say('Σωστά! Η αλυσίδα μεγαλώνει.');setTimeout(()=>{draw();next()},700)}else{ch=0;bad('Λάθος! Η αλυσίδα έσπασε.');$('#qb').querySelectorAll('.op').forEach(x=>x.disabled=true);setTimeout(next,900)}})};
+  const next=()=>{if(bk>=goal)return c.ok('Γέμισες την τράπεζα! '+bk+' €');draw();const cq=pick(QB);curQ=cq;ask($('#qb'),cq,(okk)=>{if(okk){ch=Math.min(ch+1,V.length-1);$('#qb').querySelectorAll('.op').forEach(x=>x.disabled=true);say('Σωστά! Η αλυσίδα μεγαλώνει.');setTimeout(()=>{draw();next()},700)}else{ch=0;bad('Λάθος! Η αλυσίδα έσπασε.');$('#qb').querySelectorAll('.op').forEach(x=>x.disabled=true);setTimeout(next,900)}})};
   $('#bkb').onclick=()=>{bk+=V[ch];say('Μπήκαν '+V[ch]+' € στην τράπεζα!');ch=0;next()};
   say('Απάντησε σωστά για να ανεβαίνει η αλυσίδα. Πάτα «Τράπεζα!» για να κρατήσεις τα λεφτά. Στόχος: '+goal+' €.');
-  c.set(()=>{const q=document.querySelector('#qb .op');const cur=QB.find(z=>z[0]===document.querySelector('#qb .qq')?.textContent);if(cur){const b=[...document.querySelectorAll('#qb .op')].find(x=>x.dataset.v===cur[1]);if(b){pls(b);say('Δοκίμασε αυτή!')}}});next()}},
+  c.set(()=>{const cur=curQ;if(cur){const b=[...document.querySelectorAll('#qb .op')].find(x=>x.dataset.v===cur[1]);if(b){pls(b);say('Δοκίμασε αυτή!')}}});next()}},
 
 ];
 hub();
