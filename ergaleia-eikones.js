@@ -101,6 +101,7 @@ function encGIF(c){const W=c.width,H=c.height,id=c.getContext('2d').getImageData
  put(pr);put(257);if(nb>0)bytes.push(buf&255);
  for(let i=0;i<bytes.length;i+=255){const n=Math.min(255,bytes.length-i);out.push(n);for(let k=0;k<n;k++)out.push(bytes[i+k])}out.push(0,0x3B);
  return new Blob([Uint8Array.from(out)],{type:'image/gif'})}
+window.DKIMG={kb:n=>n>1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB',zip,tiff,heic,encBMP,encTIFF,encGIF,isExt:(f,re)=>re.test(f.name)||re.test(f.type)};
 const kb=n=>n>1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB';
 const PRE=[['Οθόνη υπολογιστή (1920×1080)',1920,1080,'fit'],['Web (1280×720)',1280,720,'fit'],['Email (800×600)',800,600,'fit'],['Τετράγωνο (1080×1080)',1080,1080,'square'],['Μικρή (256×256)',256,256,'fit'],['Εικονίδιο (64×64)',64,64,'crop']];
 const MODES=[['fit','Προσαρμογή (κρατά τις αναλογίες)'],['stretch','Τέντωμα (ακριβές μέγεθος)'],['center','Στο κέντρο (με φόντο)'],['crop','Κοπή (γεμίζει το μέγεθος)'],['square','Τετράγωνο (θολό φόντο)']];
