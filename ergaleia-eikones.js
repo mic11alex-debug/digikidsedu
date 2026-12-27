@@ -71,6 +71,36 @@ async function heic(buf){const lib=(await heifLib())();const d=new lib.HeifDecod
  const i=im[0],W=i.get_width(),H=i.get_height(),c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),id=x.createImageData(W,H);
  await new Promise((ok,no)=>i.display(id,r=>r?ok():no(Error('heic'))));x.putImageData(id,0,0);return c}
 const isExt=(f,re)=>re.test(f.name)||re.test(f.type);
+
+/* Εξαγωγή σε BMP, TIFF, GIF: δικοί μας κωδικοποιητές */
+function encBMP(c){const W=c.width,H=c.height,d=c.getContext('2d').getImageData(0,0,W,H).data,rb=(W*3+3)&~3,sz=54+rb*H,b=new Uint8Array(sz),v=new DataView(b.buffer);
+ b[0]=66;b[1]=77;v.setUint32(2,sz,true);v.setUint32(10,54,true);v.setUint32(14,40,true);v.setInt32(18,W,true);v.setInt32(22,H,true);v.setUint16(26,1,true);v.setUint16(28,24,true);v.setUint32(34,rb*H,true);v.setInt32(38,2835,true);v.setInt32(42,2835,true);
+ for(let y=0;y<H;y++){let o=54+(H-1-y)*rb;for(let x=0;x<W;x++){const k=(y*W+x)*4;b[o++]=d[k+2];b[o++]=d[k+1];b[o++]=d[k]}}
+ return new Blob([b],{type:'image/bmp'})}
+function encTIFF(c){const W=c.width,H=c.height,d=c.getContext('2d').getImageData(0,0,W,H).data,n=9,ifd=8,ex=ifd+2+n*12+4,data=ex+6,sz=data+W*H*3,b=new Uint8Array(sz),v=new DataView(b.buffer);
+ b[0]=73;b[1]=73;v.setUint16(2,42,true);v.setUint32(4,ifd,true);v.setUint16(ifd,n,true);
+ const E=[[256,4,W],[257,4,H],[258,3,ex],[259,3,1],[262,3,2],[273,4,data],[277,3,3],[278,4,H],[279,4,W*H*3]];
+ E.forEach((e,i)=>{const o=ifd+2+i*12;v.setUint16(o,e[0],true);v.setUint16(o+2,e[1],true);v.setUint32(o+4,e[0]==258||e[0]==277?(e[0]==258?3:1):1,true);if(e[0]==277){v.setUint16(o+8,3,true)}else if(e[1]==3&&e[0]!=258)v.setUint16(o+8,e[2],true);else v.setUint32(o+8,e[2],true)});
+ v.setUint16(ex,8,true);v.setUint16(ex+2,8,true);v.setUint16(ex+4,8,true);
+ for(let i=0,o=data;i<W*H;i++){b[o++]=d[i*4];b[o++]=d[i*4+1];b[o++]=d[i*4+2]}
+ return new Blob([b],{type:'image/tiff'})}
+function palette(d,n){const S=[],st=Math.max(1,Math.floor(d.length/4/20000));for(let i=0;i<d.length/4;i+=st)S.push([d[i*4],d[i*4+1],d[i*4+2]]);
+ let boxes=[S];while(boxes.length<n){let bi=-1,bs=1,ch=0;boxes.forEach((bx,i)=>{if(bx.length<2)return;for(let c=0;c<3;c++){let lo=255,hi=0;for(const p of bx){if(p[c]<lo)lo=p[c];if(p[c]>hi)hi=p[c]}const r=(hi-lo)*Math.sqrt(bx.length);if(r>bs){bs=r;bi=i;ch=c}}});if(bi<0)break;
+  const bx=boxes[bi].sort((a,b)=>a[ch]-b[ch]),m=bx.length>>1;boxes.splice(bi,1,bx.slice(0,m),bx.slice(m))}
+ return boxes.map(bx=>{const s=[0,0,0];for(const p of bx){s[0]+=p[0];s[1]+=p[1];s[2]+=p[2]}return s.map(v=>Math.round(v/bx.length))})}
+function encGIF(c){const W=c.width,H=c.height,id=c.getContext('2d').getImageData(0,0,W,H),d=id.data,P=palette(d,256);while(P.length<256)P.push([0,0,0]);
+ const cache=new Int16Array(32768).fill(-1),near=(r,g,b)=>{const k=((r>>3)<<10)|((g>>3)<<5)|(b>>3);let q=cache[k];if(q<0){let bd=1e9;for(let i=0;i<256;i++){const e=(P[i][0]-r)**2+(P[i][1]-g)**2+(P[i][2]-b)**2;if(e<bd){bd=e;q=i}}cache[k]=q}return q};
+ const idx=new Uint8Array(W*H),er=new Float32Array((W+2)*3*2);let cur=0;
+ for(let y=0;y<H;y++){const nx=1-cur;er.fill(0,nx*(W+2)*3,(nx+1)*(W+2)*3);for(let x=0;x<W;x++){const k=(y*W+x)*4,o=(cur*(W+2)+x+1)*3;const r=Math.max(0,Math.min(255,d[k]+er[o])),g=Math.max(0,Math.min(255,d[k+1]+er[o+1])),bl=Math.max(0,Math.min(255,d[k+2]+er[o+2])),q=near(r|0,g|0,bl|0);idx[y*W+x]=q;
+   const e=[r-P[q][0],g-P[q][1],bl-P[q][2]],sp=(oo,f)=>{for(let c2=0;c2<3;c2++)er[oo+c2]+=e[c2]*f};sp(o+3,7/16);sp((nx*(W+2)+x)*3,3/16);sp((nx*(W+2)+x+1)*3,5/16);sp((nx*(W+2)+x+2)*3,1/16)}cur=nx}
+ const out=[71,73,70,56,57,97,W&255,W>>8,H&255,H>>8,0xF7,0,0];for(const p of P)out.push(...p);out.push(0x2C,0,0,0,0,W&255,W>>8,H&255,H>>8,0,8);
+ const bytes=[];let buf=0,nb=0,bits=9,tab=new Map(),next=258;const put=code=>{buf|=code<<nb;nb+=bits;while(nb>=8){bytes.push(buf&255);buf>>>=8;nb-=8}};
+ put(256);let pr=idx[0];
+ for(let i=1;i<idx.length;i++){const ch=idx[i],key=pr*256+ch;if(tab.has(key)){pr=tab.get(key);continue}
+  put(pr);if(next<4096){tab.set(key,next++);if(next-1>=(1<<bits)&&bits<12)bits++}else{put(256);tab=new Map();next=258;bits=9}pr=ch}
+ put(pr);put(257);if(nb>0)bytes.push(buf&255);
+ for(let i=0;i<bytes.length;i+=255){const n=Math.min(255,bytes.length-i);out.push(n);for(let k=0;k<n;k++)out.push(bytes[i+k])}out.push(0,0x3B);
+ return new Blob([Uint8Array.from(out)],{type:'image/gif'})}
 const kb=n=>n>1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB';
 const PRE=[['Οθόνη υπολογιστή (1920×1080)',1920,1080,'fit'],['Web (1280×720)',1280,720,'fit'],['Email (800×600)',800,600,'fit'],['Τετράγωνο (1080×1080)',1080,1080,'square'],['Μικρή (256×256)',256,256,'fit'],['Εικονίδιο (64×64)',64,64,'crop']];
 const MODES=[['fit','Προσαρμογή (κρατά τις αναλογίες)'],['stretch','Τέντωμα (ακριβές μέγεθος)'],['center','Στο κέντρο (με φόντο)'],['crop','Κοπή (γεμίζει το μέγεθος)'],['square','Τετράγωνο (θολό φόντο)']];
@@ -88,7 +118,7 @@ tool({id:'eikones',g:1,icon:'🖼️',bg:'#bae6fd',img:"data:image/svg+xml,"+enc
  const rot=h('select',null,h('option',{value:0},'Χωρίς'),h('option',{value:90},'90° δεξιά'),h('option',{value:270},'90° αριστερά'),h('option',{value:180},'180°'));
  const CANAV=(()=>{try{return document.createElement('canvas').toDataURL('image/avif').indexOf('data:image/avif')==0}catch(e){return false}})();
  const AV=CANAV?h('option',{value:'avif'},'AVIF'):null;
- const fmt=h('select',null,h('option',{value:'orig'},'Ίδια με το πρωτότυπο'),h('option',{value:'jpg'},'JPG'),h('option',{value:'png'},'PNG'),h('option',{value:'webp'},'WebP'),AV);
+ const fmt=h('select',null,h('option',{value:'orig'},'Ίδια με το πρωτότυπο'),h('option',{value:'jpg'},'JPG'),h('option',{value:'png'},'PNG'),h('option',{value:'webp'},'WebP'),AV,h('option',{value:'gif'},'GIF'),h('option',{value:'bmp'},'BMP'),h('option',{value:'tif'},'TIFF'));
  const q=h('input',{type:'range',min:30,max:100,value:90});const qv=h('span',null,'90%');
  const mask=h('input',{type:'text',value:'%F'});
  const sv=store.get('eikones2',null);if(sv){try{prof.value=sv.pr;W.value=sv.w;H.value=sv.h;unit.value=sv.u;mode.value=sv.m;fmt.value=sv.f;q.value=sv.q;rot.value=sv.r;mask.value=sv.k}catch(e){}}
@@ -104,7 +134,7 @@ tool({id:'eikones',g:1,icon:'🖼️',bg:'#bae6fd',img:"data:image/svg+xml,"+enc
  const nav=h('div',{class:'ei-nav'}),pg=[h('div'),h('div'),h('div')];
  const names=['1. Εικόνες','2. Επιλογές','3. Προεπισκόπηση'];
  pg[0].append(drop,hint,inp,info,list);pg[1].append(h('div',{class:'card'},set,noupL));pg[2].append(pv);
- function ui(){qv.textContent=q.value+'%';qBox.style.display=fmt.value=='png'?'none':'';
+ function ui(){qv.textContent=q.value+'%';qBox.style.display=/^(png|gif|bmp|tif)$/.test(fmt.value)?'none':'';
   const m=mode.value;bgBox.style.display=(m=='center'||m=='crop'&&0)?'':'none';
   W.disabled=H.disabled=false;
   info.textContent=items.length?items.length+' εικόνες':'';
@@ -125,7 +155,7 @@ tool({id:'eikones',g:1,icon:'🖼️',bg:'#bae6fd',img:"data:image/svg+xml,"+enc
   return{sw,sh,W:Math.max(1,w),H:Math.max(1,hh)}}
  function render(it){const d=dims(it),c=document.createElement('canvas');c.width=d.W;c.height=d.H;const x=c.getContext('2d');x.imageSmoothingQuality='high';
   const f=fmt.value=='orig'?it.ext:fmt.value;const m=mode.value;
-  if(f=='jpg'||m=='center'){x.fillStyle=bg.value;x.fillRect(0,0,d.W,d.H)}
+  if(f=='jpg'||f=='gif'||f=='bmp'||f=='tif'||m=='center'){x.fillStyle=bg.value;x.fillRect(0,0,d.W,d.H)}
   const r=(+rot.value)*Math.PI/180;
   const put=(dx,dy,dw,dh,sx,sy,sw,sh)=>{x.save();x.translate(dx+dw/2,dy+dh/2);x.rotate(r);const iw=r==0||r==Math.PI?dw:dh,ih=r==0||r==Math.PI?dh:dw;
    if(sx==null)x.drawImage(it.img,-iw/2,-ih/2,iw,ih);else x.drawImage(it.img,sx,sy,sw,sh,-iw/2,-ih/2,iw,ih);x.restore()};
@@ -136,10 +166,12 @@ tool({id:'eikones',g:1,icon:'🖼️',bg:'#bae6fd',img:"data:image/svg+xml,"+enc
   else if(m=='crop'){put((d.W-cover[0])/2,(d.H-cover[1])/2,cover[0],cover[1])}
   else{x.filter='blur(16px)';put((d.W-cover[0]*1.15)/2,(d.H-cover[1]*1.15)/2,cover[0]*1.15,cover[1]*1.15);x.filter='none';put((d.W-fit[0])/2,(d.H-fit[1])/2,fit[0],fit[1])}
   return{c,d,f}}
- function out(it){const r=render(it);const mt={jpg:'image/jpeg',png:'image/png',webp:'image/webp',avif:'image/avif'}[r.f];
-  return new Promise(res=>r.c.toBlob(bl=>{let n=mask.value.trim()||'%F';n=n.replace(/%F/g,it.base).replace(/%W/g,r.d.W).replace(/%H/g,r.d.H).replace(/[\\/:*?"<>|]/g,'_');res({blob:bl,name:n+'.'+r.f,W:r.d.W,H:r.d.H})},mt,q.value/100))}
+ function out(it){const r=render(it);const fin=bl=>{let n=mask.value.trim()||'%F';n=n.replace(/%F/g,it.base).replace(/%W/g,r.d.W).replace(/%H/g,r.d.H).replace(/[\\/:*?"<>|]/g,'_');return{blob:bl,name:n+'.'+r.f,W:r.d.W,H:r.d.H,c:r.c}};
+  if(r.f=='bmp')return Promise.resolve(fin(encBMP(r.c)));if(r.f=='tif')return Promise.resolve(fin(encTIFF(r.c)));if(r.f=='gif')return Promise.resolve(fin(encGIF(r.c)));
+  const mt={jpg:'image/jpeg',png:'image/png',webp:'image/webp',avif:'image/avif'}[r.f];
+  return new Promise(res=>r.c.toBlob(bl=>res(fin(bl)),mt,q.value/100))}
  async function preview(){pv.innerHTML='';if(!items.length){pv.append(h('div',{class:'mu'},'Δεν έχεις βάλει εικόνες.'));return}
-  const it=items[0],o=await out(it),u=URL.createObjectURL(o.blob);
+  const it=items[0],o=await out(it),u=o.name.endsWith('.tif')?o.c.toDataURL('image/png'):URL.createObjectURL(o.blob);
   pv.append(h('div',{class:'ei-pv'},h('div',null,h('img',{src:it.url,alt:''}),h('div',null,'Πριν: '+it.w+'×'+it.h+' · '+kb(it.size))),h('div',null,h('img',{src:u,alt:'',onload:()=>setTimeout(()=>URL.revokeObjectURL(u),3000)}),h('div',null,'Μετά: '+o.W+'×'+o.H+' · '+kb(o.blob.size)))),h('div',{class:'mu',style:'margin-top:8px'},items.length>1?'Δείγμα: η πρώτη εικόνα από '+items.length:''))}
  function draw(){list.innerHTML='';items.forEach((it,i)=>{const x=h('button',{class:'x',type:'button','aria-label':'Αφαίρεση',onclick:()=>{URL.revokeObjectURL(it.url);items.splice(i,1);draw()}},'×');
   list.append(h('div',{class:'ei-it'},x,h('img',{src:it.url,alt:''}),h('b',{title:it.name},it.name),h('span',{class:'mu'},it.w+'×'+it.h+' · '+kb(it.size))))});ui()}
@@ -154,7 +186,7 @@ tool({id:'eikones',g:1,icon:'🖼️',bg:'#bae6fd',img:"data:image/svg+xml,"+enc
  async function add(fs){const bad=[];for(const f of fs){if(!isExt(f,/^image\/|\.(jpe?g|png|webp|avif|gif|bmp|tiff?|hei[cf])$/i))continue;
   let r=null;try{r=await load(f)}catch(e){}
   if(!r){bad.push(f.name);continue}
-  const ext=/\.png$|\.bmp$|\.tiff?$/i.test(f.name)?'png':/\.webp$/i.test(f.name)?'webp':/\.avif$/i.test(f.name)?(CANAV?'avif':'webp'):'jpg';
+  const ext=/\.png$/i.test(f.name)?'png':/\.bmp$/i.test(f.name)?'bmp':/\.tiff?$/i.test(f.name)?'tif':/\.gif$/i.test(f.name)?'gif':/\.webp$/i.test(f.name)?'webp':/\.avif$/i.test(f.name)?(CANAV?'avif':'webp'):'jpg';
   items.push({name:f.name,base:f.name.replace(/\.[^.]+$/,''),ext,size:f.size,img:r.img,url:r.url,w:r.w,h:r.h})}
   draw();if(bad.length)info.textContent='Δεν διαβάστηκαν: '+bad.join(', ')}
  drop.onclick=()=>inp.click();drop.onkeydown=e=>{if(e.key=='Enter'||e.key==' ')inp.click()};
