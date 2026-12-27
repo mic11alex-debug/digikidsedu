@@ -34,7 +34,7 @@ async function zip(files){const enc=new TextEncoder(),parts=[],cen=[];let off=0;
 const kb=n=>n>1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB';
 const PRE=[['Οθόνη υπολογιστή (1920×1080)',1920,1080,'fit'],['Web (1280×720)',1280,720,'fit'],['Email (800×600)',800,600,'fit'],['Τετράγωνο (1080×1080)',1080,1080,'square'],['Μικρή (256×256)',256,256,'fit'],['Εικονίδιο (64×64)',64,64,'crop']];
 const MODES=[['fit','Προσαρμογή (κρατά τις αναλογίες)'],['stretch','Τέντωμα (ακριβές μέγεθος)'],['center','Στο κέντρο (με φόντο)'],['crop','Κοπή (γεμίζει το μέγεθος)'],['square','Τετράγωνο (θολό φόντο)']];
-tool({id:'eikones',g:1,icon:'🖼️',bg:'#bae6fd',img:"data:image/svg+xml,"+encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='#e0f2fe'/><g stroke='#1a1446' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'><rect x='6' y='8' width='38' height='30' rx='4' fill='#fff'/><path d='M8 34l10-10 8 8 6-5 10 9' fill='#7ddc8a'/><circle cx='34' cy='17' r='4' fill='#ffd23f'/><rect x='30' y='30' width='26' height='22' rx='3' fill='#bfe3ff'/><path d='M36 46l14-12M43 34h7v7' fill='none' stroke='#e63946'/></g></svg>"),title:'Αλλαγή μεγέθους εικόνων',desc:'Μικραίνεις πολλές φωτογραφίες μαζί. Κατεβάζεις ZIP.',run(b){
+tool({id:'eikones',g:1,icon:'🖼️',bg:'#bae6fd',img:"data:image/svg+xml,"+encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='#e0f2fe'/><g stroke='#1a1446' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'><rect x='6' y='8' width='38' height='30' rx='4' fill='#fff'/><path d='M8 34l10-10 8 8 6-5 10 9' fill='#7ddc8a'/><circle cx='34' cy='17' r='4' fill='#ffd23f'/><rect x='30' y='30' width='26' height='22' rx='3' fill='#bfe3ff'/><path d='M36 46l14-12M43 34h7v7' fill='none' stroke='#e63946'/></g></svg>"),title:'Αλλαγή μεγέθους εικόνων',desc:'Μικραίνεις πολλές φωτογραφίες μαζί και τις κατεβάζεις.',run(b){
  let items=[],tab=0;
  const inp=h('input',{type:'file',accept:'image/*',multiple:true,style:'display:none'});
  const drop=h('div',{class:'ei-drop',tabindex:0},'📂 Ρίξε εικόνες εδώ ή πάτησε');
@@ -54,7 +54,7 @@ tool({id:'eikones',g:1,icon:'🖼️',bg:'#bae6fd',img:"data:image/svg+xml,"+enc
  const set=h('div',{class:'ei-set'},fld('Έτοιμο προφίλ',prof),fld('Πλάτος',W),fld('Ύψος',H),fld('Μονάδα',unit),fld('Τρόπος',mode),bgBox,fld('Περιστροφή',rot),fld('Μορφή',fmt),qBox,fld('Όνομα αρχείου (%F = όνομα)',mask));
  const noupL=h('label',{style:'font-weight:700;display:flex;gap:6px;align-items:center;margin-top:6px'},noup,'Όχι μεγέθυνση μικρών εικόνων');
  const list=h('div',{class:'ei-list'}),info=h('div',{class:'mu'}),pv=h('div');
- const go=h('button',{class:'btn g',type:'button'},'⬇ Κατέβασμα ZIP');
+ const go=h('button',{class:'btn g',type:'button'},'⬇ Κατέβασμα εικόνων'),zp=h('button',{class:'btn s',type:'button'},'Όλες σε ZIP');
  const clr=h('button',{class:'btn s',type:'button'},'Καθάρισμα');
  const nxt=h('button',{class:'btn',type:'button'},'Επόμενο ›');
  const bar=h('div',{class:'row'});
@@ -68,7 +68,7 @@ tool({id:'eikones',g:1,icon:'🖼️',bg:'#bae6fd',img:"data:image/svg+xml,"+enc
   nav.innerHTML='';names.forEach((n,i)=>nav.append(h('button',{type:'button',class:i==tab?'on':'',onclick:()=>{tab=i;ui();if(i==2)preview()}},n)));
   pg.forEach((e,i)=>e.style.display=i==tab?'':'none');
   bar.innerHTML='';
-  if(tab==0){if(items.length)bar.append(nxt,clr)}else if(tab==1)bar.append(nxt);else bar.append(go);
+  if(tab==0){if(items.length)bar.append(nxt,clr)}else if(tab==1)bar.append(nxt);else bar.append(go,zp);
   store.set('eikones2',{pr:prof.value,w:W.value,h:H.value,u:unit.value,m:mode.value,f:fmt.value,q:q.value,r:rot.value,k:mask.value})}
  nxt.onclick=()=>{tab=Math.min(2,tab+1);ui();if(tab==2)preview()};
  prof.onchange=()=>{if(prof.value!==''){const p=PRE[+prof.value];W.value=p[1];H.value=p[2];mode.value=p[3];unit.value='px'}ui()};
@@ -110,11 +110,13 @@ tool({id:'eikones',g:1,icon:'🖼️',bg:'#bae6fd',img:"data:image/svg+xml,"+enc
  ['dragleave','drop'].forEach(n=>drop.addEventListener(n,e=>{e.preventDefault();drop.classList.remove('on')}));
  drop.addEventListener('drop',e=>add([...e.dataTransfer.files]));
  clr.onclick=()=>{items.forEach(i=>URL.revokeObjectURL(i.url));items=[];draw()};
- go.onclick=async()=>{if(!items.length){info.textContent='Δεν έχεις βάλει εικόνες.';tab=0;ui();return}
-  go.disabled=true;go.textContent='Περίμενε…';try{const res=[],seen={};
+ async function run(zipIt){if(!items.length){info.textContent='Δεν έχεις βάλει εικόνες.';tab=0;ui();return}
+  go.disabled=zp.disabled=true;const t0=go.textContent;go.textContent='Περίμενε…';try{const res=[],seen={};
   for(const it of items){const r=await out(it);let n=r.name;if(seen[n]){const k=++seen[n];n=n.replace(/(\.[^.]+)$/,'-'+k+'$1')}else seen[n]=1;res.push({name:n,blob:r.blob})}
-  const a=h('a'),single=res.length==1;const bl=single?res[0].blob:await zip(res);a.href=URL.createObjectURL(bl);a.download=single?res[0].name:'εικόνες.zip';document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);
-  pv.append(h('div',{class:'note'},'Έτοιμο ✔'))}catch(e){pv.append(h('div',{class:'note'},'Σφάλμα: '+e.message))}go.disabled=false;go.textContent='⬇ Κατέβασμα ZIP'};
+  const dl=(bl,name)=>{const a=h('a');a.href=URL.createObjectURL(bl);a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},3000)};
+  if(zipIt&&res.length>1)dl(await zip(res),'εικόνες.zip');else for(const r of res){dl(r.blob,r.name);await new Promise(z=>setTimeout(z,350))}
+  pv.append(h('div',{class:'note'},'Έτοιμο ✔'))}catch(e){pv.append(h('div',{class:'note'},'Σφάλμα: '+e.message))}go.disabled=zp.disabled=false;go.textContent=t0}
+ go.onclick=()=>run(false);zp.onclick=()=>run(true);
  b.append(nav,pg[0],pg[1],pg[2],bar);draw();
  return()=>items.forEach(i=>URL.revokeObjectURL(i.url))}});
 })();
