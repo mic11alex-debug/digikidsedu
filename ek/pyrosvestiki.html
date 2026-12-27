@@ -241,5 +241,8 @@ function help(){if(running)return;hc++;clearRun();
  else say('Η δική μου λύση ξεκινά αλλιώς από εδώ. Αν δεν δουλεύει το πρόγραμμά σου, σβήσε το τελευταίο κομμάτι με ⌫ και δοκίμασε ξανά.')}
 hub();
 </script>
+<script>/*dk-back*/(function(){var app=document.getElementById('app');if(!app)return;var last=-1;function rep(){var d=document.getElementById('mn')?1:0;if(d===last)return;last=d;try{parent.postMessage({dkDepth:d},'*')}catch(e){}}
+new MutationObserver(rep).observe(app,{childList:true});rep();
+addEventListener('message',function(e){if(e.data&&e.data.dkBack){var b=document.getElementById('mn');if(b)b.click()}})})();</script>
 </body>
 </html>

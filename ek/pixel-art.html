@@ -70,4 +70,7 @@ function free(){let sel='r';const PC=Object.keys(COL);const g={};
  const px=$('#px');px.onpointerdown=e=>{const b=e.target.closest('.c');if(b){down=true;set(b);e.preventDefault()}};px.onpointermove=e=>{if(!down)return;const el=document.elementFromPoint(e.clientX,e.clientY);const b=el&&el.closest&&el.closest('.c');if(b&&px.contains(b))set(b)};addEventListener('pointerup',()=>down=false);px.style.touchAction='none';
  $('#mn').onclick=hub;$('#cl').onclick=()=>free();$('#hp').onclick=()=>{const b=document.querySelector(`.sw[data-c="${PC[Math.floor(Math.random()*PC.length)]}"]`);b.classList.add('pulse');setTimeout(()=>b.classList.remove('pulse'),3200);$('#bb').textContent='Δοκίμασε αυτό το χρώμα! Σύρε το δάχτυλο για να ζωγραφίσεις πολλά κουτάκια.'};pa()}
 hub();
-</script></body></html>
+</script><script>/*dk-back*/(function(){var app=document.getElementById('app');if(!app)return;var last=-1;function rep(){var d=document.getElementById('mn')?1:0;if(d===last)return;last=d;try{parent.postMessage({dkDepth:d},'*')}catch(e){}}
+new MutationObserver(rep).observe(app,{childList:true});rep();
+addEventListener('message',function(e){if(e.data&&e.data.dkBack){var b=document.getElementById('mn');if(b)b.click()}})})();</script>
+</body></html>

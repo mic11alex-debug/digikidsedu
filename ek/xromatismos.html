@@ -188,5 +188,8 @@ function help(){hc++;const r=reg.find(x=>!x.ok);if(!r)return;
 function confetti(){const em=['🎉','⭐','🎊','✨','🎨'];for(let i=0;i<28;i++){const c=document.createElement('span');c.className='cf';c.textContent=em[i%em.length];c.style.left=Math.random()*100+'vw';c.style.animationDuration=(1.8+Math.random()*1.6)+'s';c.style.animationDelay=Math.random()*.5+'s';document.body.append(c);setTimeout(()=>c.remove(),4200)}}
 hub();
 </script>
+<script>/*dk-back*/(function(){var app=document.getElementById('app');if(!app)return;var last=-1;function rep(){var d=document.getElementById('mn')?1:0;if(d===last)return;last=d;try{parent.postMessage({dkDepth:d},'*')}catch(e){}}
+new MutationObserver(rep).observe(app,{childList:true});rep();
+addEventListener('message',function(e){if(e.data&&e.data.dkBack){var b=document.getElementById('mn');if(b)b.click()}})})();</script>
 </body>
 </html>

@@ -189,5 +189,8 @@ function slHelp(){hc++;if(hc===1){say('Κοίτα την εικόνα και π�
  const bs=document.querySelectorAll('.tl');[bs[i],bs[j]].forEach(b=>{b.classList.add('pulse');setTimeout(()=>b.classList.remove('pulse'),3200)})}
 hub();
 </script>
+<script>/*dk-back*/(function(){var app=document.getElementById('app');if(!app)return;var last=-1;function rep(){var d=document.getElementById('mn')?1:0;if(d===last)return;last=d;try{parent.postMessage({dkDepth:d},'*')}catch(e){}}
+new MutationObserver(rep).observe(app,{childList:true});rep();
+addEventListener('message',function(e){if(e.data&&e.data.dkBack){var b=document.getElementById('mn');if(b)b.click()}})})();</script>
 </body>
 </html>

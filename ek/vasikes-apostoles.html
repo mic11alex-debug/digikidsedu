@@ -119,4 +119,7 @@ const GAMES=W.map(w=>({k:w.k,n:w.n,e:w.e,bg:w.bg,cl:w.cl,R:5,round(i,c){const L=
   view();say('Βάλε βελάκια ώστε να φτάσει στον στόχο, και πάτα ▶ Τρέξε.');
   c.set(()=>{let x=sx,y=sy;for(const d of prog){const nx=x+DX[d][0],ny=y+DX[d][1];if(nx<0||ny<0||nx>4||ny>4||L[ny][nx]==='#'){pls($('#un'));say('Αυτό το βελάκι χτυπάει. Σβήσε το τελευταίο.');return}x=nx;y=ny}
    if(L[y][x]==='G'){pls($('#rn'));say('Φτάνει! Πάτα Τρέξε.');return}const p=bfs(L,[x,y]);if(p){pls(document.querySelector(`.ad[data-d="${p[0]}"]`));say('Το επόμενο βελάκι είναι αυτό.')}}) }}));
-</script></body></html>
+</script><script>/*dk-back*/(function(){var app=document.getElementById('app');if(!app)return;var last=-1;function rep(){var d=document.getElementById('mn')?1:0;if(d===last)return;last=d;try{parent.postMessage({dkDepth:d},'*')}catch(e){}}
+new MutationObserver(rep).observe(app,{childList:true});rep();
+addEventListener('message',function(e){if(e.data&&e.data.dkBack){var b=document.getElementById('mn');if(b)b.click()}})})();</script>
+</body></html>
