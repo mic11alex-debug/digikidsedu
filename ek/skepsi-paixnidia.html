@@ -103,7 +103,7 @@ const cupSVG=c=>`<svg viewBox="0 0 100 110"><path d="M18 100L30 14h40l12 86z" fi
 const ballSVG=`<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="#ff4f4f" stroke="#1a1446" stroke-width="4"/><circle cx="14" cy="14" r="4.5" fill="#fff" opacity=".7"/></svg>`;
 const GAMES=[
 {k:'cups',n:'Πού είναι η μπάλα;',e:'🥤',bg:'#ffe28a',cl:'Α΄–Γ΄',R:4,round(i,c){const sw=2+i*2,sp=Math.max(260,520-i*80);
-  $('#gm').innerHTML=`<div class="cups" id="cu">${[0,1,2].map(n=>`<div class="cup" data-n="${n}" style="left:${3+n*33}%">${cupSVG(PAL[[0,4,3][n]])}</div>`).join('')}<div class="ball" id="bl">${ballSVG}</div></div>`;
+  $('#gm').innerHTML=`<div class="cups" id="cu">${[0,1,2].map(n=>`<div class="cup" data-n="${n}" style="left:${3+n*33}%">${cupSVG('#5aa9ff')}</div>`).join('')}<div class="ball" id="bl">${ballSVG}</div></div>`;
   const slot=[0,1,2];let bc=rnd(3),can=false;const cups=[...document.querySelectorAll('.cup')];const bl=$('#bl');
   const place=()=>{cups.forEach((cu,n)=>cu.style.left=(3+slot[n]*33)+'%');bl.style.left=(3+slot[bc]*33+11)+'%'};
   place();say('Κοίτα πού είναι η μπάλα!');cups[bc].classList.add('up');
