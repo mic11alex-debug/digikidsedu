@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Τι δεν πάει καλά;</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;700;900&display=swap">
+<style>
+:root{--ink:#1a1446;--y:#ffd84d;--g:#3ddc84;--r:#ff6b6b;--b:#5aa9ff;color-scheme:dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font:700 18px/1.35 Commissioner,system-ui,sans-serif;color:#fff;-webkit-user-select:none;user-select:none}
+body{background:radial-gradient(1.5px 1.5px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 78% 12%,#fff,transparent),radial-gradient(1.5px 1.5px at 40% 70%,#fff9,transparent),radial-gradient(1px 1px at 90% 60%,#fff,transparent),radial-gradient(ellipse at 85% 0%,#a83a7a 0,transparent 55%),radial-gradient(ellipse at 0% 100%,#2a4ca8 0,transparent 55%),#0b0f3a;background-attachment:fixed}
+.wrap{max-width:1000px;margin:0 auto;padding:14px 16px 28px}
+h1{font-weight:900;font-size:clamp(28px,6vw,46px);line-height:1.05;margin:6px 0;background:linear-gradient(90deg,#7fd6ff,#a78bfa,#ff8fc7);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{margin:0 0 10px;opacity:.9;font-weight:400}
+.btn{font:900 17px Commissioner,sans-serif;color:var(--ink);background:var(--y);border:0;border-radius:14px;padding:9px 16px;box-shadow:0 5px 0 #b8941c;cursor:pointer}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #b8941c}.btn:disabled{opacity:.5}
+.btn.g{background:var(--g);box-shadow:0 5px 0 #1d9a55}.btn.r{background:var(--r);box-shadow:0 5px 0 #b83a3a;color:#fff}.btn.b{background:var(--b);box-shadow:0 5px 0 #2b6cb8}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:10px}
+.gc{border-radius:22px;border:3px solid var(--ink);padding:12px 8px;text-align:center;cursor:pointer;color:var(--ink);box-shadow:0 6px 0 #0007;font:900 16px/1.15 Commissioner,sans-serif}
+.gc i{display:block;font-style:normal;font-size:44px;line-height:1.2}.gc small{display:block;font-size:11px;font-weight:700;opacity:.75;margin-top:2px}.gc em{display:block;font-style:normal;color:#e69a00;font-size:12px;height:14px;letter-spacing:-1px}
+.gc:active{transform:translateY(4px);box-shadow:0 2px 0 #0007}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.top h2{margin:0;flex:1;font-size:clamp(18px,3vw,24px)}.cn{background:#ffffff22;border-radius:999px;padding:2px 14px;margin-right:84px}
+.stage{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;align-items:flex-start}
+.board{flex:1;min-width:280px;max-width:520px;margin:0 auto}.side{flex:1;min-width:250px}
+.say{display:flex;gap:10px;align-items:flex-start;margin:0 0 12px}
+.bub{background:#fff;color:var(--ink);border-radius:18px;padding:10px 14px;position:relative;flex:1;font-size:17px}
+.bub:before{content:'';position:absolute;left:-10px;top:16px;border:10px solid transparent;border-left:0;border-right-color:#fff}
+.face{width:52px;flex:none}.face svg{width:100%;display:block}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.panel{background:#ffffff1c;border:3px solid #ffffff44;border-radius:24px;padding:12px;box-shadow:0 7px 0 #0005}
+.pulse{outline:5px solid #facc15!important;outline-offset:2px;animation:hpl .5s 6}@keyframes hpl{50%{transform:scale(1.1)}}
+.shk{animation:sk .3s}@keyframes sk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.ov{position:fixed;inset:0;background:#0b0f3acc;display:grid;place-items:center;z-index:50;padding:14px}
+.ov .card{background:#27237a;border:3px solid #ffffff55;border-radius:24px;padding:18px;max-width:420px;text-align:center}
+.st{font-size:44px;letter-spacing:6px;color:#ffd84d}
+.cf{position:fixed;top:-30px;font-size:26px;z-index:60;pointer-events:none;animation:cf linear forwards}@keyframes cf{to{transform:translateY(110vh) rotate(360deg)}}
+.opts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px}
+.op{font:900 24px Commissioner,sans-serif;min-width:64px;min-height:64px;border-radius:16px;border:4px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;box-shadow:0 5px 0 #0007;padding:4px 14px}
+.op:active{transform:translateY(4px);box-shadow:0 1px 0 #0007}
+/* κύπελλα */
+.cups{position:relative;height:210px;margin:0 auto;max-width:420px}
+.cup{position:absolute;bottom:20px;width:30%;transition:left .35s,transform .3s;cursor:pointer}.cup svg{width:100%;display:block}
+.ball{position:absolute;bottom:20px;width:11%;transition:left .35s;pointer-events:none}.ball svg{width:100%;display:block}
+.cup.up{transform:translateY(-70px)}
+/* κάθρεφτης / πλέγματα */
+.pg{display:grid;gap:4px;margin:0 auto;max-width:440px}
+.px{aspect-ratio:1;border-radius:8px;background:#eef2ff;border:2px solid #aab3e8;cursor:pointer;padding:0}
+.px.on{background:var(--c,#5aa9ff);border-color:#1a1446}.px.cur{outline:4px solid #fff}
+.mid{position:relative}.mid:after{content:'';position:absolute;top:-4px;bottom:-4px;left:50%;border-left:4px dashed #ffd84d}
+/* σωλήνες */
+.tl{aspect-ratio:1;background:#2b3a6b;border-radius:8px;cursor:pointer;padding:0;border:0;position:relative}.tl svg{width:100%;height:100%;display:block}
+/* ολίσθηση */
+.sl{display:grid;gap:3px;margin:0 auto;max-width:360px;background:#fff;border:4px solid var(--ink);border-radius:16px;padding:4px}
+.sl .t{aspect-ratio:1;cursor:pointer;border-radius:6px;overflow:hidden;background:#eef2ff;padding:0;border:0}.sl .t svg{width:100%;height:100%;display:block}.sl .t.em{background:#cbd2f5;cursor:default}
+/* κάρτες */
+.mem{display:grid;gap:8px;margin:0 auto;max-width:460px}
+.cd{aspect-ratio:1;border-radius:14px;border:4px solid var(--ink);cursor:pointer;display:grid;place-items:center;font-size:clamp(22px,8vw,44px);background:linear-gradient(135deg,#a78bfa,#ff8fc7);color:#fff;box-shadow:0 4px 0 #0007;padding:0;transition:transform .25s}
+.cd.o{background:#fff;transform:rotateY(0)}.cd.m{background:#c8f7d8}
+.hv{display:flex;gap:18px;justify-content:center}.hv>div{display:flex;flex-direction:column;gap:10px}
+.hp{width:84px;height:84px;border-radius:16px;border:4px solid var(--ink);background:#fff;cursor:pointer;padding:0;box-shadow:0 4px 0 #0007;position:relative;overflow:hidden}.hp svg{width:100%;height:100%;display:block}.hp.sel{outline:5px solid var(--b)}.hp.m{background:#c8f7d8;opacity:.6}
+.rb{display:flex;gap:16px;justify-content:center;align-items:flex-end;flex-wrap:wrap}.rb>div{text-align:center;font-size:14px}.rb svg{width:170px;height:auto;display:block;background:#fff;border:4px solid var(--ink);border-radius:20px}
+.rp{cursor:pointer}
+.seq{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:6px 0}
+.sq{min-width:56px;height:64px;border-radius:14px;border:4px solid var(--ink);background:#fff;color:var(--ink);display:grid;place-items:center;font-size:30px;font-weight:900;padding:0 8px}.sq.q{background:#ffd84d}
+.bead{width:52px;height:52px;border-radius:50%;border:4px solid var(--ink);box-shadow:inset -6px -6px 0 #0002}
+</style>
+<script src="/i18n.js"></script>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+const _t=s=>window.dkeT?dkeT(s):s;
+const $=s=>document.querySelector(s),app=$('#app');
+const rnd=n=>Math.floor(Math.random()*n),sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a},pick=a=>a[rnd(a.length)];
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const stars=n=>'★'.repeat(n||0)+'☆'.repeat(3-(n||0));
+const KEY='dk_tidenpaei_v1',PS=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return{}}},PSset=(k,n)=>{try{const s=PS();s[k]=Math.max(s[k]||0,n);localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}};
+const faceSVG=`<svg viewBox="0 0 64 64"><circle cx="32" cy="38" r="20" fill="#ffcf9f" stroke="#1a1446" stroke-width="3.5"/><path d="M12 36c0-14 8-26 20-26s20 12 20 26z" fill="#a78bfa" stroke="#1a1446" stroke-width="3.5" stroke-linejoin="round"/><circle cx="32" cy="14" r="4" fill="#ffd84d" stroke="#1a1446" stroke-width="2.5"/><circle cx="24" cy="46" r="2.8" fill="#1a1446"/><circle cx="40" cy="46" r="2.8" fill="#1a1446"/><path d="M25 53q7 6 14 0" stroke="#1a1446" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`;
+const PAL=['#ef4444','#ff9f43','#ffd84d','#3ddc84','#5aa9ff','#a78bfa','#ff8fc7'];
+const SCENES=[`<rect width="300" height="300" fill="#8fd4ff"/><circle cx="240" cy="60" r="34" fill="#ffd84d" stroke="#1a1446" stroke-width="8"/><rect y="200" width="300" height="100" fill="#6fdc8c"/><rect x="70" y="120" width="130" height="100" fill="#ff8d6b" stroke="#1a1446" stroke-width="8"/><path d="M56 124L135 52l79 72z" fill="#ef4444" stroke="#1a1446" stroke-width="8" stroke-linejoin="round"/><rect x="116" y="160" width="40" height="60" fill="#8b5a2b" stroke="#1a1446" stroke-width="7"/><rect x="82" y="140" width="28" height="28" fill="#fff" stroke="#1a1446" stroke-width="6"/>`,
+ `<rect width="300" height="300" fill="#5aa9ff"/><path d="M0 250q40-24 80 0t80 0 80 0 60-10v60H0z" fill="#3a86d8"/><ellipse cx="150" cy="140" rx="90" ry="56" fill="#ff9f43" stroke="#1a1446" stroke-width="8"/><path d="M230 140l50-44v88z" fill="#ffd84d" stroke="#1a1446" stroke-width="8" stroke-linejoin="round"/><circle cx="108" cy="124" r="14" fill="#fff" stroke="#1a1446" stroke-width="6"/><circle cx="104" cy="124" r="5" fill="#1a1446"/><path d="M80 158q12 14 28 8" fill="none" stroke="#1a1446" stroke-width="7" stroke-linecap="round"/>`];
+/* ---------- πλαίσιο ---------- */
+let G,r,errs,hc,done,ctx,H,GEN=0;const alive=()=>{const g=GEN;return()=>g===GEN};
+function hub(){const P=PS();
+ app.innerHTML=`<h1>Τι δεν πάει καλά;</h1><p class="sub">Διάλεξε ένα παιχνίδι!</p><div class="grid">${GAMES.map((g,i)=>`<button class="gc" style="background:${g.bg}" data-i="${i}"><i>${g.e}</i>${g.n}<small>${g.cl}</small><em>${P[g.k]?stars(P[g.k]):''}</em></button>`).join('')}</div>`;
+ app.querySelectorAll('.gc').forEach(b=>b.onclick=()=>start(+b.dataset.i))}
+function start(i){G=GAMES[i];r=0;errs=0;hc=0;done=0;H=null;
+ app.innerHTML=`<div class="top"><button class="btn b" id="mn">☰ Μενού</button><h2>${G.n}</h2><span class="cn" id="cn"></span></div><div class="stage"><div class="board"><div class="panel" id="gm" data-noi18n="1"></div></div><div class="side"><div class="say"><span class="face">${faceSVG}</span><div class="bub" id="bb"></div></div><div class="bar"><button class="btn b" id="hp">💡 Βοήθεια</button><button class="btn r" id="rs">↺ Από την αρχή</button></div></div></div>`;
+ $('#mn').onclick=()=>{H=null;hub()};$('#rs').onclick=()=>start(i);$('#hp').onclick=()=>{hc++;if(H)H(hc)};round()}
+const say=t=>{const b=$('#bb');if(b)b.textContent=t};
+function round(){GEN++;document.onkeydown=null;H=null;$('#cn').textContent=(r+1)+' / '+G.R;G.round(r,{ok,bad,say,set:f=>H=f})}
+function ok(msg){if(done)return;say(msg||'Μπράβο!');r++;if(r>=G.R)return setTimeout(finish,600);setTimeout(round,900)}
+function bad(msg){errs++;say(msg||'Δοκίμασε ξανά!')}
+function finish(){done=1;const s=Math.min(errs<=1?3:errs<=4?2:1,hc?2:3);PSset(G.k,s);confetti();const i=GAMES.indexOf(G),nx=i+1<GAMES.length?i+1:-1;
+ setTimeout(()=>{const d=document.createElement('div');d.className='ov';d.innerHTML=`<div class="card"><div class="st">${stars(s)}</div><h2>Μπράβο! 🎉</h2><p>${hc?'<span>Χρησιμοποίησες βοήθεια.</span> ':''}${errs?'<span>Λάθη:</span> '+errs:'<span>Χωρίς κανένα λάθος!</span>'}</p><p><button class="btn g" id="nx">${nx>=0?'Επόμενο παιχνίδι ▶':'Στο μενού'}</button> <button class="btn" id="ag">Ξανά</button></p></div>`;document.body.appendChild(d);$('#nx').onclick=()=>{d.remove();nx>=0?start(nx):hub()};$('#ag').onclick=()=>{d.remove();start(i)}},500)}
+function confetti(){const em=['🎉','⭐','🎊','✨','🧠'];for(let i=0;i<28;i++){const c=document.createElement('span');c.className='cf';c.textContent=em[i%em.length];c.style.left=Math.random()*100+'vw';c.style.animationDuration=(1.8+Math.random()*1.6)+'s';c.style.animationDelay=Math.random()*.5+'s';document.body.append(c);setTimeout(()=>c.remove(),4200)}}
+const pls=(el)=>{el.classList.add('pulse');setTimeout(()=>el.classList.remove('pulse'),3200)};
+const opts=(list,cor,render)=>{const w=document.createElement('div');w.className='opts';list.forEach(o=>{const b=document.createElement('button');b.className='op';b.innerHTML=render?render(o):o;b.dataset.v=o;b.onclick=()=>{if(String(o)===String(cor))ctx_ok();else{bad();b.classList.remove('shk');void b.offsetWidth;b.classList.add('shk')}};w.append(b)});return w};
+let ctx_ok=()=>{};
+/* ---------- παιχνίδια ---------- */
+document.head.insertAdjacentHTML('beforeend','<style>.sc{width:100%;max-width:560px;display:block;margin:0 auto;background:#fff;border:4px solid var(--ink);border-radius:20px;touch-action:manipulation}.sc.tp{cursor:pointer}.ring{fill:none;stroke:#ff3b6b;stroke-width:6;stroke-dasharray:10 7}.ring.h{stroke:#ffd84d}.ans{max-width:560px;margin:10px auto 0;text-align:center;font:900 20px Commissioner,sans-serif;min-height:30px}.qb{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px}.qb .op{font-size:20px}.qq{max-width:560px;margin:10px auto 0;text-align:center;font:900 22px Commissioner,sans-serif;background:#ffffff26;border-radius:16px;padding:8px 12px}</style>');
+const OL='stroke="#1a1446" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"';
+const F=c=>`fill="${c}" ${OL}`;
+const room=(w,f)=>`<rect width="400" height="300" fill="${w}"/><rect y="215" width="400" height="85" fill="${f}"/><path d="M0 215H400" stroke="#1a1446" stroke-width="5"/>`;
+const out=(c,w=5)=>`stroke="${c}" stroke-width="${w}" stroke-linecap="round"`;
+const arm=(x1,y1,x2,y2,sk)=>`<path d="M${x1} ${y1}L${x2} ${y2}" stroke="#1a1446" stroke-width="15" stroke-linecap="round"/><path d="M${x1} ${y1}L${x2} ${y2}" stroke="${sk}" stroke-width="7" stroke-linecap="round"/>`;
+function ppl(x,y,o={}){const sk=o.sk||'#ffcf9f',sh=o.sh||'#5aa9ff',pa=o.pa||'#3a4a8c',hr=o.hr||'#6b3f1d',s=o.s||1;const L=o.l||[x-32,y-50*s],R=o.r||[x+32,y-50*s];const hy=y-124*s;
+ return `<g transform="translate(${x} ${y}) scale(${s}) translate(${-x} ${-y})">`+
+ (o.sit?'':`<path d="M${x-12} ${y-42}V${y-4}M${x+12} ${y-42}V${y-4}" stroke="#1a1446" stroke-width="19" stroke-linecap="round"/><path d="M${x-12} ${y-42}V${y-4}M${x+12} ${y-42}V${y-4}" stroke="${o.legs||pa}" stroke-width="10" stroke-linecap="round"/><ellipse cx="${x-14}" cy="${y}" rx="14" ry="7" ${F(o.sc||'#444')}/><ellipse cx="${x+14}" cy="${y}" rx="14" ry="7" ${F(o.sc||'#444')}/>`)+
+ `<rect x="${x-22}" y="${y-98}" width="44" height="60" rx="14" ${F(sh)}/>`+
+ (o.hair==='long'?`<path d="M${x-26} ${hy-6}q-4 34 6 44h40q10-10 6-44z" ${F(hr)}/>`:'')+
+ `<circle cx="${x}" cy="${hy+2}" r="24" ${F(sk)}/>`+
+ (o.hair==='bald'?'':`<path d="M${x-24} ${hy}c0-26 48-26 48 0c-12-10-36-10-48 0z" ${F(hr)}/>`)+
+ `<circle cx="${x-9}" cy="${hy+2}" r="3.2" fill="#1a1446"/><circle cx="${x+9}" cy="${hy+2}" r="3.2" fill="#1a1446"/>`+
+ (o.m==='o'?`<ellipse cx="${x}" cy="${hy+14}" rx="5" ry="6" fill="#1a1446"/>`:`<path d="M${x-8} ${hy+11}q8 8 16 0" fill="none" stroke="#1a1446" stroke-width="3.5" stroke-linecap="round"/>`)+
+ arm(x-20,y-88,L[0],L[1],sk)+arm(x+20,y-88,R[0],R[1],sk)+'</g>'}
+const hand=(x,y)=>`<circle cx="${x}" cy="${y}" r="7" fill="#ffcf9f" stroke="#1a1446" stroke-width="3.5"/>`;
+const tbl=(x,y,w)=>`<rect x="${x}" y="${y}" width="${w}" height="14" rx="5" ${F('#c98a4b')}/><path d="M${x+14} ${y+14}v${215-y-10}M${x+w-14} ${y+14}v${215-y-10}" stroke="#1a1446" stroke-width="9" stroke-linecap="round"/><path d="M${x+14} ${y+14}v${215-y-10}M${x+w-14} ${y+14}v${215-y-10}" stroke="#c98a4b" stroke-width="3" stroke-linecap="round"/>`;
+const T=(s,x,y,r=0)=>`<g transform="translate(${x} ${y}) rotate(${r})">${s}</g>`;
+/* αντικείμενα (γύρω από το 0,0) */
+const P={
+ shoebrush:()=>`<rect x="-22" y="-8" width="44" height="14" rx="5" ${F('#b0763a')}/><path d="M-16 -8v-9M-8 -8v-9M0 -8v-9M8 -8v-9M16 -8v-9" stroke="#1a1446" stroke-width="4"/>`,
+ tbrush:()=>`<rect x="-24" y="-4" width="40" height="9" rx="4" ${F('#5aa9ff')}/><rect x="14" y="-9" width="14" height="18" rx="3" ${F('#fff')}/><path d="M17 -9v-6M21 -9v-6M25 -9v-6" stroke="#1a1446" stroke-width="3"/>`,
+ vase:()=>`<path d="M-16 -22h32l8 44h-48z" ${F('#a78bfa')}/><path d="M-4 -22l-8-26M4 -22l6-30M0 -22v-34" stroke="#2c8c4a" stroke-width="4" stroke-linecap="round"/><circle cx="-12" cy="-50" r="9" ${F('#ff8fc7')}/><circle cx="10" cy="-54" r="9" ${F('#ffd84d')}/><circle cx="0" cy="-58" r="9" ${F('#ff6b6b')}/>`,
+ fork:()=>`<rect x="-3" y="-4" width="6" height="34" rx="3" ${F('#d9dde6')}/><path d="M-11 -26v22h22v-22M-4 -26v18M4 -26v18" fill="none" ${OL}/>`,
+ pencil:()=>`<rect x="-4" y="-26" width="8" height="46" ${F('#ffd84d')}/><path d="M-4 20l4 12l4-12z" ${F('#ffcf9f')}/><rect x="-4" y="-34" width="8" height="8" ${F('#ff8fc7')}/>`,
+ banana:()=>`<path d="M-26 -10c10 28 44 28 56 -4c-14 14-34 12-48-14z" ${F('#ffe14d')}/>`,
+ shoe:(c='#e24c4c')=>`<path d="M-24 8v-24h14c2 8 8 10 18 12c10 2 18 4 18 12z" ${F(c)}/><path d="M-26 8h52" ${OL}/>`,
+ glove:()=>`<path d="M-12 12v-22c-4-4-2-12 3-12s5 8 5 8v-14c0-6 9-6 9 0v14v-10c0-6 9-6 9 0v12c4-2 8 2 5 6l-4 18z" ${F('#ff9f43')}/>`,
+ slipper:()=>`<path d="M-24 6c0-14 8-20 18-20c6 0 10 4 16 6l14 4c8 3 6 12-2 12z" ${F('#ff8fc7')}/>`,
+ pot:()=>`<rect x="-26" y="-16" width="52" height="34" rx="8" ${F('#b8c0cf')}/><path d="M-26 -8h-12M26 -8h12" ${OL}/><ellipse cx="0" cy="-16" rx="26" ry="6" ${F('#8a93a6')}/>`,
+ sock:()=>`<path d="M-8 -22h16v26l12 12c4 6-2 14-10 10l-18-10z" ${F('#ff6b6b')}/><path d="M-8 -14h16" stroke="#fff" stroke-width="5"/>`,
+ fish:()=>`<ellipse cx="0" cy="0" rx="22" ry="11" ${F('#ff9f43')}/><path d="M20 0l14-12v24z" ${F('#ff9f43')}/><circle cx="-11" cy="-2" r="3" fill="#1a1446"/>`,
+ apple:()=>`<circle cx="0" cy="2" r="13" ${F('#ef4444')}/><path d="M0 -10q2-8 8-9" fill="none" stroke="#2c8c4a" stroke-width="4" stroke-linecap="round"/>`,
+ cat:()=>`<ellipse cx="0" cy="8" rx="20" ry="16" ${F('#ff9f43')}/><path d="M-18 -4l-2-16 12 8zM18 -4l2-16-12 8z" ${F('#ff9f43')}/><circle cx="0" cy="0" r="17" ${F('#ff9f43')}/><circle cx="-6" cy="-2" r="2.5" fill="#1a1446"/><circle cx="6" cy="-2" r="2.5" fill="#1a1446"/><path d="M-4 5l4 3l4-3" fill="none" stroke="#1a1446" stroke-width="3" stroke-linecap="round"/>`,
+ cone:()=>`<path d="M-14 0h28l-14 40z" ${F('#e8b366')}/><circle cx="0" cy="-8" r="16" ${F('#ff8fc7')}/><circle cx="-4" cy="-24" r="4" ${F('#ef4444')}`+`/>`,
+ melon:()=>`<circle r="18" ${F('#3ddc84')}/><path d="M-12 -12q-4 12 0 24M0 -17v34M12 -12q4 12 0 24" fill="none" stroke="#1a6b3a" stroke-width="4"/>`,
+ ball:()=>`<circle r="15" ${F('#fff')}/><path d="M0 -6l6 4l-2 7h-8l-2-7z" fill="#1a1446"/>`,
+ cup:()=>`<path d="M-14 -16h28l-4 32h-20z" ${F('#5aa9ff')}/><path d="M14 -8q14 0 10 10q-3 6-12 5" fill="none" ${OL}/>`,
+ bread:()=>`<rect x="-20" y="-12" width="40" height="26" rx="12" ${F('#e8b366')}/><path d="M-8 -12v26M6 -12v26" stroke="#1a1446" stroke-width="3"/>`,
+ kettle:()=>`<path d="M-22 18v-22q0-16 22-16t22 16v22z" ${F('#b8c0cf')}/><path d="M22 -6q16-6 14 8" fill="none" ${OL}/><path d="M-22 -4q-14-8-14-16" fill="none" ${OL}/><rect x="-6" y="-26" width="12" height="8" rx="3" ${F('#ef4444')}/>`,
+};
+/* σκηνές */
+const SC=[
+{id:'teeth',el:'Το αγόρι βουρτσίζει τα δόντια με βούρτσα παπουτσιών.',w:['Βουρτσίζει τα δόντια με το χτένι.','Βάζει πολλή οδοντόκρεμα στη βούρτσα.'],hot:[196,112,38],
+ svg:()=>room('#bfe6ff','#e9d8b4')+`<rect x="255" y="150" width="90" height="70" ${F('#fff')}/><rect x="262" y="104" width="76" height="46" rx="6" ${F('#cfeeff')}/><path d="M265 215h70" ${OL}/>`+ppl(150,215,{r:[200,118],sh:'#ff9f43'})+T(P.shoebrush(),204,112,-15)+hand(200,118)},
+{id:'vase',el:'Το κορίτσι πίνει νερό από το βάζο με τα λουλούδια.',w:['Το κορίτσι μυρίζει το βάζο.','Το κορίτσι κρατά το βάζο ανάποδα.'],hot:[200,95,45],
+ svg:()=>room('#ffe4a8','#c7a06a')+tbl(250,170,120)+ppl(150,215,{hair:'long',hr:'#ffb02e',sh:'#ff8fc7',r:[180,98],l:[120,160]})+T(P.vase(),198,100,40)+hand(182,100)},
+{id:'fork',el:'Ο άνδρας γράφει με ένα πιρούνι αντί για μολύβι.',w:['Ο άνδρας γράφει με το αριστερό χέρι.','Ο άνδρας γράφει στον τοίχο.'],hot:[206,168,38],
+ svg:()=>room('#d8f3d0','#b98c5a')+tbl(150,185,200)+`<rect x="215" y="172" width="70" height="14" rx="3" ${F('#fff')}/>`+ppl(120,215,{hr:'#333',sh:'#8a6bd8',r:[200,180]})+T(P.fork(),206,170,60)+hand(200,178)},
+{id:'umbrella',el:'Το αγόρι κρατά την ομπρέλα ανάποδα και μαζεύει τη βροχή.',w:['Το αγόρι δεν έχει μπουφάν.','Το αγόρι έχει ομπρέλα μέσα στο σπίτι.'],hot:[200,170,50],
+ svg:()=>`<rect width="400" height="300" fill="#9fb4d6"/><rect y="230" width="400" height="70" fill="#7da07a"/><path d="M0 230H400" stroke="#1a1446" stroke-width="5"/>`+[40,90,140,230,280,330,370].map((x,i)=>`<path d="M${x} ${30+i*13}l-6 18" stroke="#2f5db0" stroke-width="4" stroke-linecap="round"/>`).join('')+ppl(200,230,{sh:'#ffd84d',r:[222,140],l:[178,170]})+`<path d="M164 160q36 34 72 0z" ${F('#ef4444')}/><path d="M200 160V104" ${OL}/><path d="M222 140v20" ${OL}/>`+hand(222,140)},
+{id:'glove',el:'Το αγόρι βάζει το γάντι στο πόδι του.',w:['Το αγόρι βάζει το γάντι στο κεφάλι.','Το αγόρι έχει ένα γάντι μόνο.'],hot:[210,205,36],
+ svg:()=>room('#ffe0f0','#d9b98a')+`<rect x="80" y="160" width="130" height="14" rx="5" ${F('#8a6bd8')}/><path d="M92 174v42M198 174v42" stroke="#1a1446" stroke-width="9" stroke-linecap="round"/>`+ppl(145,160,{sit:1,r:[190,190],l:[120,140],sh:'#3ddc84'})+`<path d="M135 150l55 40" stroke="#3a4a8c" stroke-width="22" stroke-linecap="round"/>`+T(P.glove(),215,198,100)},
+{id:'banana',el:'Ο άνδρας μιλά στο τηλέφωνο με μια μπανάνα.',w:['Ο άνδρας κρατά το τηλέφωνο στο πόδι.','Ο άνδρας κρατά το τηλέφωνο ανάποδα.'],hot:[184,92,32],
+ svg:()=>room('#cfe0ff','#c6b48a')+`<rect x="270" y="60" width="90" height="70" ${F('#fff')}/><path d="M270 95h90M315 60v70" stroke="#1a1446" stroke-width="4"/>`+ppl(200,215,{hr:'#333',sh:'#ef4444',r:[178,98],m:'o'})+T(P.banana(),178,92,-20)+hand(180,100)},
+{id:'fridge',el:'Στο ψυγείο υπάρχει ένα παπούτσι.',w:['Το γάλα είναι πάνω στο ψυγείο.','Το γάλα είναι στο κάτω ράφι.'],hot:[150,128,36],
+ svg:()=>room('#fff2c9','#e0c28d')+`<rect x="90" y="40" width="140" height="176" rx="10" ${F('#e8f1ff')}/><rect x="104" y="54" width="112" height="146" fill="#fff" stroke="#1a1446" stroke-width="4"/><path d="M104 100h112M104 150h112" stroke="#1a1446" stroke-width="4"/><rect x="118" y="66" width="22" height="34" rx="3" ${F('#5aa9ff')}/>`+T(P.apple(),180,84)+T(P.shoe('#e24c4c'),152,148)+T(P.bread(),166,186)+`<path d="M230 40l60 24v150l-60 2z" ${F('#d6e6ff')}/>`+ppl(320,215,{hair:'long',hr:'#6b3f1d',sh:'#ff8fc7',m:'o'})},
+{id:'squarewheel',el:'Το ποδήλατο έχει τετράγωνο τροχό.',w:['Το ποδήλατο έχει δύο καθίσματα.','Ο ποδηλάτης κάνει ποδήλατο ανάποδα.'],hot:[120,222,48],
+ svg:()=>`<rect width="400" height="300" fill="#bfe6ff"/><rect y="252" width="400" height="48" fill="#8ad07a"/><path d="M0 252H400" stroke="#1a1446" stroke-width="5"/><circle cx="340" cy="46" r="26" ${F('#ffd84d')}/>`+`<rect x="92" y="196" width="56" height="56" fill="none" stroke="#1a1446" stroke-width="10" stroke-linejoin="round"/><circle cx="292" cy="224" r="28" fill="none" stroke="#1a1446" stroke-width="10"/><path d="M120 224L170 160H250L292 224M170 160L196 224H120M250 160L240 134H266" fill="none" ${OL}/><path d="M160 150h28" stroke="#1a1446" stroke-width="9" stroke-linecap="round"/>`+`<rect x="168" y="96" width="46" height="58" rx="16" ${F('#ff9f43')}/><circle cx="194" cy="72" r="23" ${F('#ffcf9f')}/><path d="M172 70c0-24 44-24 44 0c-12-8-32-8-44 0z" ${F('#6b3f1d')}/><circle cx="186" cy="74" r="3" fill="#1a1446"/><circle cx="202" cy="74" r="3" fill="#1a1446"/><path d="M206 116L250 136M186 150L206 190L196 224" fill="none" stroke="#1a1446" stroke-width="9" stroke-linecap="round"/>`},
+{id:'snow',el:'Το αγόρι φοράει μαγιό και σωσίβιο μέσα στο χιόνι.',w:['Το αγόρι φοράει χειμωνιάτικο μπουφάν.','Ο χιονάνθρωπος κάνει σερφ.'],hot:[170,160,48],
+ svg:()=>`<rect width="400" height="300" fill="#cfe4ff"/><rect y="215" width="400" height="85" fill="#fff"/><path d="M0 215H400" stroke="#1a1446" stroke-width="5"/>`+[50,120,250,330,380].map((x,i)=>`<circle cx="${x}" cy="${40+i*23}" r="4" fill="#fff"/>`).join('')+`<circle cx="320" cy="190" r="30" ${F('#fff')}/><circle cx="320" cy="140" r="22" ${F('#fff')}/><circle cx="314" cy="136" r="3" fill="#1a1446"/><circle cx="326" cy="136" r="3" fill="#1a1446"/><path d="M320 142l16 4l-16 3z" ${F('#ff9f43')}/><path d="M300 118h40l-6-22h-28z" ${F('#333')}/>`+ppl(170,215,{sh:'#ffcf9f',legs:'#ffcf9f',pa:'#ffcf9f',m:'o'})+`<rect x="150" y="150" width="40" height="16" rx="4" ${F('#ef4444')}/><ellipse cx="170" cy="158" rx="42" ry="14" fill="none" stroke="#1a1446" stroke-width="16"/><ellipse cx="170" cy="158" rx="42" ry="14" fill="none" stroke="#fff" stroke-width="8" stroke-dasharray="18 18"/><ellipse cx="170" cy="158" rx="42" ry="14" fill="none" stroke="#ef4444" stroke-width="8" stroke-dasharray="18 18" stroke-dashoffset="18"/>`},
+{id:'catbowl',el:'Στη γυάλα με το νερό κολυμπά μια γάτα.',w:['Η γυάλα είναι άδεια.','Τα ψάρια κολυμπούν έξω από τη γυάλα.'],hot:[200,150,40],
+ svg:()=>room('#ffe9cf','#d9b98a')+tbl(110,200,180)+`<ellipse cx="200" cy="145" rx="62" ry="52" fill="#bfe9ff" stroke="#1a1446" stroke-width="5"/><path d="M142 130h116" stroke="#4aa0e0" stroke-width="4"/>`+T(P.cat(),200,152)+T(P.fish(),150,176,10)+`<path d="M140 100q60-14 120 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"/>`},
+{id:'soupfork',el:'Η γυναίκα τρώει σούπα με πιρούνι.',w:['Η γυναίκα τρώει σούπα με το χέρι.','Η σούπα είναι σε ένα ποτήρι.'],hot:[196,150,38],
+ svg:()=>room('#fff1c7','#c7a06a')+tbl(110,190,200)+`<ellipse cx="260" cy="188" rx="46" ry="12" ${F('#fff')}/><path d="M215 188q10 32 45 32t45-32z" ${F('#fff')}/><ellipse cx="260" cy="190" rx="38" ry="8" fill="#ff9f43"/>`+ppl(130,215,{hair:'long',hr:'#6b3f1d',sh:'#3ddc84',r:[198,160]})+T(P.fork(),200,154,-35)+hand(198,160)},
+{id:'fishtree',el:'Στο δέντρο κρέμονται ψάρια αντί για φρούτα.',w:['Το δέντρο δεν έχει φύλλα.','Τα μήλα είναι μπλε.'],hot:[240,108,34],
+ svg:()=>`<rect width="400" height="300" fill="#bfe6ff"/><rect y="230" width="400" height="70" fill="#8ad07a"/><path d="M0 230H400" stroke="#1a1446" stroke-width="5"/><rect x="180" y="140" width="40" height="100" ${F('#a8693a')}/><circle cx="200" cy="100" r="78" ${F('#3ddc84')}/>`+T(P.apple(),160,90)+T(P.apple(),215,60)+T(P.apple(),170,132)+T(`<g transform="scale(1.6)">${P.fish()}</g>`,238,110,70)+T(P.apple(),130,110)},
+{id:'sockpot',el:'Η γυναίκα μαγειρεύει μια κάλτσα μέσα στην κατσαρόλα.',w:['Η γυναίκα ρίχνει αλάτι στο πάτωμα.','Η κατσαρόλα είναι κόκκινη.'],hot:[200,150,36],
+ svg:()=>room('#ffe0c4','#c7a06a')+`<rect x="120" y="170" width="170" height="46" ${F('#b8c0cf')}/><circle cx="160" cy="186" r="10" ${F('#333')}/>`+`<rect x="165" y="130" width="70" height="42" rx="8" ${F('#8a93a6')}/><path d="M165 140h-14M235 140h14" ${OL}/>`+T(P.sock(),200,128,30)+`<path d="M185 112q-6-12 0-20M205 108q-6-12 0-20" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>`+ppl(320,215,{hair:'long',sh:'#a78bfa',m:'o',l:[262,160]})},
+{id:'carwheels',el:'Το αυτοκίνητο έχει τους τροχούς στη στέγη.',w:['Το αυτοκίνητο είναι χωρίς φώτα.','Το αυτοκίνητο έχει πέντε πόρτες.'],hot:[200,86,48],
+ svg:()=>`<rect width="400" height="300" fill="#bfe6ff"/><rect y="220" width="400" height="80" fill="#8c8c9c"/><path d="M0 220H400" stroke="#1a1446" stroke-width="5"/><path d="M0 262h400" stroke="#fff" stroke-width="5" stroke-dasharray="26 18"/>`+`<path d="M70 200v-30q0-14 14-14h40l22-30h90l24 30h42q14 0 14 14v30z" ${F('#ef4444')}/><path d="M146 156l16-24h70l16 24z" fill="#cfeeff" stroke="#1a1446" stroke-width="4"/>`+`<circle cx="180" cy="98" r="22" ${F('#333')}/><circle cx="180" cy="98" r="9" ${F('#ccc')}/><circle cx="228" cy="98" r="22" ${F('#333')}/><circle cx="228" cy="98" r="9" ${F('#ccc')}/>`},
+{id:'lamp',el:'Το φωτιστικό έχει ένα παγωτό αντί για λάμπα.',w:['Το φωτιστικό είναι μέσα στο ψυγείο.','Το φωτιστικό είναι πολύ μεγάλο.'],hot:[200,110,34],
+ svg:()=>room('#2c2f6b','#6b4a30')+tbl(130,200,140)+`<rect x="188" y="150" width="24" height="52" ${F('#ffd84d')}/><path d="M170 190h60" ${OL}/><path d="M160 112l14-26h52l14 26z" ${F('#ffe9a8')}/>`+T(P.cone(),200,112,180)+`<circle cx="60" cy="60" r="3" fill="#fff"/><circle cx="340" cy="80" r="3" fill="#fff"/>`},
+{id:'kettle',el:'Το ψωμί μπαίνει μέσα στον βραστήρα.',w:['Ο βραστήρας είναι ανοιχτός.','Η γυναίκα ρίχνει νερό στο ψωμί.'],hot:[190,128,42],
+ svg:()=>room('#e3f6e0','#c7a06a')+tbl(90,188,200)+`<g transform="translate(190 168) scale(1.5)"><path d="M-22 18v-22q0-16 22-16t22 16v22z" ${F('#b8c0cf')}/><path d="M22 -6q16-6 14 8" fill="none" ${OL}/><path d="M-22 -4q-14-8-14-16" fill="none" ${OL}/></g>`+T(`<g transform="scale(1.5)">${P.bread()}</g>`,190,130,-25)+ppl(320,215,{hair:'long',hr:'#444',sh:'#ff9f43',l:[285,170],r:[216,118]})+hand(216,118)},
+{id:'melon',el:'Το αγόρι κλωτσά ένα καρπούζι αντί για μπάλα.',w:['Το αγόρι δεν έχει παπούτσια.','Το αγόρι κλωτσά μια μπάλα.'],hot:[262,200,34],
+ svg:()=>`<rect width="400" height="300" fill="#bfe6ff"/><rect y="200" width="400" height="100" fill="#59c26b"/><path d="M0 200H400" stroke="#1a1446" stroke-width="5"/><path d="M320 200v-70h60v70" fill="none" stroke="#fff" stroke-width="6"/>`+ppl(150,260,{s:1.15,sh:'#ef4444',pa:'#fff',legs:'#fff',r:[190,200]})+T(P.melon(),268,236)+`<path d="M232 252l-14 4M236 240l-18-2" stroke="#1a1446" stroke-width="4" stroke-linecap="round"/>`},
+{id:'bathcoat',el:'Το αγόρι κάνει μπάνιο φορώντας παλτό.',w:['Το αγόρι κάνει μπάνιο χωρίς σαπούνι.','Το αγόρι κάνει μπάνιο στη θάλασσα.'],hot:[200,150,48],
+ svg:()=>room('#d3f1f4','#a7d4d9')+`<path d="M0 110h400M0 160h400M80 60v100M200 60v100M320 60v100" stroke="#b7dfe3" stroke-width="3"/><path d="M330 60v40h-26" fill="none" stroke="#1a1446" stroke-width="9" stroke-linecap="round"/><path d="M330 60v40h-26" fill="none" stroke="#b8c0cf" stroke-width="4" stroke-linecap="round"/>`+`<path d="M70 150h260v50q0 24-24 24H94q-24 0-24-24z" ${F('#fff')}/><rect x="60" y="142" width="280" height="14" rx="7" ${F('#fff')}/><path d="M100 224l-8 12M300 224l8 12" ${OL}/>`+`<circle cx="200" cy="96" r="22" ${F('#ffcf9f')}/><path d="M178 94c0-22 44-22 44 0c-10-8-34-8-44 0z" ${F('#6b3f1d')}/><circle cx="192" cy="100" r="3" fill="#1a1446"/><circle cx="208" cy="100" r="3" fill="#1a1446"/><path d="M172 150q0-48 28-52q28 4 28 52z" ${F('#8a6bd8')}/><path d="M200 100v50" stroke="#1a1446" stroke-width="4"/><circle cx="200" cy="124" r="3.5" fill="#ffd84d"/><circle cx="200" cy="138" r="3.5" fill="#ffd84d"/>`+`<path d="M80 176q30 12 60 0t60 0t60 0t50 0" fill="none" stroke="#5aa9ff" stroke-width="7"/><circle cx="120" cy="120" r="10" fill="#fff" opacity=".85" stroke="#1a1446" stroke-width="3"/><circle cx="276" cy="110" r="13" fill="#fff" opacity=".85" stroke="#1a1446" stroke-width="3"/>`},
+{id:'redlight',el:'Το κορίτσι περνά τον δρόμο ενώ το φανάρι των πεζών είναι κόκκινο.',w:['Το κορίτσι κρατά ένα μπαλόνι.','Το κορίτσι περνά τον δρόμο με πατίνι.'],hot:[320,112,42],
+ svg:()=>`<rect width="400" height="300" fill="#bfe6ff"/><rect y="200" width="400" height="100" fill="#8c8c9c"/><path d="M0 200H400" stroke="#1a1446" stroke-width="5"/><rect y="170" width="400" height="30" fill="#c9c9d6"/><path d="M0 200H400" stroke="#1a1446" stroke-width="5"/>`+[40,100,160,220,280].map(x=>`<rect x="${x}" y="222" width="36" height="60" fill="#fff"/>`).join('')+`<rect x="310" y="50" width="22" height="120" ${F('#555')}/><rect x="298" y="40" width="46" height="70" rx="10" ${F('#333')}/><circle cx="321" cy="62" r="11" fill="#ef4444" stroke="#1a1446" stroke-width="3"/><circle cx="321" cy="92" r="11" fill="#2a4a2a" stroke="#1a1446" stroke-width="3"/>`+ppl(150,262,{hair:'long',hr:'#ffb02e',sh:'#ff8fc7',m:'o',s:1.1})+`<path d="M60 262h18v-14h40v14h18" fill="none" stroke="#1a1446" stroke-width="3" opacity="0"/>`+`<rect x="0" y="170" width="0" height="0"/>`},
+{id:'helmet',el:'Το κορίτσι φοράει κατσαρόλα για κράνος όταν κάνει ποδήλατο.',w:['Το κορίτσι κάνει ποδήλατο ανάποδα.','Το ποδήλατο έχει ένα τροχό.'],hot:[200,72,32],
+ svg:()=>`<rect width="400" height="300" fill="#bfe6ff"/><rect y="240" width="400" height="60" fill="#8ad07a"/><path d="M0 240H400" stroke="#1a1446" stroke-width="5"/>`+`<circle cx="130" cy="214" r="30" fill="none" stroke="#1a1446" stroke-width="9"/><circle cx="270" cy="214" r="30" fill="none" stroke="#1a1446" stroke-width="9"/><path d="M130 214l50-60h60l30 60M180 154l30 60h-80M240 154l-8-22h22" fill="none" ${OL}/>`+`<circle cx="200" cy="90" r="22" ${F('#ffcf9f')}/><rect x="176" y="112" width="46" height="46" rx="14" ${F('#ff8fc7')}/><path d="M212 130l36 -4M190 150l16 28" fill="none" stroke="#1a1446" stroke-width="7" stroke-linecap="round"/>`+T(P.pot(),200,70,0)},
+{id:'leash',el:'Η γυναίκα βγάζει βόλτα μια παντόφλα με λουρί.',w:['Η γυναίκα βγάζει βόλτα ένα ψάρι.','Η γυναίκα δεν έχει λουρί.'],hot:[300,205,38],
+ svg:()=>`<rect width="400" height="300" fill="#bfe6ff"/><rect y="210" width="400" height="90" fill="#9bd57a"/><path d="M0 210H400" stroke="#1a1446" stroke-width="5"/>`+ppl(140,250,{hair:'long',hr:'#6b3f1d',sh:'#a78bfa',r:[190,225],s:1.1})+`<path d="M190 225Q240 250 292 228" fill="none" stroke="#1a1446" stroke-width="4"/>`+hand(190,225)+T(P.slipper(),316,228,0)},
+{id:'bigshoe',el:'Το αγόρι φοράει ένα πολύ μεγάλο παπούτσι στο ένα πόδι.',w:['Το αγόρι δεν έχει κάλτσες.','Το αγόρι χορεύει.'],hot:[218,210,40],
+ svg:()=>room('#e1f0ff','#d3b58a')+`<path d="M138 170v34M160 170v34" stroke="#1a1446" stroke-width="19" stroke-linecap="round"/><path d="M138 170v34M160 170v34" stroke="#3a4a8c" stroke-width="10" stroke-linecap="round"/>`+ppl(150,215,{sh:'#ffd84d'}).replace(/<ellipse[^>]*\/>/g,'')+`<ellipse cx="136" cy="212" rx="14" ry="7" ${F('#444')}/><path d="M165 212v-30h22c10 14 28 18 52 22c20 4 30 10 30 26v16h-104z" ${F('#ef4444')}/><path d="M162 232h112" ${OL}/>`},
+{id:'twoshoes',el:'Το κορίτσι φοράει μια μπότα και μια σαγιονάρα.',w:['Το κορίτσι φοράει κοντό παντελόνι.','Το κορίτσι κρατά ένα μεγάλο μπαλόνι.'],hot:[190,206,44],
+ svg:()=>room('#ffe9f4','#d9b98a')+ppl(200,215,{hair:'long',hr:'#ffb02e',sh:'#5aa9ff',legs:'#ff8fc7',s:1.25}).replace(/<ellipse[^>]*\/>/g,'')+`<path d="M178 172h22v36h-8l-1 8h-34v-14l21-4z" ${F('#2c8c4a')}/><ellipse cx="230" cy="214" rx="22" ry="6" ${F('#ffd84d')}/><path d="M222 214l8-10l8 10" fill="none" stroke="#1a1446" stroke-width="4"/>`},
+{id:'leakcup',el:'Το φλιτζάνι έχει τρύπα και το τσάι τρέχει στο τραπέζι.',w:['Το φλιτζάνι είναι άδειο.','Το τσάι είναι πράσινο.'],hot:[200,172,36],
+ svg:()=>room('#fff1d6','#c7a06a')+tbl(80,200,240)+`<path d="M150 118h100l-12 70q-2 12-14 12h-48q-12 0-14-12z" ${F('#fff')}/><path d="M250 132q36 0 30 26q-6 22-34 20" fill="none" ${OL}/><path d="M156 134h88" stroke="#c98a4b" stroke-width="10"/><circle cx="198" cy="172" r="7" fill="#fff" stroke="#1a1446" stroke-width="3"/><path d="M198 180v14" stroke="#c98a4b" stroke-width="7" stroke-linecap="round"/><ellipse cx="200" cy="204" rx="40" ry="5" fill="#c98a4b"/>`},
+{id:'ladder',el:'Η σκάλα δεν ακουμπά πουθενά και ο άνδρας ανεβαίνει σε αυτήν.',w:['Ο άνδρας φοράει καπέλο.','Ο άνδρας κρατά ένα πινέλο.'],hot:[236,62,40],
+ svg:()=>room('#bfe6ff','#9bd57a').replace('<rect y="215"','<rect y="230"').replace('M0 215H400','M0 230H400')+`<rect x="40" y="30" width="110" height="200" ${F('#ff8d6b')}/><path d="M168 230l30-190M236 230l30-190" fill="none" stroke="#1a1446" stroke-width="12" stroke-linecap="round"/><path d="M168 230l30-190M236 230l30-190" fill="none" stroke="#c98a4b" stroke-width="5" stroke-linecap="round"/><path d="M178 190h60M184 150h60M190 110h60M196 72h60" stroke="#1a1446" stroke-width="7" stroke-linecap="round"/>`+ppl(212,120,{s:.8,sh:'#ffd84d',hr:'#333',l:[190,90],r:[240,90]})},
+{id:'brushend',el:'Το κορίτσι ζωγραφίζει με το πίσω μέρος του πινέλου.',w:['Το κορίτσι ζωγραφίζει σε κόκκινο χαρτί.','Το κορίτσι κάθεται στο πάτωμα.'],hot:[196,152,34],
+ svg:()=>room('#fff4d4','#d3b58a')+`<path d="M230 80l60 140" stroke="#1a1446" stroke-width="12"/><path d="M230 80l60 140" stroke="#c98a4b" stroke-width="5"/><path d="M240 62h96v100h-96z" ${F('#fff')}/><path d="M252 80q20 30 40 0t40 14" fill="none" stroke="#ef4444" stroke-width="6"/>`+ppl(150,215,{hair:'long',hr:'#ffb02e',sh:'#3ddc84',r:[210,150]})+`<rect x="200" y="140" width="40" height="8" rx="4" transform="rotate(-50 200 140)" ${F('#c98a4b')}/><path d="M194 160l-8 8" stroke="#1a1446" stroke-width="0"/>`+`<ellipse cx="170" cy="160" rx="0" ry="0"/>`+`<path d="M228 158l-14 16" stroke="#ef4444" stroke-width="7" stroke-linecap="round"/>`},
+{id:'cone',el:'Το κορίτσι κρατά το χωνάκι ανάποδα και το παγωτό έπεσε.',w:['Το κορίτσι δεν έχει χωνάκι.','Το παγωτό είναι ζεστό.'],hot:[196,150,40],
+ svg:()=>room('#d9f4ff','#9bd57a').replace('M0 215H400','M0 215H400')+ppl(150,215,{hair:'long',hr:'#6b3f1d',sh:'#ff8fc7',r:[210,140],m:'o'})+T(P.cone(),216,132,180)+`<circle cx="226" cy="236" r="16" ${F('#ff8fc7')}/><circle cx="236" cy="246" r="6" ${F('#ff8fc7')}/>`+hand(210,140)},
+{id:'shadow',el:'Ο ήλιος είναι δεξιά, αλλά η σκιά του δέντρου πηγαίνει προς τον ήλιο.',w:['Το δέντρο δεν έχει κορμό.','Ο ήλιος είναι πράσινος.'],hot:[290,244,50],
+ svg:()=>`<rect width="400" height="300" fill="#bfe6ff"/><circle cx="340" cy="52" r="28" ${F('#ffd84d')}/><path d="M340 12v-8M340 100v8M300 52h-8M380 52h8" stroke="#ffb02e" stroke-width="5"/><rect y="215" width="400" height="85" fill="#9bd57a"/><path d="M0 215H400" stroke="#1a1446" stroke-width="5"/>`+`<path d="M220 240q60-8 100 -4q-30 14-100 4z" fill="#3f6a3a" stroke="#1a1446" stroke-width="3"/><rect x="180" y="130" width="36" height="105" ${F('#a8693a')}/><circle cx="198" cy="100" r="62" ${F('#3ddc84')}/>`+ppl(70,250,{s:.8,sh:'#5aa9ff'})},
+];
+window.SCN=SC;
+
+const MAXD=0;let SQ=[];const nextSc=()=>{if(!SQ.length)SQ=sh(SC);return SQ.pop()};
+const svgOf=(s,tap)=>`<svg class="sc${tap?' tp':''}" viewBox="0 0 400 300" id="scv">${s.svg()}</svg>`;
+const ring=(s,h)=>{const v=$('#scv');if(v)v.insertAdjacentHTML('beforeend',`<circle class="ring${h?' h':''}" cx="${s.hot[0]}" cy="${s.hot[1]}" r="${s.hot[2]}"/>`)};
+const PRM=['Κοίτα προσεκτικά. Τι δεν πάει καλά;','Ποιο αντικείμενο είναι λάθος; Πώς το λένε;','Γιατί νομίζεις ότι έγινε το λάθος;','Φτιάξε μια μικρή ιστορία: πώς έφτασε εδώ;','Πώς θα το διορθώσεις;'];
+document.head.insertAdjacentHTML('beforeend','<style>.opts .op{font-size:18px;text-align:left;max-width:560px;width:100%}.qb .op{font-size:19px}</style>');
+const GAMES=[
+{k:'find',n:'Βρες το λάθος',e:'🔍',bg:'#ffe28a',cl:'Α΄–ΣΤ΄',R:5,round(i,c){const s=nextSc();$('#gm').innerHTML=svgOf(s,1);say('Τι δεν πάει καλά; Πάτησε το λάθος!');let lock=false;const v=$('#scv');
+  v.onclick=async e=>{if(lock)return;const b=v.getBoundingClientRect(),x=(e.clientX-b.left)/b.width*400,y=(e.clientY-b.top)/b.height*300;
+   if(Math.hypot(x-s.hot[0],y-s.hot[1])<=s.hot[2]+8){lock=true;ring(s);say(_t(s.el));await sleep(2200);c.ok(_t(s.el))}
+   else{bad('Όχι εκεί. Κοίτα πιο προσεκτικά!');v.insertAdjacentHTML('beforeend',`<text x="${x}" y="${y+10}" font-size="30" text-anchor="middle" fill="#ff3b6b" font-weight="900" id="xm">✕</text>`);setTimeout(()=>{const m=$('#xm');if(m)m.remove()},600)}};
+  c.set(()=>{if(!lock){ring(s,1);say('Κοίτα εδώ!')}})}},
+{k:'why',n:'Τι φταίει;',e:'🤔',bg:'#d8c8ff',cl:'Β΄–ΣΤ΄',R:5,round(i,c){const s=nextSc();$('#gm').innerHTML=svgOf(s);say('Τι δεν πάει καλά στην εικόνα;');
+  ctx_ok=()=>{ring(s);c.ok(_t(s.el))};$('#gm').append(opts(sh([s.el,...s.w]),s.el,o=>_t(o)));c.set(()=>{ring(s,1);say('Κοίτα εδώ!')})}},
+{k:'tell',n:'Πες το με λόγια',e:'🗣️',bg:'#aef0c6',cl:'Α΄–ΣΤ΄',R:5,round(i,c){const s=nextSc();$('#gm').innerHTML=svgOf(s)+`<div class="qq">${_t(PRM[i%PRM.length])}</div><div class="ans" id="an"></div><div class="qb"><button class="op" id="sa">${_t('👀 Δες την απάντηση')}</button><button class="op" id="td">${_t('✔ Το είπα!')}</button></div>`;say('Πες το δυνατά, με δικά σου λόγια.');
+  const show=()=>{ring(s);$('#an').textContent=_t(s.el)};$('#sa').onclick=show;$('#td').onclick=()=>c.ok('Μπράβο!');c.set(show)}},
+
+];
+hub();
+</script></body></html>
