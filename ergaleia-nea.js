@@ -239,7 +239,15 @@ tool({id:'anagnosi',g:0,icon:'📖',bg:'#fde68a',title:'Ανάγνωση με χ
  let t0=0,run=false,iv=0,el=0,mr=null,chunks=[],stream=null,rec=null,said='',audioUrl=null,stopped=false;
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
  const clock=h('div',{class:'big',style:'font-size:clamp(40px,10vw,90px)'},'00:00');
- const ta=h('textarea',{style:'min-height:130px'});ta.value=R.text;ta.oninput=()=>{R.text=ta.value;save();info()};
+ const TX=window.DKTEXTS||{};if(!R.g){R.g='m';R.mine=R.text}R.k=R.k||0;
+ const ta=h('textarea',{style:'min-height:130px',placeholder:'Γράψε ή επικόλλησε εδώ το κείμενο'});
+ const gsel=h('select',null,['Α΄','Β΄','Γ΄','Δ΄','Ε΄','ΣΤ΄'].map((n,i)=>h('option',{value:String(i+1)},n+' τάξη')),h('option',{value:'m'},'✏️ Δικό μου κείμενο'));
+ const ksel=h('select',{'data-noi18n':'1'});
+ const fillK=()=>{ksel.innerHTML='';(TX[R.g]||[]).forEach((x,i)=>ksel.append(h('option',{value:String(i)},x.t)));ksel.value=String(R.k);ksel.style.display=R.g==='m'?'none':''};
+ const loadT=()=>{if(R.g==='m')ta.value=R.mine||'';else{const L=TX[R.g]||[];const x=L[R.k]||L[0];ta.value=x?x.x:''}R.text=ta.value;save()};
+ gsel.value=R.g;fillK();ta.value=R.g==='m'?(R.mine||''):((TX[R.g]||[])[R.k]||{x:''}).x;R.text=ta.value;
+ gsel.onchange=()=>{R.g=gsel.value;R.k=0;fillK();loadT();info()};ksel.onchange=()=>{R.k=+ksel.value;loadT();info()};
+ ta.oninput=()=>{if(R.g!=='m'){R.g='m';gsel.value='m';fillK()}R.mine=ta.value;R.text=ta.value;save();info()};
  const nm=h('input',{type:'text',placeholder:'Όνομα μαθητή (προαιρετικά)',style:'width:240px'});const er=h('input',{type:'number',min:0,value:0,style:'width:80px'});
  const view=h('div',{class:'card',style:'font-size:30px;line-height:1.7;display:none'});const info=()=>{cnt.textContent=words()+' λέξεις'};
  const words=()=>R.text.trim().split(/\s+/).filter(Boolean).length;const cnt=h('span',{class:'mu'});
@@ -269,7 +277,7 @@ tool({id:'anagnosi',g:0,icon:'📖',bg:'#fde68a',title:'Ανάγνωση με χ
   if(blob){if(audioUrl)URL.revokeObjectURL(audioUrl);audioUrl=URL.createObjectURL(blob);const ex=/mp4|aac/.test(blob.type)?'m4a':/ogg/.test(blob.type)?'ogg':'webm';res.append(h('audio',{controls:true,src:audioUrl,style:'width:100%;margin-top:8px'}),h('a',{class:'btn s',href:audioUrl,download:'anagnosi.'+ex,style:'margin-top:6px'},'⬇ Λήψη ηχογράφησης'))}
   res.append(h('div',{class:'row',style:'margin-top:8px'},'Λάθη:',er,nm,h('button',{class:'btn',type:'button',onclick:()=>{R.hist.unshift({d:new Date().toLocaleDateString('el-GR'),n:nm.value.trim()||'—',w:calc(),s:Math.round(el),a:sc?sc.pct:null});R.hist=R.hist.slice(0,60);save();drawH();nm.value=''}},'💾 Αποθήκευση')),out)}
  function drawH(){hist.innerHTML='';hist.append(h('b',null,'Αποθηκευμένα αποτελέσματα'));if(!R.hist.length){hist.append(h('p',{class:'mu'},'Κανένα ακόμα.'));return}hist.append(h('table',{class:'t',style:'margin-top:8px'},h('tr',null,h('th',null,'Ημ/νία'),h('th',null,'Μαθητής'),h('th',null,'Λέξεις/λεπτό'),h('th',null,'Σωστές')),R.hist.map(x=>h('tr',null,h('td',null,x.d),h('td',null,x.n),h('td',null,String(x.w)),h('td',null,x.a==null?'—':x.a+'%')))),h('button',{class:'btn s',type:'button',style:'margin-top:8px',onclick:()=>{if(confirm('Να σβηστούν τα αποτελέσματα;')){R.hist=[];save();drawH()}}},'🗑 Καθαρισμός'))}
- b.append(h('div',{class:'card'},h('b',null,'Κείμενο ανάγνωσης '),cnt,ta),opts,h('div',{class:'card',style:'text-align:center'},clock,h('div',{class:'row',style:'justify-content:center'},startB,stopB)),view,res,hist);info();drawH();
+ b.append(h('div',{class:'card'},h('b',null,'Κείμενο ανάγνωσης '),cnt,h('div',{class:'row',style:'margin:8px 0'},gsel,ksel),ta),opts,h('div',{class:'card',style:'text-align:center'},clock,h('div',{class:'row',style:'justify-content:center'},startB,stopB)),view,res,hist);info();drawH();
  return()=>{clearInterval(iv);stopped=true;try{rec&&rec.abort()}catch(e){}if(stream)stream.getTracks().forEach(t=>t.stop());if(audioUrl)URL.revokeObjectURL(audioUrl)}}});
 
 /* ───────── Ηχογράφηση φωνής ───────── */
