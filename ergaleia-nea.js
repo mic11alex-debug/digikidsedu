@@ -258,7 +258,7 @@ tool({id:'ixografisi',g:0,icon:'🎙️',bg:'#fecaca',title:'Ηχογράφησ�
  return()=>{stop();clearInterval(iv);try{stream&&stream.getTracks().forEach(t=>t.stop())}catch(e){}}}});
 
 /* ───────── Εργαλεία PDF και εικόνας ───────── */
-tool({id:'pdfeikona',g:1,icon:'🗂️',bg:'#ddd6fe',title:'Εργαλεία PDF και εικόνας',desc:'Συγχώνευση και χωρισμός PDF, εικόνες σε PDF, σμίκρυνση φωτογραφιών. Όλα τοπικά.',run(b){
+tool({id:'pdfeikona',g:1,icon:'🗂️',bg:'#ddd6fe',title:'Εργαλεία PDF και εικόνας',desc:'Word, Excel, PowerPoint και εικόνες σε PDF και ανάποδα. Ένωση και χωρισμός PDF. Όλα τοπικά.',run(b){
  const lib=()=>window.PDFLib?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='/ek/vendor/pk/pdf-lib.min.js';s.onload=ok;s.onerror=()=>no(new Error('Δεν φορτώθηκε η βιβλιοθήκη PDF (χρειάζεται internet την πρώτη φορά).'));document.head.append(s)});
  const dl=(blob,name)=>{const u=URL.createObjectURL(blob),a=h('a',{href:u,download:name});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000)};
  const buf=f=>f.arrayBuffer();const say=h('div',{class:'note',style:'display:none'});const msg=(t,ok)=>{say.style.display='block';say.textContent=t;say.style.background=ok?'#dcfce7':''};
@@ -281,7 +281,8 @@ tool({id:'pdfeikona',g:1,icon:'🗂️',bg:'#ddd6fe',title:'Εργαλεία PDF
  /* σμίκρυνση εικόνων */
  const zIn=fileIn('image/*',1),zW=h('input',{type:'number',value:1600,min:100,max:8000,style:'width:100px'}),zQ=h('input',{type:'range',min:30,max:100,value:80}),zF=h('select',null,h('option',{value:'image/jpeg'},'JPG'),h('option',{value:'image/webp'},'WebP'),h('option',{value:'image/png'},'PNG'));
  const small=h('div',{class:'card'},h('b',null,'Σμίκρυνση και μετατροπή φωτογραφιών'),h('div',{style:'margin:8px 0'},zIn),h('div',{class:'row'},'Μέγιστο πλάτος:',zW,'px  Ποιότητα:',zQ,'Μορφή:',zF),h('button',{class:'btn g',type:'button',style:'margin-top:10px',onclick:async()=>{if(!zIn.files.length){msg('Διάλεξε εικόνες.');return}try{let n=0,before=0,after=0;for(const f of zIn.files){const bm=await createImageBitmap(f),sc=Math.min(1,(+zW.value||1600)/bm.width),c=document.createElement('canvas');c.width=Math.round(bm.width*sc);c.height=Math.round(bm.height*sc);const x=c.getContext('2d');if(zF.value==='image/jpeg'){x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height)}x.drawImage(bm,0,0,c.width,c.height);const bl=await new Promise(r=>c.toBlob(r,zF.value,(+zQ.value)/100));before+=f.size;after+=bl.size;n++;const ex=zF.value==='image/png'?'png':zF.value==='image/webp'?'webp':'jpg';dl(bl,f.name.replace(/\.[^.]+$/,'')+'-mikro.'+ex);await new Promise(r=>setTimeout(r,250))}msg(`Έτοιμο: ${n} εικόνες, από ${(before/1048576).toFixed(1)} MB σε ${(after/1048576).toFixed(1)} MB.`,1)}catch(e){msg('Σφάλμα: '+e.message)}}},'🖼 Σμίκρυνση'));
- const bar=h('div',{class:'tabs'},mkTab('Συγχώνευση PDF',merge),mkTab('Εξαγωγή σελίδων',split),mkTab('Εικόνες → PDF',toPdf),mkTab('Σμίκρυνση εικόνων',small));
+ const X=window.DKPDF2?window.DKPDF2.tabs({h,lib,dl,msg}):[];
+ const bar=h('div',{class:'tabs'},mkTab('Συγχώνευση PDF',merge),mkTab('Εξαγωγή σελίδων',split),mkTab('Εικόνες → PDF',toPdf),...X.map(x=>mkTab(x[0],x[1])),mkTab('Σμίκρυνση εικόνων',small));
  b.append(bar,panes,h('p',{class:'mu'},'Τα αρχεία δεν ανεβαίνουν πουθενά: όλα γίνονται μέσα στον browser σου. Η βιβλιοθήκη PDF φορτώνει την πρώτη φορά που θα τη χρειαστείς.'));tabs[0][0].click()}});
 
 /* ───────── Μαθητολόγιο: εισαγωγή από Word / Excel και κοινή χρήση σε όλα τα εργαλεία ───────── */
