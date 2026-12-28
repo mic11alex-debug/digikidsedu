@@ -49,6 +49,15 @@ async function thumbOf(f){const e=ext(f);let c;
 const ICON={docx:'📘',doc:'📘',xlsx:'📗',xls:'📗',xlsm:'📗',ods:'📗',csv:'📗',pptx:'📙',ppt:'📙',pdf:'📕'};
 function thumbBox(f,h){const im=h('img',{alt:'',style:'width:100%;height:100px;object-fit:contain;background:#f4f4f8;border-radius:10px;display:none'}),ph=h('div',{style:'height:100px;display:flex;align-items:center;justify-content:center;font-size:38px;background:#f4f4f8;border-radius:10px'},ICON[ext(f)]||'📄');
  if(!f._th)f._th=thumbOf(f).catch(()=>null);f._th.then(u=>{if(u){im.src=u;im.style.display='block';ph.style.display='none'}});return[ph,im]}
+
+/* Πλέγμα σελίδων PDF: πατάς σελίδες και συμπληρώνεται το πεδίο */
+function parseSel(t,n){const set=new Set();t.split(',').forEach(p=>{p=p.trim();const m=p.match(/^(\d+)\s*-\s*(\d+)$/);if(m){for(let i=+m[1];i<=Math.min(+m[2],n);i++)set.add(i)}else if(/^\d+$/.test(p)&&+p<=n)set.add(+p)});return set}
+function fmtSel(set){const a=[...set].sort((x,y)=>x-y),o=[];for(let i=0;i<a.length;){let j=i;while(j+1<a.length&&a[j+1]===a[j]+1)j++;o.push(j>i?a[i]+'-'+a[j]:''+a[i]);i=j+1}return o.join(', ')}
+function pageGrid(f,h,input){const box=h('div',{class:'ei-list'}),cells=[];let n=0,token={};
+ const paint=()=>{const sel=parseSel(input.value,n);cells.forEach((c,i)=>c.style.borderColor=sel.has(i+1)?'#16a34a':'');cells.forEach((c,i)=>c.style.boxShadow=sel.has(i+1)?'0 0 0 3px #86efac':'')};
+ input.addEventListener('input',paint);
+ (async()=>{try{const d=await openPdf(f);n=d.numPages;for(let i=1;i<=Math.min(n,300);i++){const im=h('img',{alt:'',style:'width:100%;height:110px;object-fit:contain;background:#f4f4f8;border-radius:8px'}),c=h('div',{class:'ei-it',style:'cursor:pointer;padding:6px',onclick:()=>{const sel=parseSel(input.value,n);sel.has(i)?sel.delete(i):sel.add(i);input.value=fmtSel(sel);paint()}},im,h('b',null,String(i)));cells.push(c);box.append(c);
+  const pi=await pageImage(await d.getPage(i),260);im.src=pi.c.toDataURL('image/jpeg',.6);paint()}}catch(e){box.append(h('div',{class:'mu'},'Δεν φορτώθηκαν οι σελίδες.'))}})();return box}
 /* ── Δημιουργία PDF από πολλά αρχεία ── */
 async function addFile(out,f,note){const e=ext(f);
  if(e==='pdf'){const d=await PDFLib.PDFDocument.load(await f.arrayBuffer(),{ignoreEncryption:true});(await out.copyPages(d,d.getPageIndices())).forEach(p=>out.addPage(p));return d.getPageCount()}
@@ -102,7 +111,7 @@ async function pdfToPptx(f,note){const doc=await openPdf(f);await L.zip();const 
  pr=pr.replace('<p:sldIdLst/>','<p:sldIdLst>'+ids.join('')+'</p:sldIdLst>').replace(/<p:sldSz[^>]*\/>/,'<p:sldSz cx="'+W+'" cy="'+H+'"/>');
  z.file('ppt/presentation.xml',pr);z.file('ppt/_rels/presentation.xml.rels',prr.replace('</Relationships>',rl.join('')+'</Relationships>'));z.file('[Content_Types].xml',ct.replace('</Types>',ovr.join('')+'</Types>'));
  return z.generateAsync({type:'blob',mimeType:'application/vnd.openxmlformats-officedocument.presentationml.presentation'})}
-window.DKPDF2={tabs(c){const {h,lib,dl,msg}=c;
+window.DKPDF2={thumbBox,pageGrid,tabs(c){const {h,lib,dl,msg}=c;
  /* Office → PDF */
  let files=[];const inp=h('input',{type:'file',multiple:true,accept:'.docx,.xlsx,.xlsm,.xls,.ods,.csv,.pptx,.pdf,image/*'}),list=h('div',{class:'ei-list'}),one=h('input',{type:'checkbox',checked:true});
  const draw=()=>{list.innerHTML='';files.forEach((f,i)=>{const bt=(t,fn)=>h('button',{type:'button',class:'btn s',style:'padding:0 8px;margin:2px',onclick:fn},t);
