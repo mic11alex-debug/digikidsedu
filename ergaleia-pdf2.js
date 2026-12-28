@@ -13,31 +13,42 @@ async function shot(el,scale){await L.h2c();return html2canvas(el,{scale:scale||
 const ext=f=>(f.name.match(/\.([^.]+)$/)||[,''])[1].toLowerCase();
 const jpg=(c,q)=>{const d=c.toDataURL('image/jpeg',q||.9),b=atob(d.split(',')[1]),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u};
 /* ── Word, PowerPoint, Excel → σελίδες (canvas) ── */
-async function wordPages(f){await L.docx();await L.h2c();const box=offBox(1000);try{
+async function wordPages(f,max){await L.docx();await L.h2c();const box=offBox(1000);try{
  await docx.renderAsync(await f.arrayBuffer(),box,null,{className:'docx',inWrapper:true,breakPages:true,ignoreLastRenderedPageBreak:false});await sleep(500);
  let els=[...box.querySelectorAll('section.docx')];if(!els.length)els=[box];const out=[];
- for(const el of els.slice(0,200)){const c=await shot(el,1.8);out.push({c,w:el.offsetWidth*.75,h:el.offsetHeight*.75})}return out}finally{box.remove()}}
-async function pptPages(f){await L.pptx();await L.h2c();const box=offBox(960);try{
+ for(const el of els.slice(0,max||200)){const c=await shot(el,1.8);out.push({c,w:el.offsetWidth*.75,h:el.offsetHeight*.75})}return out}finally{box.remove()}}
+async function pptPages(f,max){await L.pptx();await L.h2c();const box=offBox(960);try{
  const pv=pptxPreview.init(box,{width:960,height:540,mode:'list'});await pv.preview(await f.arrayBuffer());await sleep(700);
  let els=[...box.querySelectorAll('.pptx-preview-slide-wrapper')];if(!els.length)els=[...box.querySelectorAll('[class*=slide-wrapper]')];if(!els.length)els=[...(box.firstElementChild?box.firstElementChild.children:[])];
  if(!els.length)throw new Error('Δεν βρέθηκαν διαφάνειες.');const out=[];
- for(const el of els.slice(0,300)){const c=await shot(el,1.6);out.push({c,w:el.offsetWidth*.75,h:el.offsetHeight*.75})}return out}finally{box.remove()}}
-async function excelPages(f){await L.xlsx();await L.h2c();const wb=XLSX.read(await f.arrayBuffer(),{type:'array'}),out=[];
+ for(const el of els.slice(0,max||300)){const c=await shot(el,1.6);out.push({c,w:el.offsetWidth*.75,h:el.offsetHeight*.75})}return out}finally{box.remove()}}
+async function excelPages(f,max){await L.xlsx();await L.h2c();const wb=XLSX.read(await f.arrayBuffer(),{type:'array'}),out=[];
  for(const name of wb.SheetNames){const ws=wb.Sheets[name];if(!ws||!ws['!ref'])continue;
   const doc=new DOMParser().parseFromString(XLSX.utils.sheet_to_html(ws),'text/html'),tb=doc.querySelector('table');if(!tb)continue;
   const rows=[...tb.querySelectorAll('tr')];
-  for(let s0=0;s0<rows.length;s0+=250){
+  for(let s0=0;s0<rows.length&&!(max&&out.length>=max);s0+=250){
    const box=offBox(100);box.style.width='max-content';box.style.padding='14px';
    const t2=document.createElement('table');[...tb.attributes].forEach(a=>t2.setAttribute(a.name,a.value));const tbd=document.createElement('tbody');rows.slice(s0,s0+250).forEach(r=>tbd.append(r.cloneNode(true)));t2.append(tbd);
    box.innerHTML='<style>table{border-collapse:collapse;font:13px/1.25 '+FONT+'}td{border:1px solid #9aa;padding:3px 8px;white-space:nowrap;vertical-align:top}</style><div style="font:700 16px '+FONT+';margin-bottom:8px">'+esc(name)+'</div>';box.append(t2);
+   if(max&&out.length>=max){box.remove();break}
    try{const W=box.offsetWidth,top=t2.getBoundingClientRect().top-box.getBoundingClientRect().top,trs=[...t2.rows].map(r=>r.getBoundingClientRect().bottom-box.getBoundingClientRect().top),H=box.offsetHeight,sc=Math.min(2,6000/Math.max(W,1));
     const c=await shot(box,sc),pageH=W*(W>=900?.707:1.414);let start=0,first=true;
-    while(start<H-1){const lim=start+pageH;let end=lim>=H?H:Math.max(...trs.filter(b=>b<=lim&&b>start),0);if(!end||end<=start)end=Math.min(lim,H);
+    while(start<H-1&&!(max&&out.length>=max)){const lim=start+pageH;let end=lim>=H?H:Math.max(...trs.filter(b=>b<=lim&&b>start),0);if(!end||end<=start)end=Math.min(lim,H);
      const h2=Math.round((end-start)*sc),cc=document.createElement('canvas');cc.width=c.width;cc.height=h2;const x=cc.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cc.width,h2);x.drawImage(c,0,Math.round(start*sc),c.width,h2,0,0,c.width,h2);
      const pw=W>=900?842:595;out.push({c:cc,w:pw,h:pw*(end-start)/W});start=end}
    }finally{box.remove()}}}
  if(!out.length)throw new Error('Το αρχείο Excel είναι άδειο.');return out}
 async function imgPage(f){const bm=await createImageBitmap(f),c=document.createElement('canvas');c.width=bm.width;c.height=bm.height;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(bm,0,0);const land=c.width>c.height,pw=land?842:595,ph=land?595:842,s=Math.min((pw-40)/c.width,(ph-40)/c.height);return[{c,w:pw,h:ph,fit:[c.width*s,c.height*s]}]}
+
+/* Μικρογραφία πρώτης σελίδας για κάθε αρχείο */
+async function thumbOf(f){const e=ext(f);let c;
+ if(/^(jpe?g|png|webp|gif|bmp|avif)$/.test(e)){const bm=await createImageBitmap(f);c=document.createElement('canvas');c.width=bm.width;c.height=bm.height;c.getContext('2d').drawImage(bm,0,0)}
+ else if(e==='pdf'){const d=await openPdf(f);c=(await pageImage(await d.getPage(1),400)).c}
+ else if(e==='docx')c=(await wordPages(f,1))[0].c;else if(e==='pptx')c=(await pptPages(f,1))[0].c;else if(/^(xlsx|xlsm|xls|ods|csv)$/.test(e))c=(await excelPages(f,1))[0].c;else return null;
+ const k=Math.min(1,220/c.width),t=document.createElement('canvas');t.width=Math.round(c.width*k);t.height=Math.round(c.height*k);const x=t.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,t.width,t.height);x.drawImage(c,0,0,t.width,t.height);return t.toDataURL('image/jpeg',.7)}
+const ICON={docx:'📘',doc:'📘',xlsx:'📗',xls:'📗',xlsm:'📗',ods:'📗',csv:'📗',pptx:'📙',ppt:'📙',pdf:'📕'};
+function thumbBox(f,h){const im=h('img',{alt:'',style:'width:100%;height:100px;object-fit:contain;background:#f4f4f8;border-radius:10px;display:none'}),ph=h('div',{style:'height:100px;display:flex;align-items:center;justify-content:center;font-size:38px;background:#f4f4f8;border-radius:10px'},ICON[ext(f)]||'📄');
+ if(!f._th)f._th=thumbOf(f).catch(()=>null);f._th.then(u=>{if(u){im.src=u;im.style.display='block';ph.style.display='none'}});return[ph,im]}
 /* ── Δημιουργία PDF από πολλά αρχεία ── */
 async function addFile(out,f,note){const e=ext(f);
  if(e==='pdf'){const d=await PDFLib.PDFDocument.load(await f.arrayBuffer(),{ignoreEncryption:true});(await out.copyPages(d,d.getPageIndices())).forEach(p=>out.addPage(p));return d.getPageCount()}
@@ -93,8 +104,9 @@ async function pdfToPptx(f,note){const doc=await openPdf(f);await L.zip();const 
  return z.generateAsync({type:'blob',mimeType:'application/vnd.openxmlformats-officedocument.presentationml.presentation'})}
 window.DKPDF2={tabs(c){const {h,lib,dl,msg}=c;
  /* Office → PDF */
- let files=[];const inp=h('input',{type:'file',multiple:true,accept:'.docx,.xlsx,.xlsm,.xls,.ods,.csv,.pptx,.pdf,image/*'}),list=h('ol'),one=h('input',{type:'checkbox',checked:true});
- const draw=()=>{list.innerHTML='';files.forEach((f,i)=>list.append(h('li',null,f.name+' ',h('button',{type:'button',class:'btn s',style:'padding:0 8px',onclick:()=>{if(i>0){[files[i-1],files[i]]=[files[i],files[i-1]];draw()}}},'↑'),h('button',{type:'button',class:'btn s',style:'padding:0 8px',onclick:()=>{files.splice(i,1);draw()}},'✕'))))};
+ let files=[];const inp=h('input',{type:'file',multiple:true,accept:'.docx,.xlsx,.xlsm,.xls,.ods,.csv,.pptx,.pdf,image/*'}),list=h('div',{class:'ei-list'}),one=h('input',{type:'checkbox',checked:true});
+ const draw=()=>{list.innerHTML='';files.forEach((f,i)=>{const bt=(t,fn)=>h('button',{type:'button',class:'btn s',style:'padding:0 8px;margin:2px',onclick:fn},t);
+  list.append(h('div',{class:'ei-it'},...thumbBox(f,h),h('b',{title:f.name},(i+1)+'. '+f.name),h('div',null,bt('←',()=>{if(i>0){[files[i-1],files[i]]=[files[i],files[i-1]];draw()}}),bt('→',()=>{if(i<files.length-1){[files[i+1],files[i]]=[files[i],files[i+1]];draw()}}),bt('✕',()=>{files.splice(i,1);draw()}))))})};
  inp.onchange=()=>{files=files.concat([...inp.files]);inp.value='';draw()};
  const go=h('button',{class:'btn g',type:'button'},'📄 Δημιουργία PDF');
  go.onclick=async()=>{if(!files.length){msg('Διάλεξε αρχεία.');return}go.disabled=true;try{await L.pdf();const note=t=>msg('Μετατροπή: '+t+'…');let tot=0;
@@ -104,6 +116,7 @@ window.DKPDF2={tabs(c){const {h,lib,dl,msg}=c;
  const toPdf=h('div',{class:'card'},h('b',null,'Word, Excel, PowerPoint, εικόνες ή PDF → ένα PDF'),h('div',{style:'margin:8px 0'},inp),list,h('label',{style:'display:flex;gap:6px;align-items:center;margin:8px 0'},one,'Ένα PDF για όλα'),go);
  /* PDF → Office */
  const pIn=h('input',{type:'file',accept:'application/pdf'});const mk=(t,fn,ex,mime)=>{const b=h('button',{class:'btn g',type:'button',style:'margin:4px 6px 0 0'},t);b.onclick=async()=>{const f=pIn.files[0];if(!f){msg('Διάλεξε PDF.');return}b.disabled=true;try{const bl=await fn(f,x=>msg(x+'…'));dl(bl,f.name.replace(/\.[^.]+$/,'')+'.'+ex);msg('Έτοιμο.',1)}catch(e){msg('Σφάλμα: '+e.message)}b.disabled=false};return b};
- const fromPdf=h('div',{class:'card'},h('b',null,'PDF → Word, Excel, PowerPoint'),h('div',{style:'margin:8px 0'},pIn),mk('📝 Word',pdfToDocx,'docx'),mk('📊 Excel',pdfToXlsx,'xlsx'),mk('📽 PowerPoint',pdfToPptx,'pptx'),h('p',{class:'mu'},'Word και Excel: βγαίνει το κείμενο (όχι η ακριβής διάταξη). PowerPoint: μία εικόνα ανά διαφάνεια.'));
+ const pTh=h('div',{class:'ei-list',style:'max-width:180px'});pIn.onchange=()=>{pTh.innerHTML='';if(pIn.files[0])pTh.append(h('div',{class:'ei-it'},...thumbBox(pIn.files[0],h),h('b',null,pIn.files[0].name)))};
+ const fromPdf=h('div',{class:'card'},h('b',null,'PDF → Word, Excel, PowerPoint'),h('div',{style:'margin:8px 0'},pIn),pTh,mk('📝 Word',pdfToDocx,'docx'),mk('📊 Excel',pdfToXlsx,'xlsx'),mk('📽 PowerPoint',pdfToPptx,'pptx'),h('p',{class:'mu'},'Word και Excel: βγαίνει το κείμενο (όχι η ακριβής διάταξη). PowerPoint: μία εικόνα ανά διαφάνεια.'));
  return[['Office → PDF',toPdf],['PDF → Office',fromPdf]]}};
 })();
