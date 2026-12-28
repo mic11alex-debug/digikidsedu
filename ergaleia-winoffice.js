@@ -11,7 +11,7 @@ const PS=(o)=>{const L=[
 'function Free($o){if($o){try{[void][Runtime.InteropServices.Marshal]::ReleaseComObject($o)}catch{}}}',
 'function Target($f,$ext){$d=Join-Path $out ($f.BaseName+$ext);if(Test-Path -LiteralPath $d){$d=Join-Path $out ($f.BaseName+"-"+$f.Extension.TrimStart(".")+$ext)};return $d}'];
 if(o.mode==='pdf')L.push(
-'$files=Get-ChildItem -LiteralPath $root -File -Recurse:$sub | Where-Object {$_.Extension -match "^\\.(docx?|xlsx?|xlsm|pptx?)$" -and $_.FullName -notlike "$out*" -and $_.Name -notlike '~$*'}',
+'$files=Get-ChildItem -LiteralPath $root -File -Recurse:$sub | Where-Object {$_.Extension -match "^\\.(docx?|xlsx?|xlsm|pptx?)$" -and $_.FullName -notlike "$out*" -and $_.Name -notlike \'~$*\'}',
 'foreach($f in $files){',
 ' try{',
 '  $dst=Target $f ".pdf"',
