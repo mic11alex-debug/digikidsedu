@@ -4,7 +4,11 @@ const D=window.DKIMG;if(!D)return;
 const SV="<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='#e0f2fe'/><g stroke='#1a1446' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'><rect x='5' y='13' width='44' height='31' rx='4' fill='#38bdf8'/><path d='M21 44h12v6H21zM15 50h24v5H15z' fill='#cbd5e1'/><rect x='16' y='19' width='22' height='19' rx='2' fill='#bae6fd'/><path d='M17 37l8-10 5 6 3-3 5 7z' fill='#4ade80' stroke-width='2.5'/><path d='M12 21v-5h5M42 41v5h-5' fill='none' stroke-width='2.5'/><path d='M60 24L46 46' stroke='#64748b' stroke-width='6'/><path d='M60 24L58 27' stroke='#fde047' stroke-width='6'/><path d='M22 5l1.8 4 4.2.6-3 3 .7 4.2-3.7-2-3.7 2 .7-4.2-3-3 4.2-.6z' fill='#fde047' stroke-width='2' transform='translate(18 -3) scale(.8)'/><path d='M22 5l1.8 4 4.2.6-3 3 .7 4.2-3.7-2-3.7 2 .7-4.2-3-3 4.2-.6z' fill='#fcd34d' stroke-width='2' transform='translate(30 -1) scale(.95)'/></g></svg>";
 const st=document.createElement('style');st.textContent=`
 .ed-wrap{background:repeating-conic-gradient(#ddd 0 25%,#fff 0 50%) 0 0/16px 16px;border:3px solid var(--line);border-radius:14px;display:block;width:fit-content;max-width:100%;margin:10px auto;position:relative;line-height:0;touch-action:none}
-.ed-wrap canvas{display:block;max-width:100%;max-height:max(240px,calc(100vh - 500px));width:auto;height:auto;border-radius:10px}
+.ed-wrap canvas{display:block;max-width:100%;max-height:72vh;width:auto;height:auto;border-radius:10px}
+.ed-main{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.ed-main>.card{flex:0 0 340px;max-width:100%;box-sizing:border-box}
+.ed-view{flex:1 1 360px;min-width:0;overflow:auto;max-height:78vh}
+.ed-view .ed-wrap{margin:0 auto}
 .ed-wrap canvas.ov{position:absolute;left:0;top:0;width:100%;height:100%;max-width:none;max-height:none;cursor:crosshair}
 .ed-r{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:8px 0}
 .ed-r label{font-weight:700;display:flex;align-items:center;gap:6px}
@@ -34,6 +38,22 @@ function removeBg(W,H,id,bg,tol,every,soft,seed){const d=id.data,N=W*H,thr=tol*2
  for(let i=0;i<N;i++){const k=i*4;if(gone[i]){d[k+3]=0;continue}
   if(sf>thr){const px=i%W,nb=(px>0&&gone[i-1])||(px<W-1&&gone[i+1])||(i>=W&&gone[i-W])||(i<N-W&&gone[i+W]);
    if(nb){const e=dist(k);if(e<sf)d[k+3]=Math.round(d[k+3]*Math.max(0,(e-thr)/(sf-thr)))}}}}
+function loadScript(u){return new Promise((r,j)=>{const e=document.createElement('script');e.src=u;e.onload=r;e.onerror=()=>j(Error('js'));document.head.appendChild(e)})}
+let mlS=null;
+async function aiMask(canvas,say){
+ if(!mlS){say('Φόρτωση μοντέλου (περίπου 15 MB, μία φορά)…');if(!window.ort)await loadScript('/vendor/ml/ort.wasm.min.js');ort.env.wasm.wasmPaths='/vendor/ml/';ort.env.wasm.numThreads=1;mlS=await ort.InferenceSession.create('/vendor/ml/u2netp.onnx',{executionProviders:['wasm']})}
+ say('Αφαίρεση φόντου…');await new Promise(r=>setTimeout(r,30));
+ const S=320,t=document.createElement('canvas');t.width=t.height=S;const q=t.getContext('2d');q.fillStyle='#fff';q.fillRect(0,0,S,S);q.imageSmoothingQuality='high';q.drawImage(canvas,0,0,S,S);
+ const d=q.getImageData(0,0,S,S).data,f=new Float32Array(3*S*S),m=[.485,.456,.406],sd=[.229,.224,.225];let mx=1;
+ for(let i=0;i<S*S;i++)mx=Math.max(mx,d[i*4],d[i*4+1],d[i*4+2]);
+ for(let i=0;i<S*S;i++)for(let c=0;c<3;c++)f[c*S*S+i]=(d[i*4+c]/mx-m[c])/sd[c];
+ const out=await mlS.run({[mlS.inputNames[0]]:new ort.Tensor('float32',f,[1,3,S,S])}),o=out[mlS.outputNames[0]].data;
+ let mn=1e9,xo=-1e9;for(let i=0;i<S*S;i++){if(o[i]<mn)mn=o[i];if(o[i]>xo)xo=o[i]}
+ const mc=document.createElement('canvas');mc.width=mc.height=S;const mi=new ImageData(S,S);
+ for(let i=0;i<S*S;i++){const v=Math.round((o[i]-mn)/(xo-mn||1)*255);mi.data[i*4]=mi.data[i*4+1]=mi.data[i*4+2]=v;mi.data[i*4+3]=255}
+ mc.getContext('2d').putImageData(mi,0,0);
+ const W=canvas.width,H=canvas.height,up=document.createElement('canvas');up.width=W;up.height=H;const uq=up.getContext('2d');uq.imageSmoothingQuality='high';uq.drawImage(mc,0,0,W,H);
+ const u=uq.getImageData(0,0,W,H).data,r=new Uint8Array(W*H);for(let i=0;i<W*H;i++)r[i]=u[i*4];return r}
 function adjust(base,o){const W=base.width,H=base.height,out=new ImageData(new Uint8ClampedArray(base.data),W,H),d=out.data;
  const b=o.b*2.55,cc=o.c*2.55,f=(259*(cc+255))/(255*(259-cc)),s=1+o.s/100,fl=o.f;
  for(let i=0;i<d.length;i+=4){let r=d[i],g=d[i+1],bl=d[i+2];
@@ -51,7 +71,7 @@ tool({id:'editor',g:1,icon:'🖼️',bg:'#fce7f3',img:"data:image/svg+xml,"+enco
  const drop=h('div',{class:'ed-drop'},'📂 Πάτησε εδώ ή σύρε μια εικόνα',h('div',{class:'mu',style:'font-weight:500;margin-top:6px'},'Μπορείς και να την επικολλήσεις (Ctrl+V).'));
  drop.onclick=()=>inp.click();inp.onchange=()=>{if(inp.files[0])open(inp.files[0]);inp.value=''};
  drop.ondragover=e=>{e.preventDefault();drop.classList.add('on')};drop.ondragleave=()=>drop.classList.remove('on');drop.ondrop=e=>{e.preventDefault();drop.classList.remove('on');const f=e.dataTransfer.files[0];if(f)open(f)};
- const ed=h('div',{style:'display:none'}),bar=h('div',{class:'ed-r'}),tabs=h('div',{class:'tabs'}),ctl=h('div',{class:'card'}),wrap=h('div',{class:'ed-wrap'},cv,ov),info=h('span',{class:'mu'}),msg=h('div',{class:'note',style:'display:none'});
+ const ed=h('div',{style:'display:none'}),bar=h('div',{class:'ed-r'}),tabs=h('div',{class:'tabs'}),ctl=h('div',{class:'card'}),wrap=h('div',{class:'ed-wrap'},cv,ov),view=h('div',{class:'ed-view'},wrap),info=h('span',{class:'mu'}),msg=h('div',{class:'note',style:'display:none'});
  const snap=()=>x.getImageData(0,0,cv.width,cv.height);
  function setSize(w,hh){cv.width=w;cv.height=hh;ov.width=w;ov.height=hh;info.textContent=w+' × '+hh+' px'}
  function commit(){Hs.length=hi+1;Hs.push(snap());hi++;const mx=clamp(Math.floor(4e8/(cv.width*cv.height*4)),3,25);while(Hs.length>mx){Hs.shift();hi--}ui()}
@@ -62,14 +82,18 @@ tool({id:'editor',g:1,icon:'🖼️',bg:'#fce7f3',img:"data:image/svg+xml,"+enco
   if(!c){drop.firstChild.textContent='⚠️ Δεν μπόρεσα να ανοίξω το αρχείο. Δοκίμασε άλλη εικόνα.';return}
   let w=c.width,hh=c.height;const M=6000;if(Math.max(w,hh)>M){const k=M/Math.max(w,hh);w=Math.round(w*k);hh=Math.round(hh*k)}
   setSize(w,hh);x.clearRect(0,0,w,hh);x.drawImage(c,0,0,w,hh);name=(f.name||'eikona').replace(/\.[^.]+$/,'')||'eikona';
-  Hs=[];hi=-1;commit();orig=Hs[0];drop.style.display='none';ed.style.display='block';enter('crop')}
+  zoom=0;applyZoom();Hs=[];hi=-1;commit();orig=Hs[0];drop.style.display='none';ed.style.display='block';enter('crop')}
  const reset=h('button',{class:'btn s',type:'button',onclick:()=>{if(orig){setSize(orig.width,orig.height);x.putImageData(orig,0,0);commit();enter(tab)}}},'⟲ Αρχική'),other=h('button',{class:'btn s',type:'button',onclick:()=>inp.click()},'📂 Άλλη εικόνα');
- bar.append(undo,redo,reset,other,info);
+ let zoom=0;const zl=h('span',{class:'mu'});
+ function applyZoom(){if(!zoom){cv.style.width=cv.style.height=cv.style.maxWidth=cv.style.maxHeight='';wrap.style.maxWidth='';wrap.style.width='';zl.textContent='';return}
+  cv.style.width=Math.round(cv.width*zoom)+'px';cv.style.height='auto';cv.style.maxWidth=cv.style.maxHeight='none';wrap.style.maxWidth='none';zl.textContent=Math.round(zoom*100)+'%'}
+ const cur=()=>zoom||(cv.clientWidth/cv.width)||1,zm=f=>{zoom=clamp(cur()*f,.05,8);applyZoom();if(tab==='crop')enter('crop')};
  const TABS=[['crop','✂️ Περικοπή'],['size','📐 Μέγεθος'],['rot','🔄 Στροφή'],['bg','🪄 Φόντο'],['col','🎨 Χρώματα'],['draw','✏️ Σχέδιο']];
  TABS.forEach(([k,t])=>tabs.append(h('button',{type:'button','data-k':k,onclick:()=>enter(k)},t)));
  const R=(...a)=>h('div',{class:'ed-r'},...a);
  const rng=(min,max,val,fn)=>{const r=h('input',{type:'range',min:String(min),max:String(max),value:String(val)});r.oninput=()=>fn(+r.value);return r};
  const btn=(t,fn,c)=>h('button',{class:'btn '+(c||''),type:'button',onclick:fn},t);
+ bar.append(undo,redo,reset,other,info,btn('🔍−',()=>zm(1/1.25),'s'),btn('🔍+',()=>zm(1.25),'s'),btn('⤢ Προσαρμογή',()=>{zoom=0;applyZoom()},'s'),btn('1:1',()=>{zoom=1;applyZoom()},'s'),zl);
  /* ── κοινή διαχείριση ποντικιού/αφής στο overlay ── */
  let tool_={down:null,move:null,up:null};
  const pt=e=>{const r=ov.getBoundingClientRect();return[(e.clientX-r.left)*ov.width/r.width,(e.clientY-r.top)*ov.height/r.height,ov.width/r.width]};
@@ -123,6 +147,11 @@ tool({id:'editor',g:1,icon:'🖼️',bg:'#fce7f3',img:"data:image/svg+xml,"+enco
   const tol=rng(0,100,15,()=>{}),soft=rng(0,10,2,()=>{}),ev=h('input',{type:'checkbox'}),keep=h('input',{type:'checkbox',checked:true});
   const bc=document.createElement('canvas');bc.width=base.width;bc.height=base.height;bc.getContext('2d').putImageData(base,0,0);
   const sz=rng(4,Math.max(60,Math.round(Math.min(cv.width,cv.height)/6)),size,v=>size=v);
+  let mask=null,busy=false;const say=h('div',{class:'mu'}),ens=rng(20,80,50,()=>{});
+  const aiRun=async()=>{if(busy)return;busy=true;try{if(!mask){const c=document.createElement('canvas');c.width=base.width;c.height=base.height;c.getContext('2d').putImageData(base,0,0);mask=await aiMask(c,t=>say.textContent=t)}
+   const c0=+ens.value/100,lo=c0-.25,hi=c0+.25,id=new ImageData(new Uint8ClampedArray(base.data),base.width,base.height),d=id.data;
+   for(let i=0;i<mask.length;i++){let a=clamp((mask[i]/255-lo)/(hi-lo),0,1);a=a*a*(3-2*a);d[i*4+3]=Math.round(d[i*4+3]*a)}
+   x.putImageData(id,0,0);commit();say.textContent='Έτοιμο. Διόρθωσε με τα εργαλεία από κάτω.'}catch(e){say.textContent='⚠️ Δεν δούλεψε η αυτόματη αφαίρεση σε αυτόν τον browser. Δοκίμασε τα εργαλεία από κάτω.'}busy=false};
   const T=[['click','🪄 Κλικ στο φόντο'],['lasso','⭕ Γύρω από το αντικείμενο'],['erase','🧽 Γόμα'],['back','↩ Επαναφορά']],tb=h('div',{class:'tabs'});
   const rowT=R(h('label',null,'Ανοχή',tol),h('label',null,ev,'Όλες οι περιοχές με αυτό το χρώμα')),rowL=R(h('label',null,keep,'Κράτα ό,τι είναι μέσα')),rowB=R(h('label',null,'Μέγεθος',sz)),help=h('div',{class:'mu'});
   const H_={click:'Πάτα πάνω στο φόντο που θες να φύγει.',lasso:'Σχεδίασε με το δάχτυλο ή το ποντίκι γύρω από το αντικείμενο.',erase:'Σύρε πάνω στα σημεία που θες να σβηστούν.',back:'Σύρε πάνω στα σημεία που έσβησες κατά λάθος.'};
@@ -141,7 +170,7 @@ tool({id:'editor',g:1,icon:'🖼️',bg:'#fce7f3',img:"data:image/svg+xml,"+enco
    else if(last){last=null;commit()}};
   tool_.hover=(px,py,k)=>{if(sub==='erase'||sub==='back')ring(px,py,k)};
   const corner=()=>{const d=x.getImageData(0,0,1,1).data;return[d[0],d[1],d[2]]};
-  ctl.append(tb,rowT,rowL,rowB,R(h('label',null,'Απαλές άκρες',soft)),help,R(btn('✨ Αυτόματα (από τις άκρες)',()=>{const id=snap();removeBg(cv.width,cv.height,id,corner(),+tol.value,false,+soft.value,-1);x.putImageData(id,0,0);commit()},'s')));
+  ctl.append(R(btn('🤖 Αυτόματη αφαίρεση φόντου',aiRun,'g')),R(h('label',null,'Ένταση',ens)),say,h('hr'),tb,rowT,rowL,rowB,R(h('label',null,'Απαλές άκρες',soft)),help,R(btn('▫️ Απλή (από τις άκρες)',()=>{const id=snap();removeBg(cv.width,cv.height,id,corner(),+tol.value,false,+soft.value,-1);x.putImageData(id,0,0);commit()},'s')));
   set('click')}
  /* Χρώματα */
  function tCol(){const base=snap(),o={b:0,c:0,s:0,f:''};let raf=0;const go=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>x.putImageData(adjust(base,o),0,0))};
@@ -166,7 +195,7 @@ tool({id:'editor',g:1,icon:'🖼️',bg:'#fce7f3',img:"data:image/svg+xml,"+enco
   if(f==='jpg'){c=document.createElement('canvas');c.width=cv.width;c.height=cv.height;const z=c.getContext('2d');z.fillStyle='#fff';z.fillRect(0,0,c.width,c.height);z.drawImage(cv,0,0)}
   c.toBlob(bl=>{if(!bl)return;const u=URL.createObjectURL(bl),a=h('a',{href:u,download:name+'-edit.'+f});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)},mime,+q.value/100)},'g');
  const out=h('div',{class:'card'},R(h('label',null,'Μορφή',fmt),h('label',null,'Ποιότητα',q),dl));
- ed.append(bar,tabs,ctl,wrap,out);root.append(drop,inp,msg,ed);b.append(root);
+ ed.append(bar,tabs,h('div',{class:'ed-main'},ctl,view),out);root.append(drop,inp,msg,ed);b.append(root);
  /* πλήκτρα και επικόλληση */
  const kd=e=>{if(!hi<0&&ed.style.display==='none')return;const el=e.target;if(el&&/INPUT|TEXTAREA|SELECT/.test(el.tagName)&&el.type!=='range'&&el.type!=='checkbox')return;
   if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&e.key.toLowerCase()==='z'){e.preventDefault();if(hi>0)show(hi-1)}else if((e.ctrlKey||e.metaKey)&&(e.key.toLowerCase()==='y'||(e.shiftKey&&e.key.toLowerCase()==='z'))){e.preventDefault();if(hi<Hs.length-1)show(hi+1)}};
