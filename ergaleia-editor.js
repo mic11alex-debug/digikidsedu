@@ -41,7 +41,8 @@ function removeBg(W,H,id,bg,tol,every,soft,seed){const d=id.data,N=W*H,thr=tol*2
 function loadScript(u){return new Promise((r,j)=>{const e=document.createElement('script');e.src=u;e.onload=r;e.onerror=()=>j(Error('js'));document.head.appendChild(e)})}
 let mlS=null;
 async function aiMask(canvas,say){
- if(!mlS){say('Φόρτωση μοντέλου (περίπου 45 MB, μία φορά)…');if(!window.ort)await loadScript('/vendor/ml/ort.wasm.min.js');ort.env.wasm.wasmPaths='/vendor/ml/';ort.env.wasm.numThreads=1;mlS=await ort.InferenceSession.create(window.DKMODEL||'/vendor/ml/silueta.onnx',{executionProviders:['wasm']})}
+ if(!mlS){say('Φόρτωση μοντέλου (περίπου 45 MB, μία φορά)…');if(!window.ort)await loadScript('/vendor/ml/ort.wasm.min.js');ort.env.wasm.wasmPaths='/vendor/ml/';ort.env.wasm.numThreads=1;const bs=window.DKMODEL?null:await Promise.all(['p1','p2'].map(n=>fetch('/vendor/ml/silueta.'+n).then(r=>{if(!r.ok)throw Error('m');return r.arrayBuffer()}))),mb=bs?new Uint8Array(bs[0].byteLength+bs[1].byteLength):null;if(bs){mb.set(new Uint8Array(bs[0]),0);mb.set(new Uint8Array(bs[1]),bs[0].byteLength)}
+ mlS=await ort.InferenceSession.create(mb||window.DKMODEL,{executionProviders:['wasm']})}
  say('Αφαίρεση φόντου…');await new Promise(r=>setTimeout(r,30));
  const S=320,t=document.createElement('canvas');t.width=t.height=S;const q=t.getContext('2d');q.fillStyle='#fff';q.fillRect(0,0,S,S);q.imageSmoothingQuality='high';q.drawImage(canvas,0,0,S,S);
  const d=q.getImageData(0,0,S,S).data,f=new Float32Array(3*S*S),m=[.485,.456,.406],sd=[.229,.224,.225];let mx=1;
