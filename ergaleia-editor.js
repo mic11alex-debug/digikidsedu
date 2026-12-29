@@ -41,7 +41,7 @@ function removeBg(W,H,id,bg,tol,every,soft,seed){const d=id.data,N=W*H,thr=tol*2
 function loadScript(u){return new Promise((r,j)=>{const e=document.createElement('script');e.src=u;e.onload=r;e.onerror=()=>j(Error('js'));document.head.appendChild(e)})}
 let mlS=null;
 async function aiMask(canvas,say){
- if(!mlS){say('Φόρτωση μοντέλου (περίπου 15 MB, μία φορά)…');if(!window.ort)await loadScript('/vendor/ml/ort.wasm.min.js');ort.env.wasm.wasmPaths='/vendor/ml/';ort.env.wasm.numThreads=1;mlS=await ort.InferenceSession.create('/vendor/ml/u2netp.onnx',{executionProviders:['wasm']})}
+ if(!mlS){say('Φόρτωση μοντέλου (περίπου 45 MB, μία φορά)…');if(!window.ort)await loadScript('/vendor/ml/ort.wasm.min.js');ort.env.wasm.wasmPaths='/vendor/ml/';ort.env.wasm.numThreads=1;mlS=await ort.InferenceSession.create(window.DKMODEL||'/vendor/ml/silueta.onnx',{executionProviders:['wasm']})}
  say('Αφαίρεση φόντου…');await new Promise(r=>setTimeout(r,30));
  const S=320,t=document.createElement('canvas');t.width=t.height=S;const q=t.getContext('2d');q.fillStyle='#fff';q.fillRect(0,0,S,S);q.imageSmoothingQuality='high';q.drawImage(canvas,0,0,S,S);
  const d=q.getImageData(0,0,S,S).data,f=new Float32Array(3*S*S),m=[.485,.456,.406],sd=[.229,.224,.225];let mx=1;
@@ -147,15 +147,16 @@ tool({id:'editor',g:1,icon:'🖼️',bg:'#fce7f3',img:"data:image/svg+xml,"+enco
   const tol=rng(0,100,15,()=>{}),soft=rng(0,10,2,()=>{}),ev=h('input',{type:'checkbox'}),keep=h('input',{type:'checkbox',checked:true});
   const bc=document.createElement('canvas');bc.width=base.width;bc.height=base.height;bc.getContext('2d').putImageData(base,0,0);
   const sz=rng(4,Math.max(60,Math.round(Math.min(cv.width,cv.height)/6)),size,v=>size=v);
-  let mask=null,busy=false;const say=h('div',{class:'mu'}),ens=rng(20,80,50,()=>{});
+  let mask=null,busy=false,p0=null;const say=h('div',{class:'mu'}),ens=rng(20,80,50,()=>{});
   const aiRun=async()=>{if(busy)return;busy=true;try{if(!mask){const c=document.createElement('canvas');c.width=base.width;c.height=base.height;c.getContext('2d').putImageData(base,0,0);mask=await aiMask(c,t=>say.textContent=t)}
-   const c0=+ens.value/100,lo=c0-.25,hi=c0+.25,id=new ImageData(new Uint8ClampedArray(base.data),base.width,base.height),d=id.data;
+   if(mask.ot==null){const hs=new Array(256).fill(0);for(let i=0;i<mask.length;i++)hs[mask[i]]++;let tot=mask.length,sm=0;for(let i=0;i<256;i++)sm+=i*hs[i];let wb=0,sb=0,best=0,th=128;for(let i=0;i<256;i++){wb+=hs[i];if(!wb)continue;const wf=tot-wb;if(!wf)break;sb+=i*hs[i];const mb=sb/wb,mf=(sm-sb)/wf,v=wb*wf*(mb-mf)*(mb-mf);if(v>best){best=v;th=i}}mask.ot=th/255}
+   const c0=clamp(mask.ot+(+ens.value-50)/100,.1,.9),lo=c0-.12,hi=c0+.12,id=new ImageData(new Uint8ClampedArray(base.data),base.width,base.height),d=id.data;
    for(let i=0;i<mask.length;i++){let a=clamp((mask[i]/255-lo)/(hi-lo),0,1);a=a*a*(3-2*a);d[i*4+3]=Math.round(d[i*4+3]*a)}
    x.putImageData(id,0,0);commit();say.textContent='Έτοιμο. Διόρθωσε με τα εργαλεία από κάτω.'}catch(e){say.textContent='⚠️ Δεν δούλεψε η αυτόματη αφαίρεση σε αυτόν τον browser. Δοκίμασε τα εργαλεία από κάτω.'}busy=false};
-  const T=[['click','🪄 Κλικ στο φόντο'],['lasso','⭕ Γύρω από το αντικείμενο'],['erase','🧽 Γόμα'],['back','↩ Επαναφορά']],tb=h('div',{class:'tabs'});
+  const T=[['click','🪄 Κλικ στο φόντο'],['lasso','⭕ Γύρω από το αντικείμενο'],['rect','⬜ Ορθογώνιο'],['erase','🧽 Γόμα'],['back','↩ Επαναφορά']],tb=h('div',{class:'tabs'});
   const rowT=R(h('label',null,'Ανοχή',tol),h('label',null,ev,'Όλες οι περιοχές με αυτό το χρώμα')),rowL=R(h('label',null,keep,'Κράτα ό,τι είναι μέσα')),rowB=R(h('label',null,'Μέγεθος',sz)),help=h('div',{class:'mu'});
-  const H_={click:'Πάτα πάνω στο φόντο που θες να φύγει.',lasso:'Σχεδίασε με το δάχτυλο ή το ποντίκι γύρω από το αντικείμενο.',erase:'Σύρε πάνω στα σημεία που θες να σβηστούν.',back:'Σύρε πάνω στα σημεία που έσβησες κατά λάθος.'};
-  const set=k=>{sub=k;tb.querySelectorAll('button').forEach(e=>e.classList.toggle('on',e.dataset.k===k));rowT.style.display=k==='click'?'':'none';rowL.style.display=k==='lasso'?'':'none';rowB.style.display=k==='erase'||k==='back'?'':'none';help.textContent=H_[k];ox.clearRect(0,0,ov.width,ov.height)};
+  const H_={click:'Πάτα πάνω στο φόντο που θες να φύγει.',rect:'Σύρε ένα ορθογώνιο. Σβήνει ό,τι είναι μέσα (ή κρατά μόνο αυτό, αν το επιλέξεις).',lasso:'Σχεδίασε με το δάχτυλο ή το ποντίκι γύρω από το αντικείμενο.',erase:'Σύρε πάνω στα σημεία που θες να σβηστούν.',back:'Σύρε πάνω στα σημεία που έσβησες κατά λάθος.'};
+  const set=k=>{if(k!==sub){if(k==='rect')keep.checked=false;else if(k==='lasso')keep.checked=true}sub=k;tb.querySelectorAll('button').forEach(e=>e.classList.toggle('on',e.dataset.k===k));rowT.style.display=k==='click'?'':'none';rowL.style.display=k==='lasso'||k==='rect'?'':'none';rowB.style.display=k==='erase'||k==='back'?'':'none';help.textContent=H_[k];ox.clearRect(0,0,ov.width,ov.height)};
   T.forEach(([k,t])=>tb.append(h('button',{type:'button','data-k':k,onclick:()=>set(k)},t)));
   const stroke=(px,py)=>{x.save();x.lineCap=x.lineJoin='round';x.lineWidth=size;if(sub==='erase'){x.globalCompositeOperation='destination-out';x.strokeStyle='#000'}else{x.globalCompositeOperation='source-over';x.strokeStyle=x.createPattern(bc,'no-repeat')}
    x.beginPath();x.moveTo(last[0],last[1]);x.lineTo(px+.01,py);x.stroke();x.restore();last=[px,py]};
@@ -163,10 +164,10 @@ tool({id:'editor',g:1,icon:'🖼️',bg:'#fce7f3',img:"data:image/svg+xml,"+enco
   const lasso=k=>{ox.clearRect(0,0,ov.width,ov.height);if(pts.length<2)return;ox.beginPath();pts.forEach((p,i)=>i?ox.lineTo(p[0],p[1]):ox.moveTo(p[0],p[1]));ox.closePath();ox.fillStyle='rgba(255,255,255,.25)';ox.fill();ox.lineWidth=3*k;ox.strokeStyle='#fff';ox.stroke();ox.setLineDash([8*k,6*k]);ox.lineWidth=1.5*k;ox.strokeStyle='#1a1446';ox.stroke();ox.setLineDash([])};
   tool_.down=(px,py,k)=>{mx=k;
    if(sub==='click'){const X=clamp(Math.round(px),0,cv.width-1),Y=clamp(Math.round(py),0,cv.height-1),id=snap(),i=Y*cv.width+X,d=id.data;removeBg(cv.width,cv.height,id,[d[i*4],d[i*4+1],d[i*4+2]],+tol.value,ev.checked,+soft.value,ev.checked?-1:i);x.putImageData(id,0,0);commit();return}
-   if(sub==='lasso'){pts=[[px,py]];return}
+   if(sub==='lasso'||sub==='rect'){pts=[[px,py]];p0=[px,py];return}
    last=[px,py];stroke(px,py)};
-  tool_.move=(px,py,k)=>{if(sub==='lasso'){if(pts.length){pts.push([px,py]);lasso(k)}}else if(sub!=='click'&&last){stroke(px,py);ring(px,py,k)}};
-  tool_.up=()=>{if(sub==='lasso'&&pts.length){if(pts.length>=4){x.save();x.beginPath();pts.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.closePath();if(keep.checked){x.globalCompositeOperation='destination-in';x.fillStyle='#000';x.fill()}else{x.globalCompositeOperation='destination-out';x.fillStyle='#000';x.fill()}x.restore();commit()}pts=[];ox.clearRect(0,0,ov.width,ov.height)}
+  tool_.move=(px,py,k)=>{if(sub==='rect'){if(pts.length){pts=[p0,[px,p0[1]],[px,py],[p0[0],py]];lasso(k)}}else if(sub==='lasso'){if(pts.length){pts.push([px,py]);lasso(k)}}else if(sub!=='click'&&last){stroke(px,py);ring(px,py,k)}};
+  tool_.up=()=>{if((sub==='lasso'||sub==='rect')&&pts.length){if(pts.length>=4){x.save();x.beginPath();pts.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.closePath();if(keep.checked){x.globalCompositeOperation='destination-in';x.fillStyle='#000';x.fill()}else{x.globalCompositeOperation='destination-out';x.fillStyle='#000';x.fill()}x.restore();commit()}pts=[];ox.clearRect(0,0,ov.width,ov.height)}
    else if(last){last=null;commit()}};
   tool_.hover=(px,py,k)=>{if(sub==='erase'||sub==='back')ring(px,py,k)};
   const corner=()=>{const d=x.getImageData(0,0,1,1).data;return[d[0],d[1],d[2]]};
