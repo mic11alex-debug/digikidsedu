@@ -7,9 +7,10 @@
    ['x','https://twitter.com/intent/tweet?text='+e(t)+'&url='+e(u),'X'],
    ['telegram','https://t.me/share/url?url='+e(u)+'&text='+e(t),'Telegram'],
    ['messenger','fb-messenger://share?link='+e(u),'Messenger']];
+  var bg=(cs&&cs.getAttribute('data-bg'))||'#ffd23f',fg=(cs&&cs.getAttribute('data-fg'))||'#1a1446';
   var st=document.createElement('style');
   st.textContent='#shbar{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:900;display:flex;align-items:center;font:800 14px system-ui,sans-serif}'+
-  '#shbar .tg{width:30px;height:52px;border:3px solid #1a1446;border-right:0;border-radius:14px 0 0 14px;background:#ffd23f;color:#1a1446;cursor:pointer;padding:0;font:inherit;font-size:16px;box-shadow:0 3px 0 #1a1446}'+
+  '#shbar .tg{width:30px;height:52px;border:3px solid #1a1446;border-right:0;border-radius:14px 0 0 14px;background:'+bg+';color:'+fg+';cursor:pointer;padding:0;font:inherit;font-size:16px;box-shadow:0 3px 0 #1a1446}'+
   '#shbar .ls{display:none;flex-direction:column;gap:8px;padding:10px 8px;background:#fff;border:3px solid #1a1446;border-right:0;border-radius:14px 0 0 14px;box-shadow:0 3px 0 #1a1446;margin-right:-3px}'+
   '#shbar.open .ls{display:flex}#shbar.open .tg{border-radius:0}'+
   '#shbar .ls a,#shbar .ls button{width:40px;height:40px;border-radius:12px;border:0;padding:0;background:none;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:22px}'+
