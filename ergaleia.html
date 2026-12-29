@@ -64,7 +64,7 @@ details.dtl>summary{font-weight:800;font-size:20px;cursor:pointer;list-style:non
 <a class="back" href="/" id="backLink">← Πίσω στα παιχνίδια</a><span data-lang-slot style="float:right;margin-top:6px"></span>
 <h1>🧰 Χρήσιμα Εργαλεία</h1>
 <p class="lead">Δωρεάν εργαλεία για την τάξη και το εργαστήριο πληροφορικής. Πάτα πάνω σε ένα εργαλείο για να το ανοίξεις. Όσα αποθηκεύουν δεδομένα (ονόματα, βαθμούς) τα κρατούν μόνο στη δική σου συσκευή.</p>
-<div id="home"></div>
+<input id="tsearch" type="search" placeholder="🔍 Αναζήτηση εργαλείου…" autocomplete="off" style="display:block;width:100%;max-width:460px;box-sizing:border-box;margin:0 0 14px;padding:12px 16px;font:inherit;font-weight:600;border:3px solid var(--line);border-radius:14px;background:#fff;color:var(--line)"><p id="tnone" class="mu" style="display:none;margin:10px 0">Δεν βρέθηκε εργαλείο.</p><div id="home"></div>
 <section id="contact" style="margin-top:30px;border:3px solid var(--line);border-radius:16px;background:var(--card);padding:14px 16px;max-width:640px">
 <h2 style="margin:0 0 4px;font-size:20px">✉️ Επικοινωνία</h2>
 <p class="mu" style="margin:0 0 10px">Έχεις ιδέα για κάποιο εργαλείο που θα βοηθούσε στο εργαστήριο ή την τάξη; Πες το στον δημιουργό, Μιχάλη Αλεξόπουλο.</p>
@@ -100,7 +100,13 @@ function buildHome(){const home=$('#home');GROUPS.forEach((g,gi)=>{home.append(h
   const rest=list.filter(t=>!used.has(t.id));if(rest.length){home.append(h('h3',{class:'sect'},'Άλλα'));const gr=h('div',{class:'grid'});rest.forEach(t=>gr.append(toolCard(t)));home.append(gr)}return}
  const gr=h('div',{class:'grid'});list.forEach(t=>gr.append(toolCard(t)));home.append(gr)})}
 addEventListener('pageshow',e=>{if(e.persisted)closeTool(true)});
-function initTools(){buildHome();$('#pClose').onclick=()=>closeTool();addEventListener('popstate',()=>{const id=(location.hash||'').slice(1);if(id&&TOOLS.find(x=>x.id===id))openTool(id,false);else closeTool(true)});const id=(location.hash||'').slice(1);if(id&&TOOLS.find(x=>x.id===id))openTool(id,false);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#panel').classList.contains('on'))closeTool()})}
+function initSearch(){const q=$('#tsearch'),home=$('#home'),none=$('#tnone');const nz=x=>(x||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ς/g,'σ');
+ const run=()=>{const w=nz(q.value).trim().split(/\s+/).filter(Boolean);const kids=[...home.children];let any=false,hd=null,sub=null,hdN=0;
+  const flush=()=>{if(hd&&hd.h)hd.h.forEach(e=>e.style.display=hdN||!w.length?'':'none')};
+  kids.forEach(e=>{if(e.tagName==='H2'){flush();hd={h:[e]};hdN=0;sub=null}else if(hd&&e.tagName==='P'&&hd.h.length===1)hd.h.push(e);else if(e.tagName==='H3'){sub=e}else if(e.classList.contains('grid')){let n=0;[...e.children].forEach(c=>{const ok=!w.length||w.every(x=>nz(c.textContent).includes(x));c.style.display=ok?'':'none';if(ok)n++});e.style.display=n?'':'none';if(sub)sub.style.display=n?'':'none';sub=null;hdN+=n;any=any||n>0}});
+  flush();none.style.display=w.length&&!any?'block':'none'};
+ q.addEventListener('input',run)}
+function initTools(){buildHome();initSearch();$('#pClose').onclick=()=>closeTool();addEventListener('popstate',()=>{const id=(location.hash||'').slice(1);if(id&&TOOLS.find(x=>x.id===id))openTool(id,false);else closeTool(true)});const id=(location.hash||'').slice(1);if(id&&TOOLS.find(x=>x.id===id))openTool(id,false);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#panel').classList.contains('on'))closeTool()})}
 
 /* 0. Ψηφιακός Πίνακας (ανοίγει σε ολόκληρη τη σελίδα) */
 tool({id:'pinakas',g:0,icon:'🖊️',bg:'#bfdbfe',img:"data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20fill='%23dbeafe'/%3E%3Crect%20x='7'%20y='9'%20width='50'%20height='33'%20rx='5'%20fill='%23fff'%20stroke='%231a1446'%20stroke-width='3'/%3E%3Cpath%20d='M14%2031c4-12%208%206%2012-3s6-9%2010-1%206%207%209-2'%20fill='none'%20stroke='%23f97316'%20stroke-width='3'%20stroke-linecap='round'/%3E%3Cpath%20d='M32%2042v8M21%2052h22'%20stroke='%231a1446'%20stroke-width='3.5'%20stroke-linecap='round'/%3E%3Cg%20transform='translate(47%2017)%20rotate(40)'%20stroke='%231a1446'%20stroke-width='1.8'%20stroke-linejoin='round'%3E%3Crect%20x='-3'%20y='-1'%20width='6'%20height='20'%20rx='1'%20fill='%23facc15'/%3E%3Cpath%20d='M-3%2019h6l-3%207z'%20fill='%23fde68a'/%3E%3Crect%20x='-3'%20y='-5'%20width='6'%20height='4'%20rx='1'%20fill='%23f472b6'/%3E%3C/g%3E%3C/svg%3E",title:'Ψηφιακός Πίνακας',desc:'Λευκός πίνακας με εργαλεία. Ανοίγει σε σελίδα ή εγκαθίσταται ως εφαρμογή.',run(b){
