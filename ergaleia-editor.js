@@ -4,8 +4,8 @@ const D=window.DKIMG;if(!D)return;
 const SV="<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='#e0f2fe'/><g stroke='#1a1446' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'><rect x='5' y='13' width='44' height='31' rx='4' fill='#38bdf8'/><path d='M21 44h12v6H21zM15 50h24v5H15z' fill='#cbd5e1'/><rect x='16' y='19' width='22' height='19' rx='2' fill='#bae6fd'/><path d='M17 37l8-10 5 6 3-3 5 7z' fill='#4ade80' stroke-width='2.5'/><path d='M12 21v-5h5M42 41v5h-5' fill='none' stroke-width='2.5'/><path d='M60 24L46 46' stroke='#64748b' stroke-width='6'/><path d='M60 24L58 27' stroke='#fde047' stroke-width='6'/><path d='M22 5l1.8 4 4.2.6-3 3 .7 4.2-3.7-2-3.7 2 .7-4.2-3-3 4.2-.6z' fill='#fde047' stroke-width='2' transform='translate(18 -3) scale(.8)'/><path d='M22 5l1.8 4 4.2.6-3 3 .7 4.2-3.7-2-3.7 2 .7-4.2-3-3 4.2-.6z' fill='#fcd34d' stroke-width='2' transform='translate(30 -1) scale(.95)'/></g></svg>";
 const st=document.createElement('style');st.textContent=`
 .ed-wrap{background:repeating-conic-gradient(#ddd 0 25%,#fff 0 50%) 0 0/16px 16px;border:3px solid var(--line);border-radius:14px;display:block;width:fit-content;max-width:100%;margin:10px auto;position:relative;line-height:0;touch-action:none}
-.ed-wrap canvas{display:block;max-width:100%;height:auto;border-radius:10px}
-.ed-wrap canvas.ov{position:absolute;left:0;top:0;width:100%;height:100%;cursor:crosshair}
+.ed-wrap canvas{display:block;max-width:100%;max-height:max(240px,calc(100vh - 500px));width:auto;height:auto;border-radius:10px}
+.ed-wrap canvas.ov{position:absolute;left:0;top:0;width:100%;height:100%;max-width:none;max-height:none;cursor:crosshair}
 .ed-r{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:8px 0}
 .ed-r label{font-weight:700;display:flex;align-items:center;gap:6px}
 .ed-r input[type=range]{width:140px}
@@ -25,11 +25,11 @@ async function loadFile(f){const url=URL.createObjectURL(f);
 function scaleTo(src,nw,nh){let c=src;while(c.width/2>=nw&&c.height/2>=nh){const t=document.createElement('canvas');t.width=Math.max(1,c.width>>1);t.height=Math.max(1,c.height>>1);const q=t.getContext('2d');q.imageSmoothingQuality='high';q.drawImage(c,0,0,t.width,t.height);c=t}
  const o=document.createElement('canvas');o.width=nw;o.height=nh;const q=o.getContext('2d');q.imageSmoothingQuality='high';q.drawImage(c,0,0,nw,nh);return o}
 /* Αφαίρεση φόντου: από τις άκρες προς τα μέσα (ή παντού), με απαλές ακμές */
-function removeBg(W,H,id,bg,tol,every,soft){const d=id.data,N=W*H,thr=tol*2.5,sf=thr+soft*4;
+function removeBg(W,H,id,bg,tol,every,soft,seed){const d=id.data,N=W*H,thr=tol*2.5,sf=thr+soft*4;
  const dist=k=>d[k+3]===0?0:Math.sqrt((d[k]-bg[0])**2+(d[k+1]-bg[1])**2+(d[k+2]-bg[2])**2);const gone=new Uint8Array(N);
  if(every){for(let i=0;i<N;i++)if(dist(i*4)<=thr)gone[i]=1}
  else{const q=new Int32Array(N);let a=0,b=0;const push=i=>{if(!gone[i]&&dist(i*4)<=thr){gone[i]=1;q[b++]=i}};
-  for(let i=0;i<W;i++){push(i);push((H-1)*W+i)}for(let j=0;j<H;j++){push(j*W);push(j*W+W-1)}
+  if(seed>=0)push(seed);else{for(let i=0;i<W;i++){push(i);push((H-1)*W+i)}for(let j=0;j<H;j++){push(j*W);push(j*W+W-1)}}
   while(a<b){const i=q[a++],px=i%W;if(px>0)push(i-1);if(px<W-1)push(i+1);if(i>=W)push(i-W);if(i<W*(H-1))push(i+W)}}
  for(let i=0;i<N;i++){const k=i*4;if(gone[i]){d[k+3]=0;continue}
   if(sf>thr){const px=i%W,nb=(px>0&&gone[i-1])||(px<W-1&&gone[i+1])||(i>=W&&gone[i-W])||(i<N-W&&gone[i+W]);
@@ -119,21 +119,30 @@ tool({id:'editor',g:1,icon:'🖼️',bg:'#fce7f3',img:"data:image/svg+xml,"+enco
   const src=()=>{const c=document.createElement('canvas');c.width=cv.width;c.height=cv.height;c.getContext('2d').drawImage(cv,0,0);return c};
   ctl.append(R(btn('⟲ 90° αριστερά',()=>{const s=src();T(q=>{q.translate(0,s.width);q.rotate(-Math.PI/2);q.drawImage(s,0,0)},s.height,s.width)}),btn('⟳ 90° δεξιά',()=>{const s=src();T(q=>{q.translate(s.height,0);q.rotate(Math.PI/2);q.drawImage(s,0,0)},s.height,s.width)}),btn('↔ Αναστροφή',()=>{const s=src();T(q=>{q.translate(s.width,0);q.scale(-1,1);q.drawImage(s,0,0)},s.width,s.height)}),btn('↕ Αναστροφή',()=>{const s=src();T(q=>{q.translate(0,s.height);q.scale(1,-1);q.drawImage(s,0,0)},s.width,s.height)})))}
  /* Φόντο */
- function tBg(){const base=snap();let picked=null,pick=false,sub='auto',size=Math.max(10,Math.round(Math.min(cv.width,cv.height)/25));
-  const tol=rng(0,100,30,()=>{}),soft=rng(0,10,2,()=>{}),ev=h('input',{type:'checkbox'}),sw=h('span',{class:'ed-sw',style:'background:repeating-conic-gradient(#ddd 0 25%,#fff 0 50%) 0 0/10px 10px'}),pb=btn('🎯 Διάλεξε χρώμα',()=>{pick=!pick;sub='auto';pb.classList.toggle('y',pick);ov.style.cursor=pick?'crosshair':'crosshair'},'s');
-  const corner=()=>{const d=x.getImageData(0,0,1,1).data;return[d[0],d[1],d[2]]};
-  const mode=h('select',null,h('option',{value:'auto'},'🪄 Αυτόματα'),h('option',{value:'erase'},'🧽 Γόμα'),h('option',{value:'back'},'↩ Επαναφορά'));
+ function tBg(){const base=snap();let sub='click',size=Math.max(10,Math.round(Math.min(cv.width,cv.height)/25)),last=null,pts=[],mx=0,my=0;
+  const tol=rng(0,100,15,()=>{}),soft=rng(0,10,2,()=>{}),ev=h('input',{type:'checkbox'}),keep=h('input',{type:'checkbox',checked:true});
   const bc=document.createElement('canvas');bc.width=base.width;bc.height=base.height;bc.getContext('2d').putImageData(base,0,0);
   const sz=rng(4,Math.max(60,Math.round(Math.min(cv.width,cv.height)/6)),size,v=>size=v);
-  mode.onchange=()=>{sub=mode.value;pick=false;pb.classList.remove('y')};
-  let last=null;const stroke=(px,py)=>{x.save();x.lineCap=x.lineJoin='round';x.lineWidth=size;if(sub==='erase'){x.globalCompositeOperation='destination-out';x.strokeStyle='#000'}else{x.globalCompositeOperation='source-over';x.strokeStyle=x.createPattern(bc,'no-repeat')}
+  const T=[['click','🪄 Κλικ στο φόντο'],['lasso','⭕ Γύρω από το αντικείμενο'],['erase','🧽 Γόμα'],['back','↩ Επαναφορά']],tb=h('div',{class:'tabs'});
+  const rowT=R(h('label',null,'Ανοχή',tol),h('label',null,ev,'Όλες οι περιοχές με αυτό το χρώμα')),rowL=R(h('label',null,keep,'Κράτα ό,τι είναι μέσα')),rowB=R(h('label',null,'Μέγεθος',sz)),help=h('div',{class:'mu'});
+  const H_={click:'Πάτα πάνω στο φόντο που θες να φύγει.',lasso:'Σχεδίασε με το δάχτυλο ή το ποντίκι γύρω από το αντικείμενο.',erase:'Σύρε πάνω στα σημεία που θες να σβηστούν.',back:'Σύρε πάνω στα σημεία που έσβησες κατά λάθος.'};
+  const set=k=>{sub=k;tb.querySelectorAll('button').forEach(e=>e.classList.toggle('on',e.dataset.k===k));rowT.style.display=k==='click'?'':'none';rowL.style.display=k==='lasso'?'':'none';rowB.style.display=k==='erase'||k==='back'?'':'none';help.textContent=H_[k];ox.clearRect(0,0,ov.width,ov.height)};
+  T.forEach(([k,t])=>tb.append(h('button',{type:'button','data-k':k,onclick:()=>set(k)},t)));
+  const stroke=(px,py)=>{x.save();x.lineCap=x.lineJoin='round';x.lineWidth=size;if(sub==='erase'){x.globalCompositeOperation='destination-out';x.strokeStyle='#000'}else{x.globalCompositeOperation='source-over';x.strokeStyle=x.createPattern(bc,'no-repeat')}
    x.beginPath();x.moveTo(last[0],last[1]);x.lineTo(px+.01,py);x.stroke();x.restore();last=[px,py]};
-  tool_.down=(px,py)=>{if(pick){const d=x.getImageData(clamp(Math.round(px),0,cv.width-1),clamp(Math.round(py),0,cv.height-1),1,1).data;picked=[d[0],d[1],d[2]];sw.style.background='rgb('+picked+')';pick=false;pb.classList.remove('y');return}
-   if(sub!=='auto'){last=[px,py];stroke(px,py)}};
-  tool_.move=(px,py)=>{if(sub!=='auto'&&last)stroke(px,py)};tool_.up=()=>{if(sub!=='auto'&&last){last=null;commit()}};
-  ctl.append(R(btn('🪄 Αφαίρεση φόντου',()=>{const id=snap();removeBg(cv.width,cv.height,id,picked||corner(),+tol.value,ev.checked,+soft.value);x.putImageData(id,0,0);commit()},'g'),pb,sw),
-   R(h('label',null,'Ανοχή',tol),h('label',null,'Απαλές άκρες',soft),h('label',null,ev,'Και μέσα στην εικόνα')),
-   R(h('label',null,'Εργαλείο',mode),h('label',null,'Μέγεθος',sz)),h('div',{class:'mu'},'Αν δεν διαλέξεις χρώμα, παίρνει το χρώμα της πάνω αριστερά γωνίας. Το καρό σημαίνει διάφανο.'))}
+  const ring=(px,py,k)=>{ox.clearRect(0,0,ov.width,ov.height);ox.lineWidth=2*k;ox.strokeStyle='#fff';ox.beginPath();ox.arc(px,py,size/2,0,7);ox.stroke();ox.lineWidth=k;ox.strokeStyle='#1a1446';ox.beginPath();ox.arc(px,py,size/2,0,7);ox.stroke()};
+  const lasso=k=>{ox.clearRect(0,0,ov.width,ov.height);if(pts.length<2)return;ox.beginPath();pts.forEach((p,i)=>i?ox.lineTo(p[0],p[1]):ox.moveTo(p[0],p[1]));ox.closePath();ox.fillStyle='rgba(255,255,255,.25)';ox.fill();ox.lineWidth=3*k;ox.strokeStyle='#fff';ox.stroke();ox.setLineDash([8*k,6*k]);ox.lineWidth=1.5*k;ox.strokeStyle='#1a1446';ox.stroke();ox.setLineDash([])};
+  tool_.down=(px,py,k)=>{mx=k;
+   if(sub==='click'){const X=clamp(Math.round(px),0,cv.width-1),Y=clamp(Math.round(py),0,cv.height-1),id=snap(),i=Y*cv.width+X,d=id.data;removeBg(cv.width,cv.height,id,[d[i*4],d[i*4+1],d[i*4+2]],+tol.value,ev.checked,+soft.value,ev.checked?-1:i);x.putImageData(id,0,0);commit();return}
+   if(sub==='lasso'){pts=[[px,py]];return}
+   last=[px,py];stroke(px,py)};
+  tool_.move=(px,py,k)=>{if(sub==='lasso'){if(pts.length){pts.push([px,py]);lasso(k)}}else if(sub!=='click'&&last){stroke(px,py);ring(px,py,k)}};
+  tool_.up=()=>{if(sub==='lasso'&&pts.length){if(pts.length>=4){x.save();x.beginPath();pts.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.closePath();if(keep.checked){x.globalCompositeOperation='destination-in';x.fillStyle='#000';x.fill()}else{x.globalCompositeOperation='destination-out';x.fillStyle='#000';x.fill()}x.restore();commit()}pts=[];ox.clearRect(0,0,ov.width,ov.height)}
+   else if(last){last=null;commit()}};
+  tool_.hover=(px,py,k)=>{if(sub==='erase'||sub==='back')ring(px,py,k)};
+  const corner=()=>{const d=x.getImageData(0,0,1,1).data;return[d[0],d[1],d[2]]};
+  ctl.append(tb,rowT,rowL,rowB,R(h('label',null,'Απαλές άκρες',soft)),help,R(btn('✨ Αυτόματα (από τις άκρες)',()=>{const id=snap();removeBg(cv.width,cv.height,id,corner(),+tol.value,false,+soft.value,-1);x.putImageData(id,0,0);commit()},'s')));
+  set('click')}
  /* Χρώματα */
  function tCol(){const base=snap(),o={b:0,c:0,s:0,f:''};let raf=0;const go=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>x.putImageData(adjust(base,o),0,0))};
   const mk=(t,k)=>{const r=rng(-100,100,0,v=>{o[k]=v;go()});return h('label',null,t,r)};
@@ -148,6 +157,7 @@ tool({id:'editor',g:1,icon:'🖼️',bg:'#fce7f3',img:"data:image/svg+xml,"+enco
   tool_.down=(px,py)=>{if(sub==='text'){const t=tx.value.trim();if(!t){tx.focus();return}x.save();x.font=(bd.checked?'bold ':'')+ts+'px system-ui,Arial,sans-serif';x.textAlign='center';x.textBaseline='middle';x.lineJoin='round';x.lineWidth=Math.max(2,ts/8);x.strokeStyle='rgba(255,255,255,.85)';x.strokeText(t,px,py);x.fillStyle=col;x.fillText(t,px,py);x.restore();commit();return}
    last=[px,py];x.save();x.fillStyle=col;x.beginPath();x.arc(px,py,bs/2,0,7);x.fill();x.restore()};
   tool_.move=(px,py)=>{if(sub!=='brush'||!last)return;x.save();x.strokeStyle=col;x.lineWidth=bs;x.lineCap=x.lineJoin='round';x.beginPath();x.moveTo(last[0],last[1]);x.lineTo(px,py);x.stroke();x.restore();last=[px,py]};
+  tool_.hover=(px,py,k)=>{ox.clearRect(0,0,ov.width,ov.height);if(sub==='brush'){ox.lineWidth=2*k;ox.strokeStyle='#fff';ox.beginPath();ox.arc(px,py,bs/2,0,7);ox.stroke();ox.lineWidth=k;ox.strokeStyle='#1a1446';ox.beginPath();ox.arc(px,py,bs/2,0,7);ox.stroke()}};
   tool_.up=()=>{if(last){last=null;commit()}};
   ctl.append(R(h('label',null,'Εργαλείο',mode),h('label',null,'Χρώμα',cI),bl,tl,tb,bdl),h('div',{class:'mu'},'Πινέλο: σύρε. Κείμενο: γράψε και πάτησε πάνω στην εικόνα.'));sync()}
  /* Λήψη */
