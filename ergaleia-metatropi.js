@@ -1,7 +1,7 @@
 /* Μετατροπή εικόνων + αφαίρεση φόντου: δικό μας εργαλείο, δουλεύει μόνο στον browser. Χρησιμοποιεί τους κωδικοποιητές του ergaleia-eikones.js */
 (function(){
 const D=window.DKIMG;if(!D)return;
-const SV="<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='#fef3c7'/><g stroke='#1a1446' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'><rect x='5' y='8' width='26' height='22' rx='3' fill='#bfe3ff'/><path d='M7 27l7-8 5 5 4-3 6 6' fill='#7ddc8a'/><rect x='33' y='34' width='26' height='22' rx='3' fill='#ffd6e7'/><circle cx='46' cy='45' r='6' fill='#ffd23f'/><path d='M22 38c0 8 6 12 14 12M20 34l2 5 5-2M42 28c0-8-6-12-14-12M44 32l-2-5-5 2' fill='none' stroke='#e63946'/></g></svg>";
+const SV="<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='#fef3c7'/><g stroke='#1a1446' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'><rect x='6' y='12' width='42' height='42' rx='6' fill='#38bdf8'/><circle cx='19' cy='25' r='5' fill='#fbbf24'/><path d='M7 50l14-17 11 12 6-6 10 11v4a4 4 0 0 1-4 4H11a4 4 0 0 1-4-4z' fill='#4ade80'/><g transform='translate(45 20) rotate(45) scale(.72)'><rect x='-5' y='-18' width='10' height='27' fill='#fbbf24'/><path d='M-5 9h10l-5 11z' fill='#fde7b0'/><rect x='-5' y='-25' width='10' height='7' rx='2.5' fill='#f472b6'/></g></g></svg>";
 const st=document.createElement('style');st.textContent=`
 .mt-pv{background:repeating-conic-gradient(#ddd 0 25%,#fff 0 50%) 0 0/16px 16px;border:3px solid var(--line);border-radius:14px;display:inline-block;max-width:100%;line-height:0}
 .mt-pv canvas{max-width:100%;height:auto;cursor:crosshair;border-radius:10px}
