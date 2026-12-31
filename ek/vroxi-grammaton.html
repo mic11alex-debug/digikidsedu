@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Βροχή γραμμάτων</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ecfeff;--card:#fff;--tx:#1e293b;--mu:#64748b;--bd:#e2e8f0;--soft:#f1f5f9;--g1:#06b6d4;--g2:#6366f1}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f172a;--card:#1e293b;--tx:#f1f5f9;--mu:#94a3b8;--bd:#334155;--soft:#27364d}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:Fredoka,system-ui,sans-serif;background:var(--bg);color:var(--tx);font-size:18px;min-height:100vh}
+header{background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;padding:12px 96px;text-align:center}
+header h1{margin:0;font-size:clamp(22px,5vw,32px)}header p{margin:2px 0 0;font-size:15px;opacity:.95}
+main{max-width:680px;margin:0 auto;padding:10px 12px 30px}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:8px 0;align-items:center}
+.ch{border:3px solid var(--bd);background:var(--card);color:var(--tx);font:700 15px Fredoka,system-ui;border-radius:99px;padding:6px 13px;cursor:pointer}
+.ch.on{background:#f59e0b;border-color:#d97706;color:#fff}
+.btn{border:0;background:#10b981;color:#fff;font:700 18px Fredoka,system-ui;border-radius:99px;padding:9px 20px;cursor:pointer;box-shadow:0 4px 0 #059669}
+.btn.g{background:#64748b;box-shadow:0 4px 0 #475569}.btn:active{transform:translateY(3px);box-shadow:none}
+#msg{text-align:center;font-weight:700;font-size:19px;min-height:28px}
+.sk{animation:sk .35s}@keyframes sk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+#play{position:relative;height:340px;border:4px solid #1a1446;border-radius:16px;background:linear-gradient(#bae6fd,#e0f2fe 70%,#86efac 70%);overflow:hidden;margin:8px 0}
+.it{position:absolute;top:0;padding:4px 12px;border-radius:12px;background:#fff;border:3px solid #1a1446;font:700 22px Fredoka,system-ui;color:#1a1446;white-space:nowrap;box-shadow:0 3px 0 #1a1446}
+.it b{color:#16a34a}.it.t{background:#fde68a}
+#hud{display:flex;justify-content:space-between;font-weight:700;margin:4px 6px}
+#kb{display:flex;flex-direction:column;align-items:center;gap:5px;margin-top:10px;user-select:none}
+#kb div{display:flex;gap:5px}
+.k{width:clamp(28px,8.4vw,46px);height:clamp(36px,9.5vw,46px);border:3px solid #1a1446;background:#fff;border-radius:9px;font:700 clamp(15px,4.2vw,20px) Fredoka,system-ui;color:#1a1446;cursor:pointer;padding:0;box-shadow:0 3px 0 #1a1446}
+.k.n{background:#fde68a;transform:translateY(-2px)}.k:active{transform:translateY(2px);box-shadow:none}
+#ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(255,255,255,.88);text-align:center;color:#1a1446;font-weight:700;padding:14px}
+
+</style><script src="/i18n.js"></script></head><body>
+<header><h1>⌨️ Βροχή γραμμάτων</h1><p>Γράψε τα γράμματα και τις λέξεις πριν πέσουν κάτω!</p></header>
+<main>
+<div class="row" id="lv"></div>
+<div id="hud"><span id="sc">Βαθμοί: 0</span><span id="bs"></span><span id="lf"></span></div>
+<div id="play"><div id="ov"></div></div>
+<div id="kb"></div>
+<div id="msg">Γράψε ό,τι πέφτει! Μπορείς να πατάς και τα πλήκτρα της οθόνης.</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let AC;function beep(f,d=.1,t='sine',v=.07){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=t;o.frequency.value=f;g.gain.value=v;o.connect(g);g.connect(AC.destination);o.start();g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.stop(AC.currentTime+d)}catch(e){}}
+const fanfare=()=>[523,659,784,1047].forEach((f,k)=>setTimeout(()=>beep(f,.2),k*130));
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const store={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+const LV=[
+ {n:'Γράμματα',w:'ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩ'.split(''),sp:34,gap:1500},
+ {n:'Συλλαβές',w:'ΜΑ ΜΕ ΜΟ ΠΑ ΠΕ ΠΙ ΤΑ ΤΕ ΤΟ ΛΑ ΛΕ ΛΟ ΚΑ ΚΕ ΚΟ ΝΑ ΝΟ ΡΑ ΡΙ ΣΑ ΣΟ ΒΑ ΔΑ ΓΑ ΖΩ ΧΑ ΦΙ ΘΑ ΨΑ ΞΕ'.split(' '),sp:36,gap:1500},
+ {n:'Μικρές λέξεις',w:'ΜΑΜΑ ΠΑΠΑΣ ΓΑΤΑ ΣΠΙΤΙ ΗΛΙΟΣ ΜΗΛΟ ΨΑΡΙ ΛΟΥΛΟΥΔΙ ΚΑΡΕΚΛΑ ΒΡΟΧΗ ΒΟΥΝΟ ΦΩΣ ΝΕΡΟ ΨΩΜΙ ΜΠΑΛΑ ΤΡΕΝΟ ΣΧΟΛΕΙΟ ΔΕΝΤΡΟ ΑΣΤΕΡΙ ΘΑΛΑΣΣΑ'.split(' '),sp:30,gap:2200},
+ {n:'Μεγάλες λέξεις',w:'ΥΠΟΛΟΓΙΣΤΗΣ ΠΛΗΚΤΡΟΛΟΓΙΟ ΧΡΙΣΤΟΥΓΕΝΝΑ ΑΕΡΟΠΛΑΝΟ ΜΟΛΥΒΙ ΣΕΛΗΝΗ ΔΑΣΚΑΛΑ ΚΥΠΡΟΣ ΛΕΥΚΩΣΙΑ ΘΕΡΜΟΜΕΤΡΟ ΠΕΤΑΛΟΥΔΑ ΠΑΡΑΘΥΡΟ ΒΙΒΛΙΟΘΗΚΗ ΕΛΛΑΔΑ ΑΘΛΗΤΗΣ'.split(' '),sp:26,gap:2800},
+];
+const KC={KeyQ:';',KeyW:'Σ',KeyE:'Ε',KeyR:'Ρ',KeyT:'Τ',KeyY:'Υ',KeyU:'Θ',KeyI:'Ι',KeyO:'Ο',KeyP:'Π',KeyA:'Α',KeyS:'Σ',KeyD:'Δ',KeyF:'Φ',KeyG:'Γ',KeyH:'Η',KeyJ:'Ξ',KeyK:'Κ',KeyL:'Λ',KeyZ:'Ζ',KeyX:'Χ',KeyC:'Ψ',KeyV:'Ω',KeyB:'Β',KeyN:'Ν',KeyM:'Μ'};
+const ROWS=['ΕΡΤΥΘΙΟΠ','ΑΣΔΦΓΗΞΚΛ','ΖΧΨΩΒΝΜ'];
+let lv=0,items=[],tgt=null,score=0,lives=5,run=false,last=0,spawn=0,best=store.get('dk_vr',[0,0,0,0]);
+const kb=$('kb');ROWS.forEach(r=>{const d=document.createElement('div');[...r].forEach(c=>{const b=document.createElement('button');b.className='k';b.textContent=c;b.dataset.c=c;b.onclick=()=>press(c);d.appendChild(b)});kb.appendChild(d)});
+function menu(){$('lv').innerHTML='';LV.forEach((l,i)=>{const b=document.createElement('button');b.className='ch'+(i===lv?' on':'');b.textContent=l.n;b.onclick=()=>{if(run)return;lv=i;menu();over('Έτοιμος;')};$('lv').appendChild(b)});$('bs').textContent='Ρεκόρ: '+best[lv]}
+function hud(){$('sc').textContent='Βαθμοί: '+score;$('lf').textContent='❤️'.repeat(Math.max(0,lives))+'🤍'.repeat(Math.max(0,5-lives))}
+function over(t){run=false;const o=$('ov');o.style.display='flex';o.innerHTML='<div style="font-size:26px"></div><div style="font-size:16px;font-weight:600">Γράψε τα γράμματα ή τις λέξεις που πέφτουν πριν φτάσουν κάτω.<br>Λειτουργεί με οποιοδήποτε πληκτρολόγιο, ελληνικό ή αγγλικό.</div><button class="btn" id="st">▶ Ξεκίνα</button>';o.firstChild.textContent=t;$('st').onclick=start;menu()}
+function start(){items.forEach(i=>i.e.remove());items=[];tgt=null;score=0;lives=5;run=true;last=performance.now();spawn=0;$('ov').style.display='none';hud();hl();requestAnimationFrame(tick)}
+function add(){const L=LV[lv],w=L.w[Math.random()*L.w.length|0],e=document.createElement('div');e.className='it';e.innerHTML='<b></b><span>'+w+'</span>';$('play').appendChild(e);const W=$('play').clientWidth,x=Math.random()*Math.max(10,W-e.offsetWidth-10)+5;e.style.left=x+'px';items.push({e,w,i:0,y:-40,x})}
+function tick(t){if(!run)return;const dt=Math.min(60,t-last)/1000;last=t;const L=LV[lv],sp=L.sp*(1+score/400);spawn-=dt*1000;if(spawn<=0){add();spawn=L.gap*(1-Math.min(.5,score/600))}
+ const H=$('play').clientHeight*.7;items.forEach(o=>{o.y+=sp*dt;o.e.style.transform='translateY('+o.y+'px)';});
+ for(const o of items.slice()){if(o.y>H-20){kill(o);lives--;beep(160,.25,'square',.05);if(o===tgt)tgt=null;hud();if(lives<=0){const nb=score>best[lv];if(nb){best[lv]=score;store.set('dk_vr',best)}over((nb?'🏆 Νέο ρεκόρ: ':'Τέλος! Βαθμοί: ')+score);return}}}
+ requestAnimationFrame(tick)}
+function kill(o){o.e.remove();items=items.filter(x=>x!==o)}
+function hl(){document.querySelectorAll('.k').forEach(k=>k.classList.remove('n'));const c=tgt?tgt.w[tgt.i]:null;if(c){const k=document.querySelector('.k[data-c="'+c+'"]');if(k)k.classList.add('n')}}
+function press(c){if(!run)return;
+ if(!tgt){const cand=items.filter(o=>o.w[0]===c).sort((a,b)=>b.y-a.y)[0];if(!cand){beep(180,.1,'square',.04);return}tgt=cand;tgt.e.classList.add('t')}
+ if(tgt.w[tgt.i]===c){tgt.i++;beep(500+tgt.i*40,.05);tgt.e.firstChild.textContent=tgt.w.slice(0,tgt.i);tgt.e.lastChild.textContent=tgt.w.slice(tgt.i);
+  if(tgt.i>=tgt.w.length){score+=tgt.w.length*5;beep(880,.12);kill(tgt);tgt=null;hud()}}
+ else{beep(180,.1,'square',.04);const p=$('play');p.classList.remove('sk');void p.offsetWidth;p.classList.add('sk')}
+ hl()}
+document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;let c=KC[e.code];if(!c){c=(e.key||'').toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');if(c==='ς')c='Σ'}if(c&&c.length===1&&/[Α-Ω]/.test(c)){e.preventDefault();press(c)}});
+menu();over('Έτοιμος;');hud();
+
+</script></body></html>

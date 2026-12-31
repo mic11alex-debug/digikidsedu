@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Μικρή αλχημεία</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf5ff;--card:#fff;--tx:#1e293b;--mu:#64748b;--bd:#e2e8f0;--soft:#f1f5f9;--g1:#8b5cf6;--g2:#ec4899}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f172a;--card:#1e293b;--tx:#f1f5f9;--mu:#94a3b8;--bd:#334155;--soft:#27364d}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:Fredoka,system-ui,sans-serif;background:var(--bg);color:var(--tx);font-size:18px;min-height:100vh}
+header{background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;padding:12px 96px;text-align:center}
+header h1{margin:0;font-size:clamp(22px,5vw,32px)}header p{margin:2px 0 0;font-size:15px;opacity:.95}
+main{max-width:680px;margin:0 auto;padding:10px 12px 30px}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:8px 0;align-items:center}
+.ch{border:3px solid var(--bd);background:var(--card);color:var(--tx);font:700 15px Fredoka,system-ui;border-radius:99px;padding:6px 13px;cursor:pointer}
+.ch.on{background:#f59e0b;border-color:#d97706;color:#fff}
+.btn{border:0;background:#10b981;color:#fff;font:700 18px Fredoka,system-ui;border-radius:99px;padding:9px 20px;cursor:pointer;box-shadow:0 4px 0 #059669}
+.btn.g{background:#64748b;box-shadow:0 4px 0 #475569}.btn:active{transform:translateY(3px);box-shadow:none}
+#msg{text-align:center;font-weight:700;font-size:19px;min-height:28px}
+.sk{animation:sk .35s}@keyframes sk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+#slots{display:flex;align-items:center;justify-content:center;gap:10px;margin:8px 0;font:700 30px Fredoka}
+.sl{width:92px;height:92px;border:4px dashed #1a1446;border-radius:18px;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:36px;color:#1a1446}
+.sl small{font-size:13px;font-weight:700}
+#res{min-height:60px;text-align:center;font-weight:700;font-size:22px;margin:6px 0}
+#res .big{font-size:44px;display:block}
+#gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-top:8px}
+.el{border:3px solid #1a1446;background:var(--card);color:var(--tx);border-radius:14px;padding:6px 2px;cursor:pointer;font:700 14px Fredoka,system-ui;box-shadow:0 3px 0 #1a1446;display:flex;flex-direction:column;align-items:center;gap:2px}
+.el span{font-size:30px;line-height:1.1}.el:active{transform:translateY(2px);box-shadow:none}.el.new{animation:nw 1s 2;background:#fde68a}
+@keyframes nw{50%{transform:scale(1.12)}}
+
+</style><script src="/i18n.js"></script></head><body>
+<header><h1>⚗️ Μικρή αλχημεία</h1><p>Ένωσε στοιχεία και ανακάλυψε νέα!</p></header>
+<main>
+<div id="cnt" class="row" style="font-weight:700"></div>
+<div id="slots"><div class="sl" id="s1">?</div><span>+</span><div class="sl" id="s2">?</div></div>
+<div id="res"></div>
+<div class="row"><button class="btn g" id="clr">↩ Καθάρισε</button><button class="btn g" id="hint">💡 Βοήθεια</button><button class="btn g" id="rs">🗑 Από την αρχή</button></div>
+<div id="gr"></div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let AC;function beep(f,d=.1,t='sine',v=.07){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=t;o.frequency.value=f;g.gain.value=v;o.connect(g);g.connect(AC.destination);o.start();g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.stop(AC.currentTime+d)}catch(e){}}
+const fanfare=()=>[523,659,784,1047].forEach((f,k)=>setTimeout(()=>beep(f,.2),k*130));
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const store={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+const EL={"νερό": "💧", "φωτιά": "🔥", "γη": "🌍", "αέρας": "💨", "ατμός": "♨️", "λάσπη": "🟤", "λάβα": "🔴", "αφρός": "🫧", "ενέργεια": "⚡", "σύννεφο": "☁️", "βροχή": "🌧️", "αστραπή": "🌩️", "ήλιος": "☀️", "ουράνιο τόξο": "🌈", "φυτό": "🌱", "δέντρο": "🌳", "λουλούδι": "🌻", "ηφαίστειο": "🌋", "πέτρα": "🪨", "βουνό": "⛰️", "άμμος": "🏖️", "γυαλί": "🪟", "λίμνη": "🏞️", "θάλασσα": "🌊", "κρύο": "🥶", "πάγος": "🧊", "χιόνι": "🌨️", "χιονάνθρωπος": "⛄", "ζωή": "🧬", "ψάρι": "🐟", "ζώο": "🐾", "πουλί": "🐦", "πρόβατο": "🐑", "άνθρωπος": "🧑", "μέταλλο": "⚙️", "εργαλείο": "🔨", "άγαλμα": "🗿", "ξύλο": "🪵", "σπίτι": "🏠", "σιτάρι": "🌾", "ψωμί": "🍞", "χωριό": "🏘️", "πόλη": "🏙️", "βάρκα": "🛶", "ιστιοφόρο": "⛵", "αυτοκίνητο": "🚗", "αεροπλάνο": "✈️", "τρένο": "🚂", "πλοίο": "🚢", "υπολογιστής": "💻", "διαδίκτυο": "🌐", "αστέρι": "⭐", "φεγγάρι": "🌙", "πύραυλος": "🚀"},RC=[["νερό", "φωτιά", "ατμός"], ["νερό", "γη", "λάσπη"], ["φωτιά", "γη", "λάβα"], ["αέρας", "νερό", "αφρός"], ["αέρας", "φωτιά", "ενέργεια"], ["ατμός", "αέρας", "σύννεφο"], ["σύννεφο", "νερό", "βροχή"], ["σύννεφο", "ενέργεια", "αστραπή"], ["φωτιά", "ενέργεια", "ήλιος"], ["βροχή", "ήλιος", "ουράνιο τόξο"], ["λάσπη", "ήλιος", "φυτό"], ["φυτό", "βροχή", "δέντρο"], ["φυτό", "ήλιος", "λουλούδι"], ["λάβα", "γη", "ηφαίστειο"], ["λάβα", "νερό", "πέτρα"], ["πέτρα", "πέτρα", "βουνό"], ["πέτρα", "αέρας", "άμμος"], ["άμμος", "φωτιά", "γυαλί"], ["νερό", "νερό", "λίμνη"], ["λίμνη", "λίμνη", "θάλασσα"], ["αέρας", "βουνό", "κρύο"], ["νερό", "κρύο", "πάγος"], ["βροχή", "κρύο", "χιόνι"], ["χιόνι", "χιόνι", "χιονάνθρωπος"], ["λίμνη", "ενέργεια", "ζωή"], ["ζωή", "θάλασσα", "ψάρι"], ["ζωή", "γη", "ζώο"], ["ζώο", "αέρας", "πουλί"], ["ζώο", "φυτό", "πρόβατο"], ["ζώο", "φωτιά", "άνθρωπος"], ["πέτρα", "φωτιά", "μέταλλο"], ["άνθρωπος", "μέταλλο", "εργαλείο"], ["άνθρωπος", "πέτρα", "άγαλμα"], ["δέντρο", "εργαλείο", "ξύλο"], ["άνθρωπος", "ξύλο", "σπίτι"], ["φυτό", "άνθρωπος", "σιτάρι"], ["σιτάρι", "φωτιά", "ψωμί"], ["σπίτι", "σπίτι", "χωριό"], ["χωριό", "χωριό", "πόλη"], ["ξύλο", "νερό", "βάρκα"], ["βάρκα", "αέρας", "ιστιοφόρο"], ["μέταλλο", "ενέργεια", "αυτοκίνητο"], ["αυτοκίνητο", "αέρας", "αεροπλάνο"], ["αυτοκίνητο", "μέταλλο", "τρένο"], ["αυτοκίνητο", "νερό", "πλοίο"], ["μέταλλο", "γυαλί", "υπολογιστής"], ["υπολογιστής", "υπολογιστής", "διαδίκτυο"], ["ενέργεια", "ενέργεια", "αστέρι"], ["πέτρα", "αστέρι", "φεγγάρι"], ["αεροπλάνο", "φωτιά", "πύραυλος"]];
+const BASE=['νερό','φωτιά','γη','αέρας'];
+let have=store.get('dk_alx',BASE),a=null,b=null,newest=null;
+const key=(x,y)=>[x,y].sort().join('|');const MAP={};RC.forEach(r=>MAP[key(r[0],r[1])]=r[2]);
+function draw(){$('cnt').textContent='Ανακαλύφθηκαν: '+have.length+' από '+Object.keys(EL).length;const g=$('gr');g.innerHTML='';
+ have.forEach(n=>{const bt=document.createElement('button');bt.className='el'+(n===newest?' new':'');bt.innerHTML='<span>'+EL[n]+'</span>'+n;bt.onclick=()=>pick(n);g.appendChild(bt)});
+ $('s1').innerHTML=a?EL[a]+'<small>'+a+'</small>':'?';$('s2').innerHTML=b?EL[b]+'<small>'+b+'</small>':'?'}
+function pick(n){beep(520,.05);if(!a){a=n;$('res').textContent='';draw();return}b=n;draw();
+ const r=MAP[key(a,b)];
+ if(r){if(!have.includes(r)){have.push(r);newest=r;store.set('dk_alx',have);fanfare();$('res').innerHTML='<span class="big">'+EL[r]+'</span>Νέο: '+r+'!';if(have.length===Object.keys(EL).length)$('res').innerHTML+='<br>🏆 Τα βρήκες όλα!'}else{beep(700,.1);$('res').innerHTML='<span class="big">'+EL[r]+'</span>'+r+' (το έχεις ήδη)'}}
+ else{beep(180,.25,'square',.05);$('res').textContent='Δεν βγήκε τίποτα. Δοκίμασε άλλον συνδυασμό.'}
+ setTimeout(()=>{a=b=null;draw()},900)}
+$('clr').onclick=()=>{a=b=null;$('res').textContent='';draw()};
+$('hint').onclick=()=>{const c=RC.filter(r=>have.includes(r[0])&&have.includes(r[1])&&!have.includes(r[2]));if(!c.length){$('res').textContent='Δεν έχω άλλη ιδέα τώρα. Ανακάλυψε πρώτα νέα στοιχεία!';return}const r=c[Math.random()*c.length|0];$('res').innerHTML='Δοκίμασε: '+EL[r[0]]+' '+r[0]+' + '+EL[r[1]]+' '+r[1]};
+$('rs').onclick=()=>{if(confirm('Να ξεκινήσεις από την αρχή;')){have=BASE.slice();store.set('dk_alx',have);a=b=newest=null;$('res').textContent='';draw()}};
+draw();
+
+</script></body></html>

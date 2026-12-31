@@ -1,195 +1,84 @@
 <!doctype html>
-<html lang="el">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Χρωματίζω με κανόνα</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;700;900&display=swap">
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Χρωμάτισε με αριθμούς</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#1a1446;--y:#ffd84d;--g:#3ddc84;--r:#ff6b6b;--b:#5aa9ff;color-scheme:dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-*{box-sizing:border-box}
-html,body{margin:0;min-height:100%;font:700 18px/1.35 Commissioner,system-ui,sans-serif;color:#fff;-webkit-user-select:none;user-select:none}
-body{background:radial-gradient(1.5px 1.5px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 78% 12%,#fff,transparent),radial-gradient(1.5px 1.5px at 40% 70%,#fff9,transparent),radial-gradient(1px 1px at 90% 60%,#fff,transparent),radial-gradient(ellipse at 85% 0%,#2a8a86 0,transparent 55%),radial-gradient(ellipse at 0% 100%,#7a2a62 0,transparent 55%),#0b0f3a;background-attachment:fixed}
-.wrap{max-width:1000px;margin:0 auto;padding:14px 16px 28px}
-h1{font-weight:900;font-size:clamp(28px,6vw,46px);line-height:1.05;margin:6px 0;background:linear-gradient(90deg,#ff8fc7,#ffd84d,#3ddc84,#5aa9ff);-webkit-background-clip:text;background-clip:text;color:transparent}
-.sub{margin:0 0 10px;opacity:.9;font-weight:400}
-.btn{font:900 17px Commissioner,sans-serif;color:var(--ink);background:var(--y);border:0;border-radius:14px;padding:9px 16px;box-shadow:0 5px 0 #b8941c;cursor:pointer}
-.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #b8941c}
-.btn.g{background:var(--g);box-shadow:0 5px 0 #1d9a55}.btn.r{background:var(--r);box-shadow:0 5px 0 #b83a3a;color:#fff}.btn.b{background:var(--b);box-shadow:0 5px 0 #2b6cb8}
-.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:10px}
-.mc{border-radius:24px;padding:14px;border:3px solid var(--ink);box-shadow:0 7px 0 #0007;color:var(--ink)}
-.mc h3{margin:0;font-size:21px;display:flex;align-items:center;gap:10px}.mc h3 svg{width:46px;height:46px;flex:none}
-.mc p{margin:4px 0 10px;font-weight:700;font-size:15px;line-height:1.25}
-.pics{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
-.pb{aspect-ratio:1;border-radius:14px;border:3px solid var(--ink);background:#fff;cursor:pointer;padding:2px;position:relative;box-shadow:0 4px 0 #0005}
-.pb svg{width:100%;height:100%;display:block}.pb.done{background:#c8f7d8}.pb small{position:absolute;left:0;right:0;bottom:-1px;text-align:center;font-size:9px;color:#e69a00;line-height:1;letter-spacing:-1px}
-.pb:active{transform:translateY(3px);box-shadow:0 1px 0 #0005}
-.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.top h2{margin:0;flex:1;font-size:clamp(18px,3vw,24px)}
-.stage{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;align-items:flex-start}
-.canvas{flex:1;min-width:280px;max-width:520px;margin:0 auto;background:#fff;border:4px solid var(--ink);border-radius:24px;box-shadow:0 7px 0 #0007;padding:6px}
-.canvas svg{width:100%;height:auto;display:block;touch-action:manipulation}
-.reg{stroke:#1a1446;stroke-width:3.5;stroke-linejoin:round;cursor:pointer;transition:fill .25s}
-.reg.sel{filter:brightness(1.0)}
-.lbl{font-family:Commissioner,sans-serif;font-weight:900;fill:#1a1446;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round;text-anchor:middle;dominant-baseline:central;pointer-events:none}
-.side{flex:1;min-width:260px}
-.say{display:flex;gap:10px;align-items:flex-start;margin:0 0 12px}
-.bub{background:#fff;color:var(--ink);border-radius:18px;padding:10px 14px;position:relative;flex:1;font-size:17px}
-.bub:before{content:'';position:absolute;left:-10px;top:16px;border:10px solid transparent;border-left:0;border-right-color:#fff}
-.face{width:52px;flex:none}.face svg{width:100%;display:block}
-.leg{background:#ffffff1a;border:2px solid #ffffff33;border-radius:18px;padding:10px;margin-bottom:12px}
-.leg b{display:block;font-size:14px;margin-bottom:6px;opacity:.9}
-.li{display:flex;flex-wrap:wrap;gap:8px}
-.lg{display:flex;align-items:center;gap:6px;background:#fff;color:var(--ink);border-radius:12px;padding:4px 10px 4px 6px;font-weight:900;font-size:20px;box-shadow:0 3px 0 #9aa3d6}
-.lg i{width:26px;height:26px;border-radius:8px;border:3px solid var(--ink);display:block}
-.sw{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
-.s{width:56px;height:56px;border-radius:50%;border:4px solid var(--ink);cursor:pointer;box-shadow:0 5px 0 #0006;position:relative;padding:0}
-.s.on{outline:5px solid #fff;transform:scale(1.12)}.s:active{transform:translateY(3px)}
-.s b{position:absolute;inset:0;display:grid;place-items:center;color:var(--ink);font-size:11px}
-.bar{display:flex;gap:8px;flex-wrap:wrap}
-.pulse{outline:5px solid #facc15!important;outline-offset:2px;animation:hpl .5s 6}@keyframes hpl{50%{transform:scale(1.12)}}
-.reg.pulse{outline:none!important;animation:rp .5s 6}@keyframes rp{50%{fill:#ffd84d}}
-.shk{animation:sk .3s}@keyframes sk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
-.ov{position:fixed;inset:0;background:#0b0f3acc;display:grid;place-items:center;z-index:50;padding:14px}
-.ov .card{background:#27237a;border:3px solid #ffffff55;border-radius:24px;padding:18px;max-width:420px;text-align:center}
-.st{font-size:44px;letter-spacing:6px;color:#ffd84d}
-.cf{position:fixed;top:-30px;font-size:26px;z-index:60;pointer-events:none;animation:cf linear forwards}@keyframes cf{to{transform:translateY(110vh) rotate(360deg)}}
-</style>
-<script src="/i18n.js"></script>
-</head>
-<body>
-<div class="wrap" id="app"></div>
+:root{--bg:#fff7ed;--card:#fff;--tx:#1e293b;--mu:#64748b;--bd:#e2e8f0;--soft:#f1f5f9;--g1:#f97316;--g2:#ec4899}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#2a1620;--card:#3a2230;--tx:#f1f5f9;--mu:#c4a3b5;--bd:#5b3a4c;--soft:#4a2c3d}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:Fredoka,system-ui,sans-serif;background:var(--bg);color:var(--tx);font-size:18px;min-height:100vh}
+header{background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;padding:12px 96px;text-align:center}
+header h1{margin:0;font-size:clamp(22px,5vw,32px)}header p{margin:2px 0 0;font-size:15px;opacity:.95}
+main{max-width:620px;margin:0 auto;padding:10px 12px 30px}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:8px 0;align-items:center}
+.ch{border:3px solid var(--bd);background:var(--card);color:var(--tx);font:700 15px Fredoka,system-ui;border-radius:99px;padding:6px 13px;cursor:pointer}
+.ch.on{background:#f59e0b;border-color:#d97706;color:#fff}.ch.dn::after{content:" ✓";color:#16a34a}.ch.on.dn::after{color:#fff}
+.btn{border:0;background:#10b981;color:#fff;font:700 18px Fredoka,system-ui;border-radius:99px;padding:9px 20px;cursor:pointer;box-shadow:0 4px 0 #059669}
+.btn.g{background:#64748b;box-shadow:0 4px 0 #475569}.btn:active{transform:translateY(3px);box-shadow:none}
+#cv{background:#fff;border:4px solid #1a1446;border-radius:16px;padding:6px;margin:8px auto;max-width:520px;touch-action:manipulation}
+#cv svg{display:block;width:100%;height:auto}
+#cv .rg{fill:#eceff7;stroke:#1a1446;stroke-width:2;stroke-linejoin:round;cursor:pointer;transition:fill .25s}
+#cv .rg.f{cursor:default}
+#cv .rg.pl{animation:pl .8s infinite}@keyframes pl{50%{fill:#fde68a}}
+#cv text{font:700 9px Fredoka,Arial,sans-serif;fill:#475569;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+#pal{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0}
+.pn{width:54px;height:54px;border-radius:50%;border:4px solid #1a1446;font:700 20px Fredoka,system-ui;cursor:pointer;position:relative;padding:0;box-shadow:0 3px 0 #1a1446}
+.pn.on{outline:5px solid #3b82f6;outline-offset:2px;transform:scale(1.08)}.pn.z{opacity:.35}
+.pn small{position:absolute;right:-6px;bottom:-6px;background:#fff;color:#1a1446;border:2px solid #1a1446;border-radius:99px;font:700 11px Fredoka;padding:0 5px;line-height:15px}
+#bar{height:14px;border-radius:99px;background:var(--soft);border:2px solid var(--bd);overflow:hidden;max-width:520px;margin:6px auto}
+#bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f97316,#ec4899);transition:width .3s}
+#msg{text-align:center;font-weight:700;font-size:19px;min-height:28px}
+.sk{animation:sk .35s}@keyframes sk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+</style><script src="/i18n.js"></script></head><body>
+<header><h1>🎨 Χρωμάτισε με αριθμούς</h1><p>Διάλεξε μολύβι και πάτα στις περιοχές με τον ίδιο αριθμό.</p></header>
+<main>
+<div class="row" id="md"></div><div class="row" id="ps"></div>
+<div id="cv"></div><div id="bar"><i></i></div><div id="msg"></div>
+<div id="pal"></div>
+<div class="row"><button class="btn g" id="hint">💡 Δείξε μου</button><button class="btn g" id="rs">↩ Από την αρχή</button><button class="btn" id="sv" style="display:none">⬇ Λήψη εικόνας</button><button class="btn" id="nx" style="display:none">➡ Επόμενη</button></div>
+</main>
 <script>
-const $=s=>document.querySelector(s),app=$('#app');
-const COL={κόκκινο:'#ef4444',πορτοκαλί:'#ff9f43',κίτρινο:'#ffd84d',πράσινο:'#3ddc84',μπλε:'#5aa9ff',μωβ:'#a78bfa',ροζ:'#ff8fc7',καφέ:'#9a6234',γκρι:'#aab3c8'};
-/* εικόνες: συμμετρικές, 200×200. m=1: αντικατοπτρίζεται στη δεξιά πλευρά */
-const PIC=[
- {n:'Πεταλούδα',pal:['καφέ','πορτοκαλί','ροζ','κίτρινο','μπλε'],r:[
-  {k:1,m:1,l:[54,92],d:'M92 90C70 40 25 30 18 62c-4 24 30 44 74 40z'},
-  {k:2,m:1,l:[58,121],d:'M92 108c-32 0-62 12-58 40 3 22 32 24 50 6 8-8 10-26 8-46z'},
-  {k:3,m:1,d:'M38 66a12 12 0 1 0 24 0a12 12 0 1 0-24 0z'},
-  {k:4,m:1,d:'M52 136a9 9 0 1 0 18 0a9 9 0 1 0-18 0z'},
-  {k:0,d:'M100 72c-10 0-12 10-12 24v44c0 15 6 24 12 24s12-9 12-24V96c0-14-2-24-12-24z'},
-  {k:0,d:'M90 58a10 10 0 1 0 20 0a10 10 0 1 0-20 0z'}],x:'<path d="M95 50C88 34 80 28 72 26M105 50c7-16 15-22 23-24" fill="none" stroke="#1a1446" stroke-width="3.5" stroke-linecap="round"/>'},
- {n:'Ρομπότ',pal:['γκρι','μπλε','κόκκινο','κίτρινο','πράσινο'],r:[
-  {k:4,m:1,d:'M30 96h20v50H30z'},
-  {k:4,m:1,d:'M66 158h22v30H66z'},
-  {k:0,l:[100,102],d:'M55 92h90v66H55z'},
-  {k:1,l:[100,36],d:'M60 24h80v60H60z'},
-  {k:2,d:'M91 17a9 9 0 1 0 18 0a9 9 0 1 0-18 0z'},
-  {k:3,m:1,d:'M70 54a10 10 0 1 0 20 0a10 10 0 1 0-20 0z'},
-  {k:2,d:'M82 68h36v10H82z'},
-  {k:3,d:'M86 125a14 14 0 1 0 28 0a14 14 0 1 0-28 0z'}],x:'<path d="M100 18V8" stroke="#1a1446" stroke-width="3.5"/>'},
- {n:'Σπίτι',pal:['κίτρινο','κόκκινο','καφέ','μπλε','γκρι'],r:[
-  {k:4,m:1,d:'M58 50h16v38H58z'},
-  {k:0,l:[64,160],d:'M40 95h120v80H40z'},
-  {k:1,l:[100,82],d:'M28 98L100 40l72 58z'},
-  {k:2,d:'M88 125h24v50H88z'},
-  {k:3,m:1,d:'M52 112h26v26H52z'}],x:'<path d="M100 40V90M52 125h26M65 112v26M122 125h26M135 112v26" fill="none" stroke="#1a1446" stroke-width="2.5" opacity="0"/>'},
- {n:'Πύραυλος',pal:['γκρι','μπλε','κόκκινο','πορτοκαλί','κίτρινο'],r:[
-  {k:2,m:1,d:'M68 110L40 150c-4 8 2 12 10 10l18-8z'},
-  {k:4,d:'M88 144h24l-12 42z'},
-  {k:0,l:[100,124],d:'M100 18c25 18 34 50 34 84v42H66v-42c0-34 9-66 34-84z'},
-  {k:3,d:'M100 18c10 7 18 16 23 27H77c5-11 13-20 23-27z'},
-  {k:1,d:'M86 82a14 14 0 1 0 28 0a14 14 0 1 0-28 0z'}],x:''},
- {n:'Λουλούδι',pal:['κίτρινο','πράσινο','ροζ','μωβ','πορτοκαλί'],r:[
-  {k:1,d:'M96 110h8v80h-8z'},
-  {k:1,m:1,d:'M96 160c-24-6-40-22-42-34 14 0 36 10 42 34z'},
-  {k:3,m:1,d:'M70 54c-24 4-34 22-22 38 14 0 28-10 32-30z'},
-  {k:2,l:[100,36],d:'M100 16c16 12 16 40 0 52-16-12-16-40 0-52z'},
-  {k:3,m:1,d:'M60 100c0 22 14 30 30 20-4-12-14-24-30-20z'},
-  {k:0,d:'M84 76a16 16 0 1 0 32 0a16 16 0 1 0-32 0z'}],x:''},
- {n:'Γατούλα',pal:['πορτοκαλί','ροζ','πράσινο','καφέ','μπλε'],r:[
-  {k:0,m:1,l:[60,42],d:'M48 86L52 28l42 36z'},
-  {k:1,m:1,d:'M58 76l3-26 22 18z'},
-  {k:0,l:[100,84],d:'M38 112a62 54 0 1 0 124 0a62 54 0 1 0-124 0z'},
-  {k:2,m:1,d:'M69 104a9 11 0 1 0 18 0a9 11 0 1 0-18 0z'},
-  {k:3,d:'M90 120h20l-10 12z'},
-  {k:4,m:1,d:'M57 134a9 8 0 1 0 18 0a9 8 0 1 0-18 0z'}],x:'<path d="M100 132v10M100 142q-8 8-16 2M100 142q8 8 16 2M58 120h-20M58 128l-18 6M142 120h20M142 128l18 6" fill="none" stroke="#1a1446" stroke-width="3" stroke-linecap="round"/>'}
-];
-const MODES=[
- {k:'num',n:'Με αριθμό',d:'Κάθε αριθμός έχει το χρώμα του.',bg:'#ffe28a',cl:'Α΄–Β΄'},
- {k:'add',n:'Με πρόσθεση',d:'Λύσε την πράξη και βρες το χρώμα.',bg:'#aef0c6',cl:'Α΄–Γ΄'},
- {k:'sub',n:'Με αφαίρεση',d:'Λύσε την αφαίρεση και βρες το χρώμα.',bg:'#ffb8b8',cl:'Β΄–Γ΄'},
- {k:'shp',n:'Με σχήμα',d:'Κάθε σχήμα έχει το χρώμα του.',bg:'#d8c8ff',cl:'Α΄–Β΄'},
- {k:'wrd',n:'Με λέξη',d:'Διάβασε τη λέξη και διάλεξε το χρώμα.',bg:'#bfe4ff',cl:'Α΄–Γ΄'},
- {k:'let',n:'Με γράμμα',d:'Κάθε γράμμα έχει το χρώμα του.',bg:'#ffd0e8',cl:'Α΄–Β΄'},
- {k:'half',n:'Μισός χρωματισμός',d:'Χρωμάτισε τη δεξιά πλευρά όπως την αριστερή.',bg:'#ffe0b8',cl:'Α΄–Δ΄'}];
-const GLY=['●','■','▲','★','♥'],LET=['Α','Β','Γ','Δ','Ε'];
-const ICO={num:`<svg viewBox="0 0 48 48" stroke="#1a1446" stroke-width="3.5" stroke-linejoin="round"><rect x="5" y="5" width="38" height="38" rx="9" fill="#ffd84d"/><text x="24" y="33" font-size="26" font-weight="900" text-anchor="middle" fill="#1a1446" stroke="none" font-family="Commissioner,sans-serif">3</text></svg>`,
- add:`<svg viewBox="0 0 48 48" stroke="#1a1446" stroke-width="3.5" stroke-linecap="round"><circle cx="24" cy="24" r="19" fill="#3ddc84"/><path d="M24 14v20M14 24h20" stroke-width="5"/></svg>`,
- sub:`<svg viewBox="0 0 48 48" stroke="#1a1446" stroke-width="3.5" stroke-linecap="round"><circle cx="24" cy="24" r="19" fill="#ff6b6b"/><path d="M14 24h20" stroke-width="5"/></svg>`,
- shp:`<svg viewBox="0 0 48 48" stroke="#1a1446" stroke-width="3.5" stroke-linejoin="round"><circle cx="13" cy="16" r="8" fill="#ff6b6b"/><rect x="26" y="9" width="15" height="15" rx="2" fill="#5aa9ff"/><path d="M24 27l10 17H14z" fill="#ffd84d"/></svg>`,
- wrd:`<svg viewBox="0 0 48 48" stroke="#1a1446" stroke-width="3.5" stroke-linejoin="round"><rect x="4" y="9" width="40" height="30" rx="7" fill="#fff"/><path d="M12 19h24M12 27h16" stroke-linecap="round"/></svg>`,
- let:`<svg viewBox="0 0 48 48" stroke="#1a1446" stroke-width="3.5" stroke-linejoin="round"><rect x="5" y="5" width="38" height="38" rx="9" fill="#ff8fc7"/><text x="24" y="34" font-size="27" font-weight="900" text-anchor="middle" fill="#1a1446" stroke="none" font-family="Commissioner,sans-serif">Α</text></svg>`,
- half:`<svg viewBox="0 0 48 48" stroke="#1a1446" stroke-width="3.5" stroke-linejoin="round"><path d="M24 5C10 5 5 16 5 24s5 19 19 19z" fill="#ff9f43"/><path d="M24 5c14 0 19 11 19 19s-5 19-19 19z" fill="#fff"/></svg>`};
-const faceSVG=`<svg viewBox="0 0 64 64"><circle cx="32" cy="38" r="20" fill="#ffcf9f" stroke="#1a1446" stroke-width="3.5"/><path d="M10 34c0-16 10-24 22-24s22 8 22 24z" fill="#ff8fc7" stroke="#1a1446" stroke-width="3.5" stroke-linejoin="round"/><rect x="6" y="32" width="52" height="7" rx="3.5" fill="#ff8fc7" stroke="#1a1446" stroke-width="3.5"/><circle cx="32" cy="22" r="5" fill="#ffd84d" stroke="#1a1446" stroke-width="2.5"/><circle cx="24" cy="46" r="2.8" fill="#1a1446"/><circle cx="40" cy="46" r="2.8" fill="#1a1446"/><path d="M25 53q7 6 14 0" stroke="#1a1446" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`;
-const KEY='dk_xrom_v1',PS=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return{}}},PSset=(k,n)=>{try{const s=PS();s[k]=Math.max(s[k]||0,n);localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}};
-const stars=n=>'★'.repeat(n||0)+'☆'.repeat(3-(n||0));
-const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-const rnd=n=>Math.floor(Math.random()*n);
-const sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
-function thumb(p,mode){const pic=PIC[p];let s='';pic.r.forEach(r=>{const c=COL[pic.pal[r.k]];s+=`<path d="${r.d}" fill="${c}" stroke="#1a1446" stroke-width="7"/>`;if(r.m)s+=`<path d="${r.d}" fill="${c}" stroke="#1a1446" stroke-width="7" transform="translate(200 0) scale(-1 1)"/>`});return `<svg viewBox="0 0 200 200">${s}${pic.x}</svg>`}
-/* ---------- μενού ---------- */
-function hub(){const P=PS();
- app.innerHTML=`<h1>Χρωματίζω με κανόνα</h1><p class="sub">Διάλεξε τρόπο και εικόνα και βρες τα σωστά χρώματα!</p><div class="modes">${MODES.map((m,mi)=>`<div class="mc" style="background:${m.bg}"><h3>${ICO[m.k]}${m.n}</h3><p>${m.d}</p><div class="pics">${PIC.map((p,pi)=>{const v=P[mi+'_'+pi];return `<button class="pb ${v?'done':''}" data-m="${mi}" data-p="${pi}" aria-label="${p.n}">${thumb(pi)}${v?`<small>${stars(v)}</small>`:''}</button>`}).join('')}</div></div>`).join('')}</div>`;
- app.querySelectorAll('.pb').forEach(b=>b.onclick=()=>play(+b.dataset.m,+b.dataset.p))}
-/* ---------- παιχνίδι ---------- */
-let M,PI,pic,key,leg,reg,sel,hc=0,errs=0,done;
-function build(){ // δημιουργεί ετικέτες/στόχους ανάλογα με τον τρόπο
- const mode=MODES[M].k,pal=pic.pal;let lab;
- if(mode==='num')lab=k=>String(k+1);
- else if(mode==='add'){const v=pic.pal.map((_,k)=>k+2);const ex=v.map(n=>{const a=1+rnd(n-1);return `${a}+${n-a}`});lab=k=>ex[k];leg=v.map((n,k)=>[String(n),k])}
- else if(mode==='sub'){const v=pic.pal.map((_,k)=>k+1);const ex=v.map(n=>{const b=1+rnd(5);return `${n+b}−${b}`});lab=k=>ex[k];leg=v.map((n,k)=>[String(n),k])}
- else if(mode==='shp')lab=k=>GLY[k];
- else if(mode==='let')lab=k=>LET[k];
- else if(mode==='wrd')lab=k=>pal[k];
- else lab=null;
- if(mode==='num')leg=pal.map((_,k)=>[String(k+1),k]);
- else if(mode==='shp')leg=pal.map((_,k)=>[GLY[k],k]);
- else if(mode==='let')leg=pal.map((_,k)=>[LET[k],k]);
- else if(mode==='wrd')leg=null;else if(mode==='half')leg=null;
- return lab}
-function play(m,p){M=m;PI=p;pic=PIC[p];hc=0;errs=0;sel=null;done=0;const lab=build(),mode=MODES[M].k;
- let svg='',id=0;reg=[];
- pic.r.forEach(r=>{const col=COL[pic.pal[r.k]];
-  const mk=(mir)=>{const i=id++;const fill0=mode==='half'&&(!r.m||!mir)?col:'#fff';reg.push({i,k:r.k,m:mir,ok:fill0!=='#fff',col,d:r.d});
-   svg+=`<g ${mir?'transform="translate(200 0) scale(-1 1)"':''}><path class="reg" data-i="${i}" d="${r.d}" fill="${fill0}"/></g>`};
-  mk(0);if(r.m)mk(1)});
- const labels='<g id="lb"></g>';
- const sw=[...pic.pal].map((c,k)=>`<button class="s" data-k="${k}" style="background:${COL[c]}" aria-label="${c}">${mode==='half'?'':''}</button>`).join('');
- const lg=leg?`<div class="leg"><b>Πίνακας χρωμάτων</b><div class="li">${leg.map(([t,k])=>`<span class="lg">${t} <i style="background:${COL[pic.pal[k]]}"></i></span>`).join('')}</div></div>`:'';
- const msg={num:'Διάλεξε χρώμα και πάτα στον αριθμό που του ταιριάζει.',add:'Λύσε την πράξη και χρωμάτισε με το χρώμα του αποτελέσματος.',sub:'Λύσε την αφαίρεση και χρωμάτισε με το χρώμα του αποτελέσματος.',shp:'Διάλεξε χρώμα για κάθε σχήμα.',wrd:'Διάβασε τη λέξη και διάλεξε αυτό το χρώμα.',let:'Διάλεξε χρώμα για κάθε γράμμα.',half:'Χρωμάτισε τη δεξιά πλευρά με τα ίδια χρώματα όπως την αριστερή.'}[mode];
- app.innerHTML=`<div class="top"><button class="btn b" id="mn">☰ Μενού</button><h2>${MODES[M].n} · ${pic.n}</h2></div>
- <div class="stage"><div class="canvas"><svg viewBox="0 0 200 200" id="sv">${svg}${labels}${pic.x}</svg></div>
- <div class="side"><div class="say"><span class="face">${faceSVG}</span><div class="bub" id="bb">${msg}</div></div>${lg}<div class="sw" id="sw">${sw}</div>
- <div class="bar"><button class="btn b" id="hp">💡 Βοήθεια</button><button class="btn r" id="rs">↺ Από την αρχή</button></div></div></div>`;
- // ετικέτες στο κέντρο κάθε περιοχής
- if(lab){const g=$('#lb');reg.forEach(r=>{const el=document.querySelector(`.reg[data-i="${r.i}"]`),bb=el.getBBox();let cx=bb.x+bb.width/2,cy=bb.y+bb.height/2;if(r.m)cx=200-cx;
-   const rr=pic.r.find(q=>q.d===r.d);if(rr&&rr.l){cx=r.m?200-rr.l[0]:rr.l[0];cy=rr.l[1]}
-   const t=lab(r.k),tall=bb.height>bb.width*1.9&&t.length>1,W=tall?bb.height:bb.width,H=tall?bb.width:bb.height,fs=Math.max(8,Math.min(t.length>1?15:22,Math.min(W/(t.length*.62+.6),H*.62)));
-   g.insertAdjacentHTML('beforeend',`<text class="lbl" data-i="${r.i}" x="${cx}" y="${cy+1}" font-size="${fs}" ${tall?`transform="rotate(-90 ${cx} ${cy})"`:''}>${t}</text>`)})}
- reg.forEach(r=>{if(r.ok)document.querySelector(`.reg[data-i="${r.i}"]`).style.fill=r.col});
- $('#mn').onclick=hub;$('#rs').onclick=()=>play(M,PI);$('#hp').onclick=help;
- $('#sw').onclick=e=>{const b=e.target.closest('.s');if(!b)return;sel=+b.dataset.k;document.querySelectorAll('.s').forEach(x=>x.classList.toggle('on',x===b))};
- $('#sv').onclick=e=>{const p=e.target.closest('.reg');if(!p)return;tap(+p.dataset.i)};
- check()}
-function say(t){$('#bb').textContent=t}
-function tap(i){const r=reg[i];if(r.ok)return;if(sel===null){say('Πρώτα διάλεξε ένα χρώμα από κάτω.');document.querySelectorAll('.s').forEach(s=>{s.classList.add('pulse');setTimeout(()=>s.classList.remove('pulse'),2500)});return}
- const el=document.querySelector(`.reg[data-i="${i}"]`);
- if(sel===r.k){r.ok=1;el.style.fill=r.col;const t=document.querySelector(`.lbl[data-i="${i}"]`);if(t)t.style.opacity=.55;say('Μπράβο!');check()}
- else{errs++;el.parentNode.classList.remove('shk');void el.getBoundingClientRect();el.parentNode.classList.add('shk');say(MODES[M].k==='half'?'Κοίτα το ίδιο κομμάτι στην αριστερή πλευρά.':MODES[M].k==='wrd'?'Διάβασε ξανά τη λέξη.':'Δες τον πίνακα χρωμάτων και δοκίμασε ξανά.')}}
-function check(){if(reg.every(r=>r.ok)&&!done){done=1;const s=hc?2:errs===0?3:errs<=2?2:1;PSset(M+'_'+PI,Math.min(s,hc?2:3));confetti();
-  const nx=PI+1<PIC.length?[M,PI+1]:M+1<MODES.length?[M+1,0]:null;
-  setTimeout(()=>{const d=document.createElement('div');d.className='ov';d.innerHTML=`<div class="card"><div class="st">${stars(Math.min(s,hc?2:3))}</div><h2>Τέλειο χρωμάτισμα! 🎨</h2><p><button class="btn g" id="nx">${nx?'Επόμενη εικόνα ▶':'Στο μενού'}</button> <button class="btn" id="ag">Ξανά</button></p></div>`;document.body.appendChild(d);$('#nx').onclick=()=>{d.remove();nx?play(...nx):hub()};$('#ag').onclick=()=>{d.remove();play(M,PI)}},900)}}
-function help(){hc++;const r=reg.find(x=>!x.ok);if(!r)return;
- if(hc===1){say(MODES[M].k==='half'?'Κοίτα προσεκτικά τα χρώματα της αριστερής πλευράς.':MODES[M].k==='wrd'?'Η λέξη γράφει το όνομα του χρώματος.':'Κοίτα τον πίνακα χρωμάτων. Ταίριαξε το σύμβολο με το χρώμα του.');return}
- say('Φώτισα ένα κομμάτι και το σωστό χρώμα!');const el=document.querySelector(`.reg[data-i="${r.i}"]`),sw=document.querySelector(`.s[data-k="${r.k}"]`);
- el.classList.add('pulse');sw.classList.add('pulse');setTimeout(()=>{el.classList.remove('pulse');sw.classList.remove('pulse')},3200)}
-function confetti(){const em=['🎉','⭐','🎊','✨','🎨'];for(let i=0;i<28;i++){const c=document.createElement('span');c.className='cf';c.textContent=em[i%em.length];c.style.left=Math.random()*100+'vw';c.style.animationDuration=(1.8+Math.random()*1.6)+'s';c.style.animationDelay=Math.random()*.5+'s';document.body.append(c);setTimeout(()=>c.remove(),4200)}}
-hub();
-</script>
-<script>/*dk-back*/(function(){var app=document.getElementById('app');if(!app)return;var last=-1;function rep(){var d=document.getElementById('mn')?1:0;if(d===last)return;last=d;try{parent.postMessage({dkDepth:d},'*')}catch(e){}}
-new MutationObserver(rep).observe(app,{childList:true});rep();
-addEventListener('message',function(e){if(e.data&&e.data.dkBack){var b=document.getElementById('mn');if(b)b.click()}})})();</script>
-</body>
-</html>
+const PIC=[{"id":"smile","t":"Φατσούλα","lv":0,"pal":["#FFD93B","#3b2a20","#EF476F","#FF9EB5"],"sh":[["c",100,100,82,1,100,38],["e",70,85,12,17,2,null,null],["e",130,85,12,17,2,null,null],["p","M52 120 Q100 180 148 120 Q100 138 52 120Z",3,100,138],["c",48,118,12,4,null,null],["c",152,118,12,4,null,null]]},{"id":"heart","t":"Καρδιά","lv":0,"pal":["#EF476F","#FFB3C6","#FFD93B","#BFE9FF"],"sh":[["r",0,0,200,200,0,4,22,22],["p","M100 172 C18 112 28 36 80 52 C94 57 100 72 100 72 C100 72 106 57 120 52 C172 36 182 112 100 172Z",1,100,110],["e",72,70,13,9,2,72,70],["g","32.0,144.0 36.1,154.3 47.2,155.1 38.7,162.2 41.4,172.9 32.0,167.0 22.6,172.9 25.3,162.2 16.8,155.1 27.9,154.3",3,32,160],["g","168.0,152.0 172.1,162.3 183.2,163.1 174.7,170.2 177.4,180.9 168.0,175.0 158.6,180.9 161.3,170.2 152.8,163.1 163.9,162.3",3,168,168],["g","165.0,15.0 168.5,23.1 177.4,24.0 170.7,29.9 172.6,38.5 165.0,34.0 157.4,38.5 159.3,29.9 152.6,24.0 161.5,23.1",3,165,28]]},{"id":"sun","t":"Ήλιος","lv":0,"pal":["#FFD93B","#FF9F1C","#3b2a20","#EF476F"],"sh":[["g","160.9,88.2 194.0,100.0 160.9,111.8",2,176,100],["g","151.4,134.7 166.5,166.5 134.7,151.4",2,154,154],["g","111.8,160.9 100.0,194.0 88.2,160.9",2,100,176],["g","65.3,151.4 33.5,166.5 48.6,134.7",2,46,154],["g","39.1,111.8 6.0,100.0 39.1,88.2",2,24,100],["g","48.6,65.3 33.5,33.5 65.3,48.6",2,46,46],["g","88.2,39.1 100.0,6.0 111.8,39.1",2,100,24],["g","134.7,48.6 166.5,33.5 151.4,65.3",2,154,46],["c",100,100,52,1,100,70],["c",82,92,6,3,82,92],["c",118,92,6,3,118,92],["p","M80 112 Q100 134 120 112 Q100 120 80 112Z",4,100,118]]},{"id":"fish","t":"Ψάρι","lv":0,"pal":["#FF9F1C","#EF476F","#1a1446","#7DD3FC","#FFFFFF"],"sh":[["g","140,100 190,62 190,138",2,172,100],["g","70,66 98,36 118,68",2,98,58],["e",88,100,62,40,1,92,110],["c",58,92,8,3,58,92],["c",28,40,9,4,null,null],["c",48,22,6,4,48,22],["c",20,76,6,4,20,76],["c",30,175,10,4,null,null],["c",60,160,6,4,null,null]]},{"id":"snowman","t":"Χιονάνθρωπος","lv":1,"pal":["#FFFFFF","#1a1446","#FF9F1C","#EF476F","#8B5E3C","#BFE9FF","#2EC4B6"],"sh":[["r",0,0,200,200,0,6,20,20],["r",0,160,200,40,0,1,100,182],["c",100,138,42,1,100,150],["c",100,82,30,1,100,92],["r",70,32,60,10,2,2,100,37],["r",78,6,44,28,3,2,100,22],["r",78,24,44,8,0,4,100,28],["c",90,76,4,2,90,76],["c",110,76,4,2,110,76],["g","100,84 128,90 100,94",3,108,89],["c",100,126,5,2,100,126],["c",100,142,5,2,100,142],["c",100,158,5,2,100,158],["r",30,100,32,6,3,5,46,103],["r",138,100,32,6,3,5,154,103],["r",70,100,60,8,3,4,100,104],["c",30,40,5,1,30,40],["c",160,60,5,1,160,60],["c",40,90,4,1,40,90]]},{"id":"tree","t":"Δέντρο Χριστουγέννων","lv":1,"pal":["#2EC4B6","#2D9C4F","#FFD93B","#8B5E3C","#EF476F","#BFE9FF","#9B5DE5"],"sh":[["r",0,0,200,200,0,6,20,20],["r",86,150,28,36,0,4,100,168],["g","100,52 150,100 50,100",2,100,90],["g","100,78 160,134 40,134",2,100,120],["g","100,104 172,164 28,164",2,100,148],["g","100.0,18.0 104.7,31.5 119.0,31.8 107.6,40.5 111.8,54.2 100.0,46.0 88.2,54.2 92.4,40.5 81.0,31.8 95.3,31.5",3,100,40],["c",80,120,7,5,80,120],["c",122,138,7,7,122,138],["c",100,95,6,5,100,95],["c",66,150,7,7,66,150],["c",138,158,7,3,138,158],["c",112,70,5,3,112,70],["r",0,184,200,16,0,1,100,193]]},{"id":"cat","t":"Γάτα","lv":1,"pal":["#FF9F1C","#FFFFFF","#1a1446","#FF9EB5","#2EC4B6"],"sh":[["r",0,0,200,200,0,5,20,20],["g","46,70 52,18 92,52",1,58,52],["g","154,70 148,18 108,52",1,142,52],["g","56,60 58,34 78,52",4,62,52],["g","144,60 142,34 122,52",4,138,52],["e",100,112,62,56,1,58,128],["e",100,132,32,22,2,100,146],["e",74,100,10,13,2,74,100],["e",126,100,10,13,2,126,100],["c",74,102,5,3,null,null],["c",126,102,5,3,null,null],["g","90,118 110,118 100,130",4,100,122],["r",0,176,200,24,0,2,100,190]]},{"id":"house","t":"Σπίτι","lv":1,"pal":["#EF476F","#FFD93B","#BFE9FF","#8B5E3C","#2D9C4F","#FF9F1C","#9B5DE5"],"sh":[["r",0,0,200,200,0,3,20,20],["r",0,160,200,40,0,5,100,184],["r",40,90,120,72,0,2,100,150],["g","28,92 100,32 172,92",1,100,70],["r",88,116,28,46,3,4,102,142],["r",52,104,26,24,0,3,65,116],["r",124,104,26,24,0,3,137,116],["r",128,36,16,36,0,6,136,52],["c",170,36,16,2,170,36],["c",24,150,10,5,24,150],["c",176,150,10,5,176,150]]},{"id":"santa","t":"Άγιος Βασίλης","lv":2,"pal":["#D62839","#FFFFFF","#FFD6B0","#1a1446","#FF9EB5","#BFE9FF","#8B5E3C"],"sh":[["r",0,0,200,200,0,6,18,18],["p","M20 200 Q30 140 100 138 Q170 140 180 200Z",1,40,186],["e",100,112,52,56,2,72,116],["p","M40 108 Q30 168 70 182 Q100 196 130 182 Q170 168 160 108 Q130 140 100 134 Q70 140 40 108Z",2,100,170],["p","M42 96 Q60 36 100 30 Q140 36 158 96 Q130 80 100 82 Q70 80 42 96Z",1,100,60],["r",38,84,124,22,11,2,100,95],["c",100,26,12,2,100,26],["c",78,104,6,4,78,104],["c",122,104,6,4,122,104],["c",100,122,9,5,100,122],["p","M82 142 Q100 156 118 142 Q100 148 82 142Z",1,100,146],["c",56,124,8,5,56,124],["c",144,124,8,5,144,124]]},{"id":"flower","t":"Λουλούδι","lv":2,"pal":["#EF476F","#FF9EB5","#FFD93B","#2D9C4F","#BFE9FF","#8B5E3C","#9B5DE5"],"sh":[["r",0,0,200,200,0,5,18,18],["r",0,168,200,32,0,6,100,186],["r",96,110,8,62,0,4,100,150],["p","M100 150 Q60 120 52 150 Q80 168 100 150Z",4,80,148],["p","M100 138 Q140 108 150 138 Q120 158 100 138Z",4,124,136],["c",100,52,19,1,null,null],["c",129,69,19,2,null,null],["c",129,103,19,1,null,null],["c",100,120,19,2,null,null],["c",71,103,19,1,null,null],["c",71,69,19,2,null,null],["c",100,86,20,3,100,86],["g","36.0,30.0 38.4,36.8 45.5,36.9 39.8,41.2 41.9,48.1 36.0,44.0 30.1,48.1 32.2,41.2 26.5,36.9 33.6,36.8",3,36,40],["g","168.0,40.0 169.8,45.6 175.6,45.5 170.9,48.9 172.7,54.5 168.0,51.0 163.3,54.5 165.1,48.9 160.4,45.5 166.2,45.6",3,168,48],["c",34,176,6,7,34,176],["c",166,178,6,1,166,178]]},{"id":"boat","t":"Ιστιοφόρο","lv":2,"pal":["#FFFFFF","#EF476F","#8B5E3C","#1E90FF","#BFE9FF","#FFD93B","#2EC4B6"],"sh":[["r",0,0,200,200,0,5,18,18],["c",160,36,20,6,160,36],["g","100,20 100,120 44,120",1,88,96],["g","106,40 106,120 156,120",2,130,100],["r",97,14,6,114,0,3,100,70],["p","M30 128 L170 128 L150 160 L52 160Z",3,100,146],["r",66,134,16,12,3,5,74,140],["r",94,134,16,12,3,5,102,140],["r",122,134,16,12,3,5,130,140],["r",0,156,200,44,0,4,100,182],["p","M0 160 Q25 150 50 160 T100 160 T150 160 T200 160 L200 168 L0 168Z",7,100,164]]},{"id":"bee","t":"Μέλισσα","lv":2,"pal":["#FFD93B","#1a1446","#BFE9FF","#FFFFFF","#2D9C4F","#EF476F","#9BE564"],"sh":[["r",0,0,200,200,0,3,18,18],["r",0,160,200,40,0,7,100,184],["r",96,110,6,52,0,5,99,140],["c",99,104,14,6,99,104],["c",60,140,10,6,60,140],["e",80,60,22,34,4,80,60],["e",122,56,22,34,4,122,56],["e",100,100,46,32,1,66,100],["r",86,70,12,60,0,2,92,84],["r",112,72,12,56,0,2,118,84],["c",150,100,26,1,152,100],["c",158,94,4,2,158,94],["c",160,108,4,2,160,108],["g","54,100 36,106 54,108",2,48,104],["r",148,60,3,16,0,2,150,68]]}];
+const PIX=[{"id":"heart","t":"Καρδιά","k":"RW","p":["#EF476F","#FFB3C6"],"w":10,"h":9,"g":["..........",".RR....RR.","RWRR..RRRR","RWRRRRRRRR","RRRRRRRRRR",".RRRRRRRR.","..RRRRRR..","...RRRR...","....RR...."]},{"id":"smile","t":"Φατσούλα","k":"YBRP","p":["#FFD93B","#3b2a20","#EF476F","#FF9EB5"],"w":10,"h":10,"g":["...YYYY...","..YYYYYY..",".YYBYYBYY.","YYYBYYBYYY","YYYYYYYYYY","YPYYYYYYPY","YYRYYYYRYY",".YYRRRRYY.","..YYYYYY..","...YYYY..."]},{"id":"tree","t":"Δέντρο","k":"YGRB","p":["#FFD93B","#2D9C4F","#EF476F","#8B5E3C"],"w":11,"h":11,"g":[".....Y.....","....GGG....","...GGRGG...","....GGG....","...GGGGG...","..GGGGGRG..","...GGGGG...","..GGRGGGG..",".GGGGGGGGG.",".....BB....",".....BB...."]},{"id":"house","t":"Σπίτι","k":"RYWBG","p":["#EF476F","#FFD93B","#BFE9FF","#8B5E3C","#2D9C4F"],"w":12,"h":10,"g":[".....RR.....","...RRRRRR...",".RRRRRRRRRR.","RRRRRRRRRRRR",".YYYYYYYYYY.",".YWWYYYYWWY.",".YWWYBBYWWY.",".YYYYBBYYYY.",".YYYYBBYYYY.","GGGGGGGGGGGG"]},{"id":"fish","t":"Ψάρι","k":"OKR","p":["#FF9F1C","#1a1446","#EF476F"],"w":12,"h":7,"g":["...OOOO.....",".OOOOOOOO.R.","OOOOOOOOOORR","OKOOOOOOORRR","OOOOOOOOOORR",".OOOOOOOO.R.","...OOOO....."]},{"id":"flower","t":"Λουλούδι","k":"PYG","p":["#EF476F","#FFD93B","#2D9C4F"],"w":11,"h":12,"g":["...PP.PP...","..PPPPPPP..","..PPYYYPP..","...PYYYP...","..PPPPPPP..","...PP.PP...",".....G.....","...G.G.....","...GGG.....",".....G.GG..",".....GGG...",".....G....."]}];
+const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg';
+let AC;function beep(f,d=.1,t='sine',v=.07){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=t;o.frequency.value=f;g.gain.value=v;o.connect(g);g.connect(AC.destination);o.start();g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.stop(AC.currentTime+d)}catch(e){}}
+let done={};try{done=JSON.parse(localStorage.getItem('dk_xrom')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('dk_xrom',JSON.stringify(done))}catch(e){}};
+let mode='pic',ix=0,cur=null,sel=1,regs=[],left=0,tot=0;
+const LAB=['Α΄–Β΄','Β΄–Γ΄','Γ΄–Δ΄'];
+function list(){return mode==='pic'?PIC:PIX}
+function menu(){$('md').innerHTML='';[['pic','🖼️ Ζωγραφιές'],['pix','🔲 Ψηφιδωτά']].forEach(([k,t])=>{const b=document.createElement('button');b.className='ch'+(k===mode?' on':'');b.textContent=t;b.onclick=()=>{mode=k;ix=0;load()};$('md').appendChild(b)});
+ $('ps').innerHTML='';list().forEach((p,i)=>{const b=document.createElement('button');b.className='ch'+(i===ix?' on':'')+(done[mode+p.id]?' dn':'');b.textContent=p.t;b.onclick=()=>{ix=i;load()};$('ps').appendChild(b)})}
+function mk(t,a){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e}
+function load(){cur=list()[ix];regs=[];const svg=mk('svg',{viewBox:'0 0 '+(mode==='pic'?'200 200':(cur.w*20)+' '+(cur.h*20)),role:'img','aria-label':cur.t});
+ const lbls=[];
+ if(mode==='pic'){cur.sh.forEach(s=>{let e,col;const t=s[0];
+   if(t==='c'){e=mk('circle',{cx:s[1],cy:s[2],r:s[3]});col=s[4];lbls.push([e,s[5],s[6]])}
+   else if(t==='e'){e=mk('ellipse',{cx:s[1],cy:s[2],rx:s[3],ry:s[4]});col=s[5];lbls.push([e,s[6],s[7]])}
+   else if(t==='r'){e=mk('rect',{x:s[1],y:s[2],width:s[3],height:s[4],rx:s[5]});col=s[6];lbls.push([e,s[7],s[8]])}
+   else if(t==='p'){e=mk('path',{d:s[1]});col=s[2];lbls.push([e,s[3],s[4]])}
+   else{e=mk('polygon',{points:s[1]});col=s[2];lbls.push([e,s[3],s[4]])}
+   e.setAttribute('class','rg');e.dataset.c=col;svg.appendChild(e);regs.push(e)})}
+ else{cur.g.forEach((row,y)=>{[...row].forEach((ch,x)=>{if(ch==='.')return;const e=mk('rect',{x:x*20,y:y*20,width:20,height:20});e.setAttribute('class','rg');e.dataset.c=cur.k.indexOf(ch)+1;svg.appendChild(e);regs.push(e);lbls.push([e,x*20+10,y*20+10])})})}
+ $('cv').innerHTML='';$('cv').appendChild(svg);
+ lbls.forEach(([e,lx,ly])=>{const t=mk('text',{});let x=lx,y=ly;if(x==null){const b=e.getBBox();x=b.x+b.width/2;y=b.y+b.height/2;t.dataset.fs=Math.min(b.width,b.height)}else{const b=e.getBBox();t.dataset.fs=Math.min(b.width,b.height)}
+  t.setAttribute('x',x);t.setAttribute('y',y);t.textContent=e.dataset.c;const fs=Math.max(7,Math.min(14,t.dataset.fs*.55));t.style.fontSize=(mode==='pix'?11:fs)+'px';svg.appendChild(t);e._t=t;e.addEventListener('click',()=>tap(e))});
+ tot=regs.length;left=tot;sel=1;
+ const pal=mode==='pic'?cur.pal:cur.p;$('pal').innerHTML='';pal.forEach((c,i)=>{const b=document.createElement('button');b.className='pn'+(i===0?' on':'');b.style.background=c;b.style.color=lum(c)>150?'#1a1446':'#fff';b.textContent=i+1;b.dataset.n=i+1;b.setAttribute('aria-label','Χρώμα '+(i+1));const s=document.createElement('small');b.appendChild(s);b.onclick=()=>{sel=i+1;sync();beep(520,.05)};$('pal').appendChild(b)});
+ $('msg').textContent='';$('sv').style.display=$('nx').style.display='none';sync();menu()}
+function lum(h){const n=parseInt(h.slice(1),16);return .299*(n>>16)+.587*((n>>8)&255)+.114*(n&255)}
+function rem(n){return regs.filter(e=>+e.dataset.c===n&&!e.classList.contains('f')).length}
+function sync(){const pal=mode==='pic'?cur.pal:cur.p;document.querySelectorAll('.pn').forEach(b=>{const n=+b.dataset.n,r=rem(n);b.classList.toggle('on',n===sel);b.classList.toggle('z',r===0);b.querySelector('small').textContent=r?r:'✓'});
+ regs.forEach(e=>e.classList.remove('pl'));$('bar').firstChild.style.width=(100*(tot-left)/tot)+'%'}
+function tap(e){if(e.classList.contains('f'))return;const n=+e.dataset.c,pal=mode==='pic'?cur.pal:cur.p;
+ if(n!==sel){beep(180,.2,'square',.04);const c=$('cv');c.classList.remove('sk');void c.offsetWidth;c.classList.add('sk');$('msg').textContent='Εδώ χρειάζεται ο αριθμός '+n+'.';return}
+ e.style.fill=pal[n-1];e.classList.add('f');if(e._t)e._t.remove();left--;beep(600+Math.random()*200,.07);$('msg').textContent='';
+ if(!rem(sel)){const nx=pal.findIndex((c,i)=>rem(i+1)>0);if(nx>=0)sel=nx+1}
+ sync();if(!left){[523,659,784,1047].forEach((f,k)=>setTimeout(()=>beep(f,.2),k*130));$('msg').textContent='🏆 Μπράβο! Τέλειο έργο!';done[mode+cur.id]=1;save();menu();$('sv').style.display=$('nx').style.display=''}}
+$('hint').onclick=()=>{let n=sel;if(!rem(n)){const pal=mode==='pic'?cur.pal:cur.p;const i=pal.findIndex((c,i)=>rem(i+1)>0);if(i<0)return;sel=n=i+1;sync()}regs.forEach(e=>{if(+e.dataset.c===n&&!e.classList.contains('f'))e.classList.add('pl')});$('msg').textContent='Αυτές είναι οι περιοχές με τον αριθμό '+n+'.'};
+$('rs').onclick=load;
+$('nx').onclick=()=>{if(ix<list().length-1)ix++;else{mode=mode==='pic'?'pix':'pic';ix=0}load()};
+$('sv').onclick=()=>{const svg=$('cv').firstChild.cloneNode(true);svg.querySelectorAll('text').forEach(t=>t.remove());svg.setAttribute('xmlns',NS);const vb=svg.viewBox.baseVal,k=1000/Math.max(vb.width,vb.height);svg.setAttribute('width',vb.width*k);svg.setAttribute('height',vb.height*k);svg.querySelectorAll('.rg').forEach(e=>{e.setAttribute('style','stroke:#1a1446;stroke-width:2;fill:'+(e.style.fill||'#fff'))});
+ const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=vb.width*k;c.height=vb.height*k;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0);c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='xromatismos-'+cur.id+'.png';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},800)})};im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(svg))};
+load();
+</script></body></html>
